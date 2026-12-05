@@ -21,3 +21,5 @@ deck('dokkai3','読解（論説・物語）',PSG3.flatMap((ps,i)=>ps.qs.map((x,k
 BVIZ.koten=(q,a)=>{const s=q+a;const w=SAKU3.find(r=>s.includes(r[0]));if(w)return vSteps([{s:sakuTab(w[0]),c:'作品・作者・時代'}]);if(/枕詞|掛詞|季語|切れ字|体言止め|係り結び/.test(s))return vSteps([{s:jBig(a.split('（')[0])+`<p class="jline">${q.replace(/<[^>]+>/g,'').slice(0,40)}</p>`,c:'和歌・俳句のきまり'}]);return null};
 BVIZ.kanyo=(q,a)=>{const m=/「(.+?)」/.exec(q);return m?vSteps([{s:jBig(m[1])+`<p class="jline">→ ${a}</p>`,c:/^[一-龥]{4}$/.test(m[1])?'四字熟語は漢字1字ずつの意味から':/[目耳口手足首顔腹胸肩鼻舌歯腕骨]/.test(m[1])?'体の一部を使った慣用句':'由来や使う場面を思いうかべて覚える'}]):null};
 BVIZ.bunpo3=(q,a)=>{const m=/「(.+?)」の「(.+?)」/.exec(q);if(m)return vSteps([{s:jBig(m[1].replace(m[2],`<span class="sp-add">${m[2]}</span>`)),c:`→ ${a}`}]);if(/品詞|連体詞|副詞/.test(q+a)&&typeof jHinshi==='function')return jHinshi(a);return null};
+// ===== 言葉と情報（和語・漢語・外来語、言葉の変化、情報の信頼性、合意形成、送り仮名） =====
+BVIZ.gengo3=(q,a,e)=>vSteps([{s:jBig(a.slice(0,20))+`<p class="jline">${(e||'').slice(0,60)}</p>`,c:/和語|漢語|外来語/.test(q+a)?'和語（訓）・漢語（音）・外来語（カタカナ）':/送り仮名/.test(q)?'送り仮名のきまり':/信頼|出典|根拠/.test(q+a)?'情報の信頼性を確かめる':/話し合い|合意/.test(q)?'合意形成':'言葉の使い方'}]);

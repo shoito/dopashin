@@ -1,23 +1,111 @@
 {
   "name": "国語",
-  "tagline": "漢字／四字熟語・慣用句／文法総まとめ／和歌・俳句・論語／読解",
+  "tagline": "東京書籍『新しい国語3』に合わせて：漢字／ことばの力／言葉と情報／古典と詩歌／文法のまとめ／読解",
   "background": "#ffd6e0",
   "mathSize": "clamp(22px,6.5vw,32px)",
   "storageKey": "j3quest-v1",
-  "include": ["chu1/japanese/visuals.js", "chu3/japanese/dokkai.js"],
-  "titles": ["中3の書き手","漢字ハンター","熟語マスター","文法の目利き","和歌の旅人","俳句の達人","読解の名人","国語の勇者","受験の覇者"],
+  "include": [
+    "chu1/japanese/visuals.js",
+    "chu3/japanese/dokkai.js"
+  ],
+  "titles": [
+    "中3の書き手",
+    "漢字ハンター",
+    "熟語マスター",
+    "文法の目利き",
+    "和歌の旅人",
+    "俳句の達人",
+    "読解の名人",
+    "国語の勇者",
+    "受験の覇者"
+  ],
   "banks": [
-    {"id":"yomi","name":"漢字の読み","lead":"読みをひらがなで答えよう"},
-    {"id":"kaki","name":"漢字の書き","lead":"カタカナを漢字にしよう"},
-    {"id":"kanyo","name":"慣用句・ことわざ・故事成語"},
-    {"id":"bunpo3","name":"文法の総まとめ（品詞・識別）"},
-    {"id":"koten","name":"和歌・おくのほそ道・論語・俳句"}
+    {
+      "id": "yomi",
+      "name": "漢字の読み",
+      "lead": "読みをひらがなで答えよう"
+    },
+    {
+      "id": "kaki",
+      "name": "漢字の書き",
+      "lead": "カタカナを漢字にしよう"
+    },
+    {
+      "id": "kanyo",
+      "name": "慣用句・ことわざ・故事成語"
+    },
+    {
+      "id": "bunpo3",
+      "name": "文法の総まとめ（品詞・識別）"
+    },
+    {
+      "id": "koten",
+      "name": "和歌・おくのほそ道・論語・俳句"
+    },
+    {
+      "id": "gengo3",
+      "name": "言葉と情報（和語・漢語・外来語／情報の信頼性）"
+    }
   ],
   "worlds": [
-    {"id":"kj","name":"漢字の道場","sub":"入試によく出る読み書き","col":"#ff8a5c","sk":["yomi","kaki"]},
-    {"id":"go","name":"ことばの力","sub":"四字熟語・慣用句・故事成語","col":"#7aa2ff","sk":["yoji","kanyo"]},
-    {"id":"bp","name":"文法総まとめ","sub":"品詞と識別","col":"#3fd4b4","sk":["bunpo3"]},
-    {"id":"kb","name":"古典と詩歌","sub":"和歌・俳句・論語","col":"#ffd23f","sk":["sakuhin","koten","kigo3","giho"]},
-    {"id":"dk","name":"読解","sub":"根拠の文を見つけろ","col":"#c58bff","sk":["dokkai3"]}
+    {
+      "id": "kj",
+      "name": "漢字の道場",
+      "sub": "読み方の難しい漢字・送り仮名",
+      "col": "#ff8a5c",
+      "sk": [
+        "yomi",
+        "kaki"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "ことばの力",
+      "sub": "四字熟語・慣用句・故事成語",
+      "col": "#7aa2ff",
+      "sk": [
+        "yoji",
+        "kanyo"
+      ]
+    },
+    {
+      "id": "jh",
+      "name": "言葉と情報",
+      "sub": "和語・漢語・外来語／信頼性／合意形成",
+      "col": "#ff6fa8",
+      "sk": [
+        "gengo3"
+      ]
+    },
+    {
+      "id": "kb",
+      "name": "古典と詩歌",
+      "sub": "万葉・古今・新古今・おくのほそ道・論語",
+      "col": "#ffd23f",
+      "sk": [
+        "sakuhin",
+        "koten",
+        "kigo3",
+        "giho"
+      ]
+    },
+    {
+      "id": "bp",
+      "name": "文法のまとめ",
+      "sub": "品詞と識別",
+      "col": "#3fd4b4",
+      "sk": [
+        "bunpo3"
+      ]
+    },
+    {
+      "id": "dk",
+      "name": "読解",
+      "sub": "論説・物語",
+      "col": "#c58bff",
+      "sk": [
+        "dokkai3"
+      ]
+    }
   ]
 }
