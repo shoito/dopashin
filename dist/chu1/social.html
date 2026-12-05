@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパシン 社会 中1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--subject-bg:#ffd6b0;--math-size:clamp(24px,7vw,34px)}
+/* VOICE: 少年マンガのバトルみたいにアツく、解説は短くやさしく
+IDEA: 1問ごとに「罠」をかわして進むトレカ風バトル
+PICTURE: 問題カード＋4択ボタンそのものが主役
+COLOUR/TYPE: 太陽イエロー地＋黒フチ、ワールドごとの4色 / Dela Gothic One + M PLUS Rounded
+LAYOUT: スマホ縦持ち1カラム、最大560px */
+:root{color-scheme:light dark;--bg:light-dark(var(--subject-bg),#16131f);--card:light-dark(#fffdf5,#241f33);--ink:light-dark(#1d1a2b,#f5f0ff);--mut:light-dark(#5d5670,#b3aac8);--edge:light-dark(#1d1a2b,#000);--line:light-dark(#1d1a2b,#4a4363);--ok:#00a862;--ng:#ff3b5c;--c:#ff8a5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,.dg{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.scr{display:none}.scr.on{display:block}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--edge)}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--line);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--edge);min-height:48px;padding:8px 14px;transition:transform .08s,box-shadow .08s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+button:focus-visible{outline:3px solid #2b6bff;outline-offset:3px}
+.mini{min-height:44px;min-width:44px;padding:4px 12px;font-weight:800;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 18px}
+.top h1{font-size:clamp(40px,12vw,56px);line-height:1}
+.brand{display:block;font-size:18px;margin-bottom:6px}
+.portal{display:inline-block;margin-top:8px;font-weight:800;color:inherit}
+.tag{margin:8px 0 0;font-weight:800;color:var(--mut)}
+.me{padding:16px 18px}
+.lv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.lv .dg{font-size:32px}.lv span:last-child{font-weight:800}
+.bar{height:14px;border:2px solid var(--line);border-radius:99px;background:light-dark(#fff3c4,#16131f);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .4s}
+.me .bar i{background:#2b6bff}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-weight:800}
+.sec{font-size:22px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wd{text-align:left;padding:14px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;color:#1d1a2b;border-color:var(--edge)}
+.wd b{font-family:"Dela Gothic One";font-weight:400;font-size:21px;line-height:1.15}
+.wd small{display:block;font-weight:800;font-size:13px;margin-top:4px;opacity:.8}
+.stars{font-size:20px;letter-spacing:2px}.stars .o{opacity:.25}
+.modes{display:grid;gap:12px}
+.mode{text-align:left;display:grid;gap:2px;padding:12px 16px}
+.mode b{font-size:19px}.mode span{font-size:14px;color:var(--mut);font-weight:800}.mode em{font-style:normal;font-size:14px;font-weight:800;color:#2b6bff}
+.mode.ta{background:#1d1a2b;color:#fff;border-color:var(--edge)}.mode.ta span{color:#cfc8e6}.mode.ta em{color:#ffe58f}
+.pbar{display:flex;align-items:center;gap:12px}.pbar .bar{flex:1;margin:0;height:18px}
+#cnt{font-size:18px;white-space:nowrap}
+.hud{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:10px 0}
+.combo{font-family:"Dela Gothic One";font-size:22px;color:var(--ng)}
+.combo.pop{animation:pop .35s}
+#xpNow{font-size:16px;color:var(--mut)}
+.qcard{padding:18px 18px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.qtag{display:inline-block;align-self:flex-start;background:var(--c);color:#1d1a2b;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;border:2px solid var(--edge);margin-bottom:10px}
+.lead{margin:0;font-weight:800;color:var(--mut)}
+.lead.big{color:var(--ink);font-size:18px;line-height:1.7}
+.math{font-size:var(--math-size);font-weight:800;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 .12em}
+.fr>span+span{border-top:2px solid currentColor}
+sup{font-size:.6em}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.choices button{min-height:68px;font-size:clamp(19px,5.4vw,24px);font-weight:800}
+.choices.one button{font-size:18px;text-align:left;padding:10px 16px}
+.choices button.right{background:var(--ok);color:#fff}
+.choices button.wrong{background:var(--ng);color:#fff}
+.fb{margin-top:18px;padding:16px 18px}
+.fb .dg{font-size:22px;color:var(--ng);margin-bottom:6px}
+.fb p{margin:6px 0}
+.go{width:100%;margin-top:14px;background:#2b6bff;color:#fff;border-color:var(--edge);font-weight:800;font-size:18px;min-height:56px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.35)}}
+.fx{position:fixed;pointer-events:none;z-index:9}
+.fl{font-family:"Dela Gothic One";color:var(--ok);font-size:22px;animation:up .8s forwards;text-shadow:2px 2px 0 var(--card)}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.cf{width:10px;height:10px;border-radius:2px;animation:cf .7s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+.res{text-align:center;padding:24px 18px}
+.res .big{font-size:clamp(56px,18vw,88px);line-height:1}
+.res .stars{font-size:44px;margin:8px 0}
+.res p{font-weight:800;margin:6px 0}
+.lvup{display:inline-block;background:#2b6bff;color:#fff;padding:4px 14px;border-radius:99px;font-weight:800;margin-top:8px;animation:pop .6s 2}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.rv{padding:14px 16px;margin-top:12px}.rv .math{font-size:22px}.rv p{margin:6px 0}
+.ok{color:var(--ok);font-weight:800}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;font-weight:800;padding:6px 0}
+.row .bar{margin:0}.row b{text-align:right;white-space:nowrap}
+.st{padding:14px 16px;margin-bottom:14px}.st h2{font-size:19px;margin-bottom:6px}
+.note{font-size:14px;color:var(--mut)}
+.ja{font-size:20px;font-weight:800;margin:8px 0 0}
+.bl{display:inline-block;min-width:2.6em;height:1em;border-bottom:3px solid currentColor;margin:0 .15em;vertical-align:-.1em}
+.oa{min-height:88px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.oa.right{background:var(--ok)}.oa.wrong{background:var(--ng)}.oa.right,.oa.wrong{color:#fff;font-size:19px;font-weight:800}.ph{color:var(--mut);font-weight:800}
+.op{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{min-height:48px;font-weight:800;font-size:19px;padding:6px 14px}.chip.used{opacity:.22;box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+.sayb{font-weight:800;font-size:14px;margin-top:6px}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<section id="home" class="scr on"><div class="wrap">
+<header class="top"><div><h1><span class="brand">ドパシン</span>社会</h1><p class="tag">中学1年・地理／歴史 古代〜室町</p><a id="portal" class="portal" href="../" hidden>← ドパシンの入口へ</a></div><button id="snd" class="mini">音 ON</button></header>
+<div class="card me"><div class="lv"><span class="dg" id="lvN">Lv.1</span><span id="lvT"></span></div><div class="bar"><i id="xpB"></i></div><div class="meta"><span id="xpTx"></span><span id="stk"></span></div></div>
+<h2 class="sec">ワールドを選べ</h2><div id="worlds" class="grid"></div>
+<h2 class="sec">チャレンジ</h2>
+<div class="modes">
+<button id="mTA" class="mode ta"><b class="dg">タイムアタック</b><span>60秒で何問とける？ 連続正解でボーナス</span><em id="taBest"></em></button>
+<button id="mWk" class="mode"><b class="dg">苦手つぶし</b><span>正答率が低い問題だけを集中特訓</span></button>
+<button id="mSt" class="mode"><b class="dg">記録を見る</b><span>単元ごとの正答率（おうちの人向け）</span></button>
+</div>
+<p class="note">問題は毎回シャッフルされ、計算問題は数字が毎回変わります。記録はこの端末のブラウザに保存されます。</p>
+</div></section>
+
+<section id="play" class="scr"><div class="wrap">
+<div class="pbar"><button id="quit" class="mini" aria-label="やめる">×</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span></div>
+<div class="hud"><span id="combo" class="combo"></span><span id="xpNow" class="dg"></span></div>
+<div id="qc" class="card qcard"><span id="qt" class="qtag"></span><div id="qq"></div></div>
+<div id="ch" class="choices"></div>
+<div id="ord" hidden><div id="oa" class="card oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
+<div id="fb" class="card fb" hidden><div class="dg">罠にかかった！</div><div id="fbE"></div><button id="say" class="sayb">発音を聞く</button><button id="nx" class="go">わかった！次へ</button></div>
+</div></section>
+
+<section id="result" class="scr"><div class="wrap">
+<div class="card res" id="resC"></div>
+<div class="btns"><button id="again" class="go" style="margin:0">もう一回</button><button id="home2" style="font-weight:800">ホームへ</button></div>
+<div id="rev"></div>
+</div></section>
+
+<section id="stats" class="scr"><div class="wrap">
+<div class="top"><h1 style="font-size:36px">記録</h1><button id="back" class="mini">もどる</button></div>
+<div id="stB"></div>
+<button id="reset" style="width:100%;font-weight:800;margin-top:10px">記録をリセット</button>
+</div></section>
+
+<script>
+{
+// 全教科で共通の小さな道具。問題データ（generators.js / banks）はこれを使う。
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const fm=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
+// 問題文。math があれば lead は小さな見出し、なければ lead を大きく表示
+const L=(lead,math)=>math?`<p class="lead">${lead}</p><div class="math">${math}</div>`:`<p class="lead big">${lead}</p>`;
+// 4択問題をつくる。cands から重複を除いて3つ、足りなければ fb() で補う。say は英語の読み上げ用
+function Q(q,ans,cands,exp,fb,say){const set=[ans];for(const c of cands){if(c!=null&&!set.includes(c))set.push(c);if(set.length===4)break}
+ let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}const ch=sh(set);return{q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say}}
+const SK={};const def=(id,name,g)=>SK[id]={name,g};
+// 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
+function bank(id,name,txt,lead){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+ def(id,name,()=>{if(!deck.length)deck=sh(items);const[q,a,w,e]=deck.pop();return Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`)});
+ SK[id].items=items}
+
+const CITY=[['ロンドン',0],['パリ',15],['カイロ',30],['ペキン',120],['シドニー',150],['ニューヨーク',-75],['ロサンゼルス',-120],['リオデジャネイロ',-45]];
+const tf=(d,h)=>`12月${d}日 ${h<12?'午前':'午後'}${h%12}時`;
+const roll=(d,h)=>{const t=d*24+h;return tf(Math.floor(t/24),((t%24)+24)%24)};
+const ew=l=>l<0?'西経'+(-l):l===0?'経度0':'東経'+l;
+def('jisa','時差の計算',()=>{const[c,l]=pick(CITY),diff=(135-l)/15,ad=Math.abs(diff),how=diff>0?`日本より${ad}時間おくれている`:`日本より${ad}時間進んでいる`;
+ const ex=`${c}の標準時子午線は${ew(l)}度<br>経度差 ${Math.abs(135-l)}度 ÷ 15 ＝ ${ad}時間<br>${c}は${how}`;
+ if(Math.random()<.4)return Q(L(`日本（東経135度）と${c}（標準時子午線は${ew(l)}度）の時差は何時間？`),ad+'時間',[Math.abs(135-Math.abs(l))/15+'時間',(ad+1)+'時間',Math.abs(135-l)+'時間'],ex+`<br>→ <b>${ad}時間</b>`,()=>(ad+pick([2,3,-1]))+'時間');
+ const d=R(6,26),h=R(0,23),ans=roll(d,h-diff);
+ return Q(L(`日本が ${tf(d,h)} のとき、${c}（標準時子午線は${ew(l)}度）は何日の何時？`),ans,[roll(d,h+diff),roll(d,h-diff+1),roll(d+(h-diff<0?1:-1),h-diff)],ex+`<br>→ <b>${ans}</b>`,()=>roll(d,h-diff+pick([2,-1,-2])))});
+
+bank("globe","世界と日本のすがた","世界で最も面積が大きい大陸は？|ユーラシア大陸|アフリカ大陸,北アメリカ大陸,南極大陸|六大陸：ユーラシア・アフリカ・北アメリカ・南アメリカ・オーストラリア・南極\n世界で最も面積が小さい大陸は？|オーストラリア大陸|南極大陸,南アメリカ大陸,アフリカ大陸|1つの大陸が1つの国になっている\n三大洋のうち、最も面積が大きいのは？|太平洋|大西洋,インド洋,北極海|三大洋：太平洋・大西洋・インド洋\n赤道の緯度は？|0度|90度,180度,23.4度|赤道より北が北緯、南が南緯\nイギリスのロンドンを通る経度0度の経線を何という？|本初子午線|赤道,日付変更線,回帰線|ここから東が東経、西が西経\n日本の標準時子午線は？|東経135度|東経140度,東経120度,西経135度|兵庫県明石市を通る\n世界で最も面積が大きい国は？|ロシア|カナダ,中国,アメリカ合衆国|日本の約45倍\n世界で最も面積が小さい国は？|バチカン市国|モナコ,シンガポール,ナウル|イタリアのローマ市内にある\n中心からの距離と方位が正しい地図の図法は？|正距方位図法|メルカトル図法,モルワイデ図法,正積図法|航空図に使われる\n緯線と経線が直角に交わり、航海図に使われてきた図法は？|メルカトル図法|正距方位図法,モルワイデ図法,円すい図法|高緯度ほど面積が大きくえがかれる\n日本の最北端の島は？|択捉島|与那国島,南鳥島,沖ノ鳥島|北方領土の1つ\n日本の最南端の島は？|沖ノ鳥島|南鳥島,与那国島,択捉島|波でけずられないよう護岸工事をしている\n日本の最東端の島は？|南鳥島|沖ノ鳥島,択捉島,与那国島|東京都に属する\n日本の最西端の島は？|与那国島|沖ノ鳥島,南鳥島,択捉島|沖縄県に属する\n沿岸から200海里以内で、水産資源や鉱産資源を利用できる水域は？|排他的経済水域|領海,公海,領空|領海は12海里以内\n世界の6つの州にふくまれないものは？|南極州|アジア州,オセアニア州,ヨーロッパ州|6州：アジア・ヨーロッパ・アフリカ・北アメリカ・南アメリカ・オセアニア\nアフリカに直線的な国境が多い理由は？|植民地時代に経線や緯線を利用して引かれたから|大きな川が直線的に流れているから,山脈がまっすぐ続いているから,砂漠に道路が引かれたから|民族の分布を無視して引かれた\n海に面していない国（内陸国）はどれ？|モンゴル|日本,イギリス,オーストラリア|まわりを中国とロシアに囲まれている\n日本の都道府県の数は？|47|43,45,50|1都1道2府43県\n");
+bank("climate","世界の気候とくらし","1年中気温が高く、降水量が多い気候帯は？|熱帯|乾燥帯,温帯,冷帯|赤道付近に広がる\n1年を通して降水量が少ない気候帯は？|乾燥帯|熱帯,温帯,寒帯|砂漠やステップが広がる\n冬の寒さが厳しく、針葉樹林が広がる気候帯は？|冷帯（亜寒帯）|寒帯,温帯,乾燥帯|シベリアやカナダなど\n1年中寒さが厳しく、短い夏にこけ類が生える気候帯は？|寒帯|冷帯,乾燥帯,高山気候|北極や南極の周辺\n日本の大部分が属している気候帯は？|温帯|冷帯,熱帯,乾燥帯|北海道は冷帯\n冷帯に広がる針葉樹の森を何という？|タイガ|サバナ,ステップ,ツンドラ|ロシア語で「森」\n熱帯で、雨季と乾季があり、たけの長い草原に木がまばらに生えるのは？|サバナ|タイガ,ステップ,熱帯雨林|アフリカに広く見られる\n乾燥帯で、たけの短い草が生える草原を何という？|ステップ|サバナ,タイガ,オアシス|遊牧が行われる\n地中海性気候の夏の特徴は？|高温で乾燥する|雨が多い,雪が多い,1年中すずしい|オリーブやぶどうの栽培に適する\n高緯度のわりに西ヨーロッパの冬が温暖な理由は？|暖流の北大西洋海流と偏西風の影響|季節風の影響,寒流の影響,標高が高いから|西岸海洋性気候\n乾燥した地域で、水がわき出て人が集まる場所を何という？|オアシス|サバナ,ゲル,プランテーション|かんがいで農業も行われる\nモンゴルの遊牧民が使う、移動しやすい組み立て式の住居は？|ゲル|イグルー,日干しれんがの家,高床の住居|羊の毛のフェルトでおおう\n熱帯の地域で、湿気や熱を防ぐために見られる住居は？|高床の住居|日干しれんがの家,ゲル,石づくりの家|床を高くして風通しをよくする\nシベリアで建物を高床にしている理由は？|建物の熱で永久凍土がとけて建物がかたむくのを防ぐため|洪水を防ぐため,湿気を防ぐため,動物から守るため|暖房の熱が地面に伝わらないようにする\nアンデス山脈の高地で飼われている家畜は？|リャマやアルパカ|ラクダ,トナカイ,ゾウ|荷物運びや毛をとるのに利用\n北アメリカの寒帯地域で伝統的にくらしてきた人々は？|イヌイット|アボリジニ,マオリ,ヒスパニック|カナダ北部やアラスカ\n乾燥帯で、土をこねて形をつくり、乾かしてつくる家は？|日干しれんがの家|高床の住居,ゲル,木造の家|木が少ない地域で見られる\n");
+bank("religion","世界の宗教","世界で信者数が最も多い宗教は？|キリスト教|イスラム教,仏教,ヒンドゥー教|ヨーロッパや南北アメリカに多い\nイスラム教の聖典は？|コーラン|聖書,経,ヴェーダ|アラビア語で書かれている\nイスラム教徒が食べてはいけないとされている肉は？|豚肉|牛肉,鶏肉,羊肉|ハラールの食品を食べる\nヒンドゥー教で神聖な動物とされ、肉を食べないのは？|牛|豚,羊,鶏|インドの人口の約8割がヒンドゥー教徒\nインドで最も多くの人が信仰している宗教は？|ヒンドゥー教|仏教,イスラム教,キリスト教|仏教はインドで生まれたが信者は少ない\nイスラム教徒が1日5回行うことは？|聖地メッカに向かっての礼拝|教会での礼拝,寺院での座禅,川での水浴び|メッカはサウジアラビアにある\nイスラム教で、日中の飲食をしない断食を行う月は？|ラマダン|クリスマス,イースター,ハラール|イスラム暦の9月\n三大宗教にふくまれないものは？|ヒンドゥー教|仏教,キリスト教,イスラム教|三大宗教は民族をこえて広がった宗教\nキリスト教の聖典は？|聖書|コーラン,経,論語|イエスの教えをまとめた\n仏教を開いた人物は？|シャカ（釈迦）|イエス,ムハンマド,孔子|紀元前5世紀ごろのインド\nイスラム教を開いた人物は？|ムハンマド|イエス,シャカ,孔子|7世紀のアラビア半島\nタイなど東南アジアの大陸部で多くの人が信仰している宗教は？|仏教|イスラム教,キリスト教,ヒンドゥー教|インドネシアやマレーシアはイスラム教が多い\n");
+bank("asia","アジア州","中国の人口の約9割をしめる民族は？|漢族|モンゴル族,チベット族,ウイグル族|残りの約1割が少数民族\n中国が人口増加をおさえるために行っていた政策は？|一人っ子政策|経済特区,白豪主義,適地適作|現在は廃止されている\n中国が外国企業を招くため、沿岸部に設けた地域は？|経済特区|サンベルト,シリコンバレー,プランテーション|シェンチェンなど\n東南アジアの10か国が加盟する組織は？|ASEAN（東南アジア諸国連合）|EU（ヨーロッパ連合）,OPEC（石油輸出国機構）,APEC（アジア太平洋経済協力）|経済や政治で協力している\n同じ土地で1年に2回米をつくることを何という？|二期作|二毛作,輪作,混合農業|二毛作は1年に2種類の作物をつくること\n植民地時代に開かれた、輸出用作物を大規模に栽培する大農園は？|プランテーション|オアシス,経済特区,フィヨルド|天然ゴム・油やし・バナナなど\nインドでICT（情報通信技術）産業が集まる都市は？|ベンガルール|ムンバイ,デリー,コルカタ|英語を話せる技術者が多い\n西アジアのペルシャ湾岸で多く産出する資源は？|石油|鉄鉱石,石炭,金|サウジアラビアなど\n産油国が石油の価格や生産量を調整するためにつくった組織は？|OPEC（石油輸出国機構）|ASEAN（東南アジア諸国連合）,EU（ヨーロッパ連合）,NATO（北大西洋条約機構）|産油国の利益を守る\n夏は海から大陸へ、冬は大陸から海へ吹く風を何という？|季節風（モンスーン）|偏西風,貿易風,台風|アジアの稲作に雨をもたらす\n中国の沿岸部と内陸部の間で問題になっていることは？|経済格差|人口の減少,砂漠の減少,石油不足|沿岸部のほうが豊か\n");
+bank("europe","ヨーロッパ州","ヨーロッパの国々が政治や経済で統合するためにつくった組織は？|EU（ヨーロッパ連合）|ASEAN（東南アジア諸国連合）,OPEC（石油輸出国機構）,AU（アフリカ連合）|1993年に発足\nEUの多くの国で使われている共通通貨は？|ユーロ|ドル,ポンド,元|国境をこえた買い物が便利に\n氷河にけずられた谷に海水が入りこんでできた、奥行きのある湾は？|フィヨルド|リアス海岸,三角州,扇状地|ノルウェーの海岸に見られる\n小麦などの穀物の栽培と、家畜の飼育を組み合わせた農業は？|混合農業|地中海式農業,酪農,遊牧|フランスやドイツで行われる\n夏にオリーブやぶどう、冬に小麦を栽培する農業は？|地中海式農業|混合農業,酪農,焼畑農業|夏の乾燥に強い作物を育てる\nすずしい地域で乳牛を飼い、バターやチーズをつくる農業は？|酪農|混合農業,地中海式農業,遊牧|デンマークやスイスなど\nEU最大の農業国で、小麦の輸出が多い国は？|フランス|ドイツ,イギリス,スペイン|「EUの穀倉」とよばれる\nライン川のように、複数の国を流れ、どの国の船も自由に航行できる川は？|国際河川|運河,三角州,内陸河川|水上交通に使われる\n2020年にEUを離脱した国は？|イギリス|フランス,ドイツ,イタリア|国民投票で離脱が決まった\nEUがかかえる課題の1つは？|加盟国間の経済格差|共通通貨がないこと,国境で毎回パスポート検査があること,加盟国が少ないこと|東ヨーロッパと西ヨーロッパの所得の差\n");
+bank("world","アフリカ・アメリカ・オセアニア","アフリカ大陸を流れる世界最長の川は？|ナイル川|アマゾン川,コンゴ川,ミシシッピ川|地中海に注ぐ\nアフリカ北部に広がる世界最大の砂漠は？|サハラ砂漠|ゴビ砂漠,カラハリ砂漠,アタカマ砂漠|南側の地域では砂漠化が進んでいる\n特定の農産物や鉱産資源の輸出に頼る経済を何という？|モノカルチャー経済|混合農業,適地適作,経済特区|価格が変わると国の収入が不安定になる\nギニア湾岸のコートジボワールやガーナで多く生産される作物は？|カカオ|コーヒー,茶,天然ゴム|チョコレートの原料\nアメリカ合衆国で、地域の気候や土地に合った作物をつくることを何という？|適地適作|混合農業,二期作,焼畑農業|世界の食料庫とよばれる\nアメリカ合衆国の北緯37度より南の、工業が発達した地域を何という？|サンベルト|シリコンバレー,プレーリー,ラストベルト|温暖で土地が安い\nサンフランシスコの南で、ICT関連企業が集まる地域は？|シリコンバレー|サンベルト,ウォール街,ハリウッド|半導体の材料シリコンにちなむ\nメキシコや中南米からアメリカ合衆国に移り住んだ、スペイン語を話す人々は？|ヒスパニック|イヌイット,アボリジニ,マオリ|農業や建設業などで働く人が多い\nブラジルの公用語は？|ポルトガル語|スペイン語,英語,フランス語|ほかの多くの南アメリカの国はスペイン語\n森林を焼いて、その灰を肥料にして作物をつくる農業は？|焼畑農業|混合農業,酪農,適地適作|アマゾン川流域などで行われてきた\nサトウキビやトウモロコシからつくられる燃料は？|バイオエタノール|石油,天然ガス,石炭|ブラジルでは自動車の燃料に使われる\nオーストラリアの先住民は？|アボリジニ|マオリ,イヌイット,ヒスパニック|ニュージーランドの先住民はマオリ\nニュージーランドの先住民は？|マオリ|アボリジニ,イヌイット,ヒスパニック|ラグビーの「ハカ」はマオリの踊り\nオーストラリアがかつて行っていた、ヨーロッパ系以外の移民を制限する政策は？|白豪主義|一人っ子政策,適地適作,多文化主義|現在は多文化社会をめざしている\nオーストラリアの北西部で露天掘りによって多く採掘される資源は？|鉄鉱石|石油,金,天然ガス|日本や中国へ多く輸出される\n");
+bank("ancient","古代文明と日本のはじまり","ナイル川の流域でおこった文明は？|エジプト文明|メソポタミア文明,インダス文明,中国文明|ピラミッドや象形文字\nエジプト文明で使われた文字は？|象形文字|くさび形文字,甲骨文字,アルファベット|物の形をかたどった文字\nチグリス川・ユーフラテス川の流域でおこった文明は？|メソポタミア文明|エジプト文明,インダス文明,中国文明|くさび形文字・太陰暦・60進法\nインダス川の流域でおこった文明の代表的な都市遺跡は？|モヘンジョ・ダロ|バビロン,ピラミッド,万里の長城|計画的な都市がつくられた\n殷で、占いの結果をきざむのに使われた文字は？|甲骨文字|象形文字,くさび形文字,かな文字|漢字のもとになった\n紀元前3世紀に中国を初めて統一した皇帝は？|始皇帝|孔子,武帝,煬帝|万里の長城を整備した\n思いやり（仁）と礼を大切にする儒教（儒学）を説いた人物は？|孔子|始皇帝,シャカ,ムハンマド|教えは『論語』にまとめられた\n縄文時代の人々が貝殻や食べ物の残りを捨てた跡は？|貝塚|古墳,環濠集落,高床倉庫|当時のくらしがわかる\n縄文時代につくられた、まじないに使われたと考えられる土の人形は？|土偶|はにわ,銅鐸,鉄剣|豊かなめぐみを祈ったと考えられる\n縄文時代から使われた、地面を掘り下げて柱を立てた住居は？|たて穴住居|高床倉庫,寝殿造,書院造|中央に炉がある\n弥生時代に、稲をたくわえるためにつくられた倉庫は？|高床倉庫|たて穴住居,貝塚,古墳|ねずみや湿気を防いだ\n3世紀ごろ、邪馬台国を治めた女王は？|卑弥呼|推古天皇,持統天皇,紫式部|中国の魏に使いを送った\n古墳の上やまわりに並べられた素焼きの焼き物は？|はにわ|土偶,銅鐸,甲骨|人や家・馬などの形がある\n大仙（仁徳陵）古墳の形は？|前方後円墳|円墳,方墳,前方後方墳|世界最大級の墓\n朝鮮半島などから日本に移り住み、技術や文化を伝えた人々は？|渡来人|防人,遣唐使,豪族|漢字・仏教・須恵器などを伝えた\n佐賀県にある、弥生時代の大規模な環濠集落の遺跡は？|吉野ヶ里遺跡|三内丸山遺跡,登呂遺跡,岩宿遺跡|物見やぐらやほりがある\n青森県にある、縄文時代の大規模な集落の遺跡は？|三内丸山遺跡|吉野ヶ里遺跡,登呂遺跡,岩宿遺跡|大型の掘立柱建物の跡がある\n");
+bank("nara","飛鳥時代・奈良時代","聖徳太子が定めた、役人の心構えを示したきまりは？|十七条の憲法|冠位十二階,大宝律令,御成敗式目|「和をもって貴しとなす」\n家柄にとらわれず、才能や功績のある人を役人に取り立てる制度は？|冠位十二階|十七条の憲法,班田収授法,墾田永年私財法|冠の色で位を区別した\n聖徳太子が建てた、現存する世界最古の木造建築は？|法隆寺|東大寺,唐招提寺,平等院鳳凰堂|奈良県にある世界遺産\n小野妹子らが派遣された中国への使いは？|遣隋使|遣唐使,防人,渡来人|隋と対等な国交をめざした\n645年、中大兄皇子と中臣鎌足が蘇我氏をたおして始めた政治改革は？|大化の改新|壬申の乱,摂関政治,院政|天皇中心の国づくりをめざした\n土地と人民を国家のものとする方針は？|公地・公民|荘園,口分田,墾田永年私財法|大化の改新で示された\n701年に完成した、律と令による国のきまりは？|大宝律令|十七条の憲法,御成敗式目,武家諸法度|律＝刑罰、令＝政治のきまり\n6歳以上の男女に口分田をあたえ、死ぬと国に返させる制度は？|班田収授法|墾田永年私財法,冠位十二階,大宝律令|戸籍にもとづいてあたえた\n710年、奈良につくられた都は？|平城京|平安京,藤原京,長岡京|唐の長安にならった\n稲の収穫の約3%を納める税は？|租|調,庸,雑徭|調は特産物、庸は布\n地方の特産物を納める税は？|調|租,庸,雑徭|都まで自分で運んだ\n九州北部の防衛についた兵士を何という？|防人|渡来人,遣唐使,地頭|『万葉集』に防人の歌がある\n743年、新しく開墾した土地の永久の私有を認めた法律は？|墾田永年私財法|班田収授法,大宝律令,公地・公民|公地・公民がくずれ、荘園のもとになった\n東大寺に大仏をつくらせた天皇は？|聖武天皇|桓武天皇,天武天皇,推古天皇|仏教の力で国を守ろうとした\n正倉院の宝物に代表される、唐の影響を受けた国際色豊かな文化は？|天平文化|国風文化,飛鳥文化,鎌倉文化|聖武天皇のころの文化\n現存する日本最古の和歌集は？|万葉集|古今和歌集,新古今和歌集,枕草子|天皇から防人・農民の歌まで約4500首\n何度も遭難しながら来日し、唐招提寺を開いた唐の僧は？|鑑真|最澄,空海,行基|正しい仏教の教えを伝えた\n");
+bank("heian","平安時代","794年、桓武天皇が都を移した場所は？|平安京|平城京,藤原京,長岡京|現在の京都市\n東北地方の蝦夷をおさえるため、征夷大将軍に任命された人物は？|坂上田村麻呂|源頼朝,藤原道長,平清盛|アテルイと戦った\n比叡山に延暦寺を建て、天台宗を開いた僧は？|最澄|空海,鑑真,行基|空海は真言宗（高野山 金剛峯寺）\n高野山に金剛峯寺を建て、真言宗を開いた僧は？|空海|最澄,鑑真,行基|最澄は天台宗（比叡山 延暦寺）\n娘を天皇のきさきにし、生まれた子を天皇にして実権をにぎった政治は？|摂関政治|院政,大化の改新,律令政治|摂政・関白として政治を行った\n「この世をば わが世とぞ思ふ 望月の…」とよんだ人物は？|藤原道長|藤原頼通,菅原道真,平清盛|摂関政治の全盛期\n宇治に平等院鳳凰堂を建てた人物は？|藤原頼通|藤原道長,聖武天皇,平清盛|藤原道長の子\n894年に遣唐使の停止を提案した人物は？|菅原道真|藤原道長,坂上田村麻呂,紀貫之|のちに学問の神様としてまつられた\n日本の風土や生活に合った、平安時代の貴族の文化は？|国風文化|天平文化,飛鳥文化,南蛮文化|遣唐使の停止後に発達した\n紫式部が書いた長編物語は？|源氏物語|枕草子,竹取物語,土佐日記|光源氏が主人公\n清少納言が書いた随筆は？|枕草子|源氏物語,徒然草,方丈記|「春はあけぼの」で始まる\n漢字をくずしたり、一部をとったりしてつくられた文字は？|仮名文字（かな文字）|甲骨文字,象形文字,くさび形文字|ひらがな・カタカナ\n平安時代の貴族の住宅の様式は？|寝殿造|書院造,たて穴住居,高床倉庫|庭に池がある\n念仏を唱えて阿弥陀如来にすがり、死後に極楽浄土に生まれ変わることを願う信仰は？|浄土信仰|儒教,禅宗,神道|平等院鳳凰堂もこの信仰から\n天皇が位をゆずって上皇となったあとも政治を行うことを何という？|院政|摂関政治,幕府,大化の改新|白河上皇が始めた\n武士として初めて太政大臣になった人物は？|平清盛|源頼朝,坂上田村麻呂,藤原道長|娘を天皇のきさきにした\n平清盛が日宋貿易のために整備した港は？|大輪田泊|博多,堺,長崎|現在の神戸港の一部\n紀貫之らがまとめた、天皇の命令による和歌集は？|古今和歌集|万葉集,新古今和歌集,枕草子|最初の勅撰和歌集\n");
+bank("kamakura","鎌倉時代","1185年、壇ノ浦の戦いで平氏をほろぼした源氏の武将は？|源義経|源頼朝,足利尊氏,平清盛|源頼朝の弟\n征夷大将軍に任命され、鎌倉幕府を開いた人物は？|源頼朝|源義経,北条時宗,足利尊氏|1192年に征夷大将軍\n将軍が御家人の領地を保護し、御家人が戦いのときに命をかけて戦う関係は？|御恩と奉公|公地・公民,下剋上,摂関政治|土地を仲立ちとした主従関係\n国ごとに置かれ、軍事や警察の役割をになった役職は？|守護|地頭,執権,管領|地頭は荘園・公領ごとに置かれた\n荘園や公領ごとに置かれ、年貢の取り立てや土地の管理をした役職は？|地頭|守護,執権,防人|守護は国ごと\n鎌倉幕府で将軍を補佐した役職で、北条氏が代々独占したものは？|執権|管領,関白,摂政|このしくみを執権政治という\n1221年、後鳥羽上皇が幕府をたおそうとして兵をあげた戦いは？|承久の乱|応仁の乱,壬申の乱,壇ノ浦の戦い|幕府が勝ち、支配が西日本にも広がった\n承久の乱のあと、朝廷を監視するために京都に置かれた機関は？|六波羅探題|大宰府,管領,鎌倉府|西国の御家人の統制も行った\n1232年に北条泰時が定めた、武士の裁判の基準となる法律は？|御成敗式目|大宝律令,十七条の憲法,武家諸法度|貞永式目ともいう\n元寇のときの元の皇帝は？|フビライ・ハン|チンギス・ハン,始皇帝,ムハンマド|モンゴル帝国を築いたチンギス・ハンの孫\n元寇のときの鎌倉幕府の執権は？|北条時宗|北条泰時,源頼朝,北条政子|2度の襲来を退けた\n元寇の2度の戦いは？|文永の役と弘安の役|承久の乱と応仁の乱,壇ノ浦の戦いと屋島の戦い,保元の乱と平治の乱|1274年と1281年\n生活に苦しむ御家人を救うために幕府が出した法令は？|徳政令（永仁の徳政令）|御成敗式目,墾田永年私財法,分国法|借金を帳消しにしたが、かえって混乱した\n東大寺南大門の金剛力士像をつくった人物は？|運慶ら|雪舟,世阿弥,鑑真|力強い武士の文化を表している\n琵琶法師によって語り伝えられた軍記物は？|平家物語|源氏物語,枕草子,徒然草|「祇園精舎の鐘の声」で始まる\n念仏を唱えれば誰でも極楽往生できると説き、浄土宗を開いた僧は？|法然|親鸞,日蓮,道元|弟子の親鸞は浄土真宗\n題目（南無妙法蓮華経）を唱えれば救われると説いた僧は？|日蓮|法然,一遍,栄西|日蓮宗（法華宗）\n座禅によってさとりを開く禅宗のうち、曹洞宗を開いた僧は？|道元|栄西,法然,親鸞|栄西は臨済宗\n同じ田畑で1年に米と麦などをつくる農業は？|二毛作|二期作,焼畑農業,混合農業|鎌倉時代に西日本で広まった\n");
+bank("muromachi","室町時代と戦国","鎌倉幕府がほろんだあと、後醍醐天皇が始めた天皇中心の政治は？|建武の新政|大化の改新,院政,摂関政治|武士の不満が高まり2年あまりでくずれた\n京都に室町幕府を開いた人物は？|足利尊氏|足利義満,源頼朝,後醍醐天皇|1338年に征夷大将軍\n南北朝を統一した室町幕府3代将軍は？|足利義満|足利尊氏,足利義政,北条時宗|1392年に統一\n足利義満が明と行った貿易で、正式な貿易船に持たせた証明書は？|勘合|朱印状,御成敗式目,分国法|倭寇と区別するため\n室町幕府で将軍を補佐した役職は？|管領|執権,関白,老中|鎌倉幕府の執権にあたる\n1467年、将軍のあとつぎ問題などから京都で始まった戦乱は？|応仁の乱|承久の乱,壬申の乱,元寇|約11年続き、戦国時代のきっかけになった\n下の身分の者が実力で上の身分の者をたおす風潮は？|下剋上|御恩と奉公,公地・公民,一揆|戦国時代の特徴\n戦国大名が領国を治めるために独自に定めたきまりは？|分国法|御成敗式目,大宝律令,武家諸法度|けんか両成敗などを定めた\n足利義満が京都の北山に建てた建物は？|金閣|銀閣,平等院鳳凰堂,法隆寺|北山文化\n足利義政が京都の東山に建てた建物は？|銀閣|金閣,東大寺,唐招提寺|東山文化\n銀閣と同じ敷地にある東求堂同仁斎に見られる、たたみやふすまのある建築様式は？|書院造|寝殿造,高床倉庫,たて穴住居|現在の和室のもとになった\n墨一色で自然などをえがく水墨画を大成した僧は？|雪舟|運慶,世阿弥,狩野永徳|中国（明）でも絵を学んだ\n観阿弥・世阿弥の親子が大成した芸能は？|能|狂言,歌舞伎,人形浄瑠璃|足利義満に保護された\n能の合間に演じられた、民衆の生活を題材にした喜劇は？|狂言|能,歌舞伎,茶の湯|こっけいなせりふのやりとり\n室町時代の農村で、農民がつくった自治的な組織は？|惣（惣村）|座,株仲間,五人組|寄合で村のおきてを決めた\n土倉や酒屋をおそい、借金の帳消しを求めた農民の一揆は？|土一揆|一向一揆,百姓一揆,打ちこわし|1428年の正長の土一揆が有名\n浄土真宗（一向宗）の信者が起こした一揆は？|一向一揆|土一揆,山城国一揆,島原・天草一揆|加賀では約100年間自治を行った\n商工業者が営業を独占するためにつくった同業者の組合は？|座|惣,株仲間,土倉|公家や寺社に税を納めて保護を受けた\n15世紀に沖縄島を統一し、中継貿易で栄えた国は？|琉球王国|蝦夷地,倭寇,高麗|首里を都とした\n蝦夷地（北海道）に古くから住んでいた人々は？|アイヌ民族|琉球の人々,渡来人,倭寇|本州の人々と交易を行った\n1543年、種子島に漂着したポルトガル人が伝えたものは？|鉄砲|キリスト教,仏教,火薬だけ|戦い方や城のつくりが変わった\n1549年、鹿児島に来てキリスト教を伝えた宣教師は？|フランシスコ・ザビエル|ルイス・フロイス,マルコ・ポーロ,コロンブス|イエズス会の宣教師\n");
+const CONFIG={"storageKey":"o1quest-v1","titles":["見習い旅人","地図ルーキー","時差ハンター","気候の探検家","大陸の旅人","古代の語り部","律令の役人","歴史の勇者","伝説の中1"]};
+const W=[{"id":"geo","name":"世界のすがた","sub":"緯度経度と時差をあやつれ","col":"#7aa2ff","sk":["globe","jisa"]},{"id":"life","name":"世界のくらし","sub":"気候と宗教のちがいを見ぬけ","col":"#3fd4b4","sk":["climate","religion"]},{"id":"reg","name":"世界の諸地域","sub":"6つの州を旅せよ","col":"#ffd23f","sk":["asia","europe","world"]},{"id":"his","name":"歴史 古代〜平安","sub":"人物とできごとをつなげ","col":"#ff8a5c","sk":["ancient","nara","heian"]},{"id":"his2","name":"歴史 鎌倉〜室町","sub":"武士の時代を駆けぬけろ","col":"#c98bff","sk":["kamakura","muromachi"]}];
+const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
+//--UI--
+const $=s=>document.querySelector(s);
+const SKEY=CONFIG.storageKey;let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+D=Object.assign({xp:0,sk:{},stars:{},ta:0,days:[],total:0,snd:true},D||{});
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
+const TT=CONFIG.titles;
+const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function streak(){let n=0;const d=new Date();if(!D.days.includes(ds(d)))d.setDate(d.getDate()-1);while(D.days.includes(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
+const acc=id=>{const s=D.sk[id];return s&&s.n?s.c/s.n:null};
+const starH=n=>[0,1,2].map(i=>`<span class="${i<n?'':'o'}">★</span>`).join('');
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function home(){const L1=lvl(D.xp);$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
+ const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
+ $('#stk').textContent=`連続 ${streak()} 日・合計 ${D.total} 問`;$('#snd').textContent=D.snd?'音 ON':'音 OFF';
+ $('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
+ $('#worlds').innerHTML=W.map(w=>`<button class="wd" data-w="${w.id}" style="background:${w.col}"><span><b>${w.name}</b><small>${w.sub}</small></span><span class="stars">${starH(D.stars[w.id]||0)}</span></button>`).join('');
+ show('home')}
+let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function burst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cs=['#ff8a5c','#7aa2ff','#3fd4b4','#c98bff','#ffd23f'];
+ for(let i=0;i<14;i++){const s=document.createElement('i');s.className='fx cf';s.style.cssText=`left:${cx}px;top:${cy}px;background:${pick(cs)};--x:${R(-110,110)}px;--y:${R(-120,40)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function floatT(t,el){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='fx fl';s.textContent=t;s.style.cssText=`left:${r.left+10}px;top:${r.top-10}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),820)}
+let run=null,timer=null;
+function wpick(list){const ws=list.map(id=>{const a=acc(id);return a===null?2:.6+3*(1-a)});let r=Math.random()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<list.length;i++){r-=ws[i];if(r<=0)return list[i]}return list[list.length-1]}
+function start(mode,wid){const w=W.find(x=>x.id===wid);let pool=w?w.sk:ALL;
+ if(mode==='weak')pool=ALL.slice().sort((a,b)=>(acc(a)??.6)-(acc(b)??.6)).slice(0,4);
+ run={mode,wid,pool,i:0,n:10,c:0,combo:0,maxc:0,xp:0,miss:[],lv0:lvl(D.xp),done:false};
+ clearInterval(timer);if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
+ show('play');next()}
+function next(){if(run.done)return;if(run.mode!=='ta'&&run.i>=run.n)return finish();
+ const id=run.mode==='ta'?pick(run.pool):wpick(run.pool);run.sk=id;run.q=SK[id].g();run.i++;run.t0=Date.now();run.lock=false;
+ const q=run.q;document.documentElement.style.setProperty('--c',colOf(id));$('#qt').textContent=SK[id].name;$('#qq').innerHTML=bl(q.q);
+ const isO=q.type==='order';$('#ord').hidden=!isO;$('#ch').hidden=isO;$('#oa').className='card oa';
+ if(isO){run.sel=[];ord()}else{const long=q.ch.some(c=>c.replace(/<[^>]+>/g,'').length>11);$('#ch').className='choices'+(long?' one':'');
+ $('#ch').innerHTML=q.ch.map((c,i)=>`<button data-i="${i}">${c}</button>`).join('')}$('#fb').hidden=true;$('#qc').classList.remove('shake');
+ if(run.mode!=='ta'){$('#pg').style.width=((run.i-1)/run.n*100)+'%';$('#cnt').textContent=`${run.i}/${run.n}`}hud()}
+function hud(){const c=$('#combo');c.textContent=run.combo>=2?run.combo+' COMBO!':'';c.classList.remove('pop');void c.offsetWidth;if(run.combo>=2)c.classList.add('pop');$('#xpNow').textContent='+'+run.xp+' XP'}
+const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
+function speak(t,force){if((!D.snd&&!force)||!t)return;try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang='en-US';m.rate=.85;speechSynthesis.speak(m)}catch(e){}}
+function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):'<span class="ph">下の単語を順番にタップ</span>';
+ $('#op').innerHTML=q.words.map((w,k)=>run.sel.includes(k)?`<button class="chip used" disabled>${w}</button>`:`<button class="chip" data-p="${k}">${w}</button>`).join('');$('#oc').disabled=run.sel.length!==q.words.length}
+function answer(i,btn){if(run.lock||run.done)return;[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn)}
+function judge(ok,btn){if(run.lock||run.done)return;run.lock=true;const q=run.q;
+ const s=D.sk[run.sk]||(D.sk[run.sk]={c:0,n:0});s.n++;D.total++;const ta=run.mode==='ta';
+ if(ok){s.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);const fast=!ta&&Date.now()-run.t0<10000;const g=10+Math.min(run.combo,10)*2+(fast?5:0);run.xp+=g;D.xp+=g;
+  btn.classList.add('right');floatT('+'+g+(fast?' はやい！':''),btn);burst(btn);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  if(!ta)setTimeout(()=>speak(q.say),250);setTimeout(next,ta?300:(D.snd&&q.say?1600:750))}
+ else{btn.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);
+  if(ta)setTimeout(next,1300);else{$('#fbE').innerHTML=`<p>正解は <span class="ok">${q.ansH}</span></p>${q.say&&q.say!==q.ansH&&q.type!=='order'?`<p>${q.say}</p>`:''}<p>${q.exp}</p>`;$('#say').hidden=!q.say;$('#nx').textContent=run.i>=run.n?'結果を見る':'わかった！次へ';$('#fb').hidden=false;setTimeout(()=>{speak(q.say);$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})},300)}}
+ hud();save()}
+function finish(){if(run.done)return;run.done=true;clearInterval(timer);const t=ds(new Date());if(!D.days.includes(t))D.days=[...D.days,t].slice(-90);
+ let st=0,head,sub;
+ if(run.mode==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
+ else{st=run.c>=10?3:run.c>=8?2:run.c>=6?1:0;if(run.wid)D.stars[run.wid]=Math.max(D.stars[run.wid]||0,st);head=`${run.c}<small style="font-size:.35em"> / ${run.n}</small>`;sub=['あと少し！もう一回で★をゲット','★1 クリア！','★2 いい感じ！','★3 パーフェクト！'][st]}
+ save();const up=lvl(D.xp)>run.lv0;if(up||st===3){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11))}
+ $('#resC').innerHTML=`<p class="dg" style="font-size:20px">${run.mode==='ta'?'タイムアップ！':'クリア！'}</p><div class="dg big">${head}</div>${run.mode==='ta'?'':`<div class="stars">${starH(st)}</div>`}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${lvl(D.xp)}</span>`:''}`;
+ $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="card rv">${bl(q.q)}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say&&q.say!==q.ansH&&q.type!=='order'?`<p>${q.say}</p>`:''}<p>${q.exp}</p>${q.say?`<button class="sayb" data-s="${k}">発音を聞く</button>`:''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
+ show('result')}
+function stats(){const rows=W.map(w=>`<div class="card st"><h2>${w.name}</h2>`+w.sk.map(id=>{const s=D.sk[id],a=acc(id);return `<div class="row"><span>${SK[id].name}</span><div class="bar"><i style="width:${a===null?0:a*100}%;background:${w.col}"></i></div><b>${a===null?'未挑戦':Math.round(a*100)+'%（'+s.n+'）'}</b></div>`}).join('')+'</div>').join('');
+ const weak=ALL.filter(id=>D.sk[id]&&D.sk[id].n>=3).sort((a,b)=>acc(a)-acc(b)).slice(0,3).filter(id=>acc(id)<.8);
+ $('#stB').innerHTML=`<div class="card st"><h2>まとめ</h2><p class="note" style="margin:0">合計 ${D.total} 問・連続 ${streak()} 日・Lv.${lvl(D.xp)}<br>${weak.length?'苦手候補：'+weak.map(id=>SK[id].name).join('、'):'3問以上といた単元で正答率80%未満のものはありません'}</p></div>`+rows+'<p class="note">（ ）内はといた問題数。正答率が低い単元は「苦手つぶし」で自動的に多めに出ます。</p>';
+ $('#reset').textContent='記録をリセット';show('stats')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w)return start('world',b.dataset.w);
+ if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
+ if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
+ if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
+ if(b.dataset.s!==undefined)return speak(run.miss[+b.dataset.s].say,true);
+ switch(b.id){case'mTA':start('ta');break;case'mWk':start('weak');break;case'mSt':stats();break;case'nx':next();break;case'say':speak(run.q.say,true);break;case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;$('#oa').innerHTML=bl(cap(run.sel.map(k=>q.words[k]).join(' '))+q.ansH.slice(-1));judge(run.sel.map(k=>q.words[k]).join(' ')===q.toks.join(' '),$('#oa'));$('#oc').disabled=true;break}
+ case'quit':clearInterval(timer);try{speechSynthesis.cancel()}catch(e){}run.done=true;home();break;case'again':start(run.mode,run.wid);break;case'home2':case'back':home();break;
+ case'snd':D.snd=!D.snd;save();home();break;
+ case'reset':if(b.dataset.arm){D={xp:0,sk:{},stars:{},ta:0,days:[],total:0,snd:D.snd};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
+try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
+home();
+
+}
+</script>
+</body></html>

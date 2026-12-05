@@ -1,0 +1,115 @@
+{
+  "name": "国語",
+  "tagline": "漢字／文法／古典／漢文／表現",
+  "background": "#f6d3e4",
+  "mathSize": "clamp(24px,7vw,34px)",
+  "storageKey": "j1quest-v1",
+  "titles": [
+    "見習い書生",
+    "漢字ルーキー",
+    "文節ハンター",
+    "品詞の剣士",
+    "古語の語り部",
+    "ことわざ名人",
+    "表現の魔術師",
+    "国語の勇者",
+    "伝説の中1"
+  ],
+  "banks": [
+    {
+      "id": "yomi",
+      "name": "漢字の読み",
+      "lead": "読みをひらがなで答えよう"
+    },
+    {
+      "id": "kaki",
+      "name": "漢字の書き",
+      "lead": "カタカナを漢字にしよう"
+    },
+    {
+      "id": "bunsetsu",
+      "name": "文節と文の成分"
+    },
+    {
+      "id": "hinshi",
+      "name": "品詞"
+    },
+    {
+      "id": "kana",
+      "name": "歴史的仮名遣い",
+      "lead": "現代仮名遣いに直そう"
+    },
+    {
+      "id": "kobun",
+      "name": "古文の知識"
+    },
+    {
+      "id": "kanyo",
+      "name": "慣用句・ことわざ・四字熟語"
+    },
+    {
+      "id": "hyogen",
+      "name": "表現技法と詩歌"
+    },
+    {
+      "id": "kanbun",
+      "name": "漢文の基礎"
+    },
+    {
+      "id": "koji",
+      "name": "故事成語"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "kj",
+      "name": "漢字",
+      "sub": "読みと書きの罠を見ぬけ",
+      "col": "#ff8a5c",
+      "sk": [
+        "yomi",
+        "kaki"
+      ]
+    },
+    {
+      "id": "gr",
+      "name": "文法",
+      "sub": "文節・品詞を切りさばけ",
+      "col": "#7aa2ff",
+      "sk": [
+        "bunsetsu",
+        "hinshi"
+      ]
+    },
+    {
+      "id": "ko",
+      "name": "古典",
+      "sub": "いにしえの言葉を読みとけ",
+      "col": "#c98bff",
+      "sk": [
+        "kana",
+        "kobun"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "語句と表現",
+      "sub": "ことわざと技法を使いこなせ",
+      "col": "#3fd4b4",
+      "sk": [
+        "kanyo",
+        "hyogen"
+      ]
+    },
+    {
+      "id": "kb",
+      "name": "漢文",
+      "sub": "返り点で古代中国へ",
+      "col": "#ffd23f",
+      "sk": [
+        "kanbun",
+        "koji"
+      ]
+    }
+  ]
+}

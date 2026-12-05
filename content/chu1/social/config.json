@@ -1,0 +1,118 @@
+{
+  "name": "社会",
+  "tagline": "地理／歴史 古代〜室町",
+  "background": "#ffd6b0",
+  "mathSize": "clamp(24px,7vw,34px)",
+  "storageKey": "o1quest-v1",
+  "titles": [
+    "見習い旅人",
+    "地図ルーキー",
+    "時差ハンター",
+    "気候の探検家",
+    "大陸の旅人",
+    "古代の語り部",
+    "律令の役人",
+    "歴史の勇者",
+    "伝説の中1"
+  ],
+  "banks": [
+    {
+      "id": "globe",
+      "name": "世界と日本のすがた"
+    },
+    {
+      "id": "climate",
+      "name": "世界の気候とくらし"
+    },
+    {
+      "id": "religion",
+      "name": "世界の宗教"
+    },
+    {
+      "id": "asia",
+      "name": "アジア州"
+    },
+    {
+      "id": "europe",
+      "name": "ヨーロッパ州"
+    },
+    {
+      "id": "world",
+      "name": "アフリカ・アメリカ・オセアニア"
+    },
+    {
+      "id": "ancient",
+      "name": "古代文明と日本のはじまり"
+    },
+    {
+      "id": "nara",
+      "name": "飛鳥時代・奈良時代"
+    },
+    {
+      "id": "heian",
+      "name": "平安時代"
+    },
+    {
+      "id": "kamakura",
+      "name": "鎌倉時代"
+    },
+    {
+      "id": "muromachi",
+      "name": "室町時代と戦国"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "geo",
+      "name": "世界のすがた",
+      "sub": "緯度経度と時差をあやつれ",
+      "col": "#7aa2ff",
+      "sk": [
+        "globe",
+        "jisa"
+      ]
+    },
+    {
+      "id": "life",
+      "name": "世界のくらし",
+      "sub": "気候と宗教のちがいを見ぬけ",
+      "col": "#3fd4b4",
+      "sk": [
+        "climate",
+        "religion"
+      ]
+    },
+    {
+      "id": "reg",
+      "name": "世界の諸地域",
+      "sub": "6つの州を旅せよ",
+      "col": "#ffd23f",
+      "sk": [
+        "asia",
+        "europe",
+        "world"
+      ]
+    },
+    {
+      "id": "his",
+      "name": "歴史 古代〜平安",
+      "sub": "人物とできごとをつなげ",
+      "col": "#ff8a5c",
+      "sk": [
+        "ancient",
+        "nara",
+        "heian"
+      ]
+    },
+    {
+      "id": "his2",
+      "name": "歴史 鎌倉〜室町",
+      "sub": "武士の時代を駆けぬけろ",
+      "col": "#c98bff",
+      "sk": [
+        "kamakura",
+        "muromachi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "数学",
+  "tagline": "数と式／方程式／比例／図形／データ",
+  "background": "#ffe58f",
+  "mathSize": "clamp(28px,8.5vw,40px)",
+  "storageKey": "m1quest-v1",
+  "titles": [
+    "見習い冒険者",
+    "計算ルーキー",
+    "符号ハンター",
+    "式のつかい手",
+    "移項の剣士",
+    "方程式ナイト",
+    "比例マスター",
+    "数学の勇者",
+    "伝説の中1"
+  ],
+  "banks": [
+    {
+      "id": "gterm",
+      "name": "図形の性質"
+    },
+    {
+      "id": "dterm",
+      "name": "データの用語と確率"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "pn",
+      "name": "正負の数",
+      "sub": "符号の罠をかわせ",
+      "col": "#ff8a5c",
+      "sk": [
+        "pn-add",
+        "pn-mul",
+        "pn-pow",
+        "pn-ord"
+      ]
+    },
+    {
+      "id": "ex",
+      "name": "文字の式",
+      "sub": "xを自在にあやつれ",
+      "col": "#7aa2ff",
+      "sk": [
+        "ex-sim",
+        "ex-dist",
+        "ex-sub",
+        "ex-word"
+      ]
+    },
+    {
+      "id": "eq",
+      "name": "一次方程式",
+      "sub": "移項で x を追いつめろ",
+      "col": "#3fd4b4",
+      "sk": [
+        "eq-basic",
+        "eq-both",
+        "eq-paren",
+        "eq-ratio",
+        "eq-word"
+      ]
+    },
+    {
+      "id": "pr",
+      "name": "比例・反比例",
+      "sub": "グラフの世界を制覇せよ",
+      "col": "#c98bff",
+      "sk": [
+        "pr-a",
+        "pr-inv",
+        "pr-quad",
+        "pr-graph"
+      ]
+    },
+    {
+      "id": "fig",
+      "name": "平面・空間図形",
+      "sub": "πとおうぎ形を制せよ",
+      "col": "#ffd23f",
+      "sk": [
+        "sector",
+        "solid",
+        "gterm"
+      ]
+    },
+    {
+      "id": "dat",
+      "name": "データの活用",
+      "sub": "数字の山から真実を読め",
+      "col": "#ff9ec7",
+      "sk": [
+        "data",
+        "dterm"
+      ]
+    }
+  ]
+}

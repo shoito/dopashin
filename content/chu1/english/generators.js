@@ -1,0 +1,95 @@
+const SUB=[{en:'I',ja:'私',be:'am'},{en:'you',ja:'あなた',be:'are'},{en:'he',ja:'彼',be:'is'},{en:'she',ja:'彼女',be:'is'},{en:'Ken',ja:'ケン',be:'is'},{en:'Yumi',ja:'ユミ',be:'is'},
+{en:'my mother',ja:'私の母',be:'is'},{en:'my brother',ja:'私の兄',be:'is'},{en:'we',ja:'私たち',be:'are'},{en:'they',ja:'彼ら',be:'are'},{en:'Ken and Yumi',ja:'ケンとユミ',be:'are'}];
+const t3=s=>s.be==='is',noI=SUB.filter(s=>s.en!=='I');
+const VB=[['play','plays','playing',[['tennis','テニスをする','テニスをし','テニスをして'],['the piano','ピアノをひく','ピアノをひき','ピアノをひいて'],['soccer','サッカーをする','サッカーをし','サッカーをして']]],
+['study','studies','studying',[['English','英語を勉強する','英語を勉強し','英語を勉強して'],['math','数学を勉強する','数学を勉強し','数学を勉強して']]],
+['watch','watches','watching',[['TV','テレビを見る','テレビを見','テレビを見て']]],
+['have','has','having',[['breakfast','朝ごはんを食べる','朝ごはんを食べ','朝ごはんを食べて']]],
+['make','makes','making',[['lunch','昼ごはんを作る','昼ごはんを作り','昼ごはんを作って'],['a cake','ケーキを作る','ケーキを作り','ケーキを作って']]],
+['read','reads','reading',[['a book','本を読む','本を読み','本を読んで']]],
+['wash','washes','washing',[['the dishes','お皿を洗う','お皿を洗い','お皿を洗って']]],
+['use','uses','using',[['a computer','コンピューターを使う','コンピューターを使い','コンピューターを使って']]],
+['write','writes','writing',[['a letter','手紙を書く','手紙を書き','手紙を書いて']]],
+['speak','speaks','speaking',[['English','英語を話す','英語を話し','英語を話して']]],
+['swim','swims','swimming',[['in the river','川で泳ぐ','川で泳ぎ','川で泳いで']]],
+['run','runs','running',[['in the park','公園で走る','公園で走り','公園で走って']]],
+['go','goes','going',[['to school','学校へ行く','学校へ行き','学校へ行って']]]].map(([b,s,ing,os])=>({b,s,ing,os}));
+function pv(){const v=pick(VB),o=pick(v.os);return{v,o:o[0],dict:o[1],ms:o[2],te:o[3]}}
+function sent(sub,x,f){const T=t3(sub),S=cap(sub.en);return{
+ pos:[`${S} ${T?x.v.s:x.v.b} ${x.o}.`,`${sub.ja}は${x.ms}ます。`],
+ neg:[`${S} ${T?"doesn't":"don't"} ${x.v.b} ${x.o}.`,`${sub.ja}は${x.ms}ません。`],
+ q:[`${T?'Does':'Do'} ${sub.en} ${x.v.b} ${x.o}?`,`${sub.ja}は${x.ms}ますか。`],
+ can:[`${S} can ${x.v.b} ${x.o}.`,`${sub.ja}は${x.dict}ことができます。`],
+ prog:[`${S} ${sub.be} ${x.v.ing} ${x.o}.`,`${sub.ja}は${x.te}います。`],
+ past:[`${S} ${x.v.p} ${x.o} yesterday.`,`${sub.ja}は昨日${x.ms}ました。`],
+ pneg:[`${S} didn't ${x.v.b} ${x.o} yesterday.`,`${sub.ja}は昨日${x.ms}ませんでした。`],
+ pq:[`Did ${sub.en} ${x.v.b} ${x.o} yesterday?`,`${sub.ja}は昨日${x.ms}ましたか。`]}[f]}
+const KEY={pos:'ふつうの文「〜します」',neg:"don't / doesn't ＋原形 →「〜しません」",q:'Do / Does で始まる →「〜しますか」',can:'can ＋原形 →「〜できます」',prog:'be動詞 ＋ ing →「〜しています」',past:'過去形 →「〜しました」',pneg:"didn't ＋原形 →「〜しませんでした」",pq:'Did で始まり動詞は原形 →「〜しましたか」'};
+const ADJ=['busy','hungry','tired','from Canada','in the gym','happy'];
+const beX=s=>`主語が <b>${s.en}</b> → <b>${s.be}</b><br>I → am／you・2人以上 → are／それ以外の1人・1つ → is`;
+
+def('be','am / is / are',()=>{const s=pick(SUB),a=pick(ADJ);
+ if(s.en==='I'||Math.random()<.55){const q=`${cap(s.en)} ___ ${a}.`;return Q(L('（　）に入る語は？',q),s.be,sh(['am','is','are','be']),beX(s),null,q.replace('___',s.be))}
+ const A=cap(s.be),q=`___ ${s.en} ${a}?`;return Q(L('（　）に入る語は？',q),A,sh(['Am','Is','Are','Do','Does']),beX(s)+'<br>疑問文は be動詞を主語の前へ',null,q.replace('___',A))});
+def('do','do / does（否定・疑問）',()=>{const t=R(0,2),s=pick(t===0?SUB:noI),x=pv(),T=t3(s);
+ const ex=`主語 <b>${s.en}</b> は${T?'3人称単数 → <b>does</b>':'3人称単数ではない → <b>do</b>'}<br>do / does のあとの動詞は<b>原形</b>！`;
+ if(t===0){const[e,j]=sent(s,x,'neg'),A=T?"doesn't":"don't";return Q(L(j,e.replace(A,'___')),A,sh(["don't","doesn't","isn't","aren't","not"]),ex,null,e)}
+ const[e,j]=sent(s,x,'q'),A=T?'Does':'Do';
+ if(t===1)return Q(L(j,'___'+e.slice(A.length)),A,sh(['Do','Does','Is','Are']),ex,null,e);
+ const S=s.en,o=x.o,w=T?[`Does ${S} ${x.v.s} ${o}?`,`Do ${S} ${x.v.b} ${o}?`,`Is ${S} ${x.v.b} ${o}?`]:[`Does ${S} ${x.v.b} ${o}?`,`Do ${S} ${x.v.s} ${o}?`,`Are ${S} ${x.v.b} ${o}?`];
+ return Q(L(`正しい英文は？<br>「${j}」`),e,w,ex,null,e)});
+const spell=b=>b==='have'?'have → <b>has</b>（とくべつ）':/(s|sh|ch|x|o)$/.test(b)?`${b} → <b>${b}es</b>（es をつける）`:/[^aeiou]y$/.test(b)?`${b} → <b>${b.slice(0,-1)}ies</b>（y を i にかえて es）`:`${b} → <b>${b}s</b>`;
+def('3s','三単現の s',()=>{const s=Math.random()<.75?pick(SUB.filter(t3)):pick(SUB.filter(x=>!t3(x))),x=pv(),T=t3(s),A=T?x.v.s:x.v.b;
+ const naive=x.v.b+'s'===x.v.s?x.v.b+'es':x.v.b+'s',q=`${cap(s.en)} ___ ${x.o} every day.`;
+ return Q(L(`（ ${x.v.b} ）を正しい形に`,q),A,sh([T?x.v.b:x.v.s,naive,x.v.ing]),T?`主語 ${s.en} は3人称単数（I・you 以外の1人・1つ）→ s をつける<br>${spell(x.v.b)}`:`主語 ${s.en} は3人称単数ではない → <b>原形のまま</b>`,null,q.replace('___',A))});
+def('beordo','be動詞？一般動詞？',()=>{const s=pick(noI),T=t3(s);
+ if(Math.random()<.5){const a=pick(ADJ),A=cap(s.be);return Q(L('（　）に入る語は？',`___ ${s.en} ${a}?`),A,sh(['Is','Are','Do','Does']),`後ろに<b>一般動詞がない</b>（${a} は動詞ではない）→ be動詞<br>主語 ${s.en} → <b>${A}</b>`,null,`${A} ${s.en} ${a}?`)}
+ const x=pv(),[e]=sent(s,x,'q'),A=T?'Does':'Do';return Q(L('（　）に入る語は？','___'+e.slice(A.length)),A,sh(['Is','Are','Do','Does']),`後ろに一般動詞 <b>${x.v.b}</b> がある → Do / Does<br>主語 ${s.en} → <b>${A}</b>`,null,e)});
+
+const NN=[['box','boxes'],['dish','dishes'],['bus','buses'],['watch','watches'],['city','cities'],['baby','babies'],['dictionary','dictionaries'],['child','children'],['man','men'],['woman','women'],['tomato','tomatoes'],['knife','knives'],['leaf','leaves'],['pen','pens'],['apple','apples'],['boy','boys'],['day','days'],['egg','eggs']];
+def('pl','名詞の複数形',()=>{const[n,p]=pick(NN),k=pick(['two','three','four','five']);
+ const r=/^(child|man|woman)$/.test(n)?`${n} → <b>${p}</b>（不規則に変化。丸暗記！）`:/(s|sh|ch|x|o)$/.test(n)?`s / sh / ch / x / o で終わる → <b>es</b>`:/[^aeiou]y$/.test(n)?`子音字＋y で終わる → y を i にかえて <b>ies</b>`:/fe?$/.test(n)?`f / fe で終わる → <b>ves</b>`:`ふつうは <b>s</b> をつけるだけ`;
+ return Q(L(`（ ${n} ）を複数形に`,`${k} ___`),p,sh([n+'s',n+'es',n.replace(/y$/,'ies'),n.replace(/fe?$/,'ves'),n]),r+`<br>${n} → ${p}`,()=>pick([n+'ies',n+'ses']),`${k} ${p}`)});
+const PR=[{ja:'彼',f:['he','his','him','his'],be:'is'},{ja:'彼女',f:['she','her','her','hers'],be:'is'},{ja:'私',f:['I','my','me','mine'],be:'am'},{ja:'私たち',f:['we','our','us','ours'],be:'are'},{ja:'彼ら',f:['they','their','them','theirs'],be:'are'},{ja:'あなた',f:['you','your','you','yours'],be:'are'}];
+def('pron','代名詞（I / my / me / mine）',()=>{const p=pick(PR);let c=R(0,3);if(c===2&&p.ja==='私')c=1;
+ const T=[[`___ ${p.be} from Canada.`,'は'],['This is ___ bag.','の'],[p.ja==='あなた'?'I like ___.':'Can you help ___?','を'],['This bag is ___.','のもの']][c];
+ const fix=w=>c===0&&w!=='I'?cap(w):w,A=fix(p.f[c]),others=sh(PR.filter(x=>x!==p)).map(x=>fix(x.f[c]));
+ return Q(L(`「${p.ja}${T[1]}」を英語に`,T[0]),A,[...p.f.map(fix),...others],`「〜${T[1]}」→ ${['主格','所有格','目的格','所有代名詞'][c]}<br>${p.f.join(' － ')}<br>→ <b>${A}</b>`,null,T[0].replace('___',A))});
+const WH=[['What','___ is this?','It is a camera.','物をたずねる'],['Who','___ is that girl?','She is my sister.','人をたずねる'],['Where','___ do you live?','I live in Osaka.','場所をたずねる'],['When','___ is your birthday?','It is May 5.','時・日付をたずねる'],['How many','___ dogs do you have?','I have two dogs.','数をたずねる'],['How old','___ is your brother?','He is fifteen.','年れいをたずねる'],['What time','___ do you get up?','I get up at six.','時刻をたずねる'],['Whose','___ bag is this?','It is mine.','持ち主をたずねる'],['Which','___ do you like, dogs or cats?','I like cats.','どちらかをたずねる'],['How','___ do you go to school?','By bike.','方法をたずねる']];
+def('wh','疑問詞',()=>{const w=pick(WH);return Q(L('（　）に入る語は？',`${w[1]}<br>— ${w[2]}`),w[0],sh(WH.filter(x=>x!==w).map(x=>x[0])),`答えが「${w[2]}」→ ${w[3]} → <b>${w[0]}</b>`,null,w[1].replace('___',w[0])+' '+w[2])});
+
+def('can','can（〜できる）',()=>{const s=pick(SUB),x=pv(),[e,j]=sent(s,x,'can'),ex=`can のあとは<b>必ず原形</b>。主語が ${s.en} でも s はつかない<br>否定は can't（cannot）＋原形`;
+ if(Math.random()<.55)return Q(L(j,e.replace(' '+x.v.b+' ',' ___ ')),x.v.b,[x.v.s,x.v.ing,'to '+x.v.b],ex,null,e);
+ const S=cap(s.en),c=[`${S} can't ${x.v.b} ${x.o}.`,`${S} can't ${x.v.s} ${x.o}.`,`${S} ${t3(s)?"doesn't":"don't"} can ${x.v.b} ${x.o}.`,`${S} can ${x.v.b} not ${x.o}.`];
+ return Q(L(`正しい英文は？<br>「${s.ja}は${x.dict}ことができません。」`),c[0],c.slice(1),ex,null,c[0])});
+const ING=[['play','playing',0],['study','studying',0],['read','reading',0],['cook','cooking',0],['make','making',1],['write','writing',1],['use','using',1],['dance','dancing',1],['come','coming',1],['take','taking',1],['swim','swimming',2],['run','running',2],['sit','sitting',2],['get','getting',2],['stop','stopping',2]];
+def('ing','ing形のつづり',()=>{const[v,a,t]=pick(ING);
+ return Q(L(`（ ${v} ）を ing形に`,`${v} → ___`),a,sh([v+'ing',v+v.at(-1)+'ing',v.replace(/e$/,'')+'ing',v+'eing',v.replace(/e$/,'')+v.replace(/e$/,'').at(-1)+'ing']),['ふつうはそのまま ing','e で終わる → <b>e を消して</b> ing','短い母音＋子音で終わる → <b>最後の字を重ねて</b> ing'][t]+`<br>${v} → <b>${a}</b>`,()=>pick([v+'s',v+'ed']),a)});
+def('prog','現在進行形',()=>{const s=pick(SUB),x=pv(),[e,j]=sent(s,x,'prog'),A=`${s.be} ${x.v.ing}`,wb=s.be==='are'?'is':'are',full=e.replace(/\.$/,' now.');
+ return Q(L(j,full.replace(A,'___')),A,[t3(s)?x.v.s:x.v.b,`${s.be} ${x.v.b}`,`${wb} ${x.v.ing}`],`「〜しています」= <b>be動詞 ＋ ing</b><br>主語 ${s.en} → ${s.be}、${x.v.b} → ${x.v.ing}`,null,full)});
+const IMP=[['___ quiet in the library.','Be',['Are','Is',"Don't"],'図書館では静かにしなさい。'],['___ run in the classroom.',"Don't",['Not',"Doesn't","Isn't"],'教室で走ってはいけません。'],['___ play soccer after school.',"Let's",['Lets',"Don't",'Be'],'放課後サッカーをしよう。'],['Please ___ the window.','open',['opens','opening','to open'],'窓を開けてください。'],['___ kind to your friends.','Be',['Are','Do','Is'],'友だちに親切にしなさい。'],["Don't ___ late.",'be',['are','is','do'],'遅れてはいけません。'],['___ your hands before dinner.','Wash',['Washes','Washing','To wash'],'夕食の前に手を洗いなさい。'],['___ use your phone here.',"Don't",["Doesn't",'Not',"Aren't"],'ここで電話を使ってはいけません。']];
+def('imp',"命令文・Don't・Let's",()=>{const m=pick(IMP);return Q(L(m[3],m[0]),m[1],m[2],`命令文は<b>動詞の原形</b>で始める（主語なし）<br>be動詞なら Be 〜／禁止は Don't 〜／さそうなら Let's 〜`,null,m[0].replace('___',m[1]))});
+
+const FS=['pos','neg','q','can','prog','past','pneg','pq'];
+def('mean','英文の意味',()=>{const f=pick(FS),s=pick(noI),x=pv(),all=FS.map(g=>sent(s,x,g)),i=FS.indexOf(f);
+ return Q(L('この英文の意味は？',all[i][0]),all[i][1],sh(all.filter((_,k)=>k!==i).map(a=>a[1])),`${KEY[f]}<br>→ <b>${all[i][1]}</b>`,null,all[i][0])});
+def('order','並べかえ',()=>{const f=pick(FS),s=pick(f==='q'||f==='pq'?noI:SUB),x=pv();let[e,j]=sent(s,x,f);
+ if(f==='pos'&&Math.random()<.5){e=e.replace(/\.$/,' every day.');j=j.replace('は','は毎日')}
+ const toks=e.slice(0,-1).split(' ').map((t,k)=>k===0&&!/^(I|Ken|Yumi)$/.test(t)?t.toLowerCase():t);let w;do w=sh(toks);while(w.join(' ')===toks.join(' '));
+ return{type:'order',q:`<p class="lead">日本語に合うように並べかえよう</p><p class="ja">${j}</p>`,words:w,toks,ansH:e,exp:KEY[f],say:e}});
+
+const PAST={play:'played',study:'studied',watch:'watched',have:'had',make:'made',read:'read',wash:'washed',use:'used',write:'wrote',speak:'spoke',swim:'swam',run:'ran',go:'went'};VB.forEach(v=>v.p=PAST[v.b]);
+const PV=[['play','played'],['study','studied'],['stop','stopped'],['like','liked'],['live','lived'],['use','used'],['watch','watched'],['visit','visited'],['clean','cleaned'],['try','tried'],['go','went'],['come','came'],['have','had'],['eat','ate'],['see','saw'],['make','made'],['get','got'],['buy','bought'],['take','took'],['write','wrote'],['swim','swam'],['run','ran'],['say','said'],['give','gave'],['know','knew'],['find','found'],['think','thought'],['speak','spoke'],['sit','sat'],['read','read']];
+def('pform','過去形のつくり方',()=>{const[v,p]=pick(PV);
+ const r=p===v+'d'?'e で終わる → <b>d</b> だけつける':p===v.slice(0,-1)+'ied'?'子音字＋y → y を i にかえて <b>ied</b>':p===v+v.at(-1)+'ed'?'短い母音＋子音 → 最後の字を重ねて <b>ed</b>':p===v+'ed'?'ふつうは <b>ed</b> をつける':'<b>不規則動詞</b>！形が変わるので丸暗記'+(v==='read'?'（つづりは同じで発音が「レッド」になる）':'');
+ return Q(L(`（ ${v} ）を過去形に`,`${v} → ___`),p,sh([v+'ed',v+'d',v.replace(/y$/,'ied'),/[aeiou][^aeiouwy]$/.test(v)?v+v.at(-1)+'ed':null,v+'s',v+'ing']),`${r}<br>${v} → <b>${p}</b>`,null,p)});
+def('did','過去の文（did）',()=>{const t=R(0,3),s=pick(t===1||t===3?noI:SUB),x=pv(),S=cap(s.en),b=x.v.b,o=x.o;
+ const ex=`過去の否定文・疑問文は、主語に関係なく <b>did</b>。did のあとの動詞は<b>原形</b>！`;
+ if(t===0){const[e,j]=sent(s,x,'past');return Q(L(`（ ${b} ）を正しい形に<br>${j}`,e.replace(' '+x.v.p+' ',' ___ ')),x.v.p,sh([b,x.v.s,x.v.ing]),`yesterday（昨日）があるので過去形<br>${b} → <b>${x.v.p}</b>`,()=>b+'ed',e)}
+ if(t===1){const[e,j]=sent(s,x,'pq');return Q(L(j,'___'+e.slice(3)),'Did',sh(['Do','Does','Was','Were']),ex,null,e)}
+ if(t===2){const[e,j]=sent(s,x,'pneg');return Q(L(j,e.replace("didn't",'___')),"didn't",sh(["don't","doesn't","wasn't","weren't"]),ex,null,e)}
+ const[e,j]=sent(s,x,'pq');return Q(L(`正しい英文は？<br>「${j}」`),e,[`Did ${s.en} ${x.v.p} ${o} yesterday?`,`${T3(s)?'Does':'Do'} ${s.en} ${b} ${o} yesterday?`,`${s.be==='are'?'Were':'Was'} ${s.en} ${b} ${o} yesterday?`],ex,()=>`Did ${s.en} ${x.v.s} ${o} yesterday?`,e)});
+const T3=s=>s.be==='is';
+def('was','be動詞の過去（was / were）',()=>{const s=pick(SUB),a=pick(ADJ.filter(x=>x!=='from Canada')),A=s.be==='are'?'were':'was',ex=`yesterday → 過去<br>主語 ${s.en} → ${s.be} の過去形 → <b>${A}</b><br>am・is → was／are → were`;
+ if(s.en==='I'||Math.random()<.6){const q=`${cap(s.en)} ___ ${a} yesterday.`;return Q(L('（　）に入る語は？',q),A,sh(['was','were','is','are','did']),ex,null,q.replace('___',A))}
+ const B=cap(A),q=`___ ${s.en} ${a} yesterday?`;return Q(L('（　）に入る語は？',q),B,sh(['Was','Were','Did','Are']),ex+'<br>疑問文は was / were を主語の前へ',null,q.replace('___',B))});

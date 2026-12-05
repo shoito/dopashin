@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパシン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 商店街の学習塾の看板みたいに、元気で太い
+IDEA: 塾の入口。コースごとに教室のドアが並ぶ
+PICTURE: 大きな看板と教室カード
+COLOUR/TYPE: 太陽イエロー地＋黒フチ、教室ごとの教科色 / Dela Gothic One + M PLUS Rounded
+LAYOUT: 1カラム、最大720px */
+:root{color-scheme:light dark;--bg:light-dark(#ffe58f,#16131f);--card:light-dark(#fffdf5,#241f33);--ink:light-dark(#1d1a2b,#f5f0ff);--mut:light-dark(#5d5670,#b3aac8);--edge:light-dark(#1d1a2b,#000);--line:light-dark(#1d1a2b,#4a4363)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+h1,h2{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.sign{background:#1d1a2b;color:#ffe58f;border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--edge);padding:26px 22px;margin:8px 0 32px}
+.sign h1{font-size:clamp(52px,16vw,88px);line-height:1}
+.sign p{margin:10px 0 0;color:#fff;font-weight:800}
+.course{margin-top:28px}
+.course h2{font-size:26px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.course h2 small{font-family:"M PLUS Rounded 1c";font-size:14px;font-weight:800;color:var(--mut)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:14px}
+.room{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:120px;padding:16px;border:3px solid var(--edge);border-radius:18px;background:var(--c);color:#1d1a2b;text-decoration:none;box-shadow:5px 5px 0 var(--edge);transition:transform .08s,box-shadow .08s}
+.room:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--edge)}
+.room:focus-visible{outline:3px solid #2b6bff;outline-offset:3px}
+.room b{font-family:"Dela Gothic One";font-weight:400;font-size:30px;line-height:1}
+.room span{font-weight:800;font-size:14px}
+.note{margin-top:36px;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header class="sign"><h1>ドパシン</h1><p>ドパガキたちの進学塾。コンボをつないで、楽しく本気で。</p></header>
+<section class="course"><h2>中学1年<small>中1の1年間の全範囲</small></h2><div class="rooms"><a class="room" href="chu1/math.html" style="--c:#ffe58f"><b>数学</b><span>数と式／方程式／比例／図形／データ</span></a><a class="room" href="chu1/english.html" style="--c:#b9e4ff"><b>英語</b><span>be動詞〜過去形</span></a><a class="room" href="chu1/science.html" style="--c:#c4f2d9"><b>理科</b><span>生物／物質／光・音・力／大地</span></a><a class="room" href="chu1/social.html" style="--c:#ffd6b0"><b>社会</b><span>地理／歴史 古代〜室町</span></a><a class="room" href="chu1/japanese.html" style="--c:#f6d3e4"><b>国語</b><span>漢字／文法／古典／漢文／表現</span></a></div></section>
+<p class="note">教室を選ぶとゲームが始まります。記録は教室ごとに、この端末のブラウザに保存されます。</p>
+</div></body></html>

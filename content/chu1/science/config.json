@@ -1,0 +1,114 @@
+{
+  "name": "理科",
+  "tagline": "生物／物質／光・音・力／大地",
+  "background": "#c4f2d9",
+  "mathSize": "clamp(24px,7vw,34px)",
+  "storageKey": "s1quest-v1",
+  "titles": [
+    "見習い研究員",
+    "観察ルーキー",
+    "分類ハンター",
+    "気体の探偵",
+    "密度の剣士",
+    "光のつかい手",
+    "地層の読み手",
+    "理科の勇者",
+    "伝説の中1"
+  ],
+  "banks": [
+    {
+      "id": "plant",
+      "name": "植物のつくりと分類"
+    },
+    {
+      "id": "animal",
+      "name": "動物の分類"
+    },
+    {
+      "id": "matter",
+      "name": "物質の性質と実験器具"
+    },
+    {
+      "id": "gas",
+      "name": "気体の性質"
+    },
+    {
+      "id": "solution",
+      "name": "水溶液と状態変化"
+    },
+    {
+      "id": "light",
+      "name": "光の性質"
+    },
+    {
+      "id": "sound",
+      "name": "音の性質"
+    },
+    {
+      "id": "force",
+      "name": "力のはたらき"
+    },
+    {
+      "id": "volcano",
+      "name": "火山と火成岩"
+    },
+    {
+      "id": "quake",
+      "name": "地震"
+    },
+    {
+      "id": "strata",
+      "name": "地層と化石"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "bio",
+      "name": "生物の世界",
+      "sub": "植物も動物も分類せよ",
+      "col": "#3fd4b4",
+      "sk": [
+        "plant",
+        "animal"
+      ]
+    },
+    {
+      "id": "mat",
+      "name": "身のまわりの物質",
+      "sub": "気体・水溶液・密度の謎",
+      "col": "#7aa2ff",
+      "sk": [
+        "matter",
+        "density",
+        "gas",
+        "conc",
+        "solution"
+      ]
+    },
+    {
+      "id": "phy",
+      "name": "光・音・力",
+      "sub": "見えない力を見切れ",
+      "col": "#ffd23f",
+      "sk": [
+        "light",
+        "sound",
+        "scalc",
+        "force",
+        "hooke"
+      ]
+    },
+    {
+      "id": "ear",
+      "name": "大地の変化",
+      "sub": "火山・地震・地層を読め",
+      "col": "#ff8a5c",
+      "sk": [
+        "volcano",
+        "quake",
+        "pswave",
+        "strata"
+      ]
+    }
+  ]
+}

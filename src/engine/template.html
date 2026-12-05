@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパシン {{SUBJECT}} {{COURSE_SHORT}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--subject-bg:{{BG}};--math-size:{{MATH_SIZE}}}
+{{STYLE}}</style></head><body>
+
+<section id="home" class="scr on"><div class="wrap">
+<header class="top"><div><h1><span class="brand">ドパシン</span>{{SUBJECT}}</h1><p class="tag">{{COURSE}}・{{TAGLINE}}</p><a id="portal" class="portal" href="../" hidden>← ドパシンの入口へ</a></div><button id="snd" class="mini">音 ON</button></header>
+<div class="card me"><div class="lv"><span class="dg" id="lvN">Lv.1</span><span id="lvT"></span></div><div class="bar"><i id="xpB"></i></div><div class="meta"><span id="xpTx"></span><span id="stk"></span></div></div>
+<h2 class="sec">ワールドを選べ</h2><div id="worlds" class="grid"></div>
+<h2 class="sec">チャレンジ</h2>
+<div class="modes">
+<button id="mTA" class="mode ta"><b class="dg">タイムアタック</b><span>60秒で何問とける？ 連続正解でボーナス</span><em id="taBest"></em></button>
+<button id="mWk" class="mode"><b class="dg">苦手つぶし</b><span>正答率が低い問題だけを集中特訓</span></button>
+<button id="mSt" class="mode"><b class="dg">記録を見る</b><span>単元ごとの正答率（おうちの人向け）</span></button>
+</div>
+<p class="note">問題は毎回シャッフルされ、計算問題は数字が毎回変わります。記録はこの端末のブラウザに保存されます。</p>
+</div></section>
+
+<section id="play" class="scr"><div class="wrap">
+<div class="pbar"><button id="quit" class="mini" aria-label="やめる">×</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span></div>
+<div class="hud"><span id="combo" class="combo"></span><span id="xpNow" class="dg"></span></div>
+<div id="qc" class="card qcard"><span id="qt" class="qtag"></span><div id="qq"></div></div>
+<div id="ch" class="choices"></div>
+<div id="ord" hidden><div id="oa" class="card oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
+<div id="fb" class="card fb" hidden><div class="dg">罠にかかった！</div><div id="fbE"></div><button id="say" class="sayb">発音を聞く</button><button id="nx" class="go">わかった！次へ</button></div>
+</div></section>
+
+<section id="result" class="scr"><div class="wrap">
+<div class="card res" id="resC"></div>
+<div class="btns"><button id="again" class="go" style="margin:0">もう一回</button><button id="home2" style="font-weight:800">ホームへ</button></div>
+<div id="rev"></div>
+</div></section>
+
+<section id="stats" class="scr"><div class="wrap">
+<div class="top"><h1 style="font-size:36px">記録</h1><button id="back" class="mini">もどる</button></div>
+<div id="stB"></div>
+<button id="reset" style="width:100%;font-weight:800;margin-top:10px">記録をリセット</button>
+</div></section>
+
+<script>
+{
+{{SCRIPT}}
+}
+</script>
+</body></html>
