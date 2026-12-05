@@ -22,8 +22,8 @@ deck('japz','日本のすがた（地図）',[...Object.entries(JEND).map(([k,[n
  ['eez',()=>V(Q(L('沿岸から200海里（約370 km）までの、水産資源や鉱産資源を利用できる海域は？'),'排他的経済水域',[['領海','12海里との混同'],'公海','領空'],'領海は12海里。200海里までが排他的経済水域。沖ノ鳥島を守るため護岸工事をした'),{e:gJapan({eez:1})})],
  ['oki',()=>V(Q(L('沖ノ鳥島で護岸工事が行われた理由は？'),'島がなくなると排他的経済水域を失うから',['観光客をふやすため','漁港をつくるため','空港をつくるため'],'沖ノ鳥島がなくなると、日本の国土面積より広い排他的経済水域を失ってしまう'),{e:gJapan({eez:1,hl:'南端'})})]]);
 
-deck('uon','雨温図を読む',[...Object.keys(CLIM).map(city=>['c'+city,()=>{const d=CLIM[city],others=sh(Object.values(CLIM).map(x=>x.c).filter(x=>x!==d.c)).slice(0,3);return V(Q(L('この雨温図の気候は？'),d.c,others,`${CHINT[d.c]}${d.s?'<br>南半球なので6〜8月が冬':''}`),{q:gRain(city,true),e:gRain(city)})}]),
- ...['東京','ロンドン','カイロ','モスクワ'].map(city=>['t'+city,()=>{const others=sh(['東京','ロンドン','カイロ','モスクワ','シンガポール','ローマ'].filter(x=>x!==city)).slice(0,3);return V(Q(L('この雨温図にあてはまる都市は？'),city,others,`${city}：${CLIM[city].c}（${CHINT[CLIM[city].c]}）`),{q:gRain(city,true),e:gRain(city)})}]),
+deck('uon','雨温図を読む',[...Object.keys(CLIM).map(city=>['c'+city,()=>{const d=CLIM[city],others=sh(Object.values(CLIM).map(x=>x.c).filter(x=>x!==d.c)).slice(0,3);return V(Q(L('この雨温図の気候は？'),d.c,others,`${(CHINT[d.c]||(typeof JCLIM!=='undefined'&&JCLIM[city])||d.c)}${d.s?'<br>南半球なので6〜8月が冬':''}`),{q:gRain(city,true),e:gRain(city)})}]),
+ ...['東京','ロンドン','カイロ','モスクワ'].map(city=>['t'+city,()=>{const others=sh(['東京','ロンドン','カイロ','モスクワ','シンガポール','ローマ'].filter(x=>x!==city)).slice(0,3);return V(Q(L('この雨温図にあてはまる都市は？'),city,others,`${city}：${CLIM[city].c}（${CHINT[CLIM[city].c]||(typeof JCLIM!=='undefined'&&JCLIM[city])||''}）`),{q:gRain(city,true),e:gRain(city)})}]),
  ['south',()=>V(Q(L('この雨温図は北半球と南半球のどちら？'),'南半球',[['北半球','季節の逆に気づかない'],'赤道上','判断できない'],'6〜8月の気温が低い（＝冬）→ 南半球'),{q:gRain('ラパス',true),e:gRain('ラパス',false,'t')})],
  ['dry',()=>V(Q(L('この雨温図の都市で見られるくらしは？'),'日干しれんがの家・オアシスでの農業',['高床の家・焼畑','イグルー・犬ぞり','石づくりの家・オリーブ栽培'],'雨がほとんど降らない → 乾燥帯（砂漠気候）'),{q:gRain('カイロ',true),e:gRain('カイロ',false,'p')})]]);
 

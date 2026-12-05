@@ -1,0 +1,14 @@
+A: Can I borrow your pen? B: （　）Here you are.|Sure.|No, thank you.,I'm sorry to hear that.,You're welcome.|許可を求められて応じる
+A: I have a bad cold. B: （　）|That's too bad.|That's great.,Me, too. I'm happy.,Here you are.|相手を気づかう
+A: Thank you for your help. B: （　）|You're welcome.|Thank you.,Yes, please.,I don't think so.|お礼への返事
+A: Shall we go to the library? B: （　）|Yes, let's.|Yes, I shall.,No, you shall not.,Here it is.|Shall we 〜? への返事
+A: Would you like some more cake? B: （　）I'm full.|No, thank you.|Yes, please.,Sure, I'd love it.,Yes, I would like it more.|断るとき
+A: How long have you lived in Tsukuba? B: （　）|For five years.|Five years ago.,Last year.,In five years.|How long → For 〜
+A: Have you ever been to Kyoto? B: （　）I went there last year.|Yes, I have.|No, I haven't.,Yes, I did.,No, I didn't.|現在完了の疑問文には have で答える
+A: Which do you like better, cats or dogs? B: （　）|I like dogs better.|Yes, I do.,I like both of them better.,Dogs are bigger.|比較の疑問文
+A: Whose bag is this? B: （　）|It's Ken's.|It's Ken.,It's for Ken.,Yes, it is.|持ち主を答える
+A: What's wrong? B: （　）|I lost my wallet.|I'm fine, thank you.,That's right.,It's sunny.|どうしたの？への答え
+A: How about going shopping tomorrow? B: （　）I have club practice.|Sorry, I can't.|Sounds good!,Of course.,Yes, I'm free.|断る理由が続く
+A: I'm going to visit Canada next month. B: （　）|Have a nice trip!|Welcome back!,Nice to meet you.,Long time no see.|旅に出る人へ
+（条件英作文）「あなたの好きな季節とその理由」を書くとき、最初の文として適切なものは？|My favorite season is spring.|I like spring is my favorite.,Spring favorite my season.,My favorite is season spring.|主張 → 理由（because 〜 / I have two reasons.）
+（条件英作文）理由を書くときのつなぎとして適切なものは？|I have two reasons. First, ...|Because. First is,I think so because of reason,Reason is two|理由は具体的に2つ

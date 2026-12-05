@@ -1,0 +1,161 @@
+{
+ "name": "国語",
+ "tagline": "中1〜中3の総復習（漢字・文法・古典・読解）＋作文と古文の入試対策",
+ "background": "#ffd6e0",
+ "mathSize": "clamp(22px,6.5vw,32px)",
+ "storageKey": "jjquest-v1",
+ "speech": false,
+ "include": [
+  "chu1/japanese/visuals.js"
+ ],
+ "modules": [
+  {
+   "prefix": "c1",
+   "files": [
+    "chu1/japanese/dokkai.js",
+    "chu1/japanese/generators.js"
+   ],
+   "banksFrom": "chu1/japanese",
+   "lessons": [
+    "chu1/japanese/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c2",
+   "files": [
+    "chu2/japanese/dokkai.js",
+    "chu2/japanese/generators.js"
+   ],
+   "banksFrom": "chu2/japanese",
+   "lessons": [
+    "chu2/japanese/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c3",
+   "files": [
+    "chu3/japanese/dokkai.js",
+    "chu3/japanese/generators.js"
+   ],
+   "banksFrom": "chu3/japanese",
+   "lessons": [
+    "chu3/japanese/lessons.js"
+   ]
+  }
+ ],
+ "titles": [
+  "受験生ルーキー",
+  "基礎固めの達人",
+  "総復習ハンター",
+  "弱点スレイヤー",
+  "過去問ファイター",
+  "融合問題マスター",
+  "模試の覇者",
+  "合格の勇者",
+  "志望校の主"
+ ],
+ "banks": [
+  {
+   "id": "jsakubun",
+   "name": "作文と古文・漢文の入試対策"
+  }
+ ],
+ "worlds": [
+  {
+   "id": "kj",
+   "name": "漢字",
+   "sub": "中1〜中3の読み書き",
+   "col": "#ff8a5c",
+   "sk": [
+    "c1-yomi",
+    "c1-kaki",
+    "c2-yomi",
+    "c2-kaki",
+    "c3-yomi",
+    "c3-kaki"
+   ]
+  },
+  {
+   "id": "go",
+   "name": "語句・言葉",
+   "sub": "慣用句・熟語・四字熟語",
+   "col": "#7aa2ff",
+   "sk": [
+    "c1-kanyo",
+    "c1-hyogen",
+    "c2-kosei",
+    "c2-jukugo",
+    "c3-yoji",
+    "c3-kanyo"
+   ]
+  },
+  {
+   "id": "bp",
+   "name": "文法・敬語",
+   "sub": "品詞・活用・助詞助動詞・敬語",
+   "col": "#3fd4b4",
+   "sk": [
+    "c1-bunsetsu",
+    "c1-hinshi",
+    "c2-katsu",
+    "c2-katsukei",
+    "c2-yogen",
+    "c2-fuzoku",
+    "c2-keigoz",
+    "c2-keigo",
+    "c3-bunpo3"
+   ]
+  },
+  {
+   "id": "jh",
+   "name": "情報と話し合い",
+   "sub": "根拠・具体と抽象・信頼性",
+   "col": "#ff6fa8",
+   "sk": [
+    "c1-joho1",
+    "c2-joho2",
+    "c3-gengo3"
+   ]
+  },
+  {
+   "id": "ko",
+   "name": "古典・漢文",
+   "sub": "竹取物語から論語まで",
+   "col": "#ffd23f",
+   "sk": [
+    "c1-kana",
+    "c1-kobun",
+    "c1-kanbun",
+    "c1-koji",
+    "c1-kaeri",
+    "c2-kogo",
+    "c2-koten",
+    "c3-sakuhin",
+    "c3-koten",
+    "c3-kigo3",
+    "c3-giho"
+   ]
+  },
+  {
+   "id": "dk",
+   "name": "読解",
+   "sub": "説明文・論説・物語",
+   "col": "#c58bff",
+   "sk": [
+    "c1-dokkai",
+    "c1-setsuzoku",
+    "c2-dokkai2",
+    "c3-dokkai3"
+   ]
+  },
+  {
+   "id": "ny",
+   "name": "入試実戦",
+   "sub": "条件作文・古文の読み方",
+   "col": "#ff3b5c",
+   "sk": [
+    "jsakubun"
+   ]
+  }
+ ]
+}

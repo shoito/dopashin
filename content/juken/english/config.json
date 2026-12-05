@@ -1,0 +1,249 @@
+{
+ "name": "英語",
+ "tagline": "中1〜中3の総復習（NEW HORIZON 1〜3の文法と単語）＋対話文・長文・英作文",
+ "background": "#b9e4ff",
+ "mathSize": "clamp(20px,5.8vw,28px)",
+ "storageKey": "ejquest-v1",
+ "speech": true,
+ "include": [
+  "chu1/english/words.js",
+  "chu1/english/visuals.js"
+ ],
+ "modules": [
+  {
+   "prefix": "c1",
+   "files": [
+    "chu1/english/reading.js",
+    "chu1/english/dokkai.js",
+    "chu1/english/generators.js"
+   ],
+   "banksFrom": "chu1/english",
+   "lessons": [
+    "chu1/english/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c2",
+   "files": [
+    "chu2/english/sentences.js",
+    "chu2/english/words.js",
+    "chu1/english/reading.js",
+    "chu2/english/dokkai.js",
+    "chu2/english/generators.js"
+   ],
+   "banksFrom": "chu2/english",
+   "lessons": [
+    "chu2/english/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c3",
+   "files": [
+    "chu2/english/words.js",
+    "chu3/english/sentences.js",
+    "chu3/english/words.js",
+    "chu1/english/reading.js",
+    "chu3/english/dokkai.js",
+    "chu3/english/generators.js"
+   ],
+   "banksFrom": "chu3/english",
+   "lessons": [
+    "chu3/english/lessons.js"
+   ]
+  }
+ ],
+ "titles": [
+  "受験生ルーキー",
+  "基礎固めの達人",
+  "総復習ハンター",
+  "弱点スレイヤー",
+  "過去問ファイター",
+  "融合問題マスター",
+  "模試の覇者",
+  "合格の勇者",
+  "志望校の主"
+ ],
+ "banks": [
+  {
+   "id": "jtaiwa",
+   "name": "対話文・条件英作文"
+  }
+ ],
+ "worlds": [
+  {
+   "id": "g1",
+   "name": "文法① 中1",
+   "sub": "be動詞〜過去形",
+   "col": "#ff8a5c",
+   "sk": [
+    "c1-be",
+    "c1-do",
+    "c1-beordo",
+    "c1-can",
+    "c1-wh",
+    "c1-wh2",
+    "c1-pl",
+    "c1-imp",
+    "c1-3s",
+    "c1-pron",
+    "c1-ing",
+    "c1-prog",
+    "c1-kantan",
+    "c1-want1",
+    "c1-pform",
+    "c1-did",
+    "c1-was",
+    "c1-pprog1",
+    "c1-there1"
+   ]
+  },
+  {
+   "id": "g2",
+   "name": "文法② 中2",
+   "sub": "未来・不定詞・比較・受け身",
+   "col": "#7aa2ff",
+   "sk": [
+    "c2-will",
+    "c2-tense",
+    "c2-svoo",
+    "c2-irr",
+    "c2-conj",
+    "c2-toinf",
+    "c2-touse",
+    "c2-modal",
+    "c2-ger",
+    "c2-qto2",
+    "c2-cmpf",
+    "c2-comp",
+    "c2-passive"
+   ]
+  },
+  {
+   "id": "g3",
+   "name": "文法③ 中3",
+   "sub": "現在完了・関係代名詞・仮定法",
+   "col": "#3fd4b4",
+   "sk": [
+    "c3-perf",
+    "c3-puse",
+    "c3-pprog",
+    "c3-pp3",
+    "c3-svoo3",
+    "c3-genkei",
+    "c3-kansetsu",
+    "c3-bunshi",
+    "c3-kankei",
+    "c3-join",
+    "c3-katei"
+   ]
+  },
+  {
+   "id": "kw",
+   "name": "会話・長文",
+   "sub": "Real Life English・読む",
+   "col": "#ffd23f",
+   "sk": [
+    "c1-talk1",
+    "c1-read1",
+    "c1-mean",
+    "c1-order",
+    "c2-talk2",
+    "c2-read2",
+    "c2-there",
+    "c2-pprog",
+    "c3-talk3",
+    "c3-read3",
+    "c3-slisten3",
+    "c1-listen",
+    "c1-ldict"
+   ]
+  },
+  {
+   "id": "t1",
+   "name": "単語 中1",
+   "sub": "中1〜中3",
+   "col": "#c58bff",
+   "sk": [
+    "c1-wd-num",
+    "c1-wd-time",
+    "c1-wd-people",
+    "c1-wd-school",
+    "c1-wd-body",
+    "c1-wd-food",
+    "c1-wd-animal",
+    "c1-wd-town",
+    "c1-wd-things",
+    "c1-wd-verb1",
+    "c1-wd-verb2",
+    "c1-wd-func",
+    "c1-vlisten",
+    "c1-wd-sport",
+    "c1-wd-house",
+    "c1-wd-basic",
+    "c1-wd-x1",
+    "c1-wd-x2"
+   ]
+  },
+  {
+   "id": "t2",
+   "name": "単語 中2",
+   "sub": "中1〜中3",
+   "col": "#ff6fa8",
+   "sk": [
+    "c2-w2-feel",
+    "c2-w2-nature",
+    "c2-w2-people",
+    "c2-w2-place",
+    "c2-w2-act",
+    "c2-w2-things",
+    "c2-w2-func",
+    "c2-w2-school",
+    "c2-vlisten2",
+    "c2-slisten",
+    "c2-w2-travel",
+    "c2-w2-health",
+    "c2-w2-more",
+    "c2-w2-x1",
+    "c2-w2-x2",
+    "c2-w2-x3",
+    "c2-w2-x4",
+    "c2-w2-x5"
+   ]
+  },
+  {
+   "id": "t3",
+   "name": "単語 中3",
+   "sub": "中1〜中3",
+   "col": "#6fd08c",
+   "sk": [
+    "c3-w3-society",
+    "c3-w3-mind",
+    "c3-w3-verb",
+    "c3-w3-adj",
+    "c3-w3-env",
+    "c3-w3-life",
+    "c3-w3-phrase",
+    "c3-w3-work",
+    "c3-w3-verb2",
+    "c3-w3-noun",
+    "c3-w3-phrase2",
+    "c3-w3-x1",
+    "c3-w3-x2",
+    "c3-w3-x3",
+    "c3-w3-x4",
+    "c3-w3-x5",
+    "c3-w3-x6"
+   ]
+  },
+  {
+   "id": "ny",
+   "name": "入試実戦",
+   "sub": "対話文・長文・英作文",
+   "col": "#ff3b5c",
+   "sk": [
+    "jtaiwa",
+    "jread"
+   ]
+  }
+ ]
+}
