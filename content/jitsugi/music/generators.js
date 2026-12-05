@@ -1,0 +1,10 @@
+// 音楽：音符と休符（図で長さをつかむ）
+const NOTE=[['全音符',4,'w'],['付点2分音符',3,'hd'],['2分音符',2,'h'],['付点4分音符',1.5,'qd'],['4分音符',1,'q'],['付点8分音符',0.75,'ed'],['8分音符',0.5,'e'],['16分音符',0.25,'s']];
+const noteSvg=(k,x=40,y=70,col='currentColor')=>{const head=(f)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="8" transform="rotate(-20 ${x} ${y})" fill="${f?col:'none'}" stroke="${col}" stroke-width="3"/>`;
+ const stem=`<line x1="${x+10}" y1="${y-3}" x2="${x+10}" y2="${y-58}" stroke="${col}" stroke-width="3"/>`;const flag=n=>Array.from({length:n},(_,i)=>`<path d="M${x+10} ${y-58+i*12} q18 10 10 30" fill="none" stroke="${col}" stroke-width="3"/>`).join('');const dot=`<circle cx="${x+24}" cy="${y}" r="3.5" fill="${col}"/>`;
+ const b=k.replace('d','');let s=b==='w'?head(false):b==='h'?head(false)+stem:b==='q'?head(true)+stem:b==='e'?head(true)+stem+flag(1):head(true)+stem+flag(2);return s+(k.endsWith('d')?dot:'')};
+const beatBar=v=>{const u=56,cells=Math.ceil(v);let g='';for(let i=0;i<4;i++)g+=`<rect x="${20+i*u}" y="10" width="${u-4}" height="22" rx="5" fill="currentColor" fill-opacity=".08"/>`;g+=`<rect x="20" y="10" width="${v*u-4}" height="22" rx="5" fill="var(--c,#ffd23f)" class="a-draw"/>`;return g+vT(20+v*u/2,26,v+' 拍','text-anchor="middle" font-size="13" font-weight="900" fill="currentColor"')};
+deck('onpu','音符の長さ（4分音符＝1拍）',NOTE.map(([n,v,k])=>[k,()=>V(Q(L(`この音符（${n}）は、4分音符を1拍とすると何拍？`),v+' 拍',NOTE.filter(x=>x[1]!==v).slice(0,7).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1]+' 拍'),`${n} ＝ <b>${v} 拍</b>${k.endsWith('d')?'（付点は もとの長さの半分を足す）':''}`),{q:vS(120,100,noteSvg(k,50,78),n),e:vSteps([{s:vS(330,110,noteSvg(k,30,90)+`<g transform="translate(20,60)">${beatBar(v).replace(/x="(\d+)"/g,(m,a)=>`x="${+a+20}"`)}</g>`,n),c:'1小節（4分の4拍子）の中でどれだけ使うか'}])})]));
+BVIZ.gakuten=tViz(s=>/p|f|cresc|dim|decresc/.test(s)&&/強|弱/.test(s)?'強弱：pp＜p＜mp＜mf＜f＜ff':/Andante|Moderato|Allegro|Largo|rit|accel|tempo/.test(s)?'速度の記号':'記号の意味');
+BVIZ.kashou=tViz('作曲者・作詞者をセットで');
+BVIZ.kansho=tViz(s=>/雅楽|篳篥|笙|箏|能|歌舞伎|序破急|民謡/.test(s)?'日本の伝統音楽':/弦|木管|金管/.test(s)?'オーケストラの楽器':'作曲者・国・形式をセットで');

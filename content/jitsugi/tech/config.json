@@ -1,0 +1,26 @@
+{
+  "name": "技術・家庭",
+  "tagline": "技術（材料と加工・生物育成・エネルギー変換・情報）／家庭（食・衣・住・消費生活・幼児）— 東京書籍『新編 新しい技術・家庭』の学習内容",
+  "background": "#e2e8ff",
+  "mathSize": "clamp(20px,5.8vw,28px)",
+  "storageKey": "tgjquest-v1",
+  "include": ["jitsugi/common.js"],
+  "titles": ["技家ルーキー","工具の見習い","回路の目利き","プログラマーの卵","食の名人","ぬいもの職人","くらしの達人","技家の勇者","ものづくりの匠"],
+  "banks": [
+    {"id":"zairyo","name":"材料と加工の技術"},
+    {"id":"seibutsu","name":"生物育成の技術"},
+    {"id":"energy","name":"エネルギー変換の技術"},
+    {"id":"joho","name":"情報の技術"},
+    {"id":"shoku","name":"食生活"},
+    {"id":"ijuu","name":"衣生活・住生活"},
+    {"id":"shohi","name":"消費生活・幼児の生活"}
+  ],
+  "worlds": [
+    {"id":"zk","name":"材料と加工","sub":"木材・金属・工具","col":"#ff8a5c","sk":["zairyo"]},
+    {"id":"sb","name":"生物育成","sub":"栽培と肥料","col":"#3fd4b4","sk":["seibutsu"]},
+    {"id":"en","name":"エネルギー変換","sub":"電気・発電・機構","col":"#ffd23f","sk":["zukigo","energy"]},
+    {"id":"jh","name":"情報の技術","sub":"2進数・プログラム・セキュリティ","col":"#7aa2ff","sk":["nishin","joho"]},
+    {"id":"sk","name":"食生活","sub":"栄養素と食品群","col":"#ff6fa8","sk":["shokuhin","shoku"]},
+    {"id":"ij","name":"衣・住・消費","sub":"縫い方・住まい・契約","col":"#c58bff","sk":["ijuu","shohi"]}
+  ]
+}
