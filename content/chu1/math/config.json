@@ -35,7 +35,9 @@
         "pn-add",
         "pn-mul",
         "pn-pow",
-        "pn-ord"
+        "pn-ord",
+        "pn-abs",
+        "soin"
       ]
     },
     {
@@ -47,7 +49,8 @@
         "ex-sim",
         "ex-dist",
         "ex-sub",
-        "ex-word"
+        "ex-word",
+        "futo"
       ]
     },
     {
@@ -95,7 +98,8 @@
       "col": "#ff9ec7",
       "sk": [
         "data",
-        "dterm"
+        "dterm",
+        "ruiseki"
       ]
     }
   ]
