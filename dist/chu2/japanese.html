@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -652,6 +652,8 @@ const PSG2=[
  qs:[['略された言葉の長所として書かれているのは？','言いやすく、伝わるのが速い','意味が正確になる,だれにでも通じる,ていねいに聞こえる','3文目に長所が書かれている',2],['5文目は、どのような役割をしているか。','4文目の内容の具体例','筆者の主張,反対の意見,文章のまとめ','「通じないことがある」ことの具体例として祖父の例を挙げている',4],['筆者の主張として最も適切なものは？','言葉を短くするときは、相手が知っているかを考えるべきだ','略語は使わないほうがよい,略語はどんどん使うべきだ,祖父は略語を覚えるべきだ','最後の文が主張',5]]},
 {t:'エレベーターの「閉」ボタン',p:['エレベーターに乗ると、多くの人が「閉」ボタンを押す。','少しでも早く動いてほしいからだ。','けれども、ドアは数秒待てば自動で閉まる。','押しても押さなくても、目的の階に着く時間はほとんど変わらない。','それでも人がボタンを押すのは、「自分で動かしている」と感じられると安心するからだと言われている。','私たちの行動は、損か得かだけでなく、気持ちによっても決まっているのである。'],
  qs:[['「けれども」の前後の関係は？','逆接（予想とちがう内容が続く）','順接（当然の結果が続く）,例示（例を挙げる）,転換（話題を変える）','早く動いてほしくて押す ⇔ 実は待てば閉まる',2],['人が「閉」ボタンを押す理由として、筆者が紹介しているものは？','自分で動かしていると感じると安心するから','ボタンを押さないとドアが閉まらないから,到着が大幅に早くなるから,ほかの人に注意されるから','5文目に理由が書かれている',4],['この文章の要旨として最も適切なものは？','人の行動は、損得だけでなく気持ちによっても決まる','エレベーターのボタンは押さないほうがよい,エレベーターのドアは自動で閉まる,早く目的の階に着く方法がある','最後の文で一般的な結論を述べている',5]]}];
+
+
 
 
 // 中2国語の問題

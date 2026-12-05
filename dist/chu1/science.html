@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -851,6 +851,8 @@ BVIZ.force=(o=>(q,a)=>{const s=q+a;if(sHas(s,'質量','月'))return sMoon();if(s
 BVIZ.volcano=(o=>(q,a)=>{const s=q+a;if(sHas(s,'鉱物','石英','長石','雲母','角閃石','輝石','カンラン石'))return sMinerals(['石英','長石','黒雲母','角閃石','輝石','カンラン石'].find(n=>a.includes(n))||'');return o(q,a)})(BVIZ.volcano);
 BVIZ.quake=(o=>(q,a)=>{const s=q+a;if(sHas(s,'マグニチュード','震度'))return sShindo(sHas(a,'マグニチュード')?'マグニチュード':'');if(sHas(s,'海溝','プレート','津波'))return sPlate();if(sHas(a,'断層'))return sFault('reverse');if(sHas(s,'液状化'))return vS(320,150,`<rect x="10" y="60" width="300" height="80" fill="#e6cf8f"/>${Array.from({length:30},(_,i)=>`<circle cx="${20+(i*37)%290}" cy="${70+(i*23)%64}" r="3" fill="#a0703a"/>`).join('')}<rect x="10" y="100" width="300" height="40" fill="${WAT}" fill-opacity=".5" class="a-glow"/><rect x="120" y="20" width="60" height="50" fill="#ccc" stroke="currentColor" transform="rotate(8 150 70)"/>${sT(160,146,'砂の粒と粒の間に水 → ゆれで泥水のようになる','text-anchor="middle" font-size="11"')}`,'液状化');return o(q,a)})(BVIZ.quake);
 BVIZ.strata=(o=>(q,a)=>{const s=q+a;if(sHas(s,'侵食','運搬','堆積'))return sWater3(['侵食','運搬','堆積'].find(n=>a.includes(n))||'');if(sHas(s,'風化'))return sWeather();if(sHas(s,'下の層','古い','上下'))return sColumn([['泥',2],['砂',2],['れき',2]],{0:'古い',2:'新しい'});return o(q,a)})(BVIZ.strata);
+
+
 
 def('density','密度の計算',()=>{const d=pick([0.8,0.9,1,2.7,7.9,8.9,11.3,19.3]),V=pick([2,4,5,10,20]),m=+(d*V).toFixed(1),t=R(0,2),u=' g/cm³';
  const E=(q,k)=>(q.evz=sDensity(m,V,d)(k),q);

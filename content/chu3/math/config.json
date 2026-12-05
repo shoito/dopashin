@@ -1,18 +1,126 @@
 {
   "name": "数学",
-  "tagline": "展開・因数分解／平方根／二次方程式／y=ax²／相似・円・三平方",
+  "tagline": "東京書籍『新しい数学3』の章順：式の計算／平方根／二次方程式／y＝ax²／相似／円／三平方／標本調査",
   "background": "#ffe58f",
   "mathSize": "clamp(22px,6.8vw,34px)",
   "storageKey": "m3quest-v1",
-  "include": ["chu1/math/visuals.js", "chu2/math/visuals.js"],
-  "titles": ["中3ルーキー","展開の達人","ルートハンター","二次方程式の剣士","放物線ライダー","相似の目利き","三平方マスター","数学の勇者","受験の覇者"],
-  "banks": [{"id":"zuterm3","name":"図形・数・データのことば"}],
+  "include": [
+    "chu1/math/visuals.js",
+    "chu2/math/visuals.js"
+  ],
+  "titles": [
+    "中3ルーキー",
+    "展開の達人",
+    "ルートハンター",
+    "二次方程式の剣士",
+    "放物線ライダー",
+    "相似の目利き",
+    "三平方マスター",
+    "数学の勇者",
+    "受験の覇者"
+  ],
+  "banks": [
+    {
+      "id": "zuterm3",
+      "name": "図形・数・データのことば"
+    }
+  ],
   "worlds": [
-    {"id":"tk","name":"展開と因数分解","sub":"面積図でスッキリ","col":"#ff8a5c","sk":["tenkai","insu","insu2","kufu"]},
-    {"id":"rt","name":"平方根","sub":"√ を自由にあやつれ","col":"#7aa2ff","sk":["heiho","rcalc","yuri","rsize"]},
-    {"id":"nj","name":"二次方程式","sub":"因数分解・平方根・解の公式","col":"#3fd4b4","sk":["niji-k","niji-h","niji-f","niji-w"]},
-    {"id":"ax","name":"関数 y = ax²","sub":"放物線の世界","col":"#ffd23f","sk":["ax2-val","ax2-rate","ax2-range","ax2-graph","ax2-line"]},
-    {"id":"sj","name":"相似と円","sub":"比と円周角","col":"#c58bff","sk":["soji","heikosen","chuten","menseki","enshu"]},
-    {"id":"sh","name":"三平方と標本調査","sub":"直角三角形がカギ","col":"#ff6fa8","sk":["sanhei","tokubetsu","kyori","rittai3","hyohon","zuterm3"]}
+    {
+      "id": "tk",
+      "name": "1章 式の計算",
+      "sub": "展開・因数分解を面積図で",
+      "col": "#ff8a5c",
+      "sk": [
+        "tenkai",
+        "insu",
+        "insu2",
+        "kufu",
+        "shiki3"
+      ]
+    },
+    {
+      "id": "rt",
+      "name": "2章 平方根",
+      "sub": "√ と近似値をあやつれ",
+      "col": "#7aa2ff",
+      "sk": [
+        "heiho",
+        "rcalc",
+        "yuri",
+        "rsize",
+        "kinji"
+      ]
+    },
+    {
+      "id": "nj",
+      "name": "3章 二次方程式",
+      "sub": "因数分解・平方根・解の公式",
+      "col": "#3fd4b4",
+      "sk": [
+        "niji-k",
+        "niji-h",
+        "niji-f",
+        "niji-w"
+      ]
+    },
+    {
+      "id": "ax",
+      "name": "4章 関数 y＝ax²",
+      "sub": "放物線といろいろな関数",
+      "col": "#ffd23f",
+      "sk": [
+        "ax2-val",
+        "ax2-rate",
+        "ax2-range",
+        "ax2-graph",
+        "ax2-line",
+        "kansu3"
+      ]
+    },
+    {
+      "id": "sj",
+      "name": "5章 相似な図形",
+      "sub": "比で長さ・面積・体積",
+      "col": "#c58bff",
+      "sk": [
+        "soji",
+        "heikosen",
+        "chuten",
+        "menseki"
+      ]
+    },
+    {
+      "id": "en",
+      "name": "6章 円",
+      "sub": "円周角とその逆",
+      "col": "#ff8a5c",
+      "sk": [
+        "enshu",
+        "engyaku"
+      ]
+    },
+    {
+      "id": "sh",
+      "name": "7章 三平方の定理",
+      "sub": "直角三角形がカギ",
+      "col": "#ff6fa8",
+      "sk": [
+        "sanhei",
+        "tokubetsu",
+        "kyori",
+        "rittai3"
+      ]
+    },
+    {
+      "id": "hy",
+      "name": "8章 標本調査",
+      "sub": "一部から全体を推定",
+      "col": "#3fd4b4",
+      "sk": [
+        "hyohon",
+        "zuterm3"
+      ]
+    }
   ]
 }

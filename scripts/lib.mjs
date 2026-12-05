@@ -27,6 +27,16 @@ export function subjectScript(course, subject) {
   // include：ほかのコースの図解などを共有する（例 "chu1/science/visuals.js"）
   const inc = (cfg.include || []).map(p => read(`content/${p}`)).join('\n');
   const vis = inc + '\n' + (existsSync(join(ROOT, base, 'visuals.js')) ? read(`${base}/visuals.js`) : '');
+  // modules：ほかの学年の問題（generators・lessons など）をブロックで包んで読みこむ。
+  // 名前の衝突を避け、スキルIDに接頭辞（例 c1-）を付ける。高校受験の総復習で使う
+  const bankCall = (dir, b) => `bank(${JSON.stringify(b.id)},${JSON.stringify(b.name)},${JSON.stringify(read(`content/${dir}/banks/${b.id}.txt`))},${JSON.stringify(b.lead || '')},${JSON.stringify(b.era ? { era: b.era } : {})});`;
+  const mods = (cfg.modules || []).map(m => {
+    const bk = m.banksFrom ? (json(`content/${m.banksFrom}/config.json`).banks || []).map(b => bankCall(m.banksFrom, b)).join('\n') : '';
+    const body = [...m.files.map(f => read(`content/${f}`)), bk, ...(m.lessons || []).map(f => read(`content/${f}`))].join('\n');
+    const ex = topNames(body).map(n => `${JSON.stringify(n)}:typeof ${n}!=='undefined'?${n}:void 0`).join(',');
+    return `__snap();{const SK=__px(${JSON.stringify(m.prefix)});\n${body}\n;__ex({${ex}})}__pre(${JSON.stringify(m.prefix)});`;
+  }).join('\n');
+  const modHelp = cfg.modules ? "const __px=p=>new Proxy(SK,{get:(t,k)=>t[p+'-'+k]??t[k],set:(t,k,v)=>{t[k]=v;return true}});const __ex=o=>{for(const k in o)if(o[k]!==undefined&&!(k in globalThis))globalThis[k]=o[k]};" + "let __S0;const __snap=()=>{__S0=new Set(Object.keys(SK))};const __pre=p=>{for(const k of Object.keys(SK))if(!__S0.has(k)){const s=SK[k],n=p+'-'+k;delete SK[k];if(s.keys)s.keys=s.keys.map(x=>n+x.slice(k.length));SK[n]=s}};" : '';
   const les = existsSync(join(ROOT, base, 'lessons.js')) ? read(`${base}/lessons.js`) : '';
   const banks = (cfg.banks || []).map(b => {
     const opt = b.era ? { era: b.era } : {};
@@ -37,6 +47,8 @@ export function subjectScript(course, subject) {
     read('src/engine/viz.js'),
     read('src/engine/monsters.js'),
     vis,
+    modHelp,
+    mods,
     gen,
     banks,
     les,
@@ -73,4 +85,37 @@ export function buildPortal() {
   const data = { courses: [...live, ...planned].sort((a, b) => a.order - b.order) };
   const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') };
   return read('site/index.html').replace(/\{\{(DATA|ENGINE)\}\}/g, (_, k) => vars[k]);
+}
+
+// ブロックの一番外側で宣言された名前（const/let/function）を拾う（modules で外へ公開するため）
+function topNames(src) {
+  const out = new Set(); let d = 0, i = 0, q = null;
+  const re = /^(?:const|let|var|function\*?|class)\s+/;
+  while (i < src.length) {
+    const c = src[i];
+    if (q) { if (c === '\\') { i += 2; continue; } if (c === q) q = null; else if (q === '`' && c === '$' && src[i + 1] === '{') { /* テンプレート内の式は浅く扱う */ } i++; continue; }
+    if (c === '/' && src[i + 1] === '/') { i = src.indexOf('\n', i); if (i < 0) break; continue; }
+    if (c === '/' && src[i + 1] === '*') { i = src.indexOf('*/', i) + 2; continue; }
+    if (c === '"' || c === "'" || c === '`') { q = c; i++; continue; }
+    if ('([{'.includes(c)) d++; else if (')]}'.includes(c)) d--;
+    if (d === 0 && (i === 0 || /[\s;]/.test(src[i - 1]))) {
+      const m = re.exec(src.slice(i, i + 20));
+      if (m) {
+        const isDecl = !m[0].startsWith('function') && !m[0].startsWith('class');
+        let j = i + m[0].length; const n = /^[A-Za-z_$][\w$]*/.exec(src.slice(j)); if (n) out.add(n[0]);
+        if (isDecl) { // const a=..., b=... の2つ目以降
+          let k = j, dd = 0, qq = null;
+          for (; k < src.length; k++) { const ch = src[k];
+            if (qq) { if (ch === '\\') { k++; continue; } if (ch === qq) qq = null; continue; }
+            if (ch === '"' || ch === "'" || ch === '`') { qq = ch; continue; }
+            if ('([{'.includes(ch)) dd++; else if (')]}'.includes(ch)) dd--;
+            else if (dd === 0 && (ch === ';' || ch === '\n')) break;
+            else if (dd === 0 && ch === ',') { const n2 = /^\s*([A-Za-z_$][\w$]*)\s*=/.exec(src.slice(k + 1)); if (n2) out.add(n2[1]); }
+          }
+        }
+      }
+    }
+    i++;
+  }
+  return [...out];
 }

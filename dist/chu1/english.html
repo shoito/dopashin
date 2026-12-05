@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -583,6 +583,8 @@ function eWh(w){return vChips(WH.map(x=>[`${x[0]}<small>${x[3].replace('をた�
 function eWord(w,trap){const e=w.e,hard=e.match(/(gh|ph|wh|ck|ee|ea|oo|ou|ie|ei|ai|ay|tion|ture|ght|mb|kn|wr|le$|y$)/);let h=e;if(hard)h=e.replace(hard[0],`<span class="sp-add">${hard[0]}</span>`);
  return vSteps([{s:`<div class="spell">${h}</div><p class="jline" style="font-size:18px">${w.j}</p>`+(trap?`<p class="jline">✗ ${trap}</p>`:''),c:hard?`色の部分のつづりに注意（${hard[0]}）。声に出しながら3回書こう`:'声に出しながら3回書こう'}])}
 function eClock(h,m,say){const a=(h%12+m/60)/12*2*Math.PI,b=m/60*2*Math.PI;return vSteps([{s:vS(260,180,`<circle cx="90" cy="90" r="70" fill="var(--card,#fff)" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const t=(i+1)/12*2*Math.PI;return vT(90+56*Math.sin(t),94+56*-Math.cos(t),i+1,'text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}).join('')}<line x1="90" y1="90" x2="${90+36*Math.sin(a)}" y2="${90-36*Math.cos(a)}" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="90" y1="90" x2="${90+54*Math.sin(b)}" y2="${90-54*Math.cos(b)}" stroke="var(--c2,#ff3b5c)" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="currentColor"/>`+vT(170,80,h+'時'+(m?m+'分':''),'font-size="18" font-weight="900" fill="currentColor"'),'時計')+`<p class="jline" style="font-size:17px">${say}</p>`,c:'It\'s ＋ 時 ＋ 分（ちょうどは o\'clock）'}])}
+
+
 
 const SUB=[{en:'I',ja:'私',be:'am'},{en:'you',ja:'あなた',be:'are'},{en:'he',ja:'彼',be:'is'},{en:'she',ja:'彼女',be:'is'},{en:'Ken',ja:'ケン',be:'is'},{en:'Yumi',ja:'ユミ',be:'is'},
 {en:'my mother',ja:'私の母',be:'is'},{en:'my brother',ja:'私の兄',be:'is'},{en:'we',ja:'私たち',be:'are'},{en:'they',ja:'彼ら',be:'are'},{en:'Ken and Yumi',ja:'ケンとユミ',be:'are'}];
