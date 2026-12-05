@@ -1,0 +1,34 @@
+// 中3社会の図解（chu1/social/visuals.js の sT・HL・gTimeline などを共有）
+const c3Ar=(id,col)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>`;
+// 三権分立
+const SKN=[['国会','立法権','#ffd23f',150,40],['内閣','行政権','#7fc8ff',60,190],['裁判所','司法権','#9be0bf',240,190]];
+const SKA=[['国会','内閣','内閣総理大臣の指名・内閣不信任の決議'],['内閣','国会','衆議院の解散・国会の召集'],['国会','裁判所','弾劾裁判所の設置'],['裁判所','国会','法律の違憲審査'],['内閣','裁判所','最高裁判所長官の指名・裁判官の任命'],['裁判所','内閣','命令・規則・処分の違憲・違法審査']];
+function c3Sanken(hl=-1){let g=c3Ar('sk1','currentColor')+c3Ar('sk2',HL);const P=Object.fromEntries(SKN.map(([n,,c,x,y])=>[n,[x,y]]));
+ SKA.forEach(([a,b,t],i)=>{const p=P[a],q=P[b],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,off=8,nx=-uy*off,ny=ux*off,on=i===hl;g+=`<line x1="${(p[0]+ux*40+nx).toFixed(1)}" y1="${(p[1]+uy*30+ny).toFixed(1)}" x2="${(q[0]-ux*40+nx).toFixed(1)}" y2="${(q[1]-uy*30+ny).toFixed(1)}" stroke="${on?HL:'currentColor'}" stroke-width="${on?4:1.6}" stroke-opacity="${on?1:.45}" marker-end="url(#${on?'sk2':'sk1'})"${on?' class="a-glow"':''}/>`});
+ for(const[n,k,c,x,y]of SKN)g+=`<rect x="${x-44}" y="${y-24}" width="88" height="48" rx="12" fill="${c}" stroke="currentColor"/>`+sT(x,y-2,n,'text-anchor="middle"')+sT(x,y+16,k,'text-anchor="middle" font-size="11"');
+ g+=`<circle cx="150" cy="135" r="24" fill="#ffd6e0" stroke="currentColor"/>`+sT(150,139,'国民','text-anchor="middle"');
+ if(hl>=0)g+=sT(150,240,SKA[hl][2],'text-anchor="middle" font-size="12" fill="'+HL+'"');return vS(300,250,g,'三権分立')}
+// 需要と供給
+function c3Supply({shift=null,show=true}={}){const X=v=>40+v*2.2,Y=v=>190-v*1.6;let g=`<path d="M40 10V190H280" fill="none" stroke="currentColor" stroke-width="1.6"/>`+sT(282,206,'数量','text-anchor="end" font-size="11"')+sT(44,14,'価格','font-size="11"');
+ const D=(d=0)=>`<line x1="${X(5+d)}" y1="${Y(100)}" x2="${X(100+d)}" y2="${Y(5)}" stroke="${BLU}" stroke-width="3"/>`,S=(d=0)=>`<line x1="${X(5+d)}" y1="${Y(5)}" x2="${X(100+d)}" y2="${Y(100)}" stroke="${HL}" stroke-width="3"/>`;
+ g+=D()+S()+sT(X(98),Y(8)-6,'需要曲線','text-anchor="end" font-size="11" fill="'+BLU+'"')+sT(X(98),Y(96)+16,'供給曲線','text-anchor="end" font-size="11" fill="'+HL+'"');
+ if(show)g+=`<circle cx="${X(52.5)}" cy="${Y(52.5)}" r="6" fill="currentColor"/><path d="M40 ${Y(52.5)}H${X(52.5)}V190" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>`+sT(46,Y(52.5)-6,'均衡価格','font-size="11"');
+ if(shift==='D+')g+=D(30).replace('stroke-width="3"','stroke-width="3" stroke-dasharray="6 4" class="a-fade"')+sT(X(75),Y(98),'需要がふえる →','font-size="11" fill="'+BLU+'"');
+ if(shift==='S+')g+=S(30).replace('stroke-width="3"','stroke-width="3" stroke-dasharray="6 4" class="a-fade"')+sT(X(120),Y(70),'供給がふえる →','font-size="11" fill="'+HL+'" text-anchor="end"');
+ if(shift==='high')g+=`<path d="M40 ${Y(80)}H280" stroke="${HL}" stroke-dasharray="5 4"/>`+`<path d="M${X(25)} ${Y(80)}H${X(80)}" stroke="#14a37f" stroke-width="6" stroke-opacity=".6"/>`+sT(X(52),Y(80)-8,'売れ残り（供給 ＞ 需要）','text-anchor="middle" font-size="11" fill="#14a37f"');
+ if(shift==='low')g+=`<path d="M40 ${Y(25)}H280" stroke="${HL}" stroke-dasharray="5 4"/>`+`<path d="M${X(25)} ${Y(25)}H${X(80)}" stroke="#b8860b" stroke-width="6" stroke-opacity=".6"/>`+sT(X(52),Y(25)+18,'品不足（需要 ＞ 供給）','text-anchor="middle" font-size="11" fill="#b8860b"');
+ return vS(300,212,g,'需要と供給')}
+// 景気変動
+function c3Cycle(hl=''){const P=[[20,120],[80,40],[140,120],[200,170],[260,90]];let d=`M20 120C50 40 60 40 80 40S120 120 140 120S180 170 200 170S240 90 260 90`;let g=`<path d="${d}" fill="none" stroke="${BLU}" stroke-width="3" pathLength="100" class="a-draw"/><line x1="10" y1="120" x2="290" y2="120" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".4"/>`;
+ const L=[['好況（好景気）',80,30],['後退',112,95],['不況（不景気）',200,190],['回復',236,120]];for(const[t,x,y]of L)g+=sT(x,y,t,`text-anchor="middle" font-size="12"${hl===t.slice(0,2)?` fill="${HL}"`:''}`);return vS(300,205,g,'景気変動')}
+// 日本銀行の金融政策
+function c3BoJ(kind){const up=kind==='不況';return vSteps([{s:vS(300,150,`<rect x="10" y="50" width="80" height="50" rx="10" fill="#ffd23f" stroke="currentColor"/>`+sT(50,80,'日本銀行','text-anchor="middle" font-size="12"')+`<rect x="110" y="50" width="80" height="50" rx="10" fill="#7fc8ff" stroke="currentColor"/>`+sT(150,80,'銀行','text-anchor="middle" font-size="12"')+`<rect x="210" y="50" width="80" height="50" rx="10" fill="#9be0bf" stroke="currentColor"/>`+sT(250,80,'企業・家計','text-anchor="middle" font-size="12"')+c3Ar('bj',HL)+`<line x1="90" y1="${up?60:90}" x2="110" y2="${up?60:90}" stroke="${HL}" stroke-width="3" marker-end="url(#bj)"/><line x1="190" y1="75" x2="210" y2="75" stroke="${HL}" stroke-width="3" marker-end="url(#bj)"/>`+sT(100,40,up?'国債を買う → お金を流す':'国債を売る → お金を吸い上げる','text-anchor="middle" font-size="11" fill="'+HL+'"')+sT(250,130,up?'お金を借りやすくなる':'お金を借りにくくなる','text-anchor="middle" font-size="11"'),'金融政策'),c:up?'不景気：公開市場操作で国債を買い、市場のお金をふやす':'好景気（過熱）：国債を売り、市場のお金を減らす'}])}
+// 昭和以降の時代バー
+const ERA3=[['大正',1912,1926],['昭和',1926,1989],['平成',1989,2019],['令和',2019,2030]];
+function c3Era(y){const W=340,lo=1910,hi=2030,px=v=>10+(v-lo)/(hi-lo)*(W-20);let g='';for(const[n,a,b]of ERA3){const on=y>=a&&y<b;g+=`<rect x="${px(a)}" y="10" width="${px(b)-px(a)}" height="30" rx="6" fill="${on?HL:'currentColor'}" fill-opacity="${on?.9:.08}"/>`+vT((px(a)+px(b))/2,30,n,`text-anchor="middle" font-size="12" font-weight="800" fill="${on?'#fff':'currentColor'}"`)}
+ g+=`<path d="M${px(y)} 44V56" stroke="${HL}" stroke-width="3"/>`+sT(px(y),70,y+'年','text-anchor="middle" font-size="12" fill="'+HL+'"');return vS(W,78,g,'時代')}
+const HEV3=[['世界恐慌',1929],['満州事変',1931],['五・一五事件',1932],['国際連盟脱退',1933],['二・二六事件',1936],['日中戦争',1937],['第二次世界大戦',1939],['太平洋戦争',1941],['ポツダム宣言の受諾',1945],['日本国憲法の施行',1947],['朝鮮戦争',1950],['サンフランシスコ平和条約',1951],['国際連合加盟',1956],['東京オリンピック',1964],['沖縄返還',1972],['日中共同声明',1972],['石油危機',1973],['ベルリンの壁の崩壊',1989],['ソ連の解体',1991],['阪神・淡路大震災',1995],['東日本大震災',2011]].sort((a,b)=>a[1]-b[1]);
+function histViz3(s){const i=HEV3.findIndex(e=>s.includes(e[0].replace(/の受諾|の施行|の崩壊|の解体|加盟|脱退/g,'')));if(i<0)return null;return vSteps([{s:gTimeline(HEV3.slice(Math.max(0,i-1),i+3)),c:`${HEV3[i][1]}年 ${HEV3[i][0]}`},{s:c3Era(HEV3[i][1]),c:'どの時代？'}])}
+// ドント式の表
+function c3Dhondt(votes,seats,show=true){const names=Object.keys(votes);const rows=[];for(const n of names)for(let d=1;d<=seats;d++)rows.push([n,d,votes[n]/d]);const top=[...rows].sort((a,b)=>b[2]-a[2]).slice(0,seats);
+ return`<table class="ptab"><tr><th>わる数</th>${names.map(n=>`<th>${n}党</th>`).join('')}</tr>${[1,2,3,4].slice(0,Math.min(4,seats)).map(d=>`<tr><td>÷${d}</td>${names.map(n=>{const v=votes[n]/d,on=show&&top.some(t=>t[0]===n&&t[1]===d);return`<td class="${on?'on':''}">${fm(+v.toFixed(1))}</td>`}).join('')}</tr>`).join('')}</table>`}
