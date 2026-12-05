@@ -24,11 +24,13 @@
 |---|---|---|
 | `content/sho6/` | 小学6年の復習（5年の大事なところもふくむ） | ✅ 5教科 |
 | `content/chu1/` | 中学1年（1年間の全範囲） | ✅ 5教科 |
-| `content/chu2/` | 中学2年 | 予定 |
+| `content/chu2/` | 中学2年（1年間の全範囲） | ✅ 5教科 |
 | `content/chu3/` | 中学3年 | 予定 |
 | `content/juken/` | 高校受験 | 予定 |
 
 `course.json` があるフォルダが自動でコースとして入口ページに並びます（`order` の小さい順）。
+
+中2社会の都道府県の地図（`content/chu2/social/jgeo.js`）は、国土交通省「国土数値情報（行政区域データ）」（CC BY 4.0）を加工して作成しています。
 
 ## リポジトリの構成
 
@@ -78,11 +80,12 @@ dopashin/
 - 以前からの図解部品（`vLine` `vCoord` `vBalance` `vSector` `vSolid` `vBeaker` `vMeridian` `vEra` `vWave` `vDots`）
 - `I(Q(…), 'played', {kb: 'text'})`：英単語などをキーボードで入力させる
 
-## 新しいコースを足す（例：中2）
+## 新しいコースを足す（例：中3）
 
-1. `content/chu2/course.json` を作る（`content/chu1/course.json` をまねる。`order` は 30）
-2. `content/chu2/math/` などの教科フォルダを作り、`config.json` と `banks/` を置く
+1. `content/chu3/course.json` を作る（`content/chu2/course.json` をまねる。`order` は 40）
+2. `content/chu3/math/` などの教科フォルダを作り、`config.json` と `banks/` を置く
 3. `config.json` の `storageKey` はコースごとに別の値にする（記録が混ざらないように）
+4. ほかのコースの図解を使うときは `include` に入れる。画面の部品（`src/engine/game.js`）と同じ名前の `const` を作るとページが動かなくなるので、`npm test` が知らせます
 
 高校受験は `juken`（`order` 50）を予定しています。
 

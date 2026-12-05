@@ -1,6 +1,8 @@
 // すべての問題を何千回も作って、壊れた問題がないか確かめる
 import vm from 'node:vm';
-import { courses, subjectConfig, subjectScript } from '../scripts/lib.mjs';
+import { readFileSync } from 'node:fs';
+import { courses, subjectConfig, subjectScript, ROOT } from '../scripts/lib.mjs';
+const GAME = readFileSync(ROOT + '/src/engine/game.js', 'utf8');
 
 const N = Number(process.env.ROUNDS || 1500);
 // 図解は SVG 1枚か、動く解説（steps）。動く解説は各コマが空でないこと
@@ -13,6 +15,8 @@ for (const c of courses()) {
     const where0 = `${c.id}/${s}`;
     const cfg = subjectConfig(c.id, s);
     const ctx = vm.createContext({ console });
+    // 画面の部品（game.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
+    try { new vm.Script(subjectScript(c.id, s) + '\n' + GAME); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }
     vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL};', ctx);
     const { SK, W, ALL } = ctx.__;
     // ワールドのスキルがすべて定義されているか
