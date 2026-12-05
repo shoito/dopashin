@@ -99,7 +99,7 @@ def('sector','おうぎ形',()=>{const r=pick([3,4,6,8,9,10,12]),a=pick([30,45,6
  if(t===0){const A=pf(2*r*a,360)+' cm';return V(Q(L(`半径 ${r} cm、中心角 ${a}° のおうぎ形の弧の長さは？`),A,[[pf(r*r*a,360)+' cm','弧と面積の混同'],[pf(r*a,360)+' cm','2倍し忘れ'],[pf(2*r,1)+' cm','中心角の割合の忘れ']],`弧の長さ ＝ 2πr × ${fr('中心角',360)}<br>2π × ${r} × ${fr(a,360)} ＝ <b>${A}</b>`,fb(' cm')),{q:vSector(r,a),e:mSector(r,a,'arc',A)})}
  if(t===1){const A=pf(r*r*a,360)+' cm²';return V(Q(L(`半径 ${r} cm、中心角 ${a}° のおうぎ形の面積は？`),A,[[pf(2*r*a,360)+' cm²','弧と面積の混同'],[pf(r*r,1)+' cm²','中心角の割合の忘れ'],pf(r*a,360)+' cm²'],`面積 ＝ πr² × ${fr('中心角',360)}<br>π × ${r}² × ${fr(a,360)} ＝ <b>${A}</b>`,fb(' cm²')),{q:vSector(r,a),e:mSector(r,a,'area',A)})}
  let rr,l;do{rr=R(2,6);l=pick([6,8,9,10,12,15,18])}while(l<=rr||(360*rr)%l);const A=360*rr/l;
- return V(Q(L(`底面の半径 ${rr} cm、母線の長さ ${l} cm の円錐。展開図の側面（おうぎ形）の中心角は？`),A+'°',[(180*rr/l)%1?null:(180*rr/l)+'°',(360-A)+'°',(360*l/rr)%1?null:(360*l/rr)+'°'],`おうぎ形の弧 ＝ 底面の円周 だから<br>中心角 ＝ 360° × ${fr('底面の半径','母線')} ＝ 360 × ${fr(rr,l)} ＝ <b>${A}°</b>`,()=>(A+pick([30,60,-30,90]))+'°'),{e:mFlow([[`底面の円周 2π×${rr} = ${2*rr}π`,'展開図の側面（おうぎ形）の弧は、底面の円周と同じ長さ'],[`母線の円ぜんぶの周 2π×${l} = ${2*l}π`,'おうぎ形の半径は母線'],[[[`360° × ${fr(rr,l)} = ${A}°`,'big']],'中心角 ＝ 360° × 底面の半径 / 母線']])})});
+ return V(Q(L(`底面の半径 ${rr} cm、母線の長さ ${l} cm の円錐。展開図の側面（おうぎ形）の中心角は？`),A+'°',[(180*rr/l)%1?null:(180*rr/l)+'°',(360-A)+'°',(360*l/rr)%1?null:(360*l/rr)+'°'],`おうぎ形の弧 ＝ 底面の円周 だから<br>中心角 ＝ 360° × ${fr('底面の半径','母線')} ＝ 360 × ${fr(rr,l)} ＝ <b>${A}°</b>`,()=>(A+pick([30,60,-30,90]))+'°'),{q:vSolid('cone',rr+' cm','母線 '+l+' cm'),e:gConeNet(rr,l)})});
 def('solid','立体の体積・表面積',()=>{const t=R(0,5),c3=' cm³',c2=' cm²',fb=u=>()=>pf(R(2,120),1)+u;
  if(t===0){const r=R(2,5),h=R(3,10);return V(Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円柱の体積は？`),pf(r*r*h,1)+c3,[pf(r*r*h,3)+c3,pf(2*r*h,1)+c3,pf(4*r*r*h,1)+c3],`円柱 ＝ 底面積 × 高さ<br>π × ${r}² × ${h} ＝ <b>${pf(r*r*h,1)} cm³</b>`,fb(c3)),{q:vSolid('cyl',r+' cm',h+' cm'),e:mFlow([[[['底面積','hl'],' × 高さ'],'柱の体積は 底面積 × 高さ'],[[`π × ${r}² × ${h}`],'底面は半径 '+r+' cm の円'],[[[pf(r*r*h,1)+' cm³','big']],'計算する']])})}
  if(t===1){const r=R(2,6),h=3*R(1,4);return V(Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円錐の体積は？`),pf(r*r*h,3)+c3,[[pf(r*r*h,1)+c3,'1/3の罠'],pf(r*h,1)+c3,pf(2*r*h,3)+c3],`錐体 ＝ ${fr(1,3)} × 底面積 × 高さ（${fr(1,3)} を忘れない！）<br>${fr(1,3)} × π × ${r}² × ${h} ＝ <b>${pf(r*r*h,3)} cm³</b>`,fb(c3)),{q:vSolid('cone',r+' cm',h+' cm'),e:mCone(r,h,pf(r*r*h,3)+' cm³')})}
@@ -114,3 +114,26 @@ def('data','代表値と度数',()=>{const t=R(0,3);
  const n=pick([7,8]);v=Array.from({length:n},()=>R(1,10));const s=[...v].sort((a,b)=>a-b);
  if(t===0){const med=n%2?s[3]:(s[3]+s[4])/2,A=fm(med)+' 点';return V(Q(L(`小テストの点数：${v.join('、')}<br>中央値（メジアン）は？`),A,[[fm(n%2?v[3]:(v[3]+v[4])/2)+' 点','並べ忘れ'],fm(v.reduce((a,b)=>a+b)/n)+' 点',fm(n%2?s[4]:s[4])+' 点'],`まず小さい順に並べる：${s.join('、')}<br>${n%2?`真ん中（4番目）の値`:`真ん中の2つ（4番目と5番目）の平均`} → <b>${A}</b>`,()=>fm(med+pick([1,-1,2,.5]))+' 点'),{e:mMedian(v,med)})}
  const rg=s[n-1]-s[0];return V(Q(L(`小テストの点数：${v.join('、')}<br>範囲（レンジ）は？`),rg+' 点',[[s[n-1]+' 点','最大値と範囲の混同'],(s[n-1]+s[0])+' 点',fm(v.reduce((a,b)=>a+b)/n)+' 点'],`範囲 ＝ 最大値 − 最小値<br>${s[n-1]} − ${s[0]} ＝ <b>${rg} 点</b>`,()=>(rg+pick([1,2,-1]))+' 点'),{e:mRange(v)})});
+
+// ===== 図形：図を見て答える =====
+const MV=['平行移動','回転移動','対称移動'];
+const SKZ={垂直二等分線:'線分 AB から等しい距離の点を集めた直線（A・B から等しい）',角の二等分線:'角の2辺から等しい距離にある点の集まり',接線:'接点を通る半径に垂直な直線'};
+deck('heimen','平面図形（移動・作図・円）',[...MV.map(k=>['mv'+k,()=>V(Q(L('図のアをイに移した。どの移動？'),k,[...MV.filter(x=>x!==k).map(x=>[x,'移動の種類の罠']),'拡大'],`${k}：${{平行移動:'同じ向き・同じ距離だけずらす',回転移動:'ある点を中心に回す（180°なら点対称移動）',対称移動:'直線を折り目に折り返す（裏返しになる）'}[k]}`),{q:gMove(k,false),e:gMove(k,true)})]),
+ ...Object.keys(SKZ).map(k=>['sk'+k,()=>V(Q(L(`「${SKZ[k].replace(/（.*）/,'')}」を作図するには？`),k,Object.keys(SKZ).filter(x=>x!==k).concat(['平行線']),`${k}：${SKZ[k]}`),{e:gSakuzu(k)})]),
+ ['skA',()=>V(Q(L('2点 A・B から等しい距離にある点 P を作図するとき使うのは？'),'線分 AB の垂直二等分線',[['∠A の二等分線','角の二等分線と混同'],'A を通る垂線','B を中心とする円'],'垂直二等分線上の点は、A・B から等しい距離'),{e:gSakuzu('垂直二等分線')})],
+ ['skB',()=>V(Q(L('角の2辺から等しい距離にある点を作図するとき使うのは？'),'角の二等分線',[['垂直二等分線','2点からの距離と混同'],'接線','平行線'],'角の二等分線上の点は、2辺から等しい距離'),{e:gSakuzu('角の二等分線')})],
+ ...['弦','弧','半径','接線'].map(n=>['cp'+n,()=>V(Q(L('図の赤い部分の名前は？'),n,['弦','弧','半径','接線','直径'].filter(x=>x!==n).slice(0,3),{弦:'円周上の2点を結ぶ線分',弧:'円周の一部',半径:'中心から円周までの線分',接線:'円と1点だけで接する直線（接点を通る半径に垂直）'}[n]),{q:gCircleParts(n),e:gCircleParts(n)})])]);
+const CEP=['AB','BC','AE','CG','EF','DH','FG','HE','AD','GH'];
+deck('kukan','空間図形（立方体・投影図・回転体）',[...['AB','AE','BC','FG'].flatMap(e=>[['sk'+e,()=>{const sk=CE.filter(x=>cubeRel(e,x)==='skew'),no=CE.filter(x=>x!==e&&cubeRel(e,x)!=='skew'),ans=pick(sk);return V(Q(L(`立方体で、辺 ${e} とねじれの位置にある辺は？`),'辺'+ans,sh(no).slice(0,3).map(x=>['辺'+x,cubeRel(e,x)==='para'?'平行と混同':'交わる辺と混同']),`ねじれの位置：平行でなく、交わらない（同じ平面上にない）<br>辺 ${e} とねじれの位置 → <b>${sk.join('・')}</b>`),{q:gCube({[e]:GH}),e:gCube(Object.fromEntries([[e,GH],...sk.map(x=>[x,GB])]))})}],
+ ['pa'+e,()=>{const pa=CE.filter(x=>cubeRel(e,x)==='para'),ans=pick(pa),no=CE.filter(x=>x!==e&&cubeRel(e,x)!=='para');return V(Q(L(`立方体で、辺 ${e} と平行な辺は？`),'辺'+ans,sh(no).slice(0,3).map(x=>['辺'+x,cubeRel(e,x)==='skew'?'ねじれの位置と混同':'交わる辺と混同']),`平行な辺 → <b>${pa.join('・')}</b>（同じ向き）`),{q:gCube({[e]:GH}),e:gCube(Object.fromEntries([[e,GH],...pa.map(x=>[x,GB])]))})}]]),
+ ['cnt',()=>V(Q(L('立方体で、辺 AB とねじれの位置にある辺は何本？'),'4本',[['2本','見落とし'],'3本','6本'],'辺 CG・DH・EH・FG の4本'),{q:gCube({AB:GH}),e:gCube({AB:GH,CG:GB,DH:GB,HE:GB,FG:GB})})],
+ ...Object.keys(VIEWS).map(n=>['vw'+n,()=>V(Q(L('投影図が表している立体は？'),n,sh(Object.keys(VIEWS).filter(x=>x!==n&&!(n==='球'&&x==='円柱'))).slice(0,3).map(x=>[x,VIEWS[x][0]===VIEWS[n][0]?'立面図だけで判断した':null]),`立面図（正面）が${{rect:'長方形',tri:'三角形',circle:'円'}[VIEWS[n][0]]}、平面図（真上）で区別する → <b>${n}</b>`),{q:gViews(n,false),e:gViews(n,true)})]),
+ ...['長方形','直角三角形','半円'].map(k=>['rt'+k,()=>{const r={長方形:'円柱',直角三角形:'円錐',半円:'球'}[k];return V(Q(L(`${k}を、図の直線を軸として1回転させてできる立体は？`),r,['円柱','円錐','球','三角錐'].filter(x=>x!==r),`${k} → <b>${r}</b>（回転体）`),{q:gRot(k).match(/<template><div class="sf">([\s\S]*?)<\/div><p/)[1],e:gRot(k)})}]),
+ ...['正四面体','正六面体','正八面体','正十二面体','正二十面体'].map((n,i)=>['ph'+n,()=>{const f=['正三角形','正方形','正三角形','正五角形','正三角形'][i];return V(Q(L(`${n}の面の形は？`),f,['正三角形','正方形','正五角形','正六角形'].filter(x=>x!==f),`${n}：面は${f}、面の数 ${[4,6,8,12,20][i]}`),{e:gPoly(n)})}])]);
+const gV=(q,a)=>{const s=q+a,h=k=>s.includes(k);
+ if(h('垂直二等分線'))return gSakuzu('垂直二等分線');if(h('角の二等分線'))return gSakuzu('角の二等分線');if(h('接線')&&!h('ねじれ'))return gSakuzu('接線');
+ for(const k of MV)if(a===k)return gMove(k,true);if(h('点対称移動'))return gMove('回転移動',true);
+ if(h('ねじれ'))return gCube({AB:GH,CG:GB,DH:GB,HE:GB,FG:GB});if(h('正多面体')||h('面体'))return gPoly(['正四面体','正六面体','正八面体','正十二面体','正二十面体'].find(n=>s.includes(n))||'');
+ if(h('立面図')||h('平面図'))return gViews(h('円錐')?'円錐':'円柱',true);if(h('1回転'))return gRot(h('直角三角形')?'直角三角形':h('半円')?'半円':'長方形');
+ if(h('展開図'))return gConeNet(3,8);if(h('弦')||h('弧'))return gCircleParts(h('弦')?'弦':'弧');if(h('三角錐'))return vSolid('pyr','','')};
+BVIZ.gterm=gV;

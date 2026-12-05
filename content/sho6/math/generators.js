@@ -64,3 +64,10 @@ def('baai','並べ方と組み合わせ方',()=>{const t=R(0,2),names=['A','B','
  if(t===0){const n=pick([3,4]);const f=n===3?6:24;return V(Q(L(`${names.slice(0,n).join('・')} の ${n} 人が1列に並ぶ。並び方は何通り？`),f+'通り',[[n*n+'通り','かけ算の罠'],n+'通り',(f/2)+'通り'],`先頭は ${n} 通り、2番目は ${n-1} 通り…<br>${[...Array(n)].map((_,i)=>n-i).join(' × ')} ＝ <b>${f} 通り</b>`,()=>(f+R(1,6))+'通り'),{e:aTree(names.slice(0,n),n)})}
  if(t===1){const n=pick([4,5]),c=n*(n-1)/2;return Q(L(`${names.slice(0,n).join('・')} の ${n} チームが、どのチームとも1回ずつ試合をする。全部で何試合？`),c+'試合',[[n*(n-1)+'試合','同じ試合を2回数えた'],n+'試合',(n-1)+'試合'],`A-B と B-A は同じ試合 → 並べ方の半分<br>${n} × ${n-1} ÷ 2 ＝ <b>${c} 試合</b>`,()=>(c+R(1,5))+'試合')}
  const n=pick([3,4]),k=2,p=n*(n-1);return V(Q(L(`${names.slice(0,n).join('・')} の ${n} 人から、委員長と副委員長を1人ずつ選ぶ。選び方は何通り？`),p+'通り',[[p/2+'通り','組み合わせと混同'],n*n+'通り',n+'通り'],`委員長 ${n} 通り × 副委員長 ${n-1} 通り ＝ <b>${p} 通り</b>（役割がちがうので順番を区別）`,()=>(p+R(1,4))+'通り'),{e:aTree(names.slice(0,n),2)})});
+// 図形の問題に、問題の段階から図をつける
+{const addQ=(id,f)=>{const g0=SK[id].g;SK[id].g=()=>{const q=g0();try{const r=f(q);if(r){if(r.q&&!q.viz)q.viz=r.q;if(r.e&&!q.evz)q.evz=r.e}}catch(e){}return q}};
+ const num=(s,re)=>{const m=s.match(re);return m?+m[1]:null};
+ addQ('circle',q=>{const t=plain(q.q),r=num(t,/半径 (\d+) cm/);return{q:aCircQ(r,t.includes('半円')?'half':t.includes('円周は')?'len':'area'),e:t.includes('円周は')?vSteps([{s:aCircQ(r,'len'),c:`円周 ＝ 直径（${2*r} cm）× 3.14`}]):null}});
+ addQ('vol',q=>{const t=plain(q.q),n=[...t.matchAll(/(\d+) cm/g)].map(m=>+m[1]);if(t.includes('四角柱'))return{q:gBox(n[0],n[1],n[2])};if(t.includes('三角柱'))return{q:gTriPrism(n[0],n[1],n[2])};return{q:vSolid('cyl',n[0]+' cm',n[1]+' cm')}});
+ addQ('shuku',q=>{const t=plain(q.q);if(t.includes('縮尺')){const s=num(t,/1 : (\d+)/),cm=num(t,/で (\d+) cm/);return{q:aScale(s,cm)}}const k=num(t,/(\d) 倍/),a=num(t,/もとの辺 (\d+) cm/);return{q:aSimilar(k,a),e:aSimilar(k,a)}});
+ addQ('f-mul',q=>null);}
