@@ -55,3 +55,7 @@ LV('mean',vSteps([{s:eBl([['Ken','S'],["didn't",'A','a-pop'],['watch','V'],['TV'
 LV('order',vSteps([{s:eBl([['I','S'],['study','V'],['English','O'],['every day','T']]),c:'主語 → 動詞 → 〜を → 時 の順'}]));
 LV('listen',vSteps([{s:eBl([['Yumi','S'],["doesn't",'A','a-pop'],['like','V'],['cats','O']])+`<p class="jline">ユミはねこが好きではありません。</p>`,c:'「ダズント」が聞こえたら否定'}]));
 LV('ldict',vSteps([{s:eBl([['Ken','S'],['is','B'],['playing','V','a-pop'],['soccer','O']]),c:'is ＋ playing ＝ 進行形'}]));
+// 単語のミニレッスン（テーマごと）
+for(const[id,name]of WCAT){const ws=WORDS.filter(w=>w.c===id).slice(0,6);lesson(id,{p:[`テーマ「${name}」の単語 ${WORDS.filter(w=>w.c===id).length} 語`,'最初は日本語 → 英語を選ぶ。覚えてきたら、つづりを自分で入力する','音声を聞いて、声に出してまねすると記憶に残りやすい'],q:`例：${ws.slice(0,3).map(w=>w.j).join('・')} を英語で`,a:ws.slice(0,3).map(w=>`<b>${w.e}</b>`).join('・'),v:vSteps([{s:vChips(ws.map(w=>[`${w.e}<small>${w.j}</small>`,'x']),'lab'),c:'声に出して読んでみよう'}])})}
+lesson('vlisten',{p:['音声を聞いて意味を選ぶ','カタカナ英語とちがう音に注意（water「ウォーター」→「ワラ」に近い）','聞いたあと、声に出してまねする'],q:'「ライブラリ」と聞こえたら？',a:'library ＝ <b>図書館</b>'});
+lesson('wh2',{p:["時刻：What time is it? — It's seven thirty.（時 → 分）","日付は序数：first・second・third・fourth…（May fifth）","Which ＝ どちら、Whose ＝ だれの、How many ＝ いくつ（数）、How much ＝ いくら"],q:'「7時30分です」',a:"<b>It's seven thirty.</b>",v:eClock(7,30,"It's seven thirty.")});

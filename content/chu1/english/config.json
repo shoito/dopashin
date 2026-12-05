@@ -30,6 +30,35 @@
       ]
     },
     {
+      "id": "w1",
+      "name": "単語の森①",
+      "sub": "数・時・人・学校・体・食べ物",
+      "col": "#9be0bf",
+      "sk": [
+        "wd-num",
+        "wd-time",
+        "wd-people",
+        "wd-school",
+        "wd-body",
+        "wd-food"
+      ]
+    },
+    {
+      "id": "w2",
+      "name": "単語の森②",
+      "sub": "動物・町・物・動詞・つなぎことば",
+      "col": "#c58bff",
+      "sk": [
+        "wd-animal",
+        "wd-town",
+        "wd-things",
+        "wd-verb1",
+        "wd-verb2",
+        "wd-func",
+        "vlisten"
+      ]
+    },
+    {
       "id": "n",
       "name": "名詞・代名詞・疑問詞",
       "sub": "his も him も見切れ",
@@ -37,7 +66,8 @@
       "sk": [
         "pl",
         "pron",
-        "wh"
+        "wh",
+        "wh2"
       ]
     },
     {
@@ -84,5 +114,8 @@
       ]
     }
   ],
-  "speech": true
+  "speech": true,
+  "include": [
+    "chu1/english/words.js"
+  ]
 }
