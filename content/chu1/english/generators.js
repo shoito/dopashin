@@ -93,3 +93,8 @@ const T3=s=>s.be==='is';
 def('was','be動詞の過去（was / were）',()=>{const s=pick(SUB),a=pick(ADJ.filter(x=>x!=='from Canada')),A=s.be==='are'?'were':'was',ex=`yesterday → 過去<br>主語 ${s.en} → ${s.be} の過去形 → <b>${A}</b><br>am・is → was／are → were`;
  if(s.en==='I'||Math.random()<.6){const q=`${cap(s.en)} ___ ${a} yesterday.`;return Q(L('（　）に入る語は？',q),A,sh(['was','were','is','are','did'].map(w=>[w,'was と were の罠'])),ex,null,q.replace('___',A))}
  const B=cap(A),q=`___ ${s.en} ${a} yesterday?`;return Q(L('（　）に入る語は？',q),B,sh(['Was','Were','Did','Are'].map(w=>[w,'was と were の罠'])),ex+'<br>疑問文は was / were を主語の前へ',null,q.replace('___',B))});
+// ---- リスニング：英文は見せずに音声だけで答える ----
+def('listen','聞いて意味を選ぶ',()=>{const f=pick(FS),s=pick(noI),x=pv(),all=FS.map(g=>sent(s,x,g)),i=FS.indexOf(f);
+ const q=Q(L('音声を聞いて、意味を選ぼう'),all[i][1],sh(all.filter((_,k)=>k!==i).map(a=>[a[1],'聞き取りの罠'])),`${KEY[f]}<br>→ <b>${all[i][1]}</b>`,null,all[i][0]);q.listen=true;return q});
+def('ldict','聞いて並べかえる',()=>{const o=SK.order.g();o.q='<p class="lead">聞こえた英文の順に、単語を並べよう</p>';o.listen=true;return o});
+SK.listen.listen=SK.ldict.listen=true;

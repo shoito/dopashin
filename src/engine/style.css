@@ -139,3 +139,11 @@ button:disabled{opacity:.4;cursor:default}
 .heat svg{width:100%;height:auto;display:block}
 .trap{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:800;font-size:14px;padding:4px 0}.trap .bar{margin:0}.trap .bar i{background:var(--ng)}.trap b{text-align:right}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.kv div{background:light-dark(#fff3c4,#16131f);border-radius:12px;padding:8px 12px}.kv b{display:block;font-family:"Dela Gothic One";font-size:24px;font-weight:400}.kv span{font-size:12px;font-weight:800;color:var(--mut)}
+.kara .w{border-radius:6px;padding:0 2px;transition:background .1s}.kara .w.on{background:#ffd23f;color:#1d1a2b}
+.sayline{font-size:20px;font-weight:800;line-height:1.7}.reveal{margin-top:12px;font-size:22px;font-weight:800;line-height:1.6;text-align:center}
+.sayrow{display:flex;gap:8px;flex-wrap:wrap}.sayb{display:inline-flex;align-items:center;gap:6px}.spk{width:20px;height:20px}
+.listen{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.lbtn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:140px;min-height:96px;background:var(--c);color:#1d1a2b;border-color:var(--edge);font-weight:800}.lbtn .spk{width:40px;height:40px}
+.vsel{width:100%;min-height:48px;font:inherit;font-size:16px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:6px 10px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rates button{font-weight:800}.rates button.on{background:#2b6bff;color:#fff}
+.vtest{font-size:20px;font-weight:800;text-align:center;margin:16px 0 0}

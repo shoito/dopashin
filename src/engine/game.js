@@ -65,7 +65,7 @@ function home(){const L1=lvl(D.xp),t=TODAY();$('#lvN').textContent='Lv.'+L1;$('#
  $('#dRing').innerHTML=ring(today/GOAL);$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
  $('#dSub').textContent=done?'明日また復習が届くよ。続けるならもう一回でもOK':`復習 ${due} 問・まだ解いていない問題 ${fresh} 問から ${GOAL} 問`;
- $('#more').hidden=!done;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
+ $('#more').hidden=!done;$('#mVoice').hidden=!CONFIG.speech;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
  $('#dexN').textContent=`${D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length} 体`;
  drawMap();show('home')}
 function drawMap(){const n=W.length,Wd=340,step=118,H=70+n*step;let path='M',nodes='';
@@ -91,7 +91,29 @@ let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC|
 function burst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cs=['#ff8a5c','#7aa2ff','#3fd4b4','#c98bff','#ffd23f'];
  for(let i=0;i<14;i++){const s=document.createElement('i');s.className='fx cf';s.style.cssText=`left:${cx}px;top:${cy}px;background:${pick(cs)};--x:${R(-110,110)}px;--y:${R(-120,40)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
 function floatT(t,el,cls='fl'){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='fx '+cls;s.textContent=t;s.style.cssText=`left:${r.left+10}px;top:${r.top-10}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),820)}
-function speak(t,force){if((!D.snd&&!force)||!t)return;try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang='en-US';m.rate=.85;speechSynthesis.speak(m)}catch(e){}}
+// ---------- 英語の読み上げ ----------
+// 端末にある英語の声から一番自然なもの（Natural / Neural / Enhanced など）を自動で選ぶ。設定画面で変更できる
+const SP={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',voices:[],voice:null,unlocked:false};
+const RATES={slow:.65,normal:.9,fast:1.05};
+function vScore(v){let s=0;if(/^en[-_]US/i.test(v.lang))s+=3;else if(/^en[-_](GB|AU|CA|IE|NZ)/i.test(v.lang))s+=2;
+ if(/natural|neural|premium|enhanced|online/i.test(v.name))s+=6;if(/google/i.test(v.name))s+=3;
+ if(/samantha|ava|allison|susan|zoe|evan|nathan|joelle|noelle|aria|jenny|guy|libby|sonia|serena|daniel|karen|moira|tessa|emma|brian|andrew/i.test(v.name))s+=2;
+ if(/compact|eloquence|espeak|fred|albert|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|whisper|wobble|jester|organ|superstar|ralph|junior|kathy|bahh|good news|hysterical|deranged|pipe|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed/i.test(v.name))s-=10;return s}
+function loadVoices(){if(!SP.ok)return;try{SP.voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));SP.voice=(D.voice&&SP.voices.find(v=>v.name===D.voice))||SP.voices[0]||null;if($('#voiceS')&&$('#voiceS').classList.contains('on'))voiceUI()}catch(e){}}
+if(SP.ok){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+// iPhone などは、最初の読み上げをタップの中で始めないと音が出ないため、最初のタップで無音の読み上げをしておく
+function unlockSpeech(){if(!SP.ok||SP.unlocked)return;SP.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+// 英文を単語ごとの <span> にする（読み上げ中の単語を光らせるため）
+const kara=t=>{let i=0;return'<span class="kara" lang="en">'+String(t).split(' ').map(w=>{const st=i;i+=w.length+1;return`<span class="w" data-s="${st}" data-e="${st+w.length}">${esc(w)}</span>`}).join(' ')+'</span>'};
+function speak(t,o={}){return new Promise(res=>{if(!t||!SP.ok||(!D.snd&&!o.force))return res();
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(SP.voice){u.voice=SP.voice;u.lang=SP.voice.lang}else u.lang='en-US';u.rate=o.slow?RATES.slow:RATES[D.rate||'normal'];
+  const ws=o.el?[...o.el.querySelectorAll('.w')]:[];ws.forEach(w=>w.classList.remove('on'));let last=-1;
+  const mark=i=>{if(i===last)return;last=i;ws.forEach(w=>w.classList.toggle('on',+w.dataset.s<=i&&i<=+w.dataset.e))};
+  u.onboundary=e=>{if(ws.length&&(!e.name||e.name==='word'))mark(e.charIndex)};
+  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);ws.forEach(w=>w.classList.remove('on'));res()};
+  u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+t.length*110/u.rate);SP.unlocked=true;speechSynthesis.speak(u)}catch(e){res()}})}
+const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button></span>`;
+const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
 let modals=[];function modal(html,btn){modals.push([html,btn]);if(modals.length===1)nextModal()}
 function nextModal(){if(!modals.length){$('#modal').hidden=true;return}const[h,b]=modals[0];$('#mBody').innerHTML=h;$('#mOk').textContent=b||'やったね！';$('#modal').hidden=false;$('#mOk').focus()}
@@ -110,13 +132,15 @@ function start(mode,arg){let q=[];
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
- if(run.mode==='ta')c=pick(CARDS);else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}
+ if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
+  else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -134,7 +158,9 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
   el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
-  if(mode!=='ta')setTimeout(()=>speak(q.say),250);save();progress();hud();setTimeout(next,mode==='ta'?300:(D.snd&&q.say?1500:750));return}
+  save();progress();hud();
+  if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
+  setTimeout(next,mode==='ta'?300:750);return}
  el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
@@ -142,8 +168,9 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(mode==='ta')return setTimeout(next,1300);
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
- $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&q.say!==q.ansH&&q.type!=='order'?`<p>${esc(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
- $('#say').hidden=!q.say;$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;setTimeout(()=>{speak(q.say);$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})},300)}
+ $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;const ok=norm(v)===norm(q.inp.val);$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
 function afterFb(){if(run.mode==='boss'&&run.boss.hearts<=0)return finish();if(run.mode==='boss'&&!run.queue.length)return finish();next()}
 
@@ -163,9 +190,18 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
  $('#resC').innerHTML=`<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
  $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
- $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="card rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say&&q.say!==q.ansH&&q.type!=='order'?`<p>${esc(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say?`<button class="sayb" data-s="${k}">発音を聞く</button>`:''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
+ $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="card rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
  show('result')}
 
+// ---------- 音声の設定 ----------
+function voiceUI(){const r=D.rate||'normal',vs=SP.voices;
+ $('#vB').innerHTML=!SP.ok?'<p>このブラウザは読み上げに対応していません。</p>':`<div class="card st"><h2>声</h2>${vs.length?`<select id="vsel" class="vsel">${vs.map(v=>`<option value="${esc(v.name)}"${SP.voice&&v.name===SP.voice.name?' selected':''}>${esc(v.name)}（${esc(v.lang)}）${vScore(v)>=6?' ★おすすめ':''}</option>`).join('')}</select>`:'<p>英語の声が見つかりません。</p>'}
+ <p class="note">★のついた声（Natural・Neural・Enhanced など）ほど自然です。最初は自動でいちばん自然な声を選んでいます。</p></div>
+ <div class="card st"><h2>話す速さ</h2><div class="rates">${[['slow','ゆっくり'],['normal','ふつう'],['fast','はやい']].map(([k,n])=>`<button data-rate="${k}" class="${k===r?'on':''}">${n}</button>`).join('')}</div>
+ <p class="vtest" id="vtest">${kara("Hello! Let's study English together.")}</p><button id="vtry" class="go">${SPK} ためしに聞く</button></div>
+ <div class="card st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
+document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
+document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="card dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
@@ -195,10 +231,11 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
- if(b.dataset.s!==undefined)return speak(run.miss[+b.dataset.s].say,true);
+ if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
+ if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'say':speak(run.q.say,true);break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;

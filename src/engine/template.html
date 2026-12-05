@@ -17,6 +17,7 @@
 <div class="modes">
 <button id="mTA" class="mode ta"><b class="dg">タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
 <button id="mDex" class="mode"><b class="dg">モンスター図鑑</b><span>ボス・守護者・宝箱のモンスター</span><em id="dexN"></em></button>
+<button id="mVoice" class="mode" hidden><b class="dg">音声の設定</b><span>声と話す速さを選ぶ</span></button>
 <button id="mSt" class="mode"><b class="dg">記録を見る</b><span>習熟度・復習の予定・よくかかる罠（おうちの人向け）</span></button>
 </div>
 <p class="note">「今日のクエスト」は、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。記録はこの端末のブラウザに保存されます。</p>
@@ -37,7 +38,7 @@
 <div id="ch" class="choices"></div>
 <div id="ord" hidden><div id="oa" class="card oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
 <div id="inp" hidden><div class="ibox card"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
-<div id="fb" class="card fb" hidden><div id="fbH" class="dg">罠にかかった！</div><div id="fbE"></div><button id="say" class="sayb">発音を聞く</button><button id="nx" class="go">わかった！次へ</button></div>
+<div id="fb" class="card fb" hidden><div id="fbH" class="dg">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div><button id="nx" class="go">わかった！次へ</button></div>
 </div></section>
 
 <section id="result" class="scr"><div class="wrap">
@@ -55,6 +56,11 @@
 <div class="top"><h1 class="wname">記録</h1><button id="back" class="mini">もどる</button></div>
 <div id="stB"></div>
 <button id="reset" style="width:100%;font-weight:800;margin-top:10px">記録をリセット</button>
+</div></section>
+
+<section id="voiceS" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">音声の設定</h1><button id="back4" class="mini">もどる</button></div>
+<div id="vB"></div>
 </div></section>
 
 <div id="modal" class="modal" hidden><div class="card mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>

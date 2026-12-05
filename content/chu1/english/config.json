@@ -72,6 +72,17 @@
         "mean",
         "order"
       ]
+    },
+    {
+      "id": "l",
+      "name": "リスニング",
+      "sub": "耳で英語をつかまえろ",
+      "col": "#9be7ff",
+      "sk": [
+        "listen",
+        "ldict"
+      ]
     }
-  ]
+  ],
+  "speech": true
 }

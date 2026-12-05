@@ -146,6 +146,14 @@ button:disabled{opacity:.4;cursor:default}
 .heat svg{width:100%;height:auto;display:block}
 .trap{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:800;font-size:14px;padding:4px 0}.trap .bar{margin:0}.trap .bar i{background:var(--ng)}.trap b{text-align:right}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.kv div{background:light-dark(#fff3c4,#16131f);border-radius:12px;padding:8px 12px}.kv b{display:block;font-family:"Dela Gothic One";font-size:24px;font-weight:400}.kv span{font-size:12px;font-weight:800;color:var(--mut)}
+.kara .w{border-radius:6px;padding:0 2px;transition:background .1s}.kara .w.on{background:#ffd23f;color:#1d1a2b}
+.sayline{font-size:20px;font-weight:800;line-height:1.7}.reveal{margin-top:12px;font-size:22px;font-weight:800;line-height:1.6;text-align:center}
+.sayrow{display:flex;gap:8px;flex-wrap:wrap}.sayb{display:inline-flex;align-items:center;gap:6px}.spk{width:20px;height:20px}
+.listen{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.lbtn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:140px;min-height:96px;background:var(--c);color:#1d1a2b;border-color:var(--edge);font-weight:800}.lbtn .spk{width:40px;height:40px}
+.vsel{width:100%;min-height:48px;font:inherit;font-size:16px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:6px 10px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rates button{font-weight:800}.rates button.on{background:#2b6bff;color:#fff}
+.vtest{font-size:20px;font-weight:800;text-align:center;margin:16px 0 0}
 </style></head><body>
 
 <section id="home" class="scr on"><div class="wrap">
@@ -158,6 +166,7 @@ button:disabled{opacity:.4;cursor:default}
 <div class="modes">
 <button id="mTA" class="mode ta"><b class="dg">タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
 <button id="mDex" class="mode"><b class="dg">モンスター図鑑</b><span>ボス・守護者・宝箱のモンスター</span><em id="dexN"></em></button>
+<button id="mVoice" class="mode" hidden><b class="dg">音声の設定</b><span>声と話す速さを選ぶ</span></button>
 <button id="mSt" class="mode"><b class="dg">記録を見る</b><span>習熟度・復習の予定・よくかかる罠（おうちの人向け）</span></button>
 </div>
 <p class="note">「今日のクエスト」は、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。記録はこの端末のブラウザに保存されます。</p>
@@ -178,7 +187,7 @@ button:disabled{opacity:.4;cursor:default}
 <div id="ch" class="choices"></div>
 <div id="ord" hidden><div id="oa" class="card oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
 <div id="inp" hidden><div class="ibox card"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
-<div id="fb" class="card fb" hidden><div id="fbH" class="dg">罠にかかった！</div><div id="fbE"></div><button id="say" class="sayb">発音を聞く</button><button id="nx" class="go">わかった！次へ</button></div>
+<div id="fb" class="card fb" hidden><div id="fbH" class="dg">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div><button id="nx" class="go">わかった！次へ</button></div>
 </div></section>
 
 <section id="result" class="scr"><div class="wrap">
@@ -196,6 +205,11 @@ button:disabled{opacity:.4;cursor:default}
 <div class="top"><h1 class="wname">記録</h1><button id="back" class="mini">もどる</button></div>
 <div id="stB"></div>
 <button id="reset" style="width:100%;font-weight:800;margin-top:10px">記録をリセット</button>
+</div></section>
+
+<section id="voiceS" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">音声の設定</h1><button id="back4" class="mini">もどる</button></div>
+<div id="vB"></div>
 </div></section>
 
 <div id="modal" class="modal" hidden><div class="card mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
@@ -392,7 +406,7 @@ bank("kanyo","慣用句・ことわざ・四字熟語","「猫の手も借りた
 bank("hyogen","表現技法と詩歌","「まるで雪のような白い肌」に使われている表現技法は？|直喩（明喩）|隠喩（暗喩）,擬人法,倒置法|「ような」「みたいな」でたとえる\n「君は太陽だ」に使われている表現技法は？|隠喩（暗喩）|直喩（明喩）,擬人法,体言止め|「ような」を使わずにたとえる\n「花がほほえんでいる」に使われている表現技法は？|擬人法|直喩,倒置法,対句|人でないものを人のように表す\n「見上げた空の青さ。」のように名詞で文を終える表現技法は？|体言止め|倒置法,擬人法,反復|余韻を残す効果がある\n「行こう、遠くの町へ。」に使われている表現技法は？|倒置法|体言止め,対句,直喩|ふつうの語順「遠くの町へ行こう」を入れかえている\n「青い空、白い雲」のように、同じ組み立ての言葉を並べる表現技法は？|対句|反復,倒置法,体言止め|リズムが生まれる\n「ザーザー」「ワンワン」のように音や声を表す言葉は？|擬音語（擬声語）|擬態語,枕詞,季語|「にこにこ」のようにようすを表すのは擬態語\n「にこにこ」「きらきら」のようにようすを表す言葉は？|擬態語|擬音語,季語,切れ字|実際の音ではないようすを表す\n現代の言葉で書かれ、音数に決まりのない詩は？|口語自由詩|文語定型詩,口語定型詩,文語自由詩|中学で習う詩の多くはこれ\n俳句の音数は？|五・七・五|五・七・五・七・七,七・七・七,五・五・五|季語を入れるのがきまり\n短歌の音数は？|五・七・五・七・七|五・七・五,七・五・七,五・七・七|三十一音\n俳句で、句の切れ目を示し感動を表す「や」「かな」「けり」を何という？|切れ字|季語,枕詞,体言止め|「古池や」の「や」\n俳句の季語「菜の花」の季節は？|春|夏,秋,冬\n俳句の季語「天の川」の季節は？|秋|夏,冬,春|七夕は旧暦で秋なので秋の季語\n俳句の季語「五月雨」の季節は？|夏|春,秋,冬|旧暦の五月の雨＝梅雨\n俳句の季語「小春日和」の季節は？|冬|春,秋,夏|初冬のおだやかで春のような日\n","",{});
 bank("kanbun","漢文の基礎","漢字だけで書かれた、返り点や送り仮名のない中国の文を何という？|白文|訓読文,書き下し文,現代語訳|もとの中国語の文\n白文に返り点や送り仮名をつけた文を何という？|訓読文|白文,書き下し文,漢詩|日本語として読めるようにしたもの\n訓読文を、漢字かなまじりの日本語の文に書き直したものを何という？|書き下し文|白文,訓読文,現代語訳|送り仮名はひらがなで書く\nすぐ下の一字から、上の一字に返って読むことを示す記号は？|レ点|一・二点,上・下点,句読点|「読レ書」→ 書を読む\n二字以上はなれた上の字に返って読むことを示す記号は？|一・二点|レ点,上・下点,傍点|一のついた字を読んでから二のついた字へ\n「読レ書」の書き下し文は？|書を読む|読む書,読書す,書読む|レ点で「書」を先に読む\n「登レ山」の書き下し文は？|山に登る|登る山,山登る,登山す|レ点で「山」を先に読む\n「学而時習之」で始まる、孔子と弟子の言葉をまとめた書物は？|論語|韓非子,史記,孟子|「子曰く、学びて時に之を習ふ」\n「己の欲せざる所は人に施すこと勿かれ」の意味は？|自分がされたくないことは人にしてはいけない|自分がほしい物は人にあげるべきだ,人のほしがる物を自分もほしがるな,自分の欲しい物は人から借りよ|『論語』の言葉\n漢詩で、4つの句からなる詩を何という？|絶句|律詩,古詩,短歌|8つの句からなるのは律詩\n1句が7字で、4句からなる漢詩の形式は？|七言絶句|五言絶句,七言律詩,五言律詩|1句5字なら五言\n「春眠暁を覚えず」で始まる漢詩「春暁」の作者は？|孟浩然|李白,杜甫,孔子|春の朝のねむけをよんだ五言絶句\n","",{});
 bank("koji","故事成語","「矛盾」の意味は？|つじつまが合わないこと|強い武器のこと,二つのものを比べること,最後までやりとげること|どんな盾もつく矛と、どんな矛も防ぐ盾を売った男の話（韓非子）\n「蛇足」の意味は？|よけいなつけ足し|ヘビの足のように速いこと,大事なしめくくり,だれも知らない秘密|蛇の絵に足をかいて酒を飲みそこねた話\n「五十歩百歩」の意味は？|少しのちがいはあっても、本質は同じであること|大きなちがいがあること,ゆっくり確実に進むこと,あと少しで目標に届くこと|戦場で五十歩逃げた者が百歩逃げた者を笑った話\n「推敲」の意味は？|文章や詩を何度も練り直すこと|人に意見をおしつけること,文章を声に出して読むこと,すぐに結論を出すこと|「推す」か「敲く」かで迷った詩人の話\n「漁夫の利」の意味は？|両者が争っている間に、第三者が利益を横取りすること|漁師がもうけること,努力が実ること,二人が協力して得をすること|シギとハマグリが争う間に漁師が両方つかまえた話\n「杞憂」の意味は？|心配しなくてよいことを心配すること（取り越し苦労）|大切なことを忘れること,人の心配をすること,心配が現実になること|天が落ちてこないかと心配した杞の国の人の話\n「塞翁が馬」の意味は？|人生の幸・不幸は予測できない|馬はかしこい動物である,よいことは長く続く,努力すれば必ず報われる|逃げた馬が名馬を連れて帰ってきた話\n「背水の陣」の意味は？|失敗すればあとがない状況で全力をつくすこと|水辺でのんびり休むこと,にげ道を先に用意すること,後ろから攻撃すること|川を背にして陣をしき、兵士を必死に戦わせた話\n「守株」の意味は？|古い習慣にこだわって進歩がないこと|切り株を大切に守ること,自分の財産を守ること,一つの仕事をやりとげること|ウサギが切り株にぶつかるのを待ち続けた農民の話\n「温故知新」の意味は？|古いことを学んで、新しい知識や考えを得ること|古い物を大切に使い続けること,新しい物だけを求めること,昔の友だちと再会すること|『論語』の言葉\n","",{});
-const CONFIG={"storageKey":"j1quest-v1","titles":["見習い書生","漢字ルーキー","文節ハンター","品詞の剣士","古語の語り部","ことわざ名人","表現の魔術師","国語の勇者","伝説の中1"],"dailyGoal":15};
+const CONFIG={"storageKey":"j1quest-v1","titles":["見習い書生","漢字ルーキー","文節ハンター","品詞の剣士","古語の語り部","ことわざ名人","表現の魔術師","国語の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
 const W=[{"id":"kj","name":"漢字","sub":"読みと書きの罠を見ぬけ","col":"#ff8a5c","sk":["yomi","kaki"]},{"id":"gr","name":"文法","sub":"文節・品詞を切りさばけ","col":"#7aa2ff","sk":["bunsetsu","hinshi"]},{"id":"ko","name":"古典","sub":"いにしえの言葉を読みとけ","col":"#c98bff","sk":["kana","kobun"]},{"id":"go","name":"語句と表現","sub":"ことわざと技法を使いこなせ","col":"#3fd4b4","sk":["kanyo","hyogen"]},{"id":"kb","name":"漢文","sub":"返り点で古代中国へ","col":"#ffd23f","sk":["kanbun","koji"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
@@ -463,7 +477,7 @@ function home(){const L1=lvl(D.xp),t=TODAY();$('#lvN').textContent='Lv.'+L1;$('#
  $('#dRing').innerHTML=ring(today/GOAL);$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
  $('#dSub').textContent=done?'明日また復習が届くよ。続けるならもう一回でもOK':`復習 ${due} 問・まだ解いていない問題 ${fresh} 問から ${GOAL} 問`;
- $('#more').hidden=!done;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
+ $('#more').hidden=!done;$('#mVoice').hidden=!CONFIG.speech;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
  $('#dexN').textContent=`${D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length} 体`;
  drawMap();show('home')}
 function drawMap(){const n=W.length,Wd=340,step=118,H=70+n*step;let path='M',nodes='';
@@ -489,7 +503,29 @@ let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC|
 function burst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cs=['#ff8a5c','#7aa2ff','#3fd4b4','#c98bff','#ffd23f'];
  for(let i=0;i<14;i++){const s=document.createElement('i');s.className='fx cf';s.style.cssText=`left:${cx}px;top:${cy}px;background:${pick(cs)};--x:${R(-110,110)}px;--y:${R(-120,40)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
 function floatT(t,el,cls='fl'){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='fx '+cls;s.textContent=t;s.style.cssText=`left:${r.left+10}px;top:${r.top-10}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),820)}
-function speak(t,force){if((!D.snd&&!force)||!t)return;try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang='en-US';m.rate=.85;speechSynthesis.speak(m)}catch(e){}}
+// ---------- 英語の読み上げ ----------
+// 端末にある英語の声から一番自然なもの（Natural / Neural / Enhanced など）を自動で選ぶ。設定画面で変更できる
+const SP={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',voices:[],voice:null,unlocked:false};
+const RATES={slow:.65,normal:.9,fast:1.05};
+function vScore(v){let s=0;if(/^en[-_]US/i.test(v.lang))s+=3;else if(/^en[-_](GB|AU|CA|IE|NZ)/i.test(v.lang))s+=2;
+ if(/natural|neural|premium|enhanced|online/i.test(v.name))s+=6;if(/google/i.test(v.name))s+=3;
+ if(/samantha|ava|allison|susan|zoe|evan|nathan|joelle|noelle|aria|jenny|guy|libby|sonia|serena|daniel|karen|moira|tessa|emma|brian|andrew/i.test(v.name))s+=2;
+ if(/compact|eloquence|espeak|fred|albert|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|whisper|wobble|jester|organ|superstar|ralph|junior|kathy|bahh|good news|hysterical|deranged|pipe|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed/i.test(v.name))s-=10;return s}
+function loadVoices(){if(!SP.ok)return;try{SP.voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));SP.voice=(D.voice&&SP.voices.find(v=>v.name===D.voice))||SP.voices[0]||null;if($('#voiceS')&&$('#voiceS').classList.contains('on'))voiceUI()}catch(e){}}
+if(SP.ok){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+// iPhone などは、最初の読み上げをタップの中で始めないと音が出ないため、最初のタップで無音の読み上げをしておく
+function unlockSpeech(){if(!SP.ok||SP.unlocked)return;SP.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+// 英文を単語ごとの <span> にする（読み上げ中の単語を光らせるため）
+const kara=t=>{let i=0;return'<span class="kara" lang="en">'+String(t).split(' ').map(w=>{const st=i;i+=w.length+1;return`<span class="w" data-s="${st}" data-e="${st+w.length}">${esc(w)}</span>`}).join(' ')+'</span>'};
+function speak(t,o={}){return new Promise(res=>{if(!t||!SP.ok||(!D.snd&&!o.force))return res();
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(SP.voice){u.voice=SP.voice;u.lang=SP.voice.lang}else u.lang='en-US';u.rate=o.slow?RATES.slow:RATES[D.rate||'normal'];
+  const ws=o.el?[...o.el.querySelectorAll('.w')]:[];ws.forEach(w=>w.classList.remove('on'));let last=-1;
+  const mark=i=>{if(i===last)return;last=i;ws.forEach(w=>w.classList.toggle('on',+w.dataset.s<=i&&i<=+w.dataset.e))};
+  u.onboundary=e=>{if(ws.length&&(!e.name||e.name==='word'))mark(e.charIndex)};
+  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);ws.forEach(w=>w.classList.remove('on'));res()};
+  u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+t.length*110/u.rate);SP.unlocked=true;speechSynthesis.speak(u)}catch(e){res()}})}
+const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button></span>`;
+const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
 let modals=[];function modal(html,btn){modals.push([html,btn]);if(modals.length===1)nextModal()}
 function nextModal(){if(!modals.length){$('#modal').hidden=true;return}const[h,b]=modals[0];$('#mBody').innerHTML=h;$('#mOk').textContent=b||'やったね！';$('#modal').hidden=false;$('#mOk').focus()}
@@ -508,13 +544,15 @@ function start(mode,arg){let q=[];
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
- if(run.mode==='ta')c=pick(CARDS);else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}
+ if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
+  else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -532,7 +570,9 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
   el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
-  if(mode!=='ta')setTimeout(()=>speak(q.say),250);save();progress();hud();setTimeout(next,mode==='ta'?300:(D.snd&&q.say?1500:750));return}
+  save();progress();hud();
+  if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
+  setTimeout(next,mode==='ta'?300:750);return}
  el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
@@ -540,8 +580,9 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(mode==='ta')return setTimeout(next,1300);
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
- $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&q.say!==q.ansH&&q.type!=='order'?`<p>${esc(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
- $('#say').hidden=!q.say;$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;setTimeout(()=>{speak(q.say);$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})},300)}
+ $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;const ok=norm(v)===norm(q.inp.val);$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
 function afterFb(){if(run.mode==='boss'&&run.boss.hearts<=0)return finish();if(run.mode==='boss'&&!run.queue.length)return finish();next()}
 
@@ -561,9 +602,18 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
  $('#resC').innerHTML=`<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
  $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
- $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="card rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say&&q.say!==q.ansH&&q.type!=='order'?`<p>${esc(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say?`<button class="sayb" data-s="${k}">発音を聞く</button>`:''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
+ $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="card rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
  show('result')}
 
+// ---------- 音声の設定 ----------
+function voiceUI(){const r=D.rate||'normal',vs=SP.voices;
+ $('#vB').innerHTML=!SP.ok?'<p>このブラウザは読み上げに対応していません。</p>':`<div class="card st"><h2>声</h2>${vs.length?`<select id="vsel" class="vsel">${vs.map(v=>`<option value="${esc(v.name)}"${SP.voice&&v.name===SP.voice.name?' selected':''}>${esc(v.name)}（${esc(v.lang)}）${vScore(v)>=6?' ★おすすめ':''}</option>`).join('')}</select>`:'<p>英語の声が見つかりません。</p>'}
+ <p class="note">★のついた声（Natural・Neural・Enhanced など）ほど自然です。最初は自動でいちばん自然な声を選んでいます。</p></div>
+ <div class="card st"><h2>話す速さ</h2><div class="rates">${[['slow','ゆっくり'],['normal','ふつう'],['fast','はやい']].map(([k,n])=>`<button data-rate="${k}" class="${k===r?'on':''}">${n}</button>`).join('')}</div>
+ <p class="vtest" id="vtest">${kara("Hello! Let's study English together.")}</p><button id="vtry" class="go">${SPK} ためしに聞く</button></div>
+ <div class="card st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
+document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
+document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="card dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
@@ -593,10 +643,11 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
- if(b.dataset.s!==undefined)return speak(run.miss[+b.dataset.s].say,true);
+ if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
+ if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'say':speak(run.q.say,true);break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
