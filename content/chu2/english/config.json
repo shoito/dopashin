@@ -1,0 +1,20 @@
+{
+  "name": "英語",
+  "tagline": "未来・助動詞・不定詞・比較・受け身",
+  "background": "#b9e4ff",
+  "mathSize": "clamp(20px,5.8vw,28px)",
+  "storageKey": "e2quest-v1",
+  "speech": true,
+  "include": ["chu1/english/visuals.js", "chu2/english/sentences.js", "chu2/english/words.js"],
+  "titles": ["中2ルーキー","時制ハンター","will の剣士","must ナイト","不定詞のつかい手","比較マスター","受け身の達人","英文の勇者","伝説の中2"],
+  "banks": [],
+  "worlds": [
+    {"id":"t","name":"過去進行形と未来","sub":"was ＋ ing と will を使い分けろ","col":"#ff8a5c","sk":["pprog","will","tense","irr"]},
+    {"id":"m","name":"助動詞と接続詞","sub":"must・should・when・if","col":"#7aa2ff","sk":["modal","conj"]},
+    {"id":"s","name":"文の形","sub":"There is・give 人 物・call A B","col":"#3fd4b4","sk":["there","svoo"]},
+    {"id":"i","name":"不定詞と動名詞","sub":"to ＋ 原形 と 〜ing","col":"#ffd23f","sk":["toinf","touse","ger"]},
+    {"id":"c","name":"比較と受け身","sub":"er・est・more と be ＋ 過去分詞","col":"#c58bff","sk":["cmpf","comp","passive"]},
+    {"id":"w1","name":"単語の森①","sub":"気持ち・自然・人・場所","col":"#9be0bf","sk":["w2-feel","w2-nature","w2-people","w2-place"]},
+    {"id":"w2","name":"単語の森②","sub":"動詞・物・つなぎことば・学校","col":"#ff6fa8","sk":["w2-act","w2-things","w2-func","w2-school","vlisten2","slisten"]}
+  ]
+}
