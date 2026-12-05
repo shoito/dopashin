@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -652,6 +652,8 @@ const PSG3=[
  qs:[['カタクリなどの花が早い時期に咲く理由は？','木の葉が空をふさぐ前に光を集めるため','寒さに強いから,虫に食べられないようにするため,ほかの花より目立つため','3文目に理由が書かれている',2],['「時間割」という言葉にこめられた意味は？','生き物ごとに活動する時期がずれていること','森の中の学校,一日の時刻の表,人間が決めた規則','比喩的な表現。光を使う時期をずらしていることを表す',4],['この文章の構成として適切なものは？','具体的な観察から一般的な考えへまとめている','結論を先に述べて例を挙げている,反対の意見と比べている,時代の変化を説明している','ブナとカタクリの例 → 最後に森の生き物全体の話へ',4]]},
 {t:'たった一言',p:['部活動の試合で負けた日、だれも口を開かなかった。','そのとき、一年生の佐藤さんが「次、勝ちましょう」とだけ言った。','その一言で、重かった空気がふっと軽くなった。','人を動かすのは、長い演説ではなく、ちょうどよいときに差し出された短い言葉であることが多い。','大切なのは、言葉の量よりも、相手の気持ちに寄りそうタイミングなのだ。'],
  qs:[['「重かった空気」とはどういう状態か。','試合に負けて、みんなが落ちこんでだまっている状態','部室が暑くて息苦しい状態,先輩がおこっている状態,試合の前で緊張している状態','1文目の「だれも口を開かなかった」から読み取る',2],['筆者が大切だと考えていることは？','相手の気持ちに寄りそうタイミング','言葉の量,長い演説,先輩に従うこと','最後の文で「〜よりも〜なのだ」と比べて述べている',4],['4文目と5文目の関係は？','4文目の考えを5文目でまとめ直している','5文目は4文目の反対意見,5文目は具体例,関係はない','具体的な体験 → 一般化 → まとめ',4]]}];
+
+
 
 
 // 中3国語の問題

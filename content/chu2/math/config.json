@@ -1,18 +1,112 @@
 {
   "name": "数学",
-  "tagline": "式の計算／連立方程式／一次関数／図形の証明／確率",
+  "tagline": "東京書籍『新しい数学2』の章順：式の計算／連立方程式／一次関数／図形の調べ方・証明／確率／データの比較",
   "background": "#ffe58f",
   "mathSize": "clamp(24px,7.5vw,36px)",
   "storageKey": "m2quest-v1",
-  "include": ["chu1/math/visuals.js"],
-  "titles": ["中2ルーキー","式のつかい手","連立ハンター","関数ウォーカー","角度スナイパー","証明ナイト","確率マスター","数学の勇者","伝説の中2"],
-  "banks": [{"id":"zuterm","name":"証明と図形・データのことば"}],
+  "include": [
+    "chu1/math/visuals.js"
+  ],
+  "titles": [
+    "中2ルーキー",
+    "式のつかい手",
+    "連立ハンター",
+    "関数ウォーカー",
+    "角度スナイパー",
+    "証明ナイト",
+    "確率マスター",
+    "数学の勇者",
+    "伝説の中2"
+  ],
+  "banks": [
+    {
+      "id": "zuterm",
+      "name": "証明と図形・データのことば"
+    }
+  ],
   "worlds": [
-    {"id":"sk","name":"式の計算","sub":"文字2つでも怖くない","col":"#ff8a5c","sk":["poly-as","poly-k","poly-frac","mono","atai","henkei"]},
-    {"id":"rn","name":"連立方程式","sub":"x と y を同時に追いつめろ","col":"#7aa2ff","sk":["ren-ka","ren-dai","ren-word"]},
-    {"id":"lf","name":"一次関数","sub":"傾きと切片で直線をあやつれ","col":"#3fd4b4","sk":["lf-rate","lf-shiki","lf-graph","lf-cross","lf-use"]},
-    {"id":"kk","name":"平行と角","sub":"同位角・錯角を見ぬけ","col":"#ffd23f","sk":["kaku-heiko","kaku-tri","kaku-poly","kaku-boom"]},
-    {"id":"sh","name":"三角形と四角形","sub":"合同と証明の世界へ","col":"#c58bff","sk":["nitou","pgram","zuterm"]},
-    {"id":"pr","name":"確率とデータ","sub":"樹形図と箱ひげ図","col":"#ff6fa8","sk":["prob","prob2","hako"]}
+    {
+      "id": "sk",
+      "name": "1章 式の計算",
+      "sub": "文字式で説明しよう",
+      "col": "#ff8a5c",
+      "sk": [
+        "poly-as",
+        "poly-k",
+        "poly-frac",
+        "mono",
+        "atai",
+        "henkei",
+        "setsumei"
+      ]
+    },
+    {
+      "id": "rn",
+      "name": "2章 連立方程式",
+      "sub": "x と y を同時に追いつめろ",
+      "col": "#7aa2ff",
+      "sk": [
+        "ren-ka",
+        "ren-dai",
+        "ren-word"
+      ]
+    },
+    {
+      "id": "lf",
+      "name": "3章 一次関数",
+      "sub": "傾きと切片で直線をあやつれ",
+      "col": "#3fd4b4",
+      "sk": [
+        "lf-rate",
+        "lf-shiki",
+        "lf-graph",
+        "lf-cross",
+        "lf-use"
+      ]
+    },
+    {
+      "id": "kk",
+      "name": "4章 図形の調べ方",
+      "sub": "平行と角・合同条件",
+      "col": "#ffd23f",
+      "sk": [
+        "kaku-heiko",
+        "kaku-tri",
+        "kaku-poly",
+        "kaku-boom",
+        "godo"
+      ]
+    },
+    {
+      "id": "sh",
+      "name": "5章 図形の性質と証明",
+      "sub": "三角形と四角形",
+      "col": "#c58bff",
+      "sk": [
+        "nitou",
+        "pgram",
+        "pg-jouken",
+        "zuterm"
+      ]
+    },
+    {
+      "id": "pr",
+      "name": "6章 確率",
+      "sub": "樹形図で数えつくせ",
+      "col": "#ff6fa8",
+      "sk": [
+        "prob",
+        "prob2"
+      ]
+    },
+    {
+      "id": "hk",
+      "name": "7章 データの比較",
+      "sub": "箱ひげ図を読め",
+      "col": "#ff6fa8",
+      "sk": [
+        "hako"
+      ]
+    }
   ]
 }

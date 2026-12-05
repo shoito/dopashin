@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -747,6 +747,8 @@ const WORDS=WCAT.flatMap(([id,name,txt])=>{const seen=new Set();return txt.split
 const IRR=`be,was / were,been,〜である|begin,began,begun,始める|break,broke,broken,こわす|bring,brought,brought,持ってくる|build,built,built,建てる|buy,bought,bought,買う|catch,caught,caught,つかまえる|choose,chose,chosen,選ぶ|come,came,come,来る|cut,cut,cut,切る|do,did,done,する|draw,drew,drawn,描く|drink,drank,drunk,飲む|drive,drove,driven,運転する|eat,ate,eaten,食べる|fall,fell,fallen,落ちる|feel,felt,felt,感じる|find,found,found,見つける|fly,flew,flown,飛ぶ|forget,forgot,forgotten,忘れる|get,got,gotten,手に入れる|give,gave,given,与える|go,went,gone,行く|grow,grew,grown,育つ|have,had,had,持っている|hear,heard,heard,聞こえる|hold,held,held,開く・持つ|keep,kept,kept,保つ|know,knew,known,知っている|leave,left,left,去る|lend,lent,lent,貸す|lose,lost,lost,失う|make,made,made,作る|meet,met,met,会う|put,put,put,置く|read,read,read,読む|ride,rode,ridden,乗る|run,ran,run,走る|say,said,said,言う|see,saw,seen,見る|sell,sold,sold,売る|send,sent,sent,送る|sing,sang,sung,歌う|sit,sat,sat,すわる|sleep,slept,slept,ねむる|speak,spoke,spoken,話す|spend,spent,spent,過ごす|stand,stood,stood,立つ|swim,swam,swum,泳ぐ|take,took,taken,取る|teach,taught,taught,教える|tell,told,told,伝える|think,thought,thought,考える|throw,threw,thrown,投げる|understand,understood,understood,理解する|wear,wore,worn,着ている|win,won,won,勝つ|write,wrote,written,書く`.split('|').map(l=>{const[b,p,pp,j]=l.split(',');return{b,p,pp,j}});
 // 比較変化：原級・比較級・最上級・意味
 const CMP=`tall,taller,tallest,背が高い|long,longer,longest,長い|old,older,oldest,古い・年上の|young,younger,youngest,若い|fast,faster,fastest,速く|high,higher,highest,高い|small,smaller,smallest,小さい|new,newer,newest,新しい|cold,colder,coldest,寒い|strong,stronger,strongest,強い|large,larger,largest,大きい・広い|nice,nicer,nicest,すてきな|big,bigger,biggest,大きい|hot,hotter,hottest,暑い|easy,easier,easiest,簡単な|busy,busier,busiest,忙しい|early,earlier,earliest,早く|happy,happier,happiest,幸せな|heavy,heavier,heaviest,重い|pretty,prettier,prettiest,かわいい|beautiful,more beautiful,most beautiful,美しい|interesting,more interesting,most interesting,おもしろい|popular,more popular,most popular,人気のある|important,more important,most important,大切な|difficult,more difficult,most difficult,難しい|famous,more famous,most famous,有名な|useful,more useful,most useful,役に立つ|expensive,more expensive,most expensive,高価な|carefully,more carefully,most carefully,注意深く|exciting,more exciting,most exciting,わくわくさせる|good,better,best,よい|well,better,best,じょうずに|bad,worse,worst,悪い|many,more,most,多くの（数）|much,more,most,多くの（量）|little,less,least,少しの`.split('|').map(l=>{const[b,er,est,j]=l.split(',');return{b,er,est,j}});
+
+
 
 
 // 中2英語の問題

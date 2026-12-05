@@ -1,6 +1,6 @@
 {
   "name": "数学",
-  "tagline": "数と式／方程式／比例／図形／データ",
+  "tagline": "東京書籍『新しい数学1』の章順：正負の数／文字と式／方程式／比例と反比例／平面・空間図形／データ",
   "background": "#ffe58f",
   "mathSize": "clamp(28px,8.5vw,40px)",
   "storageKey": "m1quest-v1",
@@ -28,21 +28,21 @@
   "worlds": [
     {
       "id": "pn",
-      "name": "正負の数",
-      "sub": "符号の罠をかわせ",
+      "name": "1章 正負の数",
+      "sub": "0章の素因数分解から",
       "col": "#ff8a5c",
       "sk": [
+        "soin",
         "pn-add",
         "pn-mul",
         "pn-pow",
         "pn-ord",
-        "pn-abs",
-        "soin"
+        "pn-abs"
       ]
     },
     {
       "id": "ex",
-      "name": "文字の式",
+      "name": "2章 文字と式",
       "sub": "xを自在にあやつれ",
       "col": "#7aa2ff",
       "sk": [
@@ -55,7 +55,7 @@
     },
     {
       "id": "eq",
-      "name": "一次方程式",
+      "name": "3章 方程式",
       "sub": "移項で x を追いつめろ",
       "col": "#3fd4b4",
       "sk": [
@@ -68,38 +68,47 @@
     },
     {
       "id": "pr",
-      "name": "比例・反比例",
+      "name": "4章 比例と反比例",
       "sub": "グラフの世界を制覇せよ",
       "col": "#c98bff",
       "sk": [
         "pr-a",
         "pr-inv",
         "pr-quad",
-        "pr-graph"
+        "pr-graph",
+        "pr-use"
       ]
     },
     {
       "id": "fig",
-      "name": "平面・空間図形",
-      "sub": "πとおうぎ形を制せよ",
+      "name": "5章 平面図形",
+      "sub": "作図とおうぎ形",
       "col": "#ffd23f",
       "sk": [
-        "sector",
-        "solid",
-        "gterm",
         "heimen",
-        "kukan"
+        "sector",
+        "gterm"
+      ]
+    },
+    {
+      "id": "kk",
+      "name": "6章 空間図形",
+      "sub": "立体を見ぬけ",
+      "col": "#3fd4b4",
+      "sk": [
+        "kukan",
+        "solid"
       ]
     },
     {
       "id": "dat",
-      "name": "データの活用",
+      "name": "7章 データの分析と活用",
       "sub": "数字の山から真実を読め",
       "col": "#ff9ec7",
       "sk": [
         "data",
-        "dterm",
-        "ruiseki"
+        "ruiseki",
+        "dterm"
       ]
     }
   ]

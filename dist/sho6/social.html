@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -720,6 +720,8 @@ BVIZ.kodai=hv6(0,5);BVIZ.chusei=hv6(6,8);BVIZ.kinsei=hv6(9,9);BVIZ.kindai=hv6(10
 BVIZ.kenpo=(q,a)=>{const s=q+a;const p=['国民主権','基本的人権の尊重','平和主義'].find(x=>s.includes(x))||(s.includes('第9条')||s.includes('戦争')||s.includes('非核')?'平和主義':s.includes('権')?'基本的人権の尊重':'');return gKenpo(p)};
 BVIZ.seiji=(q,a)=>{const s=q+a;return gSanken(['国会','内閣','裁判所'].find(x=>a.includes(x))||['国会','内閣','裁判所'].find(x=>s.includes(x))||'')};
 BVIZ.kokudo=(q,a)=>gJapan({});BVIZ.sangyo=(q,a)=>{const s=q+a;const k=KOGYO.find(x=>s.includes(x[0]));return k||s.includes('工業')?gKogyo(k?k[0]:''):null};
+
+
 
 // 小6社会
 deck('sanken','三権分立（図）',[['国会','国会'],['内閣','内閣'],['裁判所','裁判所']].flatMap(([n])=>[[n,()=>{const d={国会:'法律をつくる（立法）',内閣:'法律にもとづいて政治を行う（行政）',裁判所:'争いを法にもとづいて解決する（司法）'};return V(Q(L(`三権分立で「${d[n]}」のはたらきをするのは？`),n,['国会','内閣','裁判所','市役所'].filter(x=>x!==n),`${n}：${d[n]}`),{e:gSanken(n)})}]]).concat([['a',()=>V(Q(L('国会が内閣に対して行うことは？'),'内閣総理大臣を指名する',[['衆議院を解散する','内閣が国会に行うこと'],['法律が憲法に違反していないか調べる','裁判所が国会に行うこと'],'最高裁判所長官を指名する'],'国会 → 内閣：総理大臣の指名・内閣不信任の決議'),{e:gSanken('国会')})],['b',()=>V(Q(L('内閣が国会に対して行うことは？'),'衆議院を解散する',[['内閣総理大臣を指名する','国会が内閣に行うこと'],'裁判官をやめさせる裁判','国民審査'],'内閣 → 国会：衆議院の解散'),{e:gSanken('内閣')})],['c',()=>V(Q(L('国民が裁判所に対して行うことは？'),'最高裁判所の裁判官の国民審査',[['選挙','国会に対して'],['世論','内閣に対して'],'衆議院の解散'],'国民 → 国会：選挙、内閣：世論、裁判所：国民審査'),{e:gSanken('裁判所')})],['d',()=>V(Q(L('三権分立のしくみがある目的は？'),'権力が1か所に集中しないようにするため',['政治を速く決めるため','国会議員を減らすため','税金を集めやすくするため'],'たがいにおさえ合い、国民の権利を守る'),{e:gSanken()})]]));

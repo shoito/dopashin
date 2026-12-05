@@ -120,3 +120,49 @@ def('rittai3','空間図形と三平方',()=>{const t=R(0,1);
 def('hyohon','標本調査で推定',()=>{const N0=pick([200,300,400,500,600]),n=pick([20,25,30,40,50]),m=pick([2,3,4,5,6]),tot=Math.round(N0*n/m);const ok=Number.isInteger(N0*n/m);if(!ok)return SK.hyohon.g();
  return V(Q(L(`袋の中に白い碁石がたくさん入っている。黒い碁石 ${N0} 個を入れてよく混ぜ、${n} 個取り出したら黒が ${m} 個だった。白い碁石はおよそ何個？`),`およそ ${tot-N0} 個`,[[`およそ ${tot} 個`,'黒をひき忘れ'],`およそ ${Math.round(N0*m/n)} 個`,`およそ ${tot-N0+100} 個`],`標本の黒の割合 ${m}/${n} ＝ 全体の黒の割合 → 全体 ＝ ${N0} × ${n}/${m} ＝ ${tot}<br>白 ＝ ${tot} − ${N0} ＝ <b>およそ ${tot-N0} 個</b>`),{e:vSteps([{s:vChips([...Array(m)].map(()=>['黒','k a-pop']).concat([...Array(Math.min(n-m,16))].map(()=>['白','x']))),c:`取り出した ${n} 個の中の黒は ${m} 個`},{s:vX([`${m} : ${n} = ${N0} : x`],[`x = ${tot}`,'　',[`白 ${tot-N0}`,'big']]),c:'標本と母集団で割合が同じと考える'}])})});
 BVIZ.zuterm3=(q,a)=>{const s=q+a;if(/相似条件|3組の辺の比/.test(s))return vSteps([{s:t3Sim(2,{a:3,b:4,c:5}),c:'相似：形が同じで大きさがちがう'}]);if(/円周角|中心角/.test(s))return t3Circ(80,{kind:'center',show:true});if(/直径/.test(s))return t3Circ(80,{kind:'diam',show:true});if(/三平方|斜辺/.test(s))return t3Pyth(3,4);if(/中点/.test(s))return t3Para({ad:1,db:1,bc:10,de:5,show:true,mid:true});if(/平方根|√|無理数|有理数/.test(s))return t3Line([[Math.SQRT2,'√2',true],[Math.sqrt(3),'√3'],[2,'2']],0,3);if(/標本|全数|母集団/.test(s))return vSteps([{s:vChips([['母集団','k'],['→ 一部を取り出す','x'],['標本','r a-pop']]),c:'標本から全体を推定する'}]);if(/面積比|体積比/.test(s))return t3Ratio(2,3);return null};
+// ===== 近似値・誤差・有効数字（指導要領：中3 A(1) の内容の取扱い） =====
+const kjLine=(lo,hi,v,u)=>{const W=320,X=t=>30+(t-(lo-(hi-lo)*.5))/((hi-lo)*2)*260;return vS(W,86,`<line x1="20" y1="44" x2="300" y2="44" stroke="currentColor" stroke-width="2"/>
+<rect x="${X(lo)}" y="34" width="${X(hi)-X(lo)}" height="20" rx="4" fill="var(--c,#ffd23f)" fill-opacity=".6"/>
+<circle cx="${X(lo)}" cy="44" r="6" fill="currentColor"/><circle cx="${X(hi)}" cy="44" r="6" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2.5"/>
+<line x1="${X(v)}" y1="22" x2="${X(v)}" y2="66" stroke="var(--c2,#ff3b5c)" stroke-width="3"/>
+${vT(X(v),16,'近似値 '+v+u,'text-anchor="middle" font-size="13" font-weight="900" fill="var(--c2,#ff3b5c)"')}
+${vT(X(lo),82,lo+'（ふくむ）','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}${vT(X(hi),82,hi+'（ふくまない）','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'真の値の範囲')};
+const dec=(x,d)=>(Math.round(x*10**d)/10**d).toFixed(d);
+const sci=(m,e)=>`${m} × 10<sup>${e}</sup>`;
+def('kinji','近似値・誤差・有効数字',()=>{const t=R(0,3);
+ if(t===0){const d=pick([0,1]),u=pick(['cm','g','m']),v=d?R(12,98)/10:R(12,98),h=d?0.05:0.5,lo=dec(v-h,d+1),hi=dec(v+h,d+1),vs=dec(v,d);
+  return V(Q(L(`小数第${d+1}位を四捨五入して ${vs} ${u} になった。真の値 a の範囲は？`),`${lo} ≦ a ＜ ${hi}`,[[`${lo} ＜ a ≦ ${hi}`,'等号の向き'],`${dec(v-h*2,d+1)} ≦ a ＜ ${vs}`,`${vs} ≦ a ＜ ${dec(v+h*2,d+1)}`],`四捨五入で ${vs} になるのは、${lo} 以上 ${hi} 未満 → <b>${lo} ≦ a ＜ ${hi}</b>`),{e:vSteps([{s:kjLine(+lo,+hi,+vs,u),c:`${hi} は切り上がって ${dec(v+h*2,d)} になるので<b>ふくまない</b>`}])})}
+ if(t===1){const d=pick([0,1]),v=d?R(12,98)/10:R(12,98),h=d?'0.05':'0.5',vs=dec(v,d);
+  return V(Q(L(`四捨五入して ${vs} になる測定値の、誤差の絶対値はどれ以下？`),h,[d?'0.1':'1',d?'0.5':'5',d?'0.01':'0.05'],`誤差 ＝ 近似値 − 真の値。いちばん大きくても <b>${h}</b>（最小の位の半分）`),{e:vSteps([{s:kjLine(+dec(v-+h,d+1),+dec(v+ +h,d+1),+vs,''),c:'近似値から真の値までのずれは、最小の位の単位の半分まで'}])})}
+ if(t===2){const m=R(11,99),e=R(3,6),k=pick([2,3]);let n=String(m*10**(e-1));const sig=n.slice(0,k).replace(/^(\d)/,'$1.')+'';const mm=(+(n[0]+'.'+n.slice(1,k))).toFixed(k-1);const ans=sci(mm,e);
+  return V(Q(L(`測定値 ${n} m の有効数字が ${k} けたのとき、a × 10ⁿ の形で表すと？`),ans,[[sci(mm,e+1),'指数の罠'],sci(n.slice(0,k),e-k+1)+'',[sci(n[0]+'.'+n.slice(1,k+1).padEnd(k,'0'),e),'けた数の罠']],`有効数字 ${k} けた → 整数部分を1けたにした ${mm} に、10 の ${e} 乗をかける → <b>${ans}</b>`),{e:mFlow([[[n+' m'],'測定値'],[[mm+' × 10000…'.slice(0,0)],'有効数字の部分を 1 以上 10 未満の数に'],[[[ans,'big']],`小数点を ${e} けた動かした → 10<sup>${e}</sup>`]])})}
+ const k=pick([2,3]),mm=(R(10**(k-1),10**k-1)/10**(k-1)).toFixed(k-1),e=R(2,5),n=Math.round(+mm*10**e);
+ return V(Q(L(`${sci(mm,e)} m を、ふつうの数で表すと？`),String(n)+' m',[String(n*10)+' m',String(n/10)+' m',[String(n*100)+' m','けたの数えまちがい']],`${mm} の小数点を右へ ${e} けた → <b>${n} m</b>`),{e:vSteps([{s:vX([[sci(mm,e)+' ＝ '+n,'big']]),c:`10<sup>${e}</sup> ＝ 1${'0'.repeat(e)}`}])})});
+// ===== 円周角の定理の逆 =====
+const cyc=(x,y,ok)=>{const A=[40,150],D=[290,150],B=[110,40],C=[220,40+(ok?0:22)];const P=p=>p.join(',');
+ return vS(330,180,`${ok?`<circle cx="165" cy="140" r="${Math.hypot(165-40,140-150).toFixed(0)}" fill="none" stroke="currentColor" stroke-dasharray="5 5" opacity=".0"/>`:''}
+<polyline points="${P(A)} ${P(B)} ${P(D)}" fill="none" stroke="currentColor" stroke-width="2.4"/><polyline points="${P(A)} ${P(C)} ${P(D)}" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="2.4"/>
+<line x1="40" y1="150" x2="290" y2="150" stroke="currentColor" stroke-width="2.4"/>
+${[['A',A,0,18],['D',D,0,18],['B',B,0,-8],['C',C,0,-8]].map(([n,p,dx,dy])=>vT(p[0]+dx,p[1]+dy,n,'text-anchor="middle" font-size="15" font-weight="900" fill="currentColor"')).join('')}
+${vT(B[0],B[1]+28,x+'°','text-anchor="middle" font-size="14" font-weight="900" fill="currentColor"')}${vT(C[0],C[1]+28,y+'°','text-anchor="middle" font-size="14" font-weight="900" fill="var(--c2,#ff3b5c)"')}`,'円周角の定理の逆')};
+def('engyaku','円周角の定理の逆',()=>{const t=R(0,1),x=R(35,75);
+ if(t===0){const ok=R(0,1)===1,y=ok?x:x+NZ(-8,8);return V(Q(L(`線分 AD の同じ側に B, C がある。∠ABD ＝ ${x}°、∠ACD ＝ ${y}° のとき、4点 A, B, C, D は1つの円周上にある？`),ok?'ある':'ない',[ok?'ない':'ある','どちらともいえない','AD が直径ならある'],ok?`∠ABD ＝ ∠ACD（どちらも ${x}°）→ 円周角の定理の逆より<b>同じ円周上にある</b>`:`∠ABD ≠ ∠ACD → <b>同じ円周上にない</b>`),{q:cyc(x,y,ok),e:vSteps([{s:cyc(x,y,ok),c:'同じ線分を、同じ側から見る角が等しい ⇔ 4点は1つの円周上'}])})}
+ const z=R(50,110),an=z-x>5?z-x:20,dw=[...new Set([x,180-x,90-x,an+10,180-an,an+20])].filter(v=>v!==an&&v>0).slice(0,3);return V(Q(L(`四角形 ABCD で ∠ABD ＝ ∠ACD ＝ ${x}°、∠BAC ＝ ${z-x>5?z-x:20}° のとき、∠BDC は何度？`),`${z-x>5?z-x:20}°`,dw.map(v=>v+'°'),`∠ABD ＝ ∠ACD なので A, B, C, D は同じ円周上（円周角の定理の逆）。BC に対する円周角だから ∠BDC ＝ ∠BAC ＝ <b>${z-x>5?z-x:20}°</b>`),{e:vSteps([{s:cyc(x,x,true),c:'① 角が等しい → 4点は同じ円周上'},{s:vX([[`∠BDC ＝ ∠BAC ＝ ${z-x>5?z-x:20}°`,'big']]),c:'② 同じ弧 BC に対する円周角は等しい'}])})});
+// ===== いろいろな関数（料金・階段状のグラフ） =====
+const stepG=(base,unit,add,first,maxX,hx)=>{const W=330,H=200,mx=maxX,my=base+add*Math.ceil((mx-first)/unit)+add,X=v=>40+v/mx*270,Y=v=>170-v/my*150;let g='';
+ for(let s=0;s<mx;){const e=s===0?first:s+unit,cost=s===0?base:base+add*Math.round((s-first)/unit+1);const ee=Math.min(e,mx);g+=`<line x1="${X(s)}" y1="${Y(cost)}" x2="${X(ee)}" y2="${Y(cost)}" stroke="var(--c2,#ff3b5c)" stroke-width="3.5"/><circle cx="${X(s)}" cy="${Y(cost)}" r="4" fill="var(--card,#fff)" stroke="var(--c2,#ff3b5c)" stroke-width="2"/><circle cx="${X(ee)}" cy="${Y(cost)}" r="4" fill="var(--c2,#ff3b5c)"/>`;s=e}
+ return vS(W,H,`<line x1="40" y1="170" x2="318" y2="170" stroke="currentColor" stroke-width="1.6"/><line x1="40" y1="170" x2="40" y2="12" stroke="currentColor" stroke-width="1.6"/>${hx!=null?`<line x1="${X(hx)}" y1="170" x2="${X(hx)}" y2="14" stroke="var(--c,#ffd23f)" stroke-width="5" opacity=".7"/>`:''}${g}${vT(318,188,'x（時間）','text-anchor="end" font-size="12" fill="currentColor"')}${vT(44,14,'y（円）','font-size="12" fill="currentColor"')}`,'階段状のグラフ')};
+def('kansu3','いろいろな関数（料金・階段状のグラフ）',()=>{const base=pick([200,300,400]),add=pick([100,150]),first=pick([1,2]),unit=pick([0.5,1]),t=R(0,1);
+ const cost=h=>h<=first?base:base+add*Math.ceil((h-first)/unit);
+ if(t===0){const h=first+unit*R(1,4)+(unit===1?pick([0,0.5]):0);const ans=cost(h);const wrong=base+add*Math.floor((h-first)/unit);
+  const cw=[...new Set([wrong,ans+add,ans-add,base+add*Math.ceil(h/unit),ans+2*add,base*Math.ceil(h)])].filter(v=>v!==ans&&v>0).slice(0,3);return V(Q(L(`駐車料金は、最初の ${first} 時間まで ${base} 円、その後は ${unit===1?'1時間':'30分'}ごとに ${add} 円ずつ加わる。${h} 時間とめたときの料金は？`),ans+' 円',cw.map(v=>v===wrong?[v+' 円','切り捨ての罠']:v+' 円'),`${first} 時間をこえた ${h-first} 時間は、${unit===1?'1時間':'30分'}の区切りが ${Math.ceil((h-first)/unit)} つ分（はみ出したら1つと数える）→ ${base} ＋ ${add} × ${Math.ceil((h-first)/unit)} ＝ <b>${ans} 円</b>`),{e:vSteps([{s:stepG(base,unit,add,first,first+unit*6,h),c:'グラフは階段状。端の ● はふくむ、○ はふくまない'}])})}
+ return V(Q(L('次のうち、y が x の関数であるものは？'),'x 時間とめたときの駐車料金 y 円',['身長 x cm の人の体重 y kg','x 歳の人の身長 y cm',['y の値から決まる x','逆向きの罠']],'x の値を決めると y の値が<b>ただ1つ</b>決まるとき、y は x の関数。料金は時間で1つに決まる（階段状でも関数）'),{e:vSteps([{s:stepG(base,unit,add,first,first+unit*6),c:'x を決めると y はただ1つ → 関数。式で表せなくてもよい'}])})});
+// ===== 式の計算の利用（1章） =====
+const SH3=[
+ ['連続する2つの整数で、大きい数の2乗から小さい数の2乗をひいた差。小さい数を n とすると？','2n＋1',['1','2n','2n−1'],'(n＋1)²−n²＝n²＋2n＋1−n²＝<b>2n＋1</b> → 2つの数の和になる'],
+ ['連続する2つの奇数の積に1を加えた数。2n−1, 2n＋1 とすると？','4n²',['4n²−1','4n²＋1','2n²'],'(2n−1)(2n＋1)＋1＝4n²−1＋1＝<b>4n²</b>＝(2n)² → 間の偶数の2乗'],
+ ['連続する3つの整数で、真ん中の数の2乗から両端の数の積をひいた差は？（真ん中を n）','1',['0','2','n'],'n²−(n−1)(n＋1)＝n²−(n²−1)＝<b>1</b>'],
+ ['連続する2つの偶数の積に1を加えた数。2n, 2n＋2 とすると？','(2n＋1)²',['(2n)²','4n²＋1','(2n＋2)²'],'2n(2n＋2)＋1＝4n²＋4n＋1＝<b>(2n＋1)²</b> → 間の奇数の2乗'],
+ ['1辺 a m の正方形の土地の周りに幅 1 m の道がある。道の面積は？','4a＋4 m²',['4a m²','(a＋1)² m²','2a＋1 m²'],'(a＋2)²−a²＝4a＋4（m²）'],
+ ['99² を工夫して計算すると？','9801',['9901','9081','9800'],'(100−1)²＝10000−200＋1＝<b>9801</b>']];
+deck('shiki3','式の計算の利用',SH3.map(([q,a,w,e],i)=>['s'+i,()=>V(Q(L(q),a,w,e),{e:vSteps([{s:vX([[e.replace(/<\/?b>/g,'').split('→')[0].trim(),'big']]),c:'展開・因数分解して、言いたい形（○の2乗、○の倍数など）を作る'}])})]));

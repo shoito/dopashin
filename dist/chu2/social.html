@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -747,6 +747,8 @@ const PORTS={下田:[138.94,34.68],函館:[140.73,41.77],神奈川:[139.64,35.45
 function gPorts(kind){const ps=kind==='和親'?['下田','函館']:['函館','神奈川','長崎','新潟','兵庫'];return gJ2({box:[128.5,143,43,31.5],pts:ps.map(p=>[...PORTS[p],p,true])})}
 // 日清・日露の比較
 function gWars(hl){const R=[['','日清戦争（1894〜95）','日露戦争（1904〜05）'],['相手','清','ロシア'],['講和条約','下関条約','ポーツマス条約'],['得たもの','遼東半島（のち返還）・台湾・賠償金','南樺太・韓国での優越権・南満州の鉄道（賠償金なし）'],['その後','三国干渉','日比谷焼き打ち事件']];return`<table class="ptab">${R.map((r,i)=>`<tr>${r.map((c,j)=>i===0?`<th>${c}</th>`:`<td class="${(hl===1&&j===1)||(hl===2&&j===2)?'on':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`}
+
+
 
 // 中2社会の問題
 const DIFF=PREF.filter(p=>p.n!==p.c&&p.n!=='東京');

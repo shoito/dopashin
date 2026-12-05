@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -762,6 +762,8 @@ function aCircQ(r,kind='area'){const R=70,c=[110,90];if(kind==='half')return vS(
 function aScale(s,cm){const u=26;let g=`<rect x="10" y="10" width="300" height="70" rx="8" fill="#e9dfc7" stroke="currentColor"/>`;g+=`<circle cx="40" cy="45" r="6" fill="${GH}"/><circle cx="${40+cm*u}" cy="45" r="6" fill="${GH}"/><line x1="40" y1="45" x2="${40+cm*u}" y2="45" stroke="${GH}" stroke-width="3"/>`+gt(40+cm*u/2,36,cm+' cm','text-anchor="middle" fill="'+GH+'"');
  g+=`<path d="M200 70h100" stroke="currentColor" stroke-width="3"/><path d="M200 66v8M300 66v8" stroke="currentColor"/>`+gt(250,64,'縮尺 1 : '+s,'text-anchor="middle" font-size="11"');return vS(320,90,g,'地図と縮尺')}
 function aSimilar(k,a){const s=22,T=(x,y,m)=>`<path d="M${x} ${y}h${4*m*s/2}l${-1*m*s/2} ${-3*m*s/2}Z" fill="${GF}" fill-opacity="${m>1?.4:.7}" stroke="currentColor" stroke-width="2"/>`;return vS(330,190,T(10,170,1)+gt(10+2*s,186,a+' cm','text-anchor="middle"')+T(120,170,k)+gt(120+2*s*k,186,'？ cm','text-anchor="middle" fill="'+GH+'"')+gt(250,30,k+' 倍の拡大図','fill="'+GH+'"'),'拡大図')}
+
+
 
 // 小6算数の問題
 const fpair=()=>{let d,n;do{d=R(2,9);n=R(1,d-1)}while(gcd(n,d)>1);return[n,d]};

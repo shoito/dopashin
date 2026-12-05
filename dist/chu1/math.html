@@ -273,7 +273,7 @@ span.a-pop{display:inline-block}
 <section id="home" class="scr on">
 <div class="band"><div class="wrap">
 <header class="bar-top"><div class="brandline"><span class="brand">ドパシン</span><h1 class="subj">数学</h1></div><div class="chips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></div></header>
-<p class="tag">中学1年・数と式／方程式／比例／図形／データ</p><a id="portal" class="portal" href="../" hidden>ドパシンの入口へ戻る</a>
+<p class="tag">中学1年・東京書籍『新しい数学1』の章順：正負の数／文字と式／方程式／比例と反比例／平面・空間図形／データ</p><a id="portal" class="portal" href="../" hidden>ドパシンの入口へ戻る</a>
 <div class="partner"><button id="pet" class="pet" aria-label="相棒をなでる"></button><div class="say"><p id="bubble" class="bubble"></p><p id="petName" class="petname"></p></div></div>
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -708,6 +708,8 @@ function mHist(cls,freq,o={}){const W=330,H=200,x0=40,y0=160,mx=Math.max(...freq
  g+=vT(x0+freq.length*bw,y0+14,cls[freq.length],'text-anchor="middle" font-size="9" fill="currentColor"')+vT(W-10,y0+28,o.unit||'',`text-anchor="end" font-size="10" fill="currentColor"`)+vT(x0+4,18,'（人）','font-size="10" fill="currentColor"');
  return vS(W,H,g+(o.cap?gt(W/2,H-4,o.cap,'text-anchor="middle" font-size="11" fill="'+GH+'"'):''),'ヒストグラム')}
 
+
+
 const NZ=(a,b)=>{let n;do{n=R(a,b)}while(n===0);return n};
 const big=(a,b)=>{let n;do{n=NZ(a,b)}while(Math.abs(n)<2);return n};
 const S=n=>n<0?'−'+(-n):''+n;
@@ -877,6 +879,14 @@ def('ruiseki','ヒストグラムと累積度数',()=>{const st=pick([0,10,20,40
  let acc=0,mk=0;const half=(N+1)/2;for(let i=0;i<5;i++){acc+=freq[i];if(acc>=half){mk=i;break}}return V(Q(L(`全体 ${N} 人。中央値が入っている階級は？`),`${cls[mk]} 以上 ${cls[mk+1]} 未満`,[0,1,2,3,4].filter(i=>i!==mk).slice(0,3).map(i=>[`${cls[i]} 以上 ${cls[i+1]} 未満`,i===freq.indexOf(Math.max(...freq))?'最頻値と混同':null]),`${N} 人の真ん中は ${N%2?`${(N+1)/2} 番目`:`${N/2}・${N/2+1} 番目`}。小さいほうから累積度数で数えると ${cls[mk]} 以上 ${cls[mk+1]} 未満`),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,cum:mk,cap:`累積で ${(N+1)/2|0} 番目に届く階級`})})});
 
 {const g0=SK.futo.g;SK.futo.g=()=>{const q=g0();const a=plain(q.ansH),k=a.includes('≧')?'以上':a.includes('≦')?'以下':a.includes('＞')?'より大きい':a.includes('＜')?'未満':'';q.evz=vSteps([{s:vChips([['以上<small>≧</small>','g'],['以下<small>≦</small>','g'],['より大きい<small>＞</small>','m'],['未満<small>＜</small>','m'],['等しい<small>＝</small>','x']].map(x=>x[0].startsWith(k||'等しい')?[x[0],x[1]+' a-pop hot']:[x[0],'k']),'lab'),c:'ことばを記号に。緑はその数をふくむ、赤はふくまない'},{s:vX([[a,'big']]),c:'式で表す'}]);return q}}
+// ===== 比例と反比例の利用（4章） =====
+def('pr-use','比例と反比例の利用',()=>{const t=R(0,3);
+ if(t===0){const a=pick([20,24,30,36]),b=pick([12,15,18].filter(v=>v!==a)),r=R(2,5);const ans=a*r/b;if(ans%1)return SK['pr-use'].g();
+  return V(Q(L(`歯数 ${a} の歯車 A が毎分 ${r} 回転し、歯数 ${b} の歯車 B とかみ合っている。B は毎分何回転？`),ans+' 回転',[[(b*r/a).toFixed(1).replace('.0','')+' 回転','比例と反比例の取りちがえ'],(a*r)+' 回転',(ans+r)+' 回転'],`かみ合う歯の数は同じ → (歯数)×(回転数)＝一定（反比例）<br>${a}×${r}＝${b}×y → y＝<b>${ans}</b>`),{e:mFlow([[[`${a} × ${r} ＝ ${b} × y`],'1分間にかみ合う歯の数が等しい'],[[[`y ＝ ${ans}`,'big']],'反比例：x が大きいほど y は小さい']])})}
+ if(t===1){const g=pick([2,3,4,5]),w=R(3,9)*g*10,L0=R(2,6)*10;const ans=w/g*1;const len=L0*w/(L0*g);
+  return V(Q(L(`同じ針金 ${L0} m の重さが ${L0*g} g。この針金 ${w} g の長さは？`),(w/g)+' m',[[(w*g)+' m','かけ算とわり算の取りちがえ'],(w/g/10)+' m',(w/g+L0)+' m'],`長さと重さは比例。1 m あたり ${g} g → ${w} ÷ ${g} ＝ <b>${w/g} m</b>`),{e:vSteps([{s:vCoord({pts:[[L0/10,L0*g/10],[w/g/10,w/10]],line:g}),c:'比例のグラフ：原点を通る直線（目盛りは 10 m・10 g 単位）'}])})}
+ if(t===2){const a=pick([12,18,24]);const p=pick([2,3,4,6]);return V(Q(L(`グラフが点 (${p}, ${a/p}) を通る反比例の式は？`),`y ＝ ${a}/x`,[[`y ＝ ${a/p}x`,'比例の式にしてしまった'],`y ＝ ${p}/x`,`y ＝ ${a/p}/x`],`反比例は xy ＝ a。a ＝ ${p} × ${a/p} ＝ ${a} → <b>y ＝ ${a}/x</b>`),{e:vSteps([{s:vCoord({inv:a,pts:[[p,a/p,`(${p}, ${a/p})`]]}),c:'反比例のグラフは双曲線。原点を通らず、軸にも交わらない'}])})}
+ const a=pick([6,8,12]);return V(Q(L(`反比例 y ＝ ${a}/x のグラフについて正しいのは？`),'x 座標・y 座標がともに整数の点を通り、なめらかな2つの曲線になる',['原点を通る直線になる','x 軸と交わる','x が増えると y も必ず増える'],'反比例のグラフは<b>双曲線</b>。a＞0 なら、x＞0 の範囲で x が増えると y は減る'),{e:vSteps([{s:vCoord({inv:a}),c:'2つの曲線（双曲線）。軸に近づくが交わらない'}])})});
 
 bank("gterm","図形の性質","線分ABの垂直二等分線上の点は、どんな性質をもつ？|2点A、Bから等しい距離にある|線分ABと平行になる,点Aだけに近い,線分ABの長さの半分の位置にしかない|この性質を使って作図する\n角の二等分線上の点は、どんな性質をもつ？|角の2辺から等しい距離にある|角の頂点から等しい距離にある,どちらかの辺上にある,角の大きさが2倍になる\n円の接線は、接点を通る半径とどう交わる？|垂直に交わる|平行になる,45°で交わる,交わらない|接線⊥半径\n図形を一定の方向に一定の距離だけずらす移動は？|平行移動|回転移動,対称移動,拡大|形も向きも変わらない\n1つの直線を折り目として、図形を折り返す移動は？|対称移動|平行移動,回転移動,点対称移動|折り目の直線を対称の軸という\n180°の回転移動を特に何という？|点対称移動|対称移動,平行移動,線対称移動|回転の中心を対称の中心という\n空間で、平行でなく、交わりもしない2直線の位置関係は？|ねじれの位置|平行,垂直,一致|同じ平面上にない\n正多面体は何種類ある？|5種類|4種類,6種類,無数にある|正四面体・正六面体・正八面体・正十二面体・正二十面体\n正十二面体の面の形は？|正五角形|正三角形,正方形,正六角形|正四・正八・正二十面体の面は正三角形\n正六面体の別の名前は？|立方体|直方体,三角柱,正四角錐|面はすべて正方形\n立体を真正面から見た図を何という？|立面図|平面図,展開図,見取図|真上から見た図が平面図\n立面図が三角形、平面図が円になる立体は？|円錐|円柱,球,三角錐|円柱なら立面図は長方形\n長方形を、1辺を軸として1回転させてできる立体は？|円柱|円錐,球,三角柱|直角三角形なら円錐、半円なら球\n円周上の2点を結ぶ線分を何という？|弦|弧,接線,半径|円周の一部は弧\n三角錐の辺の数は？|6本|4本,5本,8本|頂点4つ、面4つ\n円錐の展開図で、側面のおうぎ形の弧の長さと等しいのは？|底面の円周|母線の長さ,底面の半径,高さ|組み立てるとぴったり重なる\n","",{});
 bank("dterm","データの用語と確率","データの中で、最も多く出てくる値を何という？|最頻値（モード）|中央値（メジアン）,平均値,範囲（レンジ）|度数分布表では度数が最大の階級の階級値\nデータを大きさの順に並べたとき、中央にくる値を何という？|中央値（メジアン）|最頻値（モード）,平均値,階級値|個数が偶数なら中央の2つの平均\nデータの最大値と最小値の差を何という？|範囲（レンジ）|階級の幅,中央値,相対度数|データの散らばりぐあいを表す\n各階級の度数の、全体に対する割合を何という？|相対度数|累積度数,度数,階級値|度数 ÷ 度数の合計\n相対度数の合計はいくつになる？|1|100,0,度数の合計と同じ|割合の合計だから1\n最小の階級からある階級までの相対度数を合計したものを何という？|累積相対度数|相対度数,累積度数,度数の合計|最後の階級では1になる\n度数分布表を柱状のグラフに表したものを何という？|ヒストグラム|折れ線グラフ,円グラフ,帯グラフ|柱と柱の間をあけない\nそれぞれの階級の真ん中の値を何という？|階級値|階級の幅,中央値,最頻値|10点以上20点未満なら15点\n区切られたそれぞれの区間を何という？|階級|度数,範囲,階級値|区間の幅を階級の幅という\n多数回の実験で、あることがらの起こる相対度数が近づいていく一定の値を何という？|確率|度数,中央値,割合の合計|起こりやすさの程度を表す\nさいころを何千回も投げたとき、1の目が出る相対度数はどの値に近づく？|約0.17（6分の1）|約0.5,約0.1,1|どの目も同じ程度に出やすい\nペットボトルのキャップを何回も投げて、表向きの相対度数を調べるのはなぜ？|形がかたよっていて、起こりやすさを計算だけでは求めにくいから|必ず半分ずつになるから,1回で結果がわかるから,さいころと同じだから|実験の回数が多いほど確率に近づく\n","",{});
@@ -946,9 +956,10 @@ lesson('pn-abs',{p:['絶対値：数直線で 0 からの距離（符号をと�
 lesson('soin',{p:['素数：1とその数でしかわれない数（2・3・5・7・11…）。1は素数ではない','素因数分解：素数だけのかけ算で表す。小さい素数から順にわる（すだれ算）','同じ素数は累乗で：2×2×2×3 ＝ 2³×3'],q:'60 を素因数分解',a:'60 ＝ <b>2² × 3 × 5</b>',v:mLadder(60)});
 lesson('futo',{p:['等しい → ＝、以上・以下 → ≧ ≦（その数をふくむ）','より大きい・より小さい・未満 → ＞ ＜（ふくまない）','「おつりがある」は代金 ＜ 出したお金'],q:'x の2倍は 10 より大きい',a:'<b>2x ＞ 10</b>',v:vSteps([{s:vChips([['以上<small>≧</small>','g'],['以下<small>≦</small>','g'],['より大きい<small>＞</small>','m'],['未満<small>＜</small>','m']],'lab'),c:'緑はその数をふくむ、赤はふくまない'}])});
 lesson('ruiseki',{p:['度数：その階級に入る人数。階級値：階級の真ん中の値','累積度数：最初の階級からその階級までの合計','相対度数 ＝ 度数 ÷ 全体。最頻値はいちばん多い階級の階級値'],q:'度数 2・5・8 の3つ目までの累積度数',a:'2 ＋ 5 ＋ 8 ＝ <b>15</b>',v:mHist([0,10,20,30,40,50],[2,5,8,4,1],{cum:2,unit:'（点）'})});
+lesson('pr-use',{p:['ともなって変わる2つの量 → 比例（y＝ax）か反比例（xy＝一定）か見きわめる','歯車：歯数×回転数＝一定（反比例）','針金：長さと重さは比例'],q:'歯数20が毎分3回転、歯数15の歯車は？',a:'20×3＝15×y → <b>4回転</b>'});
 
 const CONFIG={"storageKey":"m1quest-v1","titles":["見習い冒険者","計算ルーキー","符号ハンター","式のつかい手","移項の剣士","方程式ナイト","比例マスター","数学の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
-const W=[{"id":"pn","name":"正負の数","sub":"符号の罠をかわせ","col":"#ff8a5c","sk":["pn-add","pn-mul","pn-pow","pn-ord","pn-abs","soin"]},{"id":"ex","name":"文字の式","sub":"xを自在にあやつれ","col":"#7aa2ff","sk":["ex-sim","ex-dist","ex-sub","ex-word","futo"]},{"id":"eq","name":"一次方程式","sub":"移項で x を追いつめろ","col":"#3fd4b4","sk":["eq-basic","eq-both","eq-paren","eq-ratio","eq-word"]},{"id":"pr","name":"比例・反比例","sub":"グラフの世界を制覇せよ","col":"#c98bff","sk":["pr-a","pr-inv","pr-quad","pr-graph"]},{"id":"fig","name":"平面・空間図形","sub":"πとおうぎ形を制せよ","col":"#ffd23f","sk":["sector","solid","gterm","heimen","kukan"]},{"id":"dat","name":"データの活用","sub":"数字の山から真実を読め","col":"#ff9ec7","sk":["data","dterm","ruiseki"]}];
+const W=[{"id":"pn","name":"1章 正負の数","sub":"0章の素因数分解から","col":"#ff8a5c","sk":["soin","pn-add","pn-mul","pn-pow","pn-ord","pn-abs"]},{"id":"ex","name":"2章 文字と式","sub":"xを自在にあやつれ","col":"#7aa2ff","sk":["ex-sim","ex-dist","ex-sub","ex-word","futo"]},{"id":"eq","name":"3章 方程式","sub":"移項で x を追いつめろ","col":"#3fd4b4","sk":["eq-basic","eq-both","eq-paren","eq-ratio","eq-word"]},{"id":"pr","name":"4章 比例と反比例","sub":"グラフの世界を制覇せよ","col":"#c98bff","sk":["pr-a","pr-inv","pr-quad","pr-graph","pr-use"]},{"id":"fig","name":"5章 平面図形","sub":"作図とおうぎ形","col":"#ffd23f","sk":["heimen","sector","gterm"]},{"id":"kk","name":"6章 空間図形","sub":"立体を見ぬけ","col":"#3fd4b4","sk":["kukan","solid"]},{"id":"dat","name":"7章 データの分析と活用","sub":"数字の山から真実を読め","col":"#ff9ec7","sk":["data","ruiseki","dterm"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン

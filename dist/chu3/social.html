@@ -372,9 +372,9 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -724,6 +724,8 @@ function histViz3(s){const i=HEV3.findIndex(e=>s.includes(e[0].replace(/の受�
 // ドント式の表
 function c3Dhondt(votes,seats,show=true){const names=Object.keys(votes);const rows=[];for(const n of names)for(let d=1;d<=seats;d++)rows.push([n,d,votes[n]/d]);const top=[...rows].sort((a,b)=>b[2]-a[2]).slice(0,seats);
  return`<table class="ptab"><tr><th>わる数</th>${names.map(n=>`<th>${n}党</th>`).join('')}</tr>${[1,2,3,4].slice(0,Math.min(4,seats)).map(d=>`<tr><td>÷${d}</td>${names.map(n=>{const v=votes[n]/d,on=show&&top.some(t=>t[0]===n&&t[1]===d);return`<td class="${on?'on':''}">${fm(+v.toFixed(1))}</td>`}).join('')}</tr>`).join('')}</table>`}
+
+
 
 // 中3社会の問題
 deck('sankenz','三権分立（図）',SKA.map(([a,b,t],i)=>['s'+i,()=>{const w=SKA.filter((_,k)=>k!==i).map(x=>x[2]);return V(Q(L(`三権分立で、${a}から${b}へのはたらきかけは？`),t,sh(w).slice(0,3).map(x=>[x,'矢印の向きの罠']),`${a} → ${b}：<b>${t}</b>`),{e:c3Sanken(i)})}]).concat([['kk',()=>V(Q(L('国民が国会に対して行うことは？'),'選挙',['国民審査','世論','裁判'],'国民 → 国会：選挙、→ 内閣：世論、→ 裁判所：国民審査'),{e:c3Sanken()})],['ks',()=>V(Q(L('国民が最高裁判所の裁判官に対して行うことは？'),'国民審査',['選挙','世論','弾劾裁判'],'最高裁判所の裁判官は国民審査を受ける'),{e:c3Sanken()})]]));
