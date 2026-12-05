@@ -13,38 +13,38 @@ const xs=n=>'x = '+S(n);
 
 def('pn-add','たし算・ひき算',()=>{const a=NZ(-12,12),b=NZ(-12,12),pl=Math.random()<.5,ans=pl?a+b:a-b;
  const st=pl?(b<0?' − '+(-b):' + '+b):(b<0?' + '+(-b):' − '+b);
- return Q(L('計算しよう',`${S(a)} ${pl?'+':'−'} ${P(b)}`),S(ans),[S(pl?a-b:a+b),S(-ans),S(-a+(pl?b:-b))],
- `${S(a)} ${pl?'+':'−'} ${P(b)} = ${S(a)}${st} = <b>${S(ans)}</b>${pl?'':'<br>ひく数は符号を逆にしてたす！'}`,()=>S(ans+NZ(-4,4)))});
+ return V(Q(L('計算しよう',`${S(a)} ${pl?'+':'−'} ${P(b)}`),S(ans),[[S(pl?a-b:a+b),'符号の罠'],[S(-ans),'符号の罠'],S(-a+(pl?b:-b))],
+ `${S(a)} ${pl?'+':'−'} ${P(b)} = ${S(a)}${st} = <b>${S(ans)}</b>${pl?'':'<br>ひく数は符号を逆にしてたす！'}`,()=>S(ans+NZ(-4,4))),{e:vLine(a,pl?b:-b)})});
 def('pn-mul','かけ算・わり算',()=>{if(Math.random()<.5){const a=big(-6,6),b=big(-6,6),c=big(-5,5),ans=a*b*c,ng=[a,b,c].filter(v=>v<0).length;
- return Q(L('計算しよう',`${P(a)} × ${P(b)} × ${P(c)}`),S(ans),[S(-ans),S(a+b+c),S(-(a+b+c))],
+ return Q(L('計算しよう',`${P(a)} × ${P(b)} × ${P(c)}`),S(ans),[[S(-ans),'符号の罠'],[S(a+b+c),'かけ算とたし算の混同'],S(-(a+b+c))],
  `マイナスが${ng}個 → ${ng%2?'奇数なので −':'偶数なので ＋'}<br>${Math.abs(a)}×${Math.abs(b)}×${Math.abs(c)} = ${Math.abs(ans)} → <b>${S(ans)}</b>`,()=>S(ans+NZ(-6,6)))}
  const q=big(-6,6),k=big(-6,6),r=big(-5,5),p=q*k,ans=k*r;
- return Q(L('計算しよう',`${P(p)} ÷ ${P(q)} × ${P(r)}`),S(ans),[S(-ans),p%(q*r)===0?S(p/(q*r)):null,S(k+r)],
+ return Q(L('計算しよう',`${P(p)} ÷ ${P(q)} × ${P(r)}`),S(ans),[[S(-ans),'符号の罠'],p%(q*r)===0?[S(p/(q*r)),'計算順序の罠']:null,S(k+r)],
  `前から順番に！<br>${P(p)} ÷ ${P(q)} = ${S(k)}<br>${P(k)} × ${P(r)} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-6,6)))});
 def('pn-pow','累乗（2乗・3乗）',()=>{const n=R(2,5),t=R(0,3);let q,ans,c,e;
- if(t===0){q='−'+sup(n,2);ans=-n*n;c=[S(n*n),S(-2*n),S(2*n)];e=`−${n}² は「${n}²にマイナスがつく」だけ<br>−(${n}×${n}) = <b>${S(ans)}</b>`}
- else if(t===1){q=sup('(−'+n+')',2);ans=n*n;c=[S(-n*n),S(-2*n),S(2*n)];e=`かっこごと2回かける<br>(−${n})×(−${n}) = <b>${ans}</b>`}
- else if(t===2){q=sup('(−'+n+')',3);ans=-(n**3);c=[S(n**3),S(-3*n),S(-n*n)];e=`マイナスが3個 → −<br>${n}×${n}×${n} = ${n**3} → <b>${S(ans)}</b>`}
- else{const m=R(2,4);q=`−${sup(n,2)} + ${sup('(−'+m+')',2)}`;ans=-n*n+m*m;c=[S(n*n+m*m),S(-n*n-m*m),S(n*n-m*m)];e=`−${n}² = ${S(-n*n)}、(−${m})² = ${m*m}<br>${S(-n*n)} + ${m*m} = <b>${S(ans)}</b>`}
+ if(t===0){q='−'+sup(n,2);ans=-n*n;c=[[S(n*n),'累乗の罠'],[S(-2*n),'累乗の罠'],S(2*n)];e=`−${n}² は「${n}²にマイナスがつく」だけ<br>−(${n}×${n}) = <b>${S(ans)}</b>`}
+ else if(t===1){q=sup('(−'+n+')',2);ans=n*n;c=[[S(-n*n),'累乗の罠'],[S(-2*n),'累乗の罠'],S(2*n)];e=`かっこごと2回かける<br>(−${n})×(−${n}) = <b>${ans}</b>`}
+ else if(t===2){q=sup('(−'+n+')',3);ans=-(n**3);c=[[S(n**3),'符号の罠'],[S(-3*n),'累乗の罠'],S(-n*n)];e=`マイナスが3個 → −<br>${n}×${n}×${n} = ${n**3} → <b>${S(ans)}</b>`}
+ else{const m=R(2,4);q=`−${sup(n,2)} + ${sup('(−'+m+')',2)}`;ans=-n*n+m*m;c=[[S(n*n+m*m),'累乗の罠'],[S(-n*n-m*m),'累乗の罠'],S(n*n-m*m)];e=`−${n}² = ${S(-n*n)}、(−${m})² = ${m*m}<br>${S(-n*n)} + ${m*m} = <b>${S(ans)}</b>`}
  return Q(L('計算しよう',q),S(ans),c,e,()=>S(ans+NZ(-5,5)))});
 def('pn-ord','計算の順序',()=>{if(Math.random()<.5){const a=R(2,20),b=R(2,6),c=R(-6,-1),ans=a-b*c;
- return Q(L('計算しよう',`${a} − ${b} × ${P(c)}`),S(ans),[S((a-b)*c),S(a+b*c),S(-ans)],`かけ算が先！ ${b} × ${P(c)} = ${S(b*c)}<br>${a} − ${P(b*c)} = ${a} + ${-b*c} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-5,5)))}
+ return Q(L('計算しよう',`${a} − ${b} × ${P(c)}`),S(ans),[[S((a-b)*c),'計算順序の罠'],[S(a+b*c),'符号の罠'],S(-ans)],`かけ算が先！ ${b} × ${P(c)} = ${S(b*c)}<br>${a} − ${P(b*c)} = ${a} + ${-b*c} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-5,5)))}
  const b=R(2,5),k=R(-6,-1),p=b*k,a=NZ(-10,10),ans=a-k;
- return Q(L('計算しよう',`${S(a)} − ${P(p)} ÷ ${b}`),S(ans),[S(a+k),(a-p)%b===0?S((a-p)/b):null,S(-ans)],`わり算が先！ ${P(p)} ÷ ${b} = ${S(k)}<br>${S(a)} − ${P(k)} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-5,5)))});
+ return Q(L('計算しよう',`${S(a)} − ${P(p)} ÷ ${b}`),S(ans),[[S(a+k),'符号の罠'],(a-p)%b===0?[S((a-p)/b),'計算順序の罠']:null,S(-ans)],`わり算が先！ ${P(p)} ÷ ${b} = ${S(k)}<br>${S(a)} − ${P(k)} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-5,5)))});
 
 def('ex-sim','同類項をまとめる',()=>{let a,c;do{a=NZ(-9,9);c=NZ(-9,9)}while(a+c===0);const b=NZ(-9,9),d=NZ(-9,9),ans=lin(a+c,b+d);
- return Q(L('式を簡単にしよう',poly([[a,'x'],[b,''],[c,'x'],[d,'']])),ans,[lin(a-c,b+d),lin(a+c,b-d),lin(-(a+c),b+d),poly([[a+b+c+d,'x']])],
+ return Q(L('式を簡単にしよう',poly([[a,'x'],[b,''],[c,'x'],[d,'']])),ans,[[lin(a-c,b+d),'符号の罠'],[lin(a+c,b-d),'符号の罠'],lin(-(a+c),b+d),[poly([[a+b+c+d,'x']]),'同類項の罠']],
  `x の項どうし：${poly([[a,'x'],[c,'x']])} = ${poly([[a+c,'x']])}<br>数どうし：${poly([[b,''],[d,'']])} = ${S(b+d)}<br>→ <b>${ans}</b>`)});
 def('ex-dist','かっこを外す',()=>{if(Math.random()<.6){const k=big(-6,6),p=NZ(-5,5),r=NZ(-9,9),ans=lin(k*p,k*r);
- return Q(L('かっこを外して簡単にしよう',`${k<0?'−':''}${Math.abs(k)}(${lin(p,r)})`),ans,[lin(k*p,r),lin(k*p,-k*r),lin(-k*p,k*r)],
+ return Q(L('かっこを外して簡単にしよう',`${k<0?'−':''}${Math.abs(k)}(${lin(p,r)})`),ans,[[lin(k*p,r),'分配し忘れ'],[lin(k*p,-k*r),'符号の罠'],[lin(-k*p,k*r),'符号の罠']],
  `${P(k)} を<b>両方</b>にかける<br>${P(k)}×${poly([[p,'x']])} = ${poly([[k*p,'x']])}、${P(k)}×${P(r)} = ${S(k*r)}<br>→ <b>${ans}</b>`)}
  const a=NZ(-8,8),b=NZ(-9,9),c=NZ(-8,8),d=NZ(-9,9),ans=lin(a-c,b-d);
- return Q(L('簡単にしよう',`(${lin(a,b)}) − (${lin(c,d)})`),ans,[lin(a-c,b+d),lin(a+c,b+d),lin(a+c,b-d)],
+ return Q(L('簡単にしよう',`(${lin(a,b)}) − (${lin(c,d)})`),ans,[[lin(a-c,b+d),'かっこの符号の罠'],[lin(a+c,b+d),'かっこの符号の罠'],lin(a+c,b-d)],
  `−( ) を外すと中の符号が<b>全部</b>ひっくり返る<br>${poly([[a,'x'],[b,''],[-c,'x'],[-d,'']])} = <b>${ans}</b>`)});
 def('ex-sub','式に代入する',()=>{const v=R(-5,-1),t=R(0,3);let e,ans,c,x;
- if(t===0){const a=R(2,6),b=R(1,9);e=`${a}x − ${b}`;ans=a*v-b;c=[S(-a*v-b),S(a*v+b),S(-ans)];x=`${a}×${P(v)} − ${b} = ${S(a*v)} − ${b} = <b>${S(ans)}</b>`}
- else if(t===1){e='x²';ans=v*v;c=[S(-v*v),S(2*v),S(-2*v)];x=`${P(v)}² = ${P(v)}×${P(v)} = <b>${ans}</b>`}
- else if(t===2){e='−x²';ans=-v*v;c=[S(v*v),S(2*v),S(-2*v)];x=`まず x² = ${P(v)}² = ${v*v}<br>そこにマイナス → <b>${S(ans)}</b>`}
+ if(t===0){const a=R(2,6),b=R(1,9);e=`${a}x − ${b}`;ans=a*v-b;c=[[S(-a*v-b),'代入の符号の罠'],S(a*v+b),S(-ans)];x=`${a}×${P(v)} − ${b} = ${S(a*v)} − ${b} = <b>${S(ans)}</b>`}
+ else if(t===1){e='x²';ans=v*v;c=[[S(-v*v),'累乗の罠'],[S(2*v),'累乗の罠'],S(-2*v)];x=`${P(v)}² = ${P(v)}×${P(v)} = <b>${ans}</b>`}
+ else if(t===2){e='−x²';ans=-v*v;c=[[S(v*v),'累乗の罠'],S(2*v),S(-2*v)];x=`まず x² = ${P(v)}² = ${v*v}<br>そこにマイナス → <b>${S(ans)}</b>`}
  else{const b=R(2,6);e=`x² + ${b}x`;ans=v*v+b*v;c=[S(-v*v+b*v),S(v*v-b*v),S(-ans)];x=`${P(v)}² + ${b}×${P(v)} = ${v*v} + ${P(b*v)} = <b>${S(ans)}</b>`}
  return Q(L(`x = ${S(v)} のときの値は？`,e),S(ans),c,'負の数はかっこをつけて代入！<br>'+x,()=>S(ans+NZ(-5,5)))});
 def('ex-word','数量を文字式で',()=>{const t=R(0,4);
@@ -55,19 +55,19 @@ def('ex-word','数量を文字式で',()=>{const t=R(0,4);
  const k=R(3,7),r=R(1,k-1);return Q(L(`x 人に 1人 ${k} 個ずつ配ると ${r} 個余った。全部の個数は？`),`${k}x + ${r}（個）`,[`${k}x − ${r}（個）`,`${k}(x + ${r})（個）`,fr('x',k)+` + ${r}（個）`],`配った分 ${k}×x = ${k}x 個<br>それに余りをたす → <b>${k}x + ${r}（個）</b>`)});
 
 def('eq-basic','方程式の基本',()=>{const x=NZ(-9,9),a=big(-9,9),b=NZ(-15,15),c=a*x+b;
- return Q(L('方程式をとこう',`${lin(a,b)} = ${S(c)}`),xs(x),[(c+b)%a===0?xs((c+b)/a):null,xs(-x),xs(c-b)],
- `${S(b)} を右へ移項（符号チェンジ！）<br>${poly([[a,'x']])} = ${S(c)}${b<0?' + '+(-b):' − '+b} = ${S(c-b)}<br>両辺を ${P(a)} でわる → <b>x = ${S(x)}</b>`,()=>xs(x+NZ(-4,4)))});
+ return V(Q(L('方程式をとこう',`${lin(a,b)} = ${S(c)}`),xs(x),[(c+b)%a===0?[xs((c+b)/a),'移項の罠']:null,[xs(-x),'符号の罠'],[xs(c-b),'わり忘れ']],
+ `${S(b)} を右へ移項（符号チェンジ！）<br>${poly([[a,'x']])} = ${S(c)}${b<0?' + '+(-b):' − '+b} = ${S(c-b)}<br>両辺を ${P(a)} でわる → <b>x = ${S(x)}</b>`,()=>xs(x+NZ(-4,4))),{e:vBalance(lin(a,b),S(c))})});
 def('eq-both','両辺にxがある方程式',()=>{const x=NZ(-8,8);let a,c;do{a=NZ(-9,9);c=NZ(-9,9)}while(a===c);const b=NZ(-12,12),d=a*x+b-c*x;
- return Q(L('方程式をとこう',`${lin(a,b)} = ${lin(c,d)}`),xs(x),[(d+b)%(a-c)===0?xs((d+b)/(a-c)):null,xs(-x),a+c!==0&&(d-b)%(a+c)===0?xs((d-b)/(a+c)):null],
- `x は左へ、数は右へ移項<br>${poly([[a,'x'],[-c,'x']])} = ${poly([[d,''],[-b,'']])}<br>${poly([[a-c,'x']])} = ${S(d-b)} → <b>x = ${S(x)}</b>`,()=>xs(x+NZ(-4,4)))});
+ return V(Q(L('方程式をとこう',`${lin(a,b)} = ${lin(c,d)}`),xs(x),[(d+b)%(a-c)===0?[xs((d+b)/(a-c)),'移項の罠']:null,[xs(-x),'符号の罠'],a+c!==0&&(d-b)%(a+c)===0?xs((d-b)/(a+c)):null],
+ `x は左へ、数は右へ移項<br>${poly([[a,'x'],[-c,'x']])} = ${poly([[d,''],[-b,'']])}<br>${poly([[a-c,'x']])} = ${S(d-b)} → <b>x = ${S(x)}</b>`,()=>xs(x+NZ(-4,4))),{e:vBalance(lin(a,b),lin(c,d))})});
 def('eq-paren','かっこ・分数の方程式',()=>{if(Math.random()<.55){const x=NZ(-8,8),k=R(2,6)*pick([1,-1]),p=NZ(-6,6),c=k*(x+p);
- return Q(L('方程式をとこう',`${k<0?'−':''}${Math.abs(k)}(${lin(1,p)}) = ${S(c)}`),xs(x),[xs(c/k+p),(c-p)%k===0?xs((c-p)/k):null,xs(-x)],
+ return Q(L('方程式をとこう',`${k<0?'−':''}${Math.abs(k)}(${lin(1,p)}) = ${S(c)}`),xs(x),[[xs(c/k+p),'移項の罠'],(c-p)%k===0?[xs((c-p)/k),'かっこの罠']:null,[xs(-x),'符号の罠']],
  `両辺を ${P(k)} でわる → ${lin(1,p)} = ${S(c/k)}<br>x = ${S(c/k)}${p<0?' + '+(-p):' − '+p} = <b>${S(x)}</b>`,()=>xs(x+NZ(-4,4)))}
  const a=R(2,5),x=a*NZ(-6,6),b=NZ(-9,9),c=x/a+b;
- return Q(L('方程式をとこう',`${fr('x',a)} ${b<0?'−':'+'} ${Math.abs(b)} = ${S(c)}`),xs(x),[xs(c-b),xs((c+b)*a),xs(-x)],
+ return Q(L('方程式をとこう',`${fr('x',a)} ${b<0?'−':'+'} ${Math.abs(b)} = ${S(c)}`),xs(x),[[xs(c-b),'分母のはらい忘れ'],[xs((c+b)*a),'移項の罠'],[xs(-x),'符号の罠']],
  `両辺に ${a} をかけて分母をはらう<br>x ${b<0?'−':'+'} ${Math.abs(a*b)} = ${S(a*c)} → <b>x = ${S(x)}</b>`,()=>xs(x+NZ(-6,6)))});
 def('eq-ratio','比例式',()=>{const c=R(2,9),t=R(1,6),b=c*t,a=R(2,9),x=a*t;
- return Q(L('x の値を求めよう',`x : ${a} = ${b} : ${c}`),xs(x),[(b*c)%a===0?xs(b*c/a):null,xs(a+b-c),xs(x+a)],
+ return Q(L('x の値を求めよう',`x : ${a} = ${b} : ${c}`),xs(x),[(b*c)%a===0?[xs(b*c/a),'比の罠']:null,xs(a+b-c),xs(x+a)],
  `外側どうし・内側どうしをかけて等しい<br>x × ${c} = ${a} × ${b} → ${c}x = ${a*b} → <b>x = ${x}</b>`,()=>xs(x+NZ(-5,5)))});
 def('eq-word','方程式の文章題',()=>{const t=R(0,3),u=(n,s)=>n+' '+s;
  if(t===0){const x=R(2,15),a=R(2,6),b=R(1,20),c=a*x-b;return Q(L(`ある数の ${a} 倍から ${b} をひくと ${c} になる。ある数は？`),''+x,[(c-b)%a===0?''+(c-b)/a:null,''+(x+1),''+(c+b)],`ある数を x とすると ${a}x − ${b} = ${c}<br>${a}x = ${c+b} → <b>x = ${x}</b>`,()=>''+(x+NZ(-4,4)))}
@@ -78,39 +78,39 @@ def('eq-word','方程式の文章題',()=>{const t=R(0,3),u=(n,s)=>n+' '+s;
  return Q(L(`色紙を生徒に配る。1人 ${a} 枚ずつだと ${b} 枚余り、${c} 枚ずつだと ${d} 枚たりない。生徒は何人？`),u(n,'人'),[(d-b)>0&&(d-b)%(c-a)===0?u((d-b)/(c-a),'人'):null,u(n+1,'人'),u(n-1,'人')],`生徒を x 人とすると、色紙の枚数を2通りで表せる<br>${a}x + ${b} = ${c}x − ${d} → <b>x = ${n}（人）</b>`,()=>u(n+NZ(-3,3),'人'))});
 
 def('pr-a','比例の式と値',()=>{const a=big(-6,6),p=NZ(-5,5);let r;do r=NZ(-6,6);while(r===p);const q=a*p,ans=a*r;
- return Q(L(`y は x に比例し、x = ${S(p)} のとき y = ${S(q)}。x = ${S(r)} のときの y は？`),S(ans),[S(-ans),S(q+r-p),(q*p)%r===0?S(q*p/r):null],
- `y = ax に代入：${S(q)} = a × ${P(p)} → a = ${S(a)}<br>${yL(a)} に x = ${S(r)} → y = ${S(a)}×${P(r)} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-5,5)))});
+ return V(Q(L(`y は x に比例し、x = ${S(p)} のとき y = ${S(q)}。x = ${S(r)} のときの y は？`),S(ans),[[S(-ans),'符号の罠'],S(q+r-p),(q*p)%r===0?[S(q*p/r),'比例と反比例の混同']:null],
+ `y = ax に代入：${S(q)} = a × ${P(p)} → a = ${S(a)}<br>${yL(a)} に x = ${S(r)} → y = ${S(a)}×${P(r)} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-5,5))),{e:vCoord({pts:[[p,q,pt(p,q)],[r,ans,pt(r,ans)]],line:a})})});
 def('pr-inv','反比例の式と値',()=>{const a=pick([12,18,24,36])*pick([1,-1]),dv=[1,2,3,4,6].filter(d=>Math.abs(a)%d===0&&d!==Math.abs(a));const p=pick(dv)*pick([1,-1]);let r;do r=pick(dv)*pick([1,-1]);while(r===p);const q=a/p,ans=a/r;
- return Q(L(`y は x に反比例し、x = ${S(p)} のとき y = ${S(q)}。x = ${S(r)} のときの y は？`),S(ans),[(q*r)%p===0?S(q*r/p):null,S(-ans),S(a*r)],
- `反比例は「x × y = 一定」<br>a = ${P(p)}×${P(q)} = ${S(a)}<br>y = ${S(a)} ÷ ${P(r)} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-4,4)))});
+ return V(Q(L(`y は x に反比例し、x = ${S(p)} のとき y = ${S(q)}。x = ${S(r)} のときの y は？`),S(ans),[(q*r)%p===0?[S(q*r/p),'比例と反比例の混同']:null,[S(-ans),'符号の罠'],S(a*r)],
+ `反比例は「x × y = 一定」<br>a = ${P(p)}×${P(q)} = ${S(a)}<br>y = ${S(a)} ÷ ${P(r)} = <b>${S(ans)}</b>`,()=>S(ans+NZ(-4,4))),{e:vCoord({pts:[[p,q,pt(p,q)],[r,ans,pt(r,ans)]],inv:a})})});
 def('pr-quad','座標と象限',()=>{let x,y;do{x=NZ(-6,6);y=NZ(-6,6)}while(Math.abs(x)===Math.abs(y));
  if(Math.random()<.5){const qs=['第1象限','第2象限','第3象限','第4象限'],ans=qs[x>0?(y>0?0:3):(y>0?1:2)];
-  return Q(L(`点 ${pt(x,y)} はどこにある？`),ans,qs,`x が${x>0?'＋':'−'}、y が${y>0?'＋':'−'} → <b>${ans}</b><br>右上が第1、そこから反時計回りに 2→3→4`)}
+  return V(Q(L(`点 ${pt(x,y)} はどこにある？`),ans,qs,`x が${x>0?'＋':'−'}、y が${y>0?'＋':'−'} → <b>${ans}</b><br>右上が第1、そこから反時計回りに 2→3→4`),{e:vCoord({pts:[[x,y,pt(x,y)]]})})}
  const ax=pick(['x軸','y軸','原点']),ans=ax==='x軸'?pt(x,-y):ax==='y軸'?pt(-x,y):pt(-x,-y);
- return Q(L(`点 ${pt(x,y)} と ${ax}について対称な点は？`),ans,[pt(x,-y),pt(-x,y),pt(-x,-y),pt(y,x)],
- `${ax==='x軸'?'x軸対称 → y の符号だけ逆':ax==='y軸'?'y軸対称 → x の符号だけ逆':'原点対称 → x も y も符号が逆'} → <b>${ans}</b>`)});
+ return V(Q(L(`点 ${pt(x,y)} と ${ax}について対称な点は？`),ans,[[pt(x,-y),'対称の罠'],[pt(-x,y),'対称の罠'],[pt(-x,-y),'対称の罠'],pt(y,x)],
+ `${ax==='x軸'?'x軸対称 → y の符号だけ逆':ax==='y軸'?'y軸対称 → x の符号だけ逆':'原点対称 → x も y も符号が逆'} → <b>${ans}</b>`),{e:vCoord({pts:[[x,y,pt(x,y)],[ax==='x軸'?x:-x,ax==='y軸'?y:-y,'答え']]})})});
 def('pr-graph','グラフが通る点から式',()=>{const a=big(-5,5),p=big(-4,4),q=a*p;
- if(Math.random()<.5)return Q(L(`比例のグラフが点 ${pt(p,q)} を通る。式は？`),yL(a),[yL(-a),yI(p*q),yI(-p*q)],`y = ax に代入：${S(q)} = a × ${P(p)}<br>a = ${S(q)} ÷ ${P(p)} = ${S(a)} → <b>${yL(a)}</b>`);
- return Q(L(`反比例のグラフが点 ${pt(p,q)} を通る。式は？`),yI(p*q),[yL(a),yI(-p*q),yL(-a)],`反比例は a = x × y<br>a = ${P(p)}×${P(q)} = ${S(p*q)} → <b>${yI(p*q)}</b>`)});
+ if(Math.random()<.5)return V(Q(L(`比例のグラフが点 ${pt(p,q)} を通る。式は？`),yL(a),[[yL(-a),'符号の罠'],[yI(p*q),'比例と反比例の混同'],yI(-p*q)],`y = ax に代入：${S(q)} = a × ${P(p)}<br>a = ${S(q)} ÷ ${P(p)} = ${S(a)} → <b>${yL(a)}</b>`),{e:vCoord({pts:[[p,q,pt(p,q)]],line:a})});
+ return V(Q(L(`反比例のグラフが点 ${pt(p,q)} を通る。式は？`),yI(p*q),[[yL(a),'比例と反比例の混同'],[yI(-p*q),'符号の罠'],yL(-a)],`反比例は a = x × y<br>a = ${P(p)}×${P(q)} = ${S(p*q)} → <b>${yI(p*q)}</b>`),{e:vCoord({pts:[[p,q,pt(p,q)]],inv:p*q})})});
 
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const pf=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return(d===1?(n===1?'':''+n):fr(n,d))+'π'};
 def('sector','おうぎ形',()=>{const r=pick([3,4,6,8,9,10,12]),a=pick([30,45,60,90,120,135,150,240,270]),t=R(0,2),fb=u=>()=>pf(R(2,60),pick([1,2,3]))+u;
- if(t===0){const A=pf(2*r*a,360)+' cm';return Q(L(`半径 ${r} cm、中心角 ${a}° のおうぎ形の弧の長さは？`),A,[pf(r*r*a,360)+' cm',pf(r*a,360)+' cm',pf(2*r,1)+' cm'],`弧の長さ ＝ 2πr × ${fr('中心角',360)}<br>2π × ${r} × ${fr(a,360)} ＝ <b>${A}</b>`,fb(' cm'))}
- if(t===1){const A=pf(r*r*a,360)+' cm²';return Q(L(`半径 ${r} cm、中心角 ${a}° のおうぎ形の面積は？`),A,[pf(2*r*a,360)+' cm²',pf(r*r,1)+' cm²',pf(r*a,360)+' cm²'],`面積 ＝ πr² × ${fr('中心角',360)}<br>π × ${r}² × ${fr(a,360)} ＝ <b>${A}</b>`,fb(' cm²'))}
+ if(t===0){const A=pf(2*r*a,360)+' cm';return V(Q(L(`半径 ${r} cm、中心角 ${a}° のおうぎ形の弧の長さは？`),A,[[pf(r*r*a,360)+' cm','弧と面積の混同'],[pf(r*a,360)+' cm','2倍し忘れ'],[pf(2*r,1)+' cm','中心角の割合の忘れ']],`弧の長さ ＝ 2πr × ${fr('中心角',360)}<br>2π × ${r} × ${fr(a,360)} ＝ <b>${A}</b>`,fb(' cm')),{q:vSector(r,a)})}
+ if(t===1){const A=pf(r*r*a,360)+' cm²';return V(Q(L(`半径 ${r} cm、中心角 ${a}° のおうぎ形の面積は？`),A,[[pf(2*r*a,360)+' cm²','弧と面積の混同'],[pf(r*r,1)+' cm²','中心角の割合の忘れ'],pf(r*a,360)+' cm²'],`面積 ＝ πr² × ${fr('中心角',360)}<br>π × ${r}² × ${fr(a,360)} ＝ <b>${A}</b>`,fb(' cm²')),{q:vSector(r,a)})}
  let rr,l;do{rr=R(2,6);l=pick([6,8,9,10,12,15,18])}while(l<=rr||(360*rr)%l);const A=360*rr/l;
  return Q(L(`底面の半径 ${rr} cm、母線の長さ ${l} cm の円錐。展開図の側面（おうぎ形）の中心角は？`),A+'°',[(180*rr/l)%1?null:(180*rr/l)+'°',(360-A)+'°',(360*l/rr)%1?null:(360*l/rr)+'°'],`おうぎ形の弧 ＝ 底面の円周 だから<br>中心角 ＝ 360° × ${fr('底面の半径','母線')} ＝ 360 × ${fr(rr,l)} ＝ <b>${A}°</b>`,()=>(A+pick([30,60,-30,90]))+'°')});
 def('solid','立体の体積・表面積',()=>{const t=R(0,5),c3=' cm³',c2=' cm²',fb=u=>()=>pf(R(2,120),1)+u;
- if(t===0){const r=R(2,5),h=R(3,10);return Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円柱の体積は？`),pf(r*r*h,1)+c3,[pf(r*r*h,3)+c3,pf(2*r*h,1)+c3,pf(4*r*r*h,1)+c3],`円柱 ＝ 底面積 × 高さ<br>π × ${r}² × ${h} ＝ <b>${pf(r*r*h,1)} cm³</b>`,fb(c3))}
- if(t===1){const r=R(2,6),h=3*R(1,4);return Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円錐の体積は？`),pf(r*r*h,3)+c3,[pf(r*r*h,1)+c3,pf(r*h,1)+c3,pf(2*r*h,3)+c3],`錐体 ＝ ${fr(1,3)} × 底面積 × 高さ（${fr(1,3)} を忘れない！）<br>${fr(1,3)} × π × ${r}² × ${h} ＝ <b>${pf(r*r*h,3)} cm³</b>`,fb(c3))}
- if(t===2){const a=R(2,8),h=3*R(1,4),V=a*a*h/3;return Q(L(`底面が1辺 ${a} cm の正方形、高さ ${h} cm の正四角錐の体積は？`),V+c3,[a*a*h+c3,a*a*h/2+c3,a*h+c3],`${fr(1,3)} × ${a}×${a} × ${h} ＝ <b>${V} cm³</b>`,()=>(V+pick([3,6,9,12]))+c3)}
- if(t===3){const r=pick([3,6]);return Q(L(`半径 ${r} cm の球の体積は？`),pf(4*r**3,3)+c3,[pf(4*r*r,1)+c3,pf(r**3,1)+c3,pf(2*r**3,3)+c3],`球の体積 ＝ ${fr(4,3)}πr³<br>${fr(4,3)} × π × ${r}³ ＝ <b>${pf(4*r**3,3)} cm³</b>`,fb(c3))}
- if(t===4){const r=R(2,6);return Q(L(`半径 ${r} cm の球の表面積は？`),pf(4*r*r,1)+c2,[pf(r*r,1)+c2,pf(4*r**3,3)+c2,pf(2*r*r,1)+c2],`球の表面積 ＝ 4πr²<br>4 × π × ${r}² ＝ <b>${pf(4*r*r,1)} cm²</b>`,fb(c2))}
- const r=R(2,5),h=R(3,8),S=2*r*r+2*r*h;return Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円柱の表面積は？`),pf(S,1)+c2,[pf(2*r*h,1)+c2,pf(r*r+2*r*h,1)+c2,pf(2*r*r+r*h,1)+c2],`表面積 ＝ 底面積×2 ＋ 側面積<br>側面は たて ${h} cm、よこ 2π×${r} の長方形<br>${pf(2*r*r,1)} ＋ ${pf(2*r*h,1)} ＝ <b>${pf(S,1)} cm²</b>`,fb(c2))});
+ if(t===0){const r=R(2,5),h=R(3,10);return V(Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円柱の体積は？`),pf(r*r*h,1)+c3,[pf(r*r*h,3)+c3,pf(2*r*h,1)+c3,pf(4*r*r*h,1)+c3],`円柱 ＝ 底面積 × 高さ<br>π × ${r}² × ${h} ＝ <b>${pf(r*r*h,1)} cm³</b>`,fb(c3)),{q:vSolid('cyl',r+' cm',h+' cm')})}
+ if(t===1){const r=R(2,6),h=3*R(1,4);return V(Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円錐の体積は？`),pf(r*r*h,3)+c3,[[pf(r*r*h,1)+c3,'1/3の罠'],pf(r*h,1)+c3,pf(2*r*h,3)+c3],`錐体 ＝ ${fr(1,3)} × 底面積 × 高さ（${fr(1,3)} を忘れない！）<br>${fr(1,3)} × π × ${r}² × ${h} ＝ <b>${pf(r*r*h,3)} cm³</b>`,fb(c3)),{q:vSolid('cone',r+' cm',h+' cm')})}
+ if(t===2){const a=R(2,8),h=3*R(1,4),Vol=a*a*h/3;return V(Q(L(`底面が1辺 ${a} cm の正方形、高さ ${h} cm の正四角錐の体積は？`),Vol+c3,[[a*a*h+c3,'1/3の罠'],a*a*h/2+c3,a*h+c3],`${fr(1,3)} × ${a}×${a} × ${h} ＝ <b>${Vol} cm³</b>`,()=>(Vol+pick([3,6,9,12]))+c3),{q:vSolid('pyr',a+' cm',h+' cm')})}
+ if(t===3){const r=pick([3,6]);return V(Q(L(`半径 ${r} cm の球の体積は？`),pf(4*r**3,3)+c3,[[pf(4*r*r,1)+c3,'体積と表面積の混同'],pf(r**3,1)+c3,pf(2*r**3,3)+c3],`球の体積 ＝ ${fr(4,3)}πr³<br>${fr(4,3)} × π × ${r}³ ＝ <b>${pf(4*r**3,3)} cm³</b>`,fb(c3)),{q:vSolid('sphere',r+' cm')})}
+ if(t===4){const r=R(2,6);return V(Q(L(`半径 ${r} cm の球の表面積は？`),pf(4*r*r,1)+c2,[[pf(r*r,1)+c2,'公式の罠'],[pf(4*r**3,3)+c2,'体積と表面積の混同'],pf(2*r*r,1)+c2],`球の表面積 ＝ 4πr²<br>4 × π × ${r}² ＝ <b>${pf(4*r*r,1)} cm²</b>`,fb(c2)),{q:vSolid('sphere',r+' cm')})}
+ const r=R(2,5),h=R(3,8),S=2*r*r+2*r*h;return V(Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円柱の表面積は？`),pf(S,1)+c2,[[pf(2*r*h,1)+c2,'底面の足し忘れ'],pf(r*r+2*r*h,1)+c2,pf(2*r*r+r*h,1)+c2],`表面積 ＝ 底面積×2 ＋ 側面積<br>側面は たて ${h} cm、よこ 2π×${r} の長方形<br>${pf(2*r*r,1)} ＋ ${pf(2*r*h,1)} ＝ <b>${pf(S,1)} cm²</b>`,fb(c2)),{q:vSolid('cyl',r+' cm',h+' cm')})});
 def('data','代表値と度数',()=>{const t=R(0,3);
- if(t===3){const N=pick([20,25,50]),f=R(2,Math.floor(N/2)),A=fm(f/N);return Q(L(`度数の合計が ${N} 人の度数分布表で、ある階級の度数は ${f} 人。この階級の相対度数は？`),A,[fm(N/f),fm(f/100),fm((N-f)/N)],`相対度数 ＝ その階級の度数 ÷ 度数の合計<br>${f} ÷ ${N} ＝ <b>${A}</b>`,()=>fm(f/N+pick([.1,.05,-.05,.2])))}
+ if(t===3){const N=pick([20,25,50]),f=R(2,Math.floor(N/2)),A=fm(f/N);return Q(L(`度数の合計が ${N} 人の度数分布表で、ある階級の度数は ${f} 人。この階級の相対度数は？`),A,[[fm(N/f),'割る順の罠'],fm(f/100),fm((N-f)/N)],`相対度数 ＝ その階級の度数 ÷ 度数の合計<br>${f} ÷ ${N} ＝ <b>${A}</b>`,()=>fm(f/N+pick([.1,.05,-.05,.2])))}
  let v;if(t===1){const m=R(2,9),o=sh([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==m)).slice(0,4);v=sh([m,m,m,...o]);const A=m+' 点',srt=[...v].sort((a,b)=>a-b),med=srt[3];
-  return Q(L(`小テストの点数：${v.join('、')}<br>最頻値（モード）は？`),A,[med+' 点',fm(v.reduce((a,b)=>a+b)/7)+' 点',Math.max(...v)+' 点',v[3]+' 点'],`いちばん多く出てくる値 → ${m} が3回<br>→ <b>${A}</b>`,()=>R(1,10)+' 点')}
+  return V(Q(L(`小テストの点数：${v.join('、')}<br>最頻値（モード）は？`),A,[[med+' 点','中央値と最頻値の混同'],fm(v.reduce((a,b)=>a+b)/7)+' 点',Math.max(...v)+' 点',v[3]+' 点'],`いちばん多く出てくる値 → ${m} が3回<br>→ <b>${A}</b>`,()=>R(1,10)+' 点'),{e:vDots(v,m,'最頻値 '+m)})}
  const n=pick([7,8]);v=Array.from({length:n},()=>R(1,10));const s=[...v].sort((a,b)=>a-b);
- if(t===0){const med=n%2?s[3]:(s[3]+s[4])/2,A=fm(med)+' 点';return Q(L(`小テストの点数：${v.join('、')}<br>中央値（メジアン）は？`),A,[fm(n%2?v[3]:(v[3]+v[4])/2)+' 点',fm(v.reduce((a,b)=>a+b)/n)+' 点',fm(n%2?s[4]:s[4])+' 点'],`まず小さい順に並べる：${s.join('、')}<br>${n%2?`真ん中（4番目）の値`:`真ん中の2つ（4番目と5番目）の平均`} → <b>${A}</b>`,()=>fm(med+pick([1,-1,2,.5]))+' 点')}
- const rg=s[n-1]-s[0];return Q(L(`小テストの点数：${v.join('、')}<br>範囲（レンジ）は？`),rg+' 点',[s[n-1]+' 点',(s[n-1]+s[0])+' 点',fm(v.reduce((a,b)=>a+b)/n)+' 点'],`範囲 ＝ 最大値 − 最小値<br>${s[n-1]} − ${s[0]} ＝ <b>${rg} 点</b>`,()=>(rg+pick([1,2,-1]))+' 点')});
+ if(t===0){const med=n%2?s[3]:(s[3]+s[4])/2,A=fm(med)+' 点';return V(Q(L(`小テストの点数：${v.join('、')}<br>中央値（メジアン）は？`),A,[[fm(n%2?v[3]:(v[3]+v[4])/2)+' 点','並べ忘れ'],fm(v.reduce((a,b)=>a+b)/n)+' 点',fm(n%2?s[4]:s[4])+' 点'],`まず小さい順に並べる：${s.join('、')}<br>${n%2?`真ん中（4番目）の値`:`真ん中の2つ（4番目と5番目）の平均`} → <b>${A}</b>`,()=>fm(med+pick([1,-1,2,.5]))+' 点'),{e:vDots(v,med,'中央値 '+fm(med))})}
+ const rg=s[n-1]-s[0];return V(Q(L(`小テストの点数：${v.join('、')}<br>範囲（レンジ）は？`),rg+' 点',[[s[n-1]+' 点','最大値と範囲の混同'],(s[n-1]+s[0])+' 点',fm(v.reduce((a,b)=>a+b)/n)+' 点'],`範囲 ＝ 最大値 − 最小値<br>${s[n-1]} − ${s[0]} ＝ <b>${rg} 点</b>`,()=>(rg+pick([1,2,-1]))+' 点'),{e:vDots(v,null)})});

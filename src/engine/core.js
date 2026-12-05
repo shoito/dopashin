@@ -4,13 +4,30 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const fm=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const plain=h=>String(h).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/<[^>]+>/g,'');
 // 問題文。math があれば lead は小さな見出し、なければ lead を大きく表示
 const L=(lead,math)=>math?`<p class="lead">${lead}</p><div class="math">${math}</div>`:`<p class="lead big">${lead}</p>`;
-// 4択問題をつくる。cands から重複を除いて3つ、足りなければ fb() で補う。say は英語の読み上げ用
-function Q(q,ans,cands,exp,fb,say){const set=[ans];for(const c of cands){if(c!=null&&!set.includes(c))set.push(c);if(set.length===4)break}
- let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}const ch=sh(set);return{q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say}}
+// 4択問題をつくる。
+//   cands: 誤答の候補。重複は除いて3つ使い、足りなければ fb() で補う。
+//          ['誤答', '罠の名前'] の形にすると、その誤答を選んだときに「罠」として記録される
+//   say:   英語の読み上げ用の英文
+function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
+ for(let c of cands){let t=null;if(Array.isArray(c)){t=c[1];c=c[0]}if(c!=null&&!set.includes(c)){set.push(c);if(t)trap[c]=t}if(set.length===4)break}
+ let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}
+ const ch=sh(set),o={q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say,traps:ch.map(c=>trap[c]||null)};
+ // 答えが「数（＋単位）」なら、覚えてきたら選択肢なしで数字を入力させる
+ const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚)?$/.exec(ans);
+ if(m)o.inp={val:m[2],pre:m[1]?'x =':'',suf:m[3]||'',kb:'num'};return o}
+// 入力モード（選択肢なしで自分で答える）用の正解をつける。kb:'num'（数字キー）か 'text'（ふつうのキーボード）
+const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
+// 図解をつける。q: 問題に出す図、e: 解説に出す図
+const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
-function bank(id,name,txt,lead){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
- def(id,name,()=>{if(!deck.length)deck=sh(items);const[q,a,w,e]=deck.pop();return Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`)});
- SK[id].items=items}
+// 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+ const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
+  o.card=id+'#'+hash(q);if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+ def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
+ SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
