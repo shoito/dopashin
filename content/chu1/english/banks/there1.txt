@@ -1,0 +1,10 @@
+（　）a cat under the table.（テーブルの下にネコが1ぴきいます）|There is|There are,It is,This is|1つ（単数）→ There is
+（　）two parks near my house.（家の近くに公園が2つあります）|There are|There is,They are,It are|2つ（複数）→ There are
+（　）any water in the bottle?（ビンの中に水はありますか）|Is there|Are there,Is it,Does there|water は数えない名詞 → 単数あつかいで Is there
+（　）many students in the gym.（体育館に生徒がたくさんいました）|There were|There was,There are,They were|過去・複数 → There were
+There was a big tree here.（否定文に）|There was not a big tree here.|There not was a big tree here.,There did not a big tree here.,There was a big tree not here.|be動詞のあとに not
+Are there any books on the desk? — Yes, （　）.|there are|they are,it is,there is|答えも there を使う
+How many cats are there in the room? — （　）three.|There are|They have,It is,There is|数をたずねる How many 〜 are there?
+There is （　） pen on the desk.|a|an,some,two|There is のあとは単数（a pen）
+There are （　） apples in the box.|some|a,an,much|複数の「いくつか」→ some
+（　）a festival in our town last week.（先週、町でお祭りがありました）|There was|There is,There were,It was|過去・単数 → There was

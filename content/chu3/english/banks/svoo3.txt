@@ -1,0 +1,8 @@
+The news made me（　）.（その知らせで私は幸せになった）|happy|happily,to happy,happiness|make ＋ 人 ＋ 形容詞（SVOC）
+Please keep the room（　）.（部屋をきれいにしておいて）|clean|cleanly,to clean,cleaning|keep ＋ 物 ＋ 形容詞
+His words made her（　）.|sad|sadly,sadness,to sad|make O C：O を C にする
+My teacher told me（　）I did a good job.|that|what,to,if|tell ＋ 人 ＋ that 〜（SVOO）
+She showed me（　）she bought.（彼女は買った物を見せてくれた）|what|that,which to,how|show ＋ 人 ＋ what 〜
+Can you tell me（　）you want?（何がほしいか教えて）|what|that,to,how to|tell 人 what 〜
+I found the book（　）.（その本はおもしろいとわかった）|interesting|interestingly,to interest,interested|find O C
+We call this dog（　）.|Shiro|to Shiro,Shiro's,for Shiro|call O C（名詞）

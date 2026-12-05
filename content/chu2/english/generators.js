@@ -48,3 +48,7 @@ for(const[id,name]of WCAT)deck(id,'単語：'+name,WORDS.filter(w=>w.c===id).map
 def('vlisten2','単語の聞き取り',()=>{const w=pick(WORDS),sim=simW(w,WORDS.filter(x=>x.c===w.c));const q=Q(L('音声を聞いて、意味を選ぼう'),w.j,sim.slice(0,3).map(x=>[x.j,'聞き取りの罠']),`${w.e} ＝ <b>${w.j}</b>`,null,w.e);q.listen=true;q.evz=eWord(w);return q});SK.vlisten2.listen=true;
 // 長文の聞き取り：中2の文を聞いて意味を選ぶ
 def('slisten','英文の聞き取り',()=>{const k=pick(ESK)[0],it=pick(ESD[k]);if(/—/.test(it.e))return SK.slisten.g();const others=sh(ESD[k].filter(x=>x!==it&&!/—/.test(x.e))).slice(0,3);const q=Q(L('英文を聞いて、意味を選ぼう'),it.j,others.map(x=>[x.j,'聞き取りの罠']),`${it.e}<br>→ <b>${it.j}</b>`,null,it.e);q.listen=true;q.evz=vSteps([{s:esBlocks(it,'N')+eJ(it.j),c:it.x}]);return q});SK.slisten.listen=true;
+// ===== NEW HORIZON 2 に合わせた追加（Real Life English・疑問詞＋to・長文） =====
+BVIZ.talk2=eBankViz('場面ごとのていねいな言い方');
+BVIZ.qto2=eBankViz('疑問詞 ＋ to ＋ 原形 / be ＋ 形容詞 ＋ that 〜');
+readDeck('read2','長文を読む',EPSG2);

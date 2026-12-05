@@ -59,3 +59,9 @@ LV('ldict',vSteps([{s:eBl([['Ken','S'],['is','B'],['playing','V','a-pop'],['socc
 for(const[id,name]of WCAT){const ws=WORDS.filter(w=>w.c===id).slice(0,6);lesson(id,{p:[`テーマ「${name}」の単語 ${WORDS.filter(w=>w.c===id).length} 語`,'最初は日本語 → 英語を選ぶ。覚えてきたら、つづりを自分で入力する','音声を聞いて、声に出してまねすると記憶に残りやすい'],q:`例：${ws.slice(0,3).map(w=>w.j).join('・')} を英語で`,a:ws.slice(0,3).map(w=>`<b>${w.e}</b>`).join('・'),v:vSteps([{s:vChips(ws.map(w=>[`${w.e}<small>${w.j}</small>`,'x']),'lab'),c:'声に出して読んでみよう'}])})}
 lesson('vlisten',{p:['音声を聞いて意味を選ぶ','カタカナ英語とちがう音に注意（water「ウォーター」→「ワラ」に近い）','聞いたあと、声に出してまねする'],q:'「ライブラリ」と聞こえたら？',a:'library ＝ <b>図書館</b>'});
 lesson('wh2',{p:["時刻：What time is it? — It's seven thirty.（時 → 分）","日付は序数：first・second・third・fourth…（May fifth）","Which ＝ どちら、Whose ＝ だれの、How many ＝ いくつ（数）、How much ＝ いくら"],q:'「7時30分です」',a:"<b>It's seven thirty.</b>",v:eClock(7,30,"It's seven thirty.")});
+lesson('there1',{p:['There is ＋ 単数（a cat）','There are ＋ 複数（two cats）','疑問文：Is / Are there 〜? 過去は was / were'],q:'公園が2つある',a:'<b>There are</b> two parks.'});
+lesson('pprog1',{p:['was / were ＋ 〜ing ＝「〜していた」','I・he・she → was、you・we・they → were','疑問文は Was / Were を前へ、否定は not'],q:'そのとき勉強していた',a:'I <b>was studying</b> then.'});
+lesson('kantan',{p:['How ＋ 形容詞！（How nice!）','What ＋ a ＋ 形容詞 ＋ 名詞！','名詞が複数なら a はつけない'],q:'なんて美しい花！',a:'<b>What a beautiful flower!</b>'});
+lesson('want1',{p:['want to ＋ 原形：〜したい','like to / try to ＋ 原形','look ＋ 形容詞：〜に見える'],q:'医者になりたい',a:'I want <b>to be</b> a doctor.'});
+lesson('talk1',{p:['道案内：Go along 〜. Turn left at 〜.','注文：What would you like? — I\'d like 〜.','許可・依頼：Can I 〜? / Can you 〜?'],q:'2つ目の角を右に',a:'<b>Turn right at the second corner.</b>'});
+lesson('read1',{p:['先に問いを読んで、探す情報を決める','When / Where / Who / Why で答えの形が決まる','Why → Because 〜、so の前が理由'],q:'Why did he stay home?',a:'<b>Because it was rainy.</b>'});

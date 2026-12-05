@@ -17,3 +17,6 @@ lesson('passive',{p:['受け身：be動詞 ＋ 過去分詞 ＝「〜される�
 for(const[id,name]of WCAT)lesson(id,{p:['日本語 → 英語は、声に出しながらつづりを書く','まちがえたつづりは、色のついた部分に注意','意味がわかる単語は、例文の中で使ってみる'],q:`${name}の単語`,a:'1日10語ずつ、くり返し出るまで続けよう'});
 lesson('vlisten2',{p:['音を聞いて意味を思いうかべる','聞きとれなかったら「ゆっくり」で','つづりも一緒に確かめる'],q:'library',a:'「ライブラリー」→ 図書館'});
 lesson('slisten',{p:['主語と動詞の形（will・was・must など）に注意して聞く','時のことば（yesterday・tomorrow）が大きなヒント','何度も聞いて、まねして言ってみる'],q:'I will visit Kyoto tomorrow.',a:'will ＋ tomorrow → 未来の文「明日京都を訪れます」'});
+lesson('talk2',{p:['許可：May I 〜? 依頼：Could you 〜?','道：Could you tell me how to get to 〜? — Take 〜. Change trains at 〜.','お礼：Thank you for 〜ing. — My pleasure.'],q:'写真をとってもよろしいですか',a:'<b>May I take a picture?</b>'});
+lesson('qto2',{p:['how to 〜：〜のしかた','what / where / when / which to 〜','I\'m glad that 〜 / I\'m sure that 〜'],q:'この機械の使い方',a:'<b>how to use</b> this machine'});
+lesson('read2',{p:['問いの疑問詞に注目（Why → because、How long → for 〜）','However / But のあとが筆者の言いたいこと','受け身・不定詞・比較など習った文法が手がかり'],q:'Why do visitors come?',a:'<b>To see real rockets.</b>'});
