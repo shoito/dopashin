@@ -56,35 +56,44 @@ const ring=(p,col='#fff')=>`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="
 const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">★</span>`).join('');
 
 // ---------- 画面 ----------
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-function home(){const L1=lvl(D.xp),t=TODAY();$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
- $('#pet').innerHTML=monster(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'});$('#petName').textContent='相棒：'+monName(PET)+(stageOf(L1)===0?'（たまご）':'');
+const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0)}
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd27a"/></svg>';
+function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくはまだたまご。いっしょに問題を解いたら、かえるかも。';
+ if(done)return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。';
+ if(due)return`忘れかけの問題が ${due} 問あるよ。今のうちに思い出せば、もっと長く覚えていられる！`+(st>=2?`（${st}日連続中）`:'');
+ return'今日は新しい問題に挑戦しよう。15問クリアで宝箱がもらえるよ。'}
+function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
+ $('#pet').innerHTML=monster(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'});$('#petName').textContent='相棒 '+monName(PET)+(stageOf(L1)===0?'（たまご）':'');
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
- $('#stk').textContent=`連続 ${streak()} 日・合計 ${D.total} 問`;$('#snd').textContent=D.snd?'音 ON':'音 OFF';
+ $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- $('#dRing').innerHTML=ring(today/GOAL);$('#daily').classList.toggle('done',done);
+ $('#bubble').textContent=bubbleText(L1,due,done,st);
+ $('#dRing').innerHTML=ring(today/GOAL,done?'var(--take)':'var(--yama-d)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
- $('#dSub').textContent=done?'明日また復習が届くよ。続けるならもう一回でもOK':`復習 ${due} 問・まだ解いていない問題 ${fresh} 問から ${GOAL} 問`;
- $('#more').hidden=!done;$('#mVoice').hidden=!CONFIG.speech;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
- $('#dexN').textContent=`${D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length} 体`;
+ $('#dSub').textContent=done?'もう一回やってもOK。宝箱は明日また出るよ':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#more').hidden=!done;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
+ const dn=D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
-function drawMap(){const n=W.length,Wd=340,step=118,H=70+n*step;let path='M',nodes='';
- W.forEach((w,i)=>{const x=i%2?250:90,y=70+i*step;path+=(i?` S${i%2?90:250} ${y-step/2} `:'')+`${x} ${y}`;
-  const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0;
-  nodes+=`<g data-w="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}"><circle cx="${x}" cy="${y}" r="52" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="8"/>
-  ${m>0?`<circle cx="${x}" cy="${y}" r="52" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(326.7*m).toFixed(1)} 327" transform="rotate(-90 ${x} ${y})"/>`:''}
-  <circle class="isl" cx="${x}" cy="${y}" r="42" fill="${w.col}" stroke="var(--edge)" stroke-width="3"/>
-  <text x="${x}" y="${y+6}" text-anchor="middle" font-size="22" font-family="Dela Gothic One" fill="#1d1a2b">${Math.round(m*100)}%</text>
-  ${due?`<circle cx="${x+38}" cy="${y-36}" r="14" fill="var(--ng)" stroke="var(--edge)" stroke-width="2"/><text x="${x+38}" y="${y-31}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${due>99?'99+':due}</text>`:''}
-  ${bs?`<path d="M${x-14} ${y-46}l4 -12l6 7l4 -10l4 10l6 -7l4 12z" fill="#ffd23f" stroke="var(--edge)" stroke-width="2"/>`:''}
-  <text x="${x}" y="${y+76}" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${esc(w.name)}</text></g>`});
- $('#map').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="group" aria-label="ワールドマップ"><path d="${path}" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>${nodes}</svg>`}
+// 旅の地図：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
+ W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
+  const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
+  nodes+=`<g data-w="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}・習熟度${Math.round(m*100)}%${due?'・復習'+due+'問':''}">
+  <circle cx="${x}" cy="${y}" r="50" fill="var(--paper)"/><circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--soft)" stroke-width="7"/>
+  ${m>0?`<circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--take)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(301.6*m).toFixed(1)} 302" transform="rotate(-90 ${x} ${y})"/>`:''}
+  <circle cx="${x}" cy="${y}" r="38" fill="${w.col}"/><circle cx="${x}" cy="${y}" r="38" fill="none" stroke="#1f2f57" stroke-opacity=".12" stroke-width="2"/>
+  <text x="${x}" y="${y+7}" text-anchor="middle" font-size="21" font-family="Dela Gothic One" fill="#1f2f57">${Math.round(m*100)}<tspan font-size="12">%</tspan></text>
+  ${due?`<circle cx="${x+36}" cy="${y-34}" r="14" fill="var(--beni)"/><text x="${x+36}" y="${y-29}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${due>99?'99+':due}</text>`:''}
+  ${bs?`<g transform="rotate(-14 ${x-36} ${y-32})"><circle cx="${x-36}" cy="${y-32}" r="16" fill="#fff" fill-opacity=".85" stroke="var(--shu)" stroke-width="2.5"/><text x="${x-36}" y="${y-28}" text-anchor="middle" font-size="11" font-weight="900" fill="var(--shu)">制覇</text></g>`:''}
+  <rect x="${x-64}" y="${y+54}" width="128" height="28" rx="14" fill="var(--card)"/><text x="${x}" y="${y+73}" text-anchor="middle" font-size="${lab}" font-weight="900" fill="currentColor">${esc(w.name)}</text></g>`});
+ $('#map').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="group" aria-label="旅の地図"><path d="${path}" fill="none" stroke="var(--soft)" stroke-width="26" stroke-linecap="round"/><path d="${path}" fill="none" stroke="var(--card)" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>${nodes}</svg>`}
 let curW=null;
 function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[wid]||0;document.documentElement.style.setProperty('--c',w.col);
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
  $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
-  return`<div class="card skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><button data-sk="${sk}">特訓</button></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><button data-sk="${sk}">特訓</button></div>`}).join('');show('world')}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -128,6 +137,7 @@ function start(mode,arg){let q=[];
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
+ $('#mini').innerHTML=monster(PET,{stage:Math.max(1,stageOf(lvl(D.xp))),rarity:'N'});$('#mini').className='minipet';run.res=[];$('#dots').innerHTML='';
  show('play');next()}
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
@@ -138,9 +148,10 @@ function next(){if(run.done)return;let c;
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}
+ if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('')}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
+ $('#okb').hidden=true;$('#mini').className='minipet';
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -156,12 +167,12 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(first)srs(c.k,ok,fast);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
-  el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'?300:750);return}
- el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
@@ -171,6 +182,11 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
  $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
+const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
+function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
+ const m=$('#mini');m.className='minipet';void m.offsetWidth;m.className='minipet '+(ok?'yay':'oops');
+ try{navigator.vibrate&&navigator.vibrate(ok?12:[30,40,30])}catch(e){}
+ if(ok&&run.mode!=='ta'){$('#okT').textContent=(run.combo>=2?run.combo+1+' COMBO！ ':'')+pick(PRAISE);$('#okb').hidden=false}}
 function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;const ok=norm(v)===norm(q.inp.val);$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
 function afterFb(){if(run.mode==='boss'&&run.boss.hearts<=0)return finish();if(run.mode==='boss'&&!run.queue.length)return finish();next()}
 
@@ -188,22 +204,23 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  const L2=lvl(D.xp);if(stageOf(L2)>run.st0)modal(`<h2>${run.st0===0?'たまごがかえった！':'相棒が進化した！'}</h2>${monster(PET,{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:22px">${esc(monName(PET))}</p>`,'すごい！');
  if(Date.now()-D.sess.start>25*60000&&!D.sess.brk){D.sess.brk=1;modal('<h2>ひと休みしよう</h2><p>25分以上がんばったね。<br>目を休めて、水を飲んで、少し体を動かそう。<br>今日の分が終わっているなら、続きは明日がいちばん効くよ。</p>','休憩する')}
  save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
- $('#resC').innerHTML=`<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
+ $('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
  $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
- $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="card rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
+ $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
  show('result')}
 
 // ---------- 音声の設定 ----------
-function voiceUI(){const r=D.rate||'normal',vs=SP.voices;
- $('#vB').innerHTML=!SP.ok?'<p>このブラウザは読み上げに対応していません。</p>':`<div class="card st"><h2>声</h2>${vs.length?`<select id="vsel" class="vsel">${vs.map(v=>`<option value="${esc(v.name)}"${SP.voice&&v.name===SP.voice.name?' selected':''}>${esc(v.name)}（${esc(v.lang)}）${vScore(v)>=6?' ★おすすめ':''}</option>`).join('')}</select>`:'<p>英語の声が見つかりません。</p>'}
+function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=D.snd?'音：オン（タップでオフ）':'音：オフ（タップでオン）';
+ if(!CONFIG.speech){$('#vB').innerHTML='';return}
+ $('#vB').innerHTML=!SP.ok?'<p>このブラウザは読み上げに対応していません。</p>':`<div class="st"><h2>英語の声</h2>${vs.length?`<select id="vsel" class="vsel">${vs.map(v=>`<option value="${esc(v.name)}"${SP.voice&&v.name===SP.voice.name?' selected':''}>${esc(v.name)}（${esc(v.lang)}）${vScore(v)>=6?' ★おすすめ':''}</option>`).join('')}</select>`:'<p>英語の声が見つかりません。</p>'}
  <p class="note">★のついた声（Natural・Neural・Enhanced など）ほど自然です。最初は自動でいちばん自然な声を選んでいます。</p></div>
- <div class="card st"><h2>話す速さ</h2><div class="rates">${[['slow','ゆっくり'],['normal','ふつう'],['fast','はやい']].map(([k,n])=>`<button data-rate="${k}" class="${k===r?'on':''}">${n}</button>`).join('')}</div>
+ <div class="st"><h2>話す速さ</h2><div class="rates">${[['slow','ゆっくり'],['normal','ふつう'],['fast','はやい']].map(([k,n])=>`<button data-rate="${k}" class="${k===r?'on':''}">${n}</button>`).join('')}</div>
  <p class="vtest" id="vtest">${kara("Hello! Let's study English together.")}</p><button id="vtry" class="go">${SPK} ためしに聞く</button></div>
- <div class="card st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
+ <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- 図鑑・記録 ----------
-function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="card dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
+function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
  h+=`<h2 class="sec">ボス（${Object.keys(D.boss).length}/${W.length}）</h2><div class="dexg">${W.map(w=>box('boss-'+SKEY+w.id,{stage:4,boss:true},'BOSS',D.boss[w.id],'',w.name)).join('')}</div>`;
  h+=`<h2 class="sec">スキルの守護者（${Object.keys(D.guard).length}/${ALL.length}）</h2><p class="note">スキルを★3まで覚えると仲間になる</p><div class="dexg">${ALL.map(sk=>box('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G',D.guard[sk],'',SK[sk].name)).join('')}</div>`;
@@ -216,10 +233,10 @@ function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date
 function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due===t+1).length,seen=CARDS.filter(c=>D.cards[c.k]).length;
  const longT=CARDS.filter(c=>box(c.k)>=4).length,recent=Object.entries(D.log).filter(([d])=>d>t-14).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,6),tmax=traps[0]?traps[0][1]:1;
- let h=`<div class="card st"><h2>まとめ</h2><div class="kv"><div><b>${streak()}</b><span>連続日数</span></div><div><b>${D.total}</b><span>解いた問題（合計）</span></div><div><b>${seen}/${CARDS.length}</b><span>一度は解いたカード</span></div><div><b>${longT}</b><span>1週間以上覚えているカード</span></div><div><b>${due}</b><span>今日の復習</span></div><div><b>${recent[1]?Math.round(recent[0]/recent[1]*100)+'%':'—'}</b><span>最近2週間の正答率</span></div></div><p class="note" style="margin:0">明日の復習予定：${tom}問</p></div>`;
- h+=`<div class="card st heat"><h2>学習カレンダー</h2>${heat()}<p class="note" style="margin:4px 0 0">毎日少しずつ（色がとぎれない）が一番記憶に残ります。</p></div>`;
- if(traps.length)h+=`<div class="card st"><h2>よくかかる罠</h2>${traps.map(([k,v])=>`<div class="trap"><span>${esc(k)}</span><div class="bar"><i style="width:${v/tmax*100}%"></i></div><b>${v}回</b></div>`).join('')}<p class="note" style="margin:6px 0 0">誤答の中身から、どんなミスが多いかを数えています。</p></div>`;
- h+=W.map(w=>`<div class="card st"><h2>${esc(w.name)}</h2>`+w.sk.map(sk=>{const s=D.sk[sk],a=s&&s.n?s.c/s.n:null,m=mastery(sk);return`<div class="row"><span>${esc(SK[sk].name)}</span><div class="bar"><i style="width:${m*100}%;background:${w.col}"></i></div><b>${a===null?'未挑戦':Math.round(a*100)+'%（'+s.n+'）'}</b></div>`}).join('')+'</div>').join('');
+ let h=`<div class="st"><h2>まとめ</h2><div class="kv"><div><b>${streak()}</b><span>連続日数</span></div><div><b>${D.total}</b><span>解いた問題（合計）</span></div><div><b>${seen}/${CARDS.length}</b><span>一度は解いたカード</span></div><div><b>${longT}</b><span>1週間以上覚えているカード</span></div><div><b>${due}</b><span>今日の復習</span></div><div><b>${recent[1]?Math.round(recent[0]/recent[1]*100)+'%':'—'}</b><span>最近2週間の正答率</span></div></div><p class="note" style="margin:0">明日の復習予定：${tom}問</p></div>`;
+ h+=`<div class="st heat"><h2>学習カレンダー</h2>${heat()}<p class="note" style="margin:4px 0 0">毎日少しずつ（色がとぎれない）が一番記憶に残ります。</p></div>`;
+ if(traps.length)h+=`<div class="st"><h2>よくかかる罠</h2>${traps.map(([k,v])=>`<div class="trap"><span>${esc(k)}</span><div class="bar"><i style="width:${v/tmax*100}%"></i></div><b>${v}回</b></div>`).join('')}<p class="note" style="margin:6px 0 0">誤答の中身から、どんなミスが多いかを数えています。</p></div>`;
+ h+=W.map(w=>`<div class="st"><h2>${esc(w.name)}</h2>`+w.sk.map(sk=>{const s=D.sk[sk],a=s&&s.n?s.c/s.n:null,m=mastery(sk);return`<div class="row"><span>${esc(SK[sk].name)}</span><div class="bar"><i style="width:${m*100}%;background:${w.col}"></i></div><b>${a===null?'未挑戦':Math.round(a*100)+'%（'+s.n+'）'}</b></div>`}).join('')+'</div>').join('');
  h+='<p class="note">バーの長さは習熟度（何日先まで覚えていられるか）、右は正答率（解いた数）です。</p>';
  $('#stB').innerHTML=h;$('#reset').textContent='記録をリセット';show('stats')}
 
@@ -235,14 +252,16 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
+document.addEventListener('keydown',e=>{if($('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+ if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
+ if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-w]')){world(document.activeElement.closest('[data-w]').dataset.w)}});
 // 自動テスト用の窓口（ゲームの動作には影響しない）
