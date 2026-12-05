@@ -56,13 +56,17 @@ export function buildSubject(course, subject) {
   });
 }
 
+// 入口ページ：公開中のコース（content/）と準備中のコース（site/plan.json）を並べる
 export function buildPortal() {
-  const list = courses().map(c => ({
-    ...c,
-    subjects: c.subjects.map(s => ({ id: s, ...subjectConfig(c.id, s) })),
+  const live = courses().map(c => ({
+    id: c.id, name: c.name, order: c.order ?? 99,
+    subjects: c.subjects.map(s => {
+      const cfg = subjectConfig(c.id, s);
+      return { id: s, name: cfg.name, tagline: cfg.tagline, bg: cfg.background, key: cfg.storageKey };
+    }),
   }));
-  const html = list.map(c => `<section class="course"><h2>${c.name}<small>${c.description}</small></h2><div class="rooms">${
-    c.subjects.map(s => `<a class="room" href="${c.id}/${s.id}.html" style="--c:${s.background}"><b>${s.name}</b><span>${s.tagline}</span></a>`).join('')
-  }</div></section>`).join('\n');
-  return read('site/index.html').replace('{{COURSES}}', html);
+  const planned = json('site/plan.json').filter(p => !live.some(c => c.id === p.id)).map(p => ({ ...p, subjects: [] }));
+  const data = { courses: [...live, ...planned].sort((a, b) => a.order - b.order) };
+  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') };
+  return read('site/index.html').replace(/\{\{(DATA|ENGINE)\}\}/g, (_, k) => vars[k]);
 }
