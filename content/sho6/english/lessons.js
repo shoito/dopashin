@@ -1,0 +1,20 @@
+lesson('abc',{p:['大文字と小文字はセットで覚える','b・d・p・q、m・n、u・n は形がにているので注意','4線の2本目と3本目の間が小文字の基本の高さ'],q:'D の小文字は？',a:'<b>d</b>（b と向きが逆）',v:eAbc('d')});
+lesson('abc2',{p:['A〜Z の26文字。ABCの歌で順番を確認','辞書は ABC 順に並んでいる','小文字も同じ順番'],q:'K の次は？',a:'J K <b>L</b> M N',v:vSteps([{s:vChips('HIJKLMN'.split('').map(c=>[c,c==='L'?'r a-pop':'k'])),c:'K の次は L'}])});
+lesson('phon',{p:['単語の最初の音と文字を結びつける','c と k、b と v、l と r は音がにているので注意','声に出してまねすると覚えやすい'],q:'「ドッグ」の最初の文字は？',a:'<b>d</b>（dog）',v:eAbc('d')});
+lesson('days',{p:['Sunday・Monday・Tuesday・Wednesday・Thursday・Friday・Saturday','曜日・月は最初を大文字で書く','Tuesday と Thursday、Saturday と Sunday に注意'],q:'水曜日は？',a:'<b>Wednesday</b>（d は発音しない）',v:eCal(DAYS,'Wednesday')});
+lesson('months',{p:['January 〜 December','誕生日は「月 → 日」の順：My birthday is May 5.','月の名前も最初は大文字'],q:'8月は？',a:'<b>August</b>',v:eCal(MONTHS,'August')});
+lesson('num',{p:['13〜19 は -teen、20・30… は -ty','thirteen（13）と thirty（30）の聞き分けに注意','40 は forty（u が入らない）'],q:'15 は？',a:'<b>fifteen</b>（five ではなく fif-）',v:vSteps([{s:vChips([['13<small>thirteen</small>','x'],['30<small>thirty</small>','m'],['15<small>fifteen</small>','x'],['50<small>fifty</small>','m']],'lab'),c:'-teen と -ty'}])});
+lesson('word',{p:['食べ物・教科・場所・家族・天気・気持ちなど、テーマごとに覚える','声に出して、意味と音をセットにする','つづりは中学でしっかり練習する'],q:'library の意味は？',a:'<b>図書館</b>'});
+lesson('phrase',{p:['あいさつ：Nice to meet you. ／ How are you? ／ Thank you.','たずねる：What time ／ How many ／ How much ／ Where ／ Who','あいづち：That\'s nice. ／ Me too.'],q:'「いくらですか。」',a:'<b>How much is it?</b>'});
+lesson('like',{p:['I like 〜. ＝ 私は〜が好き','Do you like 〜? ＝ あなたは〜が好き？','答えは Yes, I do. ／ No, I don\'t.'],q:'「ねこが好きではありません」',a:"I <b>don't</b> like cats.",v:vSteps([{s:eBl([['I','S'],["don't",'A','a-pop'],['like','V'],['cats','O']]),c:"don't で「〜ではない」"}])});
+lesson('can6',{p:['I can 〜. ＝ 私は〜できる','I can\'t 〜. ＝ できない','Can you 〜? — Yes, I can. ／ No, I can\'t.'],q:'「速く走れます」',a:'I <b>can</b> run fast.',v:vSteps([{s:eBl([['I','S'],['can','A','a-pop'],['run','V'],['fast','O']]),c:'can ＋ 動作'}])});
+lesson('want',{p:['I want 〜. ＝ 〜がほしい','What do you want? ＝ 何がほしい？','I\'d like 〜. ＝ 〜がほしいのですが（ていねい）'],q:'「新しい自転車がほしい」',a:'I <b>want</b> a new bike.'});
+lesson('wantbe',{p:['I want to be a 〜. ＝ 〜になりたい','What do you want to be? ＝ 何になりたい？','職業：doctor・teacher・pilot・vet・florist など'],q:'「先生になりたい」',a:'I want to <b>be</b> a teacher.',v:vSteps([{s:eBl([['I','S'],['want to','V'],['be','B','a-pop hot'],['a teacher','O']]),c:'want to be ＝ 〜になりたい'}])});
+lesson('where',{p:['Where is 〜? ＝ 〜はどこ？','in（中）・on（上・くっついて）・under（下）・by（そば）','It\'s in the box. のように答える'],q:'箱の下にあるときは？',a:"It's <b>under</b> the box.",v:ePrep('under')});
+lesson('when6',{p:['When ＝ いつ、What time ＝ 何時','時刻の前は at：at seven','誕生日は 月 → 日 の順'],q:'「7時に起きます」',a:'I get up <b>at</b> seven.'});
+lesson('went',{p:['過去のことは動詞の形が変わる：go → went、eat → ate、see → saw','enjoy → enjoyed、play → played（ed をつける）','is → was：It was fun. ＝ 楽しかった'],q:'「動物園へ行きました」',a:'I <b>went</b> to the zoo.',v:vSpell('go','went','go → went')});
+lesson('ord6',{p:['英語は「だれが → どうする → 何を → どこで・いつ」の順','日本語とちがって、動詞が2番目にくる','疑問文は Do / Can で始めて ? で終わる'],q:'（私は／サッカーが好き）',a:'<b>I like soccer.</b>',v:vSteps([{s:eBl([['I','S'],['like','V'],['soccer','O']]),c:'主語 → 動詞 → 〜を'}])});
+lesson('ls6',{p:['最初に聞こえる語で、ふつうの文か質問かがわかる','can\'t（キャント）と can（キャン）の聞き分け','わからない語があっても、知っている語から意味を予想する'],q:'聞こえた音：「アイ ウェント トゥー ザ ズー」',a:'<b>私は動物園へ行きました。</b>'});
+lesson('lword',{p:['単語の音を聞いて意味を選ぶ','カタカナ英語とちがう音に注意','聞いたら声に出してまねする'],q:'「ライブラリー」',a:'<b>図書館</b>（library）'});
+
+addViz('phrase',q=>{const m=q.ansH.match(/^(What|Where|When|Who|How)/);return m?vSteps([{s:vChips([['What<small>何</small>','k'],['Where<small>どこ</small>','k'],['When<small>いつ</small>','k'],['Who<small>だれ</small>','k'],['How<small>どう・いくつ</small>','k']].map(x=>x[0].startsWith(m[1])?[x[0],'r a-pop']:x),'lab'),c:`<b>${m[1]}</b> を使う`}]):null});
