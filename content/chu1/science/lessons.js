@@ -41,3 +41,8 @@ lesson('lensz',{p:['作図の2本：光軸に平行な光 → 焦点を通る、
 lesson('volz',{p:['ねばりけ 弱い：たて状・おだやか・黒っぽい（マウナロア）','ねばりけ 強い：ドーム状・激しい・白っぽい（昭和新山）','斑状組織 → 火山岩、等粒状組織 → 深成岩'],q:'桜島や富士山の形は？',a:'中くらいのねばりけ → <b>円すい形</b>',v:sVolcano('strato')});
 lesson('seisz',{p:['はじめの小さなゆれ：初期微動（P波）','あとの大きなゆれ：主要動（S波）','P波とS波は同時に出るが、P波が速いので先にとどく。遠いほど初期微動継続時間が長い'],q:'主要動を起こすのは？',a:'<b>S波</b>',v:sSeismo(false,'主要動')});
 lesson('colz',{p:['ふつう下の層ほど古い','粒が大きい（れき）→ 浅い・岸の近く、小さい（泥）→ 深い・沖','凝灰岩 → 火山の噴火、石灰岩・サンゴ → あたたかい浅い海'],q:'下から泥→砂→れきの順。海の深さは？',a:'粒が大きくなった → <b>浅くなった</b>',v:sColumn([['泥',2],['砂',2],['れき',2]])});
+// ---- ミニレッスンの図解 ----
+const LV=(id,v)=>{if(SK[id]&&SK[id].lesson)SK[id].lesson.v=v};
+LV('plant',sTreeSteps('単子葉類'));LV('animal',sVert('両生類','呼吸'));LV('matter',sOrganic());LV('density',sDensity(27,10,2.7)('d'));LV('gas',sCollect('water'));
+LV('solution',sHeat(-115,78,'エタノール'));LV('light',sLensSteps(2));LV('sound',sMono('短い'));LV('scalc',sEcho(4));LV('force',sForce('normal'));LV('hooke',sSpring(2,300));
+LV('volcano',sVolcano('shield'));LV('quake',sShindo('マグニチュード'));LV('strata',sFossil('サンゴ'));

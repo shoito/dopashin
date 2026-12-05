@@ -658,6 +658,13 @@ lesson('kanbun',{p:['白文（漢字だけ）→ 訓読文（返り点・送り�
 lesson('koji',{p:['故事成語は中国の昔の話から生まれた言葉。話の中身と意味をセットで覚える','矛盾（つじつまが合わない）・蛇足（よけいなもの）・五十歩百歩（大差ない）','推敲（文章を練り直す）・漁夫の利（第三者が得をする）・杞憂（取り越し苦労）'],
  q:'「蛇足」の意味',a:'蛇の絵に足を描いて負けた話 → <b>よけいなつけ足し</b>'});
 lesson('kaeri',{p:['記号のない字は上から順に読む','レ点：すぐ下の1字を読んでから、上の字に返る','一・二点：「一」のついた字まで読んだら「二」の字に返る'],q:'「不レ知二其人一」の読む順は？',a:'其 → 人 → 知 → 不 → <b>其の人を知らず</b>',v:jKaeri(kParse('不レ知二其人一'),'其の人を知らず')});
+// ---- ミニレッスンの図解 ----
+const LV=(id,v)=>{if(SK[id]&&SK[id].lesson)SK[id].lesson.v=v};
+LV('yomi',jKanji('趣','おもむき'));LV('kaki',jKanji('タイショウ','対照',['対象']));LV('bunsetsu',jSlice('本を読んでいる。',['本を','読んで','いる']));LV('hinshi',jHinshi('連体詞'));
+LV('kana',vSteps([{s:jBig('けふ'),c:'もとの形'},{s:jBig('け<span class="sp-del">ふ</span><span class="sp-add">う</span>'),c:'語中の「ふ」→「う」'},{s:jBig('<span class="sp-del">けう</span><span class="sp-add">きょう</span>'),c:'「eu」の音 → 「よう」→ <b>きょう</b>'}]));
+LV('kobun',vSteps([{s:vChips([['うつくし<small>古語</small>','n'],['→','q'],['かわいらしい<small>意味</small>','g','a-pop']],'lab'),c:'今の「美しい」とちがう意味に注意'}]));
+LV('kanyo',vSteps([{s:vChips([['猿も木から落ちる<small>ことわざ</small>','x'],['≒','q'],['弘法にも筆の誤り<small>似た意味</small>','g','a-pop']],'lab'),c:'名人でも失敗することがある'}]));
+LV('hyogen',jHyogen('星がささやく','擬人法'));LV('kanbun',jKaeri([['読','レ'],['書','']],'書を読む'));LV('koji',jKoji('蛇足'));
 
 const CONFIG={"storageKey":"j1quest-v1","titles":["見習い書生","漢字ルーキー","文節ハンター","品詞の剣士","古語の語り部","ことわざ名人","表現の魔術師","国語の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
 const W=[{"id":"kj","name":"漢字","sub":"読みと書きの罠を見ぬけ","col":"#ff8a5c","sk":["yomi","kaki"]},{"id":"gr","name":"文法","sub":"文節・品詞を切りさばけ","col":"#7aa2ff","sk":["bunsetsu","hinshi"]},{"id":"ko","name":"古典","sub":"いにしえの言葉を読みとけ","col":"#c98bff","sk":["kana","kobun"]},{"id":"go","name":"語句と表現","sub":"ことわざと技法を使いこなせ","col":"#3fd4b4","sk":["kanyo","hyogen"]},{"id":"kb","name":"漢文","sub":"返り点で古代中国へ","col":"#ffd23f","sk":["kanbun","koji","kaeri"]}];
