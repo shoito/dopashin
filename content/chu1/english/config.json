@@ -147,6 +147,19 @@
         "listen",
         "ldict"
       ]
+    },
+    {
+      "id": "w3",
+      "name": "単語の森③",
+      "sub": "入試まで使える語をふやそう",
+      "col": "#ffd23f",
+      "sk": [
+        "wd-sport",
+        "wd-house",
+        "wd-basic",
+        "wd-x1",
+        "wd-x2"
+      ]
     }
   ],
   "speech": true,
