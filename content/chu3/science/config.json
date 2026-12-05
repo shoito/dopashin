@@ -1,29 +1,141 @@
 {
   "name": "理科",
-  "tagline": "イオン／生命の連続性／運動とエネルギー／地球と宇宙",
+  "tagline": "啓林館『未来へひろがるサイエンス3』の単元：イオン／生命の連続性／運動とエネルギー／地球と宇宙／自然と人間",
   "background": "#c4f2d9",
   "mathSize": "clamp(22px,6.5vw,32px)",
   "storageKey": "s3quest-v1",
-  "include": ["chu1/science/visuals.js", "chu2/science/visuals.js"],
-  "titles": ["中3の研究員","イオンハンター","電池のつかい手","遺伝の目利き","力学ナイト","エネルギー使い","天体ウォッチャー","理科の勇者","受験の覇者"],
+  "include": [
+    "chu1/science/visuals.js",
+    "chu2/science/visuals.js"
+  ],
+  "titles": [
+    "中3の研究員",
+    "イオンハンター",
+    "電池のつかい手",
+    "遺伝の目利き",
+    "力学ナイト",
+    "エネルギー使い",
+    "天体ウォッチャー",
+    "理科の勇者",
+    "受験の覇者"
+  ],
   "banks": [
-    {"id":"ion","name":"原子の構造とイオン"},
-    {"id":"denchi","name":"電池"},
-    {"id":"sanalk","name":"酸・アルカリと中和"},
-    {"id":"seishoku","name":"細胞分裂と生殖"},
-    {"id":"iden","name":"遺伝と進化"},
-    {"id":"undo","name":"力と運動"},
-    {"id":"ene","name":"仕事とエネルギー"},
-    {"id":"tentai","name":"天体の動き"},
-    {"id":"uchu","name":"太陽系と宇宙"},
-    {"id":"shizen","name":"自然と人間"}
+    {
+      "id": "ion",
+      "name": "原子の構造とイオン"
+    },
+    {
+      "id": "denchi",
+      "name": "電池"
+    },
+    {
+      "id": "sanalk",
+      "name": "酸・アルカリと中和"
+    },
+    {
+      "id": "seishoku",
+      "name": "細胞分裂と生殖"
+    },
+    {
+      "id": "iden",
+      "name": "遺伝と進化"
+    },
+    {
+      "id": "undo",
+      "name": "力と運動"
+    },
+    {
+      "id": "ene",
+      "name": "仕事とエネルギー"
+    },
+    {
+      "id": "tentai",
+      "name": "天体の動き"
+    },
+    {
+      "id": "uchu",
+      "name": "太陽系と宇宙"
+    },
+    {
+      "id": "shizen",
+      "name": "自然と人間"
+    }
   ],
   "worlds": [
-    {"id":"io","name":"化学変化とイオン","sub":"電子が動けばイオンができる","col":"#ff8a5c","sk":["atomz","ionz","denri","ion","denchiz","denchi"]},
-    {"id":"sa","name":"酸・アルカリ","sub":"H⁺ と OH⁻ のバトル","col":"#ffd23f","sk":["phz","neutz","chuwa","sanalk"]},
-    {"id":"sei","name":"生命の連続性","sub":"分裂・生殖・遺伝","col":"#3fd4b4","sk":["mitz","seishoku","iden","iden-g"]},
-    {"id":"un","name":"運動とエネルギー","sub":"力・速さ・仕事","col":"#7aa2ff","sk":["gosei","fuyoku","sokudo","undo","shigoto","ene"]},
-    {"id":"ten","name":"地球と宇宙","sub":"星・太陽・月・金星","col":"#c58bff","sk":["nisshu","nanchu","tentai","moonz","venusz","uchu"]},
-    {"id":"sz","name":"自然と人間","sub":"生態系とエネルギー資源","col":"#9be0bf","sk":["shizen"]}
+    {
+      "id": "io",
+      "name": "化学変化とイオン",
+      "sub": "電子が動けばイオンができる",
+      "col": "#ff8a5c",
+      "sk": [
+        "atomz",
+        "ionz",
+        "denri",
+        "ion",
+        "denchiz",
+        "denchi"
+      ]
+    },
+    {
+      "id": "sa",
+      "name": "酸・アルカリ",
+      "sub": "H⁺ と OH⁻ のバトル",
+      "col": "#ffd23f",
+      "sk": [
+        "phz",
+        "neutz",
+        "chuwa",
+        "sanalk"
+      ]
+    },
+    {
+      "id": "sei",
+      "name": "生命の連続性",
+      "sub": "分裂・生殖・遺伝",
+      "col": "#3fd4b4",
+      "sk": [
+        "mitz",
+        "seishoku",
+        "iden",
+        "iden-g"
+      ]
+    },
+    {
+      "id": "un",
+      "name": "運動とエネルギー",
+      "sub": "力・速さ・仕事",
+      "col": "#7aa2ff",
+      "sk": [
+        "gosei",
+        "fuyoku",
+        "sokudo",
+        "undo",
+        "shigoto",
+        "ene"
+      ]
+    },
+    {
+      "id": "ten",
+      "name": "地球と宇宙",
+      "sub": "星・太陽・月・金星",
+      "col": "#c58bff",
+      "sk": [
+        "nisshu",
+        "nanchu",
+        "tentai",
+        "moonz",
+        "venusz",
+        "uchu"
+      ]
+    },
+    {
+      "id": "sz",
+      "name": "自然・科学技術と人間",
+      "sub": "生態系とエネルギー資源",
+      "col": "#9be0bf",
+      "sk": [
+        "shizen"
+      ]
+    }
   ]
 }
