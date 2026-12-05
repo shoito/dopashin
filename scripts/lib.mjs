@@ -34,7 +34,7 @@ export function subjectScript(course, subject) {
     read('src/engine/monsters.js'),
     gen,
     banks,
-    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15 })};`,
+    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech })};`,
     `const W=${JSON.stringify(cfg.worlds)};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');
