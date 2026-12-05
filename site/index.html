@@ -31,6 +31,8 @@ a{color:inherit}
 .walker span{display:block;font-size:12px;font-weight:900;color:#dfe6f7;margin-top:2px;position:relative}
 @keyframes walk{50%{transform:translateY(-6px) rotate(-2deg)}}
 /* 今日の時間割 */
+.ctabs{display:flex;gap:6px;margin:4px 0 12px;background:var(--soft,#e6ebf2);padding:4px;border-radius:14px}.ctabs button{flex:1;border:0;border-radius:11px;padding:9px 6px;font:inherit;font-weight:900;font-size:14px;background:none;color:inherit;cursor:pointer}.ctabs button[aria-selected=true]{background:#1f2f57;color:#fff;box-shadow:0 2px 0 #f2b632}
+.course.on{cursor:pointer}.course.sel{outline:3px solid #f2b632}
 .today{position:relative;margin-top:-6px;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 18px 8px}
 .today-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .today h2{font-size:22px}
@@ -75,6 +77,7 @@ footer a{font-weight:700}
 </div>
 <div class="wrap"><div class="today">
 <div class="today-head"><h2>今日の時間割</h2><div class="stats" id="stats"></div></div>
+<div class="ctabs" id="ctabs" role="tablist"></div>
 <div class="rooms" id="rooms"></div>
 <p style="font-size:13px;color:var(--mut);margin:12px 0 4px">教科ごとの「今日のクエスト」は15問・約5分。復習がたまっている教科からがおすすめです。</p>
 </div></div></header>
@@ -105,21 +108,30 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const stageOf=L=>L<3?0:L<6?1:L<10?2:3;
 function read(key){let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}if(!d)return null;const t=TODAY();
  return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&c.due<=t).length,done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
-const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const subs=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
-// 夜道を歩く相棒（遊んだ教科は今の姿、まだの教科はおとなの姿で）
-document.getElementById('walkers').innerHTML=subs.slice(0,5).map(s=>{const L=s.st?s.st.lv:5;return`<div class="walker">${monster(s.key+'-pet',{stage:s.st?Math.max(1,stageOf(L)):3,rarity:L>=15?'SR':L>=10?'R':'N'})}<span>${esc(s.name)}</span></div>`}).join('');
-// 今日の時間割
-const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
-document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
- const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
- return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av">${monster(s.key+'-pet',{stage:st?stageOf(L):0,rarity:L>=15?'SR':L>=10?'R':'N'})}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline)}</small></span>${chip}</a>`}).join('');
+const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
+const last=c=>Math.max(0,...all.filter(s=>s.course===c&&s.st).flatMap(s=>Object.keys(s.st.log).map(Number)));
+let cur=(()=>{let id=null;try{id=localStorage.getItem('dopa-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:(live.find(x=>x.id==='chu1')||live[0])})();
+function render(){const subs=all.filter(s=>s.course===cur);
+ document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
+ // 夜道を歩く相棒（遊んだ教科は今の姿、まだの教科はおとなの姿で）
+ document.getElementById('walkers').innerHTML=subs.slice(0,5).map(s=>{const L=s.st?s.st.lv:5;return`<div class="walker">${monster(s.key+'-pet',{stage:s.st?Math.max(1,stageOf(L)):3,rarity:L>=15?'SR':L>=10?'R':'N'})}<span>${esc(s.name)}</span></div>`}).join('');
+ // 今日の時間割
+ const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
+ document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
+  const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
+  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av">${monster(s.key+'-pet',{stage:st?stageOf(L):0,rarity:L>=15?'SR':L>=10?'R':'N'})}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline)}</small></span>${chip}</a>`}).join('');
+ document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
+const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('dopa-course',id)}catch(e){}render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});
+const subs=all;
 // 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
 const days=new Set();let today=0;for(const s of subs)if(s.st){for(const d of Object.keys(s.st.log))days.add(+d);today+=s.st.today}
 let streak=0,d=days.has(t)?t:t-1;while(days.has(d)){streak++;d--}
 const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/></svg>';
 document.getElementById('stats').innerHTML=`<span class="pill">${FL}${streak}日連続</span><span class="pill">今日 ${today} 問</span>`;
 // コース
-document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.length?`<div class="course on"><b>${esc(c.name)}</b><span>${c.subjects.map(s=>esc(s.name)).join('・')}</span></div>`:`<div class="course soon"><b>${esc(c.name)}</b><span>準備中</span></div>`).join('');
+document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.length?`<div class="course on" data-c="${c.id}" role="button" tabindex="0"><b>${esc(c.name)}</b><span>${c.subjects.map(s=>esc(s.name)).join('・')}</span></div>`:`<div class="course soon"><b>${esc(c.name)}</b><span>準備中</span></div>`).join('');
+render();
 }
 </script>
 </body></html>
