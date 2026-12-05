@@ -273,7 +273,7 @@ span.a-pop{display:inline-block}
 <section id="home" class="scr on">
 <div class="band"><div class="wrap">
 <header class="bar-top"><div class="brandline"><span class="brand">ドパシン</span><h1 class="subj">理科</h1></div><div class="chips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></div></header>
-<p class="tag">中学2年・化学変化／からだのしくみ／電流と磁界／天気</p><a id="portal" class="portal" href="../" hidden>ドパシンの入口へ戻る</a>
+<p class="tag">中学2年・啓林館『未来へひろがるサイエンス2』の単元：化学変化／生物のからだ／電流／天気</p><a id="portal" class="portal" href="../" hidden>ドパシンの入口へ戻る</a>
 <div class="partner"><button id="pet" class="pet" aria-label="相棒をなでる"></button><div class="say"><p id="bubble" class="bubble"></p><p id="petName" class="petname"></p></div></div>
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
@@ -1111,7 +1111,7 @@ lesson('zensen',{p:['寒冷前線：積乱雲・短時間の強い雨・通過�
 lesson('tenki',{p:['偏西風で天気は西から東へ','冬：西高東低・北西の季節風・日本海側は雪','夏：太平洋高気圧・南高北低。梅雨は停滞前線、台風は熱帯低気圧'],q:'冬の典型的な気圧配置',a:'<b>西高東低</b>'});
 
 const CONFIG={"storageKey":"s2quest-v1","titles":["中2の研究員","原子ルーキー","化学式ハンター","細胞探偵","血液トレーサー","オームの剣士","前線ウォッチャー","理科の勇者","伝説の中2"],"dailyGoal":15,"speech":false};
-const W=[{"id":"ka","name":"化学変化と原子","sub":"原子は消えない、組みかわるだけ","col":"#ff8a5c","sk":["kigo","kshiki","genshi","hshiki","henka","shitsu"]},{"id":"sb","name":"植物と細胞","sub":"光合成と蒸散の秘密","col":"#3fd4b4","sk":["saiboz","saibou","josan"]},{"id":"kr","name":"動物のからだ","sub":"消化・血液・神経を追え","col":"#ff6fa8","sk":["shokaz","karada","junkan","shinkei"]},{"id":"dn","name":"電流のはたらき","sub":"V ＝ R × I をあやつれ","col":"#ffd23f","sk":["meter","ohm","watt","denryu"]},{"id":"jk","name":"電流と磁界","sub":"右ねじとモーターと発電機","col":"#7aa2ff","sk":["jikaiz","jiki"]},{"id":"tk","name":"天気の変化","sub":"湿度・前線・季節風","col":"#c58bff","sk":["atsu","kisho","tenkiz","shitsudo","zensen","tenki"]}];
+const W=[{"id":"ka","name":"化学変化と原子・分子","sub":"原子は消えない、組みかわるだけ","col":"#ff8a5c","sk":["kigo","kshiki","genshi","hshiki","henka","shitsu"]},{"id":"sb","name":"生物のからだ①植物と細胞","sub":"光合成と蒸散の秘密","col":"#3fd4b4","sk":["saiboz","saibou","josan"]},{"id":"kr","name":"生物のからだ②動物","sub":"消化・血液・神経を追え","col":"#ff6fa8","sk":["shokaz","karada","junkan","shinkei"]},{"id":"dn","name":"電流とその利用①","sub":"V ＝ R × I をあやつれ","col":"#ffd23f","sk":["meter","ohm","watt","denryu"]},{"id":"jk","name":"電流とその利用②磁界","sub":"右ねじとモーターと発電機","col":"#7aa2ff","sk":["jikaiz","jiki"]},{"id":"tk","name":"気象のしくみと天気の変化","sub":"湿度・前線・季節風","col":"#c58bff","sk":["atsu","kisho","tenkiz","shitsudo","zensen","tenki"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン

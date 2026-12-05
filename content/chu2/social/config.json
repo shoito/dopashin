@@ -1,6 +1,6 @@
 {
   "name": "社会",
-  "tagline": "日本の地域／江戸〜大正の歴史",
+  "tagline": "帝国書院『中学生の地理・歴史』に対応：日本の諸地域（茨城・つくばも）／江戸〜大正",
   "background": "#ffd8b0",
   "mathSize": "clamp(22px,6.5vw,32px)",
   "storageKey": "so2quest-v1",
@@ -88,7 +88,7 @@
   "worlds": [
     {
       "id": "map",
-      "name": "地図の達人",
+      "name": "地域調査と地図",
       "sub": "地図記号・縮尺・都道府県",
       "col": "#ff8a5c",
       "sk": [
@@ -102,7 +102,7 @@
     },
     {
       "id": "jp",
-      "name": "日本のすがた",
+      "name": "日本の地域的特色",
       "sub": "気候・人口・産業",
       "col": "#7aa2ff",
       "sk": [

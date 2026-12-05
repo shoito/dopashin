@@ -1,28 +1,134 @@
 {
   "name": "理科",
-  "tagline": "化学変化／からだのしくみ／電流と磁界／天気",
+  "tagline": "啓林館『未来へひろがるサイエンス2』の単元：化学変化／生物のからだ／電流／天気",
   "background": "#c4f2d9",
   "mathSize": "clamp(22px,6.5vw,32px)",
   "storageKey": "s2quest-v1",
-  "include": ["chu1/science/visuals.js"],
-  "titles": ["中2の研究員","原子ルーキー","化学式ハンター","細胞探偵","血液トレーサー","オームの剣士","前線ウォッチャー","理科の勇者","伝説の中2"],
+  "include": [
+    "chu1/science/visuals.js"
+  ],
+  "titles": [
+    "中2の研究員",
+    "原子ルーキー",
+    "化学式ハンター",
+    "細胞探偵",
+    "血液トレーサー",
+    "オームの剣士",
+    "前線ウォッチャー",
+    "理科の勇者",
+    "伝説の中2"
+  ],
   "banks": [
-    {"id":"genshi","name":"原子・分子と化学式"},
-    {"id":"henka","name":"いろいろな化学変化"},
-    {"id":"saibou","name":"細胞と植物のはたらき"},
-    {"id":"karada","name":"消化・呼吸・循環・排出"},
-    {"id":"shinkei","name":"刺激と反応・骨と筋肉"},
-    {"id":"denryu","name":"回路と電流・静電気"},
-    {"id":"jiki","name":"電流と磁界"},
-    {"id":"kisho","name":"気象の観測と圧力"},
-    {"id":"tenki","name":"前線と日本の天気"}
+    {
+      "id": "genshi",
+      "name": "原子・分子と化学式"
+    },
+    {
+      "id": "henka",
+      "name": "いろいろな化学変化"
+    },
+    {
+      "id": "saibou",
+      "name": "細胞と植物のはたらき"
+    },
+    {
+      "id": "karada",
+      "name": "消化・呼吸・循環・排出"
+    },
+    {
+      "id": "shinkei",
+      "name": "刺激と反応・骨と筋肉"
+    },
+    {
+      "id": "denryu",
+      "name": "回路と電流・静電気"
+    },
+    {
+      "id": "jiki",
+      "name": "電流と磁界"
+    },
+    {
+      "id": "kisho",
+      "name": "気象の観測と圧力"
+    },
+    {
+      "id": "tenki",
+      "name": "前線と日本の天気"
+    }
   ],
   "worlds": [
-    {"id":"ka","name":"化学変化と原子","sub":"原子は消えない、組みかわるだけ","col":"#ff8a5c","sk":["kigo","kshiki","genshi","hshiki","henka","shitsu"]},
-    {"id":"sb","name":"植物と細胞","sub":"光合成と蒸散の秘密","col":"#3fd4b4","sk":["saiboz","saibou","josan"]},
-    {"id":"kr","name":"動物のからだ","sub":"消化・血液・神経を追え","col":"#ff6fa8","sk":["shokaz","karada","junkan","shinkei"]},
-    {"id":"dn","name":"電流のはたらき","sub":"V ＝ R × I をあやつれ","col":"#ffd23f","sk":["meter","ohm","watt","denryu"]},
-    {"id":"jk","name":"電流と磁界","sub":"右ねじとモーターと発電機","col":"#7aa2ff","sk":["jikaiz","jiki"]},
-    {"id":"tk","name":"天気の変化","sub":"湿度・前線・季節風","col":"#c58bff","sk":["atsu","kisho","tenkiz","shitsudo","zensen","tenki"]}
+    {
+      "id": "ka",
+      "name": "化学変化と原子・分子",
+      "sub": "原子は消えない、組みかわるだけ",
+      "col": "#ff8a5c",
+      "sk": [
+        "kigo",
+        "kshiki",
+        "genshi",
+        "hshiki",
+        "henka",
+        "shitsu"
+      ]
+    },
+    {
+      "id": "sb",
+      "name": "生物のからだ①植物と細胞",
+      "sub": "光合成と蒸散の秘密",
+      "col": "#3fd4b4",
+      "sk": [
+        "saiboz",
+        "saibou",
+        "josan"
+      ]
+    },
+    {
+      "id": "kr",
+      "name": "生物のからだ②動物",
+      "sub": "消化・血液・神経を追え",
+      "col": "#ff6fa8",
+      "sk": [
+        "shokaz",
+        "karada",
+        "junkan",
+        "shinkei"
+      ]
+    },
+    {
+      "id": "dn",
+      "name": "電流とその利用①",
+      "sub": "V ＝ R × I をあやつれ",
+      "col": "#ffd23f",
+      "sk": [
+        "meter",
+        "ohm",
+        "watt",
+        "denryu"
+      ]
+    },
+    {
+      "id": "jk",
+      "name": "電流とその利用②磁界",
+      "sub": "右ねじとモーターと発電機",
+      "col": "#7aa2ff",
+      "sk": [
+        "jikaiz",
+        "jiki"
+      ]
+    },
+    {
+      "id": "tk",
+      "name": "気象のしくみと天気の変化",
+      "sub": "湿度・前線・季節風",
+      "col": "#c58bff",
+      "sk": [
+        "atsu",
+        "kisho",
+        "tenkiz",
+        "shitsudo",
+        "zensen",
+        "tenki"
+      ]
+    }
   ]
 }
