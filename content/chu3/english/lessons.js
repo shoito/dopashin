@@ -1,0 +1,14 @@
+// 英語 中3 ミニレッスン
+const LB3=(parts,j)=>vSteps([{s:eBl(parts)+(j?eJ(j):''),c:'色のついたブロックに注目'}]);
+lesson('perf',{p:['現在完了：have / has ＋ 過去分詞','継続（for・since）、経験（ever・never・〜 times）、完了（just・already・yet）','過去を表す語（yesterday・ago）とはいっしょに使えない'],q:'私は3年間ここに住んでいます。',a:'I <b>have lived</b> here <b>for</b> three years.',v:LB3([['I','S'],['have lived','H','hot'],['here','N'],['for three years','W','hot']],'継続')});
+lesson('puse',{p:['for・since・How long → 継続','ever・never・once・twice → 経験','just・already・yet → 完了'],q:'I have just eaten lunch.',a:'just → <b>完了</b>'});
+lesson('pprog',{p:['have been ＋ 〜ing ＝ ずっと〜し続けている（動作の継続）','状態（know・live など）はふつう現在完了','How long have you been 〜ing?'],q:'2時間ずっと走っている',a:'I <b>have been running</b> for two hours.'});
+lesson('pp3',{p:['過去分詞は現在完了・受け身・分詞で使う','ABC 型（write-wrote-written）は特に注意','be ─ was / were ─ been'],q:'see の過去分詞',a:'<b>seen</b>'});
+lesson('bunshi',{p:['〜ing ＋ 語句：〜している（名詞）','過去分詞 ＋ 語句：〜された（名詞）','分詞1語なら名詞の前（a sleeping baby）'],q:'あそこで歌っている女の子',a:'the girl <b>singing</b> over there',v:LB3([['the girl','N'],['singing over there','G','hot']])});
+lesson('kankei',{p:['人 → who、もの・動物 → which、どちらも that','主格：名詞 ＋ who / which ＋ 動詞','目的格：名詞 ＋ that ＋ 主語 ＋ 動詞（省略できる）'],q:'私が昨日買った本',a:'the book <b>(that) I bought</b> yesterday',v:LB3([['the book','N'],['that','C','hot'],['I bought yesterday','N']])});
+lesson('join',{p:['2つの文で同じものを指す語を見つける','2つ目の文の代名詞を who / which / that にかえる','説明する名詞のすぐ後ろに入れる'],q:'I have a friend. + She lives in Kobe.',a:'I have a friend <b>who lives</b> in Kobe.'});
+lesson('kansetsu',{p:['疑問詞 ＋ 主語 ＋ 動詞（ふつうの文の語順）','do / does / did は使わない（where she lives）','疑問詞がないときは if ＝ 〜かどうか'],q:'彼がどこに住んでいるか知っていますか。',a:'Do you know <b>where he lives</b>?',v:LB3([['Do you know','N'],['where','R','hot'],['he','S'],['lives','V']])});
+lesson('genkei',{p:['want / tell / ask ＋ 人 ＋ to 〜','let / make / help ＋ 人 ＋ 動詞の原形','too 〜 to …（〜すぎて…できない）、so 〜 that …'],q:'私に手伝わせてください。',a:'<b>Let me help</b> you.'});
+lesson('katei',{p:['I wish ＋ 過去形：〜ならいいのに','If ＋ 過去形, 主語 ＋ would / could ＋ 原形','be動詞は were がふつう（If I were you）'],q:'もし鳥なら飛べるのに。',a:'If I <b>were</b> a bird, I <b>could</b> fly.',v:LB3([['If I','N'],['were','K','hot'],['a bird,','N'],['I','S'],['could','M','hot'],['fly','V']])});
+lesson('slisten3',{p:['have ＋ 過去分詞、who / which に注意して聞く','時を表す語（since・for）をヒントに','聞いたあと声に出してまねする'],q:'I have been to Kyoto twice.',a:'「京都に2回行ったことがある」（経験）'});
+for(const[id,name]of WCAT3)lesson(id,{p:['日本語 → 英語は、声に出しながらつづりを書く','熟語はかたまりで覚える','例文の中で使ってみる'],q:`${name}`,a:'1日10語ずつ、くり返し出るまで続けよう'});

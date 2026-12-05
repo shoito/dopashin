@@ -1,0 +1,19 @@
+{
+  "name": "英語",
+  "tagline": "現在完了・分詞・関係代名詞・間接疑問・仮定法",
+  "background": "#b9e4ff",
+  "mathSize": "clamp(20px,5.8vw,28px)",
+  "storageKey": "e3quest-v1",
+  "speech": true,
+  "include": ["chu1/english/visuals.js", "chu2/english/words.js", "chu3/english/sentences.js", "chu3/english/words.js"],
+  "titles": ["中3ルーキー","have 使い","分詞ハンター","関係代名詞の剣士","語順マスター","仮定法の魔術師","英文の達人","英語の勇者","受験の覇者"],
+  "banks": [],
+  "worlds": [
+    {"id":"p","name":"現在完了","sub":"継続・経験・完了","col":"#ff8a5c","sk":["perf","puse","pprog","pp3"]},
+    {"id":"m","name":"名詞をくわしく","sub":"分詞と関係代名詞","col":"#7aa2ff","sk":["bunshi","kankei","join"]},
+    {"id":"o","name":"語順と文の形","sub":"間接疑問・want 人 to・too 〜 to","col":"#3fd4b4","sk":["kansetsu","genkei"]},
+    {"id":"k","name":"仮定法","sub":"もし〜なら、〜なのに","col":"#c58bff","sk":["katei","slisten3"]},
+    {"id":"w1","name":"単語の森①","sub":"社会・心・動詞","col":"#9be0bf","sk":["w3-society","w3-mind","w3-verb"]},
+    {"id":"w2","name":"単語の森②","sub":"形容詞・環境・生活・熟語","col":"#ff6fa8","sk":["w3-adj","w3-env","w3-life","w3-phrase"]}
+  ]
+}
