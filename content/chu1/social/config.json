@@ -89,7 +89,9 @@
       "col": "#7aa2ff",
       "sk": [
         "globe",
-        "jisa"
+        "jisa",
+        "mapz",
+        "japz"
       ]
     },
     {
@@ -99,7 +101,8 @@
       "col": "#3fd4b4",
       "sk": [
         "climate",
-        "religion"
+        "religion",
+        "uon"
       ]
     },
     {
@@ -131,7 +134,8 @@
       "col": "#c98bff",
       "sk": [
         "kamakura",
-        "muromachi"
+        "muromachi",
+        "hord"
       ]
     }
   ]
