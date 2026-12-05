@@ -31,6 +31,7 @@
 | 小6の復習 | [算数](https://github.com/shoito/dopashin/blob/main/dist/sho6/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/sho6/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/sho6/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/sho6/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/sho6/japanese.html) |
 | 中学1年 | [数学](https://github.com/shoito/dopashin/blob/main/dist/chu1/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/chu1/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/chu1/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/chu1/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/chu1/japanese.html) |
 | 中学2年 | [数学](https://github.com/shoito/dopashin/blob/main/dist/chu2/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/chu2/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/chu2/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/chu2/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/chu2/japanese.html) |
+| 中学3年 | [数学](https://github.com/shoito/dopashin/blob/main/dist/chu3/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/chu3/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/chu3/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/chu3/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/chu3/japanese.html) |
 
 まとめてほしいときは、リポジトリのページの「Code」→「Download ZIP」でダウンロードし、展開した `dist` フォルダの中のファイルを開きます（`dist/<コース>/<教科>.html`）。
 
@@ -49,10 +50,12 @@
 | `content/sho6/` | 小学6年の復習（5年の大事なところもふくむ） | ✅ 5教科 |
 | `content/chu1/` | 中学1年（1年間の全範囲） | ✅ 5教科 |
 | `content/chu2/` | 中学2年（1年間の全範囲） | ✅ 5教科 |
-| `content/chu3/` | 中学3年 | 予定 |
+| `content/chu3/` | 中学3年（1年間の全範囲） | ✅ 5教科 |
 | `content/juken/` | 高校受験 | 予定 |
 
 `course.json` があるフォルダが自動でコースとして入口ページに並びます（`order` の小さい順）。
+
+中1〜中3は、つくば市（第7採択地区）が令和7年度から使っている教科書の章立て・単元の順に合わせています：数学＝東京書籍『新編 新しい数学』、英語＝東京書籍『NEW HORIZON English Course』、国語＝東京書籍『新編 新しい国語』、理科＝啓林館『未来へひろがるサイエンス』、社会＝帝国書院『中学生の地理・歴史・公民』。範囲は平成29年告示の学習指導要領で照合し、教科書の本文は使わずにオリジナルの問題を作っています。
 
 中2社会の都道府県の地図（`content/chu2/social/jgeo.js`）は、国土交通省「国土数値情報（行政区域データ）」（CC BY 4.0）を加工して作成しています。
 
