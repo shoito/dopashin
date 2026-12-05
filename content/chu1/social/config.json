@@ -79,6 +79,30 @@
         7,
         8
       ]
+    },
+    {
+      "id": "africa",
+      "name": "アフリカ州"
+    },
+    {
+      "id": "namerica",
+      "name": "北アメリカ州"
+    },
+    {
+      "id": "samerica",
+      "name": "南アメリカ州"
+    },
+    {
+      "id": "oceania",
+      "name": "オセアニア州"
+    },
+    {
+      "id": "azuchi",
+      "name": "安土桃山〜江戸のはじめ",
+      "era": [
+        8,
+        8
+      ]
     }
   ],
   "worlds": [
@@ -113,7 +137,11 @@
       "sk": [
         "asia",
         "europe",
-        "world"
+        "world",
+        "africa",
+        "namerica",
+        "samerica",
+        "oceania"
       ]
     },
     {
@@ -135,6 +163,7 @@
       "sk": [
         "kamakura",
         "muromachi",
+        "azuchi",
         "hord"
       ]
     }
