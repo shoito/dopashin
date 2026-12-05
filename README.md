@@ -18,6 +18,30 @@
 
 公開先：GitHub Pages（`https://shoito.github.io/dopashin/`）
 
+## GitHub Pages が開けないとき（学校のPCなど）は、ファイルをダウンロードして使う
+
+教室は1つのHTMLファイルにまとまっているので、ダウンロードすればインターネットにつながなくても動きます。ふだんは GitHub Pages、学校のPCでは次のダウンロード版、という使い分けができます。
+
+1. 下の表から、使いたい教科のリンクを開く（GitHub のファイルのページが開きます）
+2. 右上の「Download raw file」（下向き矢印のボタン）を押してダウンロード
+3. ダウンロードした `.html` ファイルをダブルクリックすると、ブラウザ（Edge や Chrome）で教室が開く
+
+| コース | 数学 | 英語 | 理科 | 社会 | 国語 |
+|---|---|---|---|---|---|
+| 小6の復習 | [算数](https://github.com/shoito/dopashin/blob/main/dist/sho6/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/sho6/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/sho6/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/sho6/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/sho6/japanese.html) |
+| 中学1年 | [数学](https://github.com/shoito/dopashin/blob/main/dist/chu1/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/chu1/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/chu1/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/chu1/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/chu1/japanese.html) |
+| 中学2年 | [数学](https://github.com/shoito/dopashin/blob/main/dist/chu2/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/chu2/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/chu2/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/chu2/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/chu2/japanese.html) |
+
+まとめてほしいときは、リポジトリのページの「Code」→「Download ZIP」でダウンロードし、展開した `dist` フォルダの中のファイルを開きます（`dist/<コース>/<教科>.html`）。
+
+気をつけること
+
+- **記録はそのPCのブラウザに保存されます。** iPad（GitHub Pages）の記録とは別々です。続きから遊ぶには、同じPC・同じブラウザで開いてください
+- **入口ページ（`dist/index.html`）は1つだけダウンロードしても教科に進めません。** 教科のファイルを直接開いてください
+- **問題が増えたら、ファイルをダウンロードし直してください。** 同じPC・同じブラウザなら、記録はそのまま引きつがれます
+- インターネットにつながっていないときや、学校のネットワークで外部の文字（Webフォント）が読めないときは、ふつうの文字で表示されます。英語の読み上げはPCに入っている声を使います
+- 学校のPCでファイルのダウンロードや実行が制限されている場合は、先生や学校の情報担当の方に確認してください
+
 ## コース
 
 | フォルダ | コース | 状態 |
