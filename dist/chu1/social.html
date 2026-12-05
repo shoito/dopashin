@@ -214,11 +214,13 @@ sup{font-size:.6em}
 .lbtns{display:grid;gap:10px;margin-top:16px}
 .sbtns{display:flex;gap:8px}.skill .learn{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 /* ---------- 動く解説 ---------- */
+.scap{text-align:center}
 .steps{margin:12px 0 4px;background:var(--card);border-radius:18px;padding:10px 10px 8px;box-shadow:inset 0 0 0 2px var(--soft)}
 .sheet .steps{background:var(--card)}
 .sview{min-height:60px}
 .sf{animation:sfin .35s ease-out}@keyframes sfin{from{opacity:0;transform:translateY(6px)}}
 .sf .viz{margin:2px auto 0}
+.sf svg{display:block;margin:0 auto;max-height:min(34vh,300px);width:auto;max-width:100%}.sf .viz{max-width:100%}
 .scap{margin:8px 4px 0;font-weight:700;min-height:2.6em;line-height:1.6;font-size:15px}
 .sctl{display:flex;align-items:center;gap:8px;margin-top:6px}
 .sctl button{min-height:40px;font-size:14px;padding:4px 12px;background:var(--soft);box-shadow:none}
@@ -234,7 +236,7 @@ sup{font-size:.6em}
 span.a-pop{display:inline-block}
 /* 式の変形 */
 .xl{display:grid;gap:8px;padding:6px 4px;font-size:clamp(19px,5.6vw,24px);font-weight:900;text-align:center}
-.xrow span{display:inline-block;padding:0 3px;border-radius:8px}
+.xrow>span{display:inline-block;padding:0 3px;border-radius:8px}.xrow .fr{display:inline-flex}.xrow .fr>span{padding:0 2px}
 .x-hl{background:var(--yama);color:#1f2f57}.x-new{background:#cdeedb;color:#14532d;animation:apop .5s cubic-bezier(.3,1.6,.5,1) both}.x-dim{opacity:.35;text-decoration:line-through}.x-big{font-size:1.35em;color:var(--beni)}
 :root[data-theme=dark] .x-new{background:#1f5a39;color:#e6fff0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .x-new{background:#1f5a39;color:#e6fff0}}
@@ -350,14 +352,16 @@ function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
 const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
 // 図解をつける。q: 問題に出す図、e: 解説に出す図
 const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
-const SK={};const def=(id,name,g)=>SK[id]={name,g};
+const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(BVIZ[id]&&!opt.era){const v=BVIZ[id](q,a,e);if(v)o.evz=v}if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
+function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
 // ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
 const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
@@ -392,7 +396,7 @@ function vCoord({pts=[],line=null,inv=null,anim=false,rect=null,quad=0,mirror=nu
  if(mirror){cv+=`<line x1="${X(mirror[0])}" y1="${Y(mirror[1])}" x2="${X(mirror[2])}" y2="${Y(mirror[3])}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"${anim?' class="a-fade"':''}/>`}
  if(line!=null){const x1=Math.min(lim,lim/Math.abs(line||1));cv+=`<line x1="${X(-x1)}" y1="${Y(-x1*line)}" x2="${X(x1)}" y2="${Y(x1*line)}" stroke="var(--c2,#ff3b5c)" stroke-width="3"${A}/>`}
  if(inv!=null){for(const sg of[1,-1]){let d='';for(let i=0;i<=60;i++){const x=sg*(Math.abs(inv)/lim+(lim-Math.abs(inv)/lim)*i/60),y=inv/x;if(Math.abs(y)>lim)continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}cv+=`<path d="${d}" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="3"${A}/>`}}
- pts.forEach(([x,y,l],pi)=>{const last=anim&&pi===pts.length-1&&pts.length>1;cv+=`<circle${last?' class="a-pop d2"':''} cx="${X(x)}" cy="${Y(y)}" r="6" fill="var(--c2,#ff3b5c)" stroke="var(--card,#fff)" stroke-width="2"/>`;if(l)cv+=vT(X(x)+(x>=0?9:-9),Y(y)-9,l,`font-size="13" font-weight="800" text-anchor="${x>=0?'start':'end'}" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4"${last?' class="a-fade d2"':''}`)});
+ pts.forEach(([x,y,l],pi)=>{const last=anim&&pi===pts.length-1&&pts.length>1;cv+=`<circle${last?' class="a-pop d2"':''} cx="${X(x)}" cy="${Y(y)}" r="6" fill="var(--c2,#ff3b5c)" stroke="var(--card,#fff)" stroke-width="2"/>`;if(l){const rt=x>=0?X(x)<S-70:X(x)<70;cv+=vT(X(x)+(rt?9:-9),Y(y)+(Y(y)<20?20:-9),l,`font-size="13" font-weight="800" text-anchor="${rt?'start':'end'}" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4"${last?' class="a-fade d2"':''}`)}});
  return vS(S,S,g+cv,'座標平面')}
 
 // 天びん：方程式は「両辺が等しい」つり合い
@@ -404,14 +408,14 @@ function vBalance(l,r){return vS(340,130,`<path d="M170 30L170 110M120 118L220 1
  ${vT(170,18,'＝ つり合っている','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'天びん')}
 
 // おうぎ形
-function vSector(r,a,o={}){if(a>=360)return vS(220,180,`<circle cx="110" cy="95" r="70" fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.5"/><line x1="110" y1="95" x2="180" y2="95" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${vT(145,88,r+' cm','text-anchor="middle" font-size="14" font-weight="800" fill="currentColor"')}${vT(110,175,'円ぜんぶ ＝ 360°','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'円');const R=70,cx=110,cy=95,rad=d=>(90-d)*Math.PI/180,x=cx+R*Math.cos(rad(a)),y=cy-R*Math.sin(rad(a)),big=a>180?1:0;
+function vSector(r,a,o={}){if(a>=360)return vS(220,196,`<circle cx="110" cy="95" r="70" fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.5"/><line x1="110" y1="95" x2="180" y2="95" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${vT(145,88,r+' cm','text-anchor="middle" font-size="14" font-weight="800" fill="currentColor"')}${vT(110,188,'円ぜんぶ ＝ 360°','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'円');const R=70,cx=110,cy=95,rad=d=>(90-d)*Math.PI/180,x=cx+R*Math.cos(rad(a)),y=cy-R*Math.sin(rad(a)),big=a>180?1:0;
  return vS(220,180,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>
  <path d="M${cx} ${cy}L${cx} ${cy-R}A${R} ${R} 0 ${big} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" fill="var(--c,#ffd23f)" stroke="currentColor" stroke-width="2.5"/>
  <path d="M${cx} ${cy-20}A20 20 0 ${big} 1 ${(cx+20*Math.cos(rad(a))).toFixed(1)} ${(cy-20*Math.sin(rad(a))).toFixed(1)}" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>
  ${vT(cx-8,cy-R/2,r+' cm','text-anchor="end" font-size="14" font-weight="800" fill="currentColor"')}${vT(cx+26,cy-24,a+'°','font-size="14" font-weight="800" fill="var(--c2,#ff3b5c)"')}`,`半径${r}cm 中心角${a}度のおうぎ形`)}
 
 // 立体：kind = cyl（円柱）/ cone（円錐）/ sphere（球）/ pyr（正四角錐）
-function vSolid(kind,a,b){const f='fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.2"',d='stroke="currentColor" stroke-dasharray="5 4" fill="none" stroke-width="1.6"',lab=(x,y,t,o='')=>vT(x,y,t,`font-size="14" font-weight="800" fill="currentColor" ${o}`);let g;
+function vSolid(kind,a,b){const f='fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.2"',d='stroke="currentColor" stroke-dasharray="5 4" fill="none" stroke-width="1.6"',lab=(x,y,t,o='')=>vT(x,y,t,`font-size="14" font-weight="800" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4" ${o}`);let g;
  if(kind==='cyl')g=`<path d="M60 40V140A60 16 0 0 0 180 140V40" ${f}/><ellipse cx="120" cy="40" rx="60" ry="16" ${f}/><path d="M60 140A60 16 0 0 1 180 140" ${d}/><line x1="120" y1="40" x2="180" y2="40" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(150,18,a,'text-anchor="middle"')}<line x1="196" y1="40" x2="196" y2="140" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(202,95,b)}`;
  else if(kind==='cone')g=`<path d="M120 24L60 140A60 16 0 0 0 180 140Z" ${f}/><path d="M60 140A60 16 0 0 1 180 140" ${d}/><line x1="120" y1="24" x2="120" y2="140" ${d}/><line x1="120" y1="140" x2="180" y2="140" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(150,160,a,'text-anchor="middle"')}${lab(126,96,b)}`;
  else if(kind==='sphere')g=`<circle cx="120" cy="90" r="66" ${f}/><ellipse cx="120" cy="90" rx="66" ry="16" ${d}/><line x1="120" y1="90" x2="186" y2="90" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/><circle cx="120" cy="90" r="3" fill="currentColor"/>${lab(150,84,a,'text-anchor="middle"')}`;
