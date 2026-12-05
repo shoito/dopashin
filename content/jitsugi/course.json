@@ -1,0 +1,7 @@
+{
+  "name": "実技4教科",
+  "order": 60,
+  "short": "実技",
+  "description": "内申点に関わる音楽・美術・保健体育・技術家庭（中1〜中3）",
+  "subjects": ["music", "art", "pe", "tech"]
+}
