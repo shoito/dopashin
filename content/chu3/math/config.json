@@ -1,0 +1,18 @@
+{
+  "name": "数学",
+  "tagline": "展開・因数分解／平方根／二次方程式／y=ax²／相似・円・三平方",
+  "background": "#ffe58f",
+  "mathSize": "clamp(22px,6.8vw,34px)",
+  "storageKey": "m3quest-v1",
+  "include": ["chu1/math/visuals.js", "chu2/math/visuals.js"],
+  "titles": ["中3ルーキー","展開の達人","ルートハンター","二次方程式の剣士","放物線ライダー","相似の目利き","三平方マスター","数学の勇者","受験の覇者"],
+  "banks": [{"id":"zuterm3","name":"図形・数・データのことば"}],
+  "worlds": [
+    {"id":"tk","name":"展開と因数分解","sub":"面積図でスッキリ","col":"#ff8a5c","sk":["tenkai","insu","insu2","kufu"]},
+    {"id":"rt","name":"平方根","sub":"√ を自由にあやつれ","col":"#7aa2ff","sk":["heiho","rcalc","yuri","rsize"]},
+    {"id":"nj","name":"二次方程式","sub":"因数分解・平方根・解の公式","col":"#3fd4b4","sk":["niji-k","niji-h","niji-f","niji-w"]},
+    {"id":"ax","name":"関数 y = ax²","sub":"放物線の世界","col":"#ffd23f","sk":["ax2-val","ax2-rate","ax2-range","ax2-graph","ax2-line"]},
+    {"id":"sj","name":"相似と円","sub":"比と円周角","col":"#c58bff","sk":["soji","heikosen","chuten","menseki","enshu"]},
+    {"id":"sh","name":"三平方と標本調査","sub":"直角三角形がカギ","col":"#ff6fa8","sk":["sanhei","tokubetsu","kyori","rittai3","hyohon","zuterm3"]}
+  ]
+}
