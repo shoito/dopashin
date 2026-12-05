@@ -1,0 +1,77 @@
+{
+  "name": "英語",
+  "tagline": "be動詞〜過去形",
+  "background": "#b9e4ff",
+  "mathSize": "clamp(22px,6.4vw,30px)",
+  "storageKey": "e1quest-v1",
+  "titles": [
+    "見習い冒険者",
+    "ABCルーキー",
+    "be動詞ハンター",
+    "三単現の剣士",
+    "代名詞のつかい手",
+    "can ナイト",
+    "進行形マスター",
+    "英文の勇者",
+    "伝説の中1"
+  ],
+  "banks": [],
+  "worlds": [
+    {
+      "id": "v",
+      "name": "be動詞と一般動詞",
+      "sub": "am・do・s を使いこなせ",
+      "col": "#ff8a5c",
+      "sk": [
+        "be",
+        "do",
+        "3s",
+        "beordo"
+      ]
+    },
+    {
+      "id": "n",
+      "name": "名詞・代名詞・疑問詞",
+      "sub": "his も him も見切れ",
+      "col": "#ffd23f",
+      "sk": [
+        "pl",
+        "pron",
+        "wh"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "can・進行形・命令文",
+      "sub": "原形の罠をかわせ",
+      "col": "#3fd4b4",
+      "sk": [
+        "can",
+        "ing",
+        "prog",
+        "imp"
+      ]
+    },
+    {
+      "id": "p",
+      "name": "過去形",
+      "sub": "昨日の世界へタイムスリップ",
+      "col": "#7aa2ff",
+      "sk": [
+        "pform",
+        "did",
+        "was"
+      ]
+    },
+    {
+      "id": "s",
+      "name": "英文マスター",
+      "sub": "並べかえと意味で総仕上げ",
+      "col": "#c98bff",
+      "sk": [
+        "mean",
+        "order"
+      ]
+    }
+  ]
+}

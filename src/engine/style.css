@@ -1,0 +1,92 @@
+/* VOICE: 少年マンガのバトルみたいにアツく、解説は短くやさしく
+IDEA: 1問ごとに「罠」をかわして進むトレカ風バトル
+PICTURE: 問題カード＋4択ボタンそのものが主役
+COLOUR/TYPE: 太陽イエロー地＋黒フチ、ワールドごとの4色 / Dela Gothic One + M PLUS Rounded
+LAYOUT: スマホ縦持ち1カラム、最大560px */
+:root{color-scheme:light dark;--bg:light-dark(var(--subject-bg),#16131f);--card:light-dark(#fffdf5,#241f33);--ink:light-dark(#1d1a2b,#f5f0ff);--mut:light-dark(#5d5670,#b3aac8);--edge:light-dark(#1d1a2b,#000);--line:light-dark(#1d1a2b,#4a4363);--ok:#00a862;--ng:#ff3b5c;--c:#ff8a5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,.dg{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.scr{display:none}.scr.on{display:block}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--edge)}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--line);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--edge);min-height:48px;padding:8px 14px;transition:transform .08s,box-shadow .08s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+button:focus-visible{outline:3px solid #2b6bff;outline-offset:3px}
+.mini{min-height:44px;min-width:44px;padding:4px 12px;font-weight:800;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 18px}
+.top h1{font-size:clamp(40px,12vw,56px);line-height:1}
+.brand{display:block;font-size:18px;margin-bottom:6px}
+.portal{display:inline-block;margin-top:8px;font-weight:800;color:inherit}
+.tag{margin:8px 0 0;font-weight:800;color:var(--mut)}
+.me{padding:16px 18px}
+.lv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.lv .dg{font-size:32px}.lv span:last-child{font-weight:800}
+.bar{height:14px;border:2px solid var(--line);border-radius:99px;background:light-dark(#fff3c4,#16131f);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .4s}
+.me .bar i{background:#2b6bff}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-weight:800}
+.sec{font-size:22px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wd{text-align:left;padding:14px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;color:#1d1a2b;border-color:var(--edge)}
+.wd b{font-family:"Dela Gothic One";font-weight:400;font-size:21px;line-height:1.15}
+.wd small{display:block;font-weight:800;font-size:13px;margin-top:4px;opacity:.8}
+.stars{font-size:20px;letter-spacing:2px}.stars .o{opacity:.25}
+.modes{display:grid;gap:12px}
+.mode{text-align:left;display:grid;gap:2px;padding:12px 16px}
+.mode b{font-size:19px}.mode span{font-size:14px;color:var(--mut);font-weight:800}.mode em{font-style:normal;font-size:14px;font-weight:800;color:#2b6bff}
+.mode.ta{background:#1d1a2b;color:#fff;border-color:var(--edge)}.mode.ta span{color:#cfc8e6}.mode.ta em{color:#ffe58f}
+.pbar{display:flex;align-items:center;gap:12px}.pbar .bar{flex:1;margin:0;height:18px}
+#cnt{font-size:18px;white-space:nowrap}
+.hud{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:10px 0}
+.combo{font-family:"Dela Gothic One";font-size:22px;color:var(--ng)}
+.combo.pop{animation:pop .35s}
+#xpNow{font-size:16px;color:var(--mut)}
+.qcard{padding:18px 18px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.qtag{display:inline-block;align-self:flex-start;background:var(--c);color:#1d1a2b;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;border:2px solid var(--edge);margin-bottom:10px}
+.lead{margin:0;font-weight:800;color:var(--mut)}
+.lead.big{color:var(--ink);font-size:18px;line-height:1.7}
+.math{font-size:var(--math-size);font-weight:800;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 .12em}
+.fr>span+span{border-top:2px solid currentColor}
+sup{font-size:.6em}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.choices button{min-height:68px;font-size:clamp(19px,5.4vw,24px);font-weight:800}
+.choices.one button{font-size:18px;text-align:left;padding:10px 16px}
+.choices button.right{background:var(--ok);color:#fff}
+.choices button.wrong{background:var(--ng);color:#fff}
+.fb{margin-top:18px;padding:16px 18px}
+.fb .dg{font-size:22px;color:var(--ng);margin-bottom:6px}
+.fb p{margin:6px 0}
+.go{width:100%;margin-top:14px;background:#2b6bff;color:#fff;border-color:var(--edge);font-weight:800;font-size:18px;min-height:56px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.35)}}
+.fx{position:fixed;pointer-events:none;z-index:9}
+.fl{font-family:"Dela Gothic One";color:var(--ok);font-size:22px;animation:up .8s forwards;text-shadow:2px 2px 0 var(--card)}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.cf{width:10px;height:10px;border-radius:2px;animation:cf .7s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+.res{text-align:center;padding:24px 18px}
+.res .big{font-size:clamp(56px,18vw,88px);line-height:1}
+.res .stars{font-size:44px;margin:8px 0}
+.res p{font-weight:800;margin:6px 0}
+.lvup{display:inline-block;background:#2b6bff;color:#fff;padding:4px 14px;border-radius:99px;font-weight:800;margin-top:8px;animation:pop .6s 2}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.rv{padding:14px 16px;margin-top:12px}.rv .math{font-size:22px}.rv p{margin:6px 0}
+.ok{color:var(--ok);font-weight:800}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;font-weight:800;padding:6px 0}
+.row .bar{margin:0}.row b{text-align:right;white-space:nowrap}
+.st{padding:14px 16px;margin-bottom:14px}.st h2{font-size:19px;margin-bottom:6px}
+.note{font-size:14px;color:var(--mut)}
+.ja{font-size:20px;font-weight:800;margin:8px 0 0}
+.bl{display:inline-block;min-width:2.6em;height:1em;border-bottom:3px solid currentColor;margin:0 .15em;vertical-align:-.1em}
+.oa{min-height:88px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.oa.right{background:var(--ok)}.oa.wrong{background:var(--ng)}.oa.right,.oa.wrong{color:#fff;font-size:19px;font-weight:800}.ph{color:var(--mut);font-weight:800}
+.op{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{min-height:48px;font-weight:800;font-size:19px;padding:6px 14px}.chip.used{opacity:.22;box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+.sayb{font-weight:800;font-size:14px;margin-top:6px}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

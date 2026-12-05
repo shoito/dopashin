@@ -1,0 +1,7 @@
+{
+  "name": "中学1年",
+  "order": 20,
+  "short": "中1",
+  "description": "中1の1年間の全範囲",
+  "subjects": ["math", "english", "science", "social", "japanese"]
+}
