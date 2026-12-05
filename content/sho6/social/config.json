@@ -1,0 +1,22 @@
+{
+  "name": "社会",
+  "tagline": "政治／日本の歴史（縄文〜現代）／国土と産業",
+  "background": "#ffd9c2",
+  "mathSize": "clamp(24px,7vw,34px)",
+  "storageKey": "s6soc-v1",
+  "include": ["chu1/social/visuals.js"],
+  "titles": ["社会のたまご","地図ルーキー","歴史ハンター","人物マスター","憲法の読み手","政治のつかい手","社会の勇者","日本の達人","中学へ出発！"],
+  "banks": [
+    {"id":"kenpo","name":"日本国憲法"},{"id":"seiji","name":"国の政治のしくみ"},
+    {"id":"kodai","name":"縄文〜平安"},{"id":"chusei","name":"鎌倉〜安土桃山"},{"id":"kinsei","name":"江戸時代"},{"id":"kindai","name":"明治〜昭和（戦争まで）"},{"id":"gendai","name":"戦後〜現代"},
+    {"id":"kokudo","name":"日本の国土と気候"},{"id":"sangyo","name":"日本の産業"}
+  ],
+  "worlds": [
+    {"id":"pl","name":"わたしたちの政治","sub":"憲法と三権分立","col":"#7aa2ff","sk":["kenpo","seiji","sanken"]},
+    {"id":"h1","name":"歴史① 国のはじまり","sub":"縄文から平安まで","col":"#3fd4b4","sk":["kodai","jin1"]},
+    {"id":"h2","name":"歴史② 武士の世","sub":"鎌倉から江戸まで","col":"#ffd23f","sk":["chusei","kinsei","jin2"]},
+    {"id":"h3","name":"歴史③ 近代から今へ","sub":"明治から現代まで","col":"#ff8a5c","sk":["kindai","gendai","jin3"]},
+    {"id":"tl","name":"年表マスター","sub":"時代を並べよ","col":"#c58bff","sk":["era6","hord6"]},
+    {"id":"kd","name":"国土と産業（5年）","sub":"中学の地理の土台","col":"#ff6fa8","sk":["kokudo","sangyo","kogyo"]}
+  ]
+}
