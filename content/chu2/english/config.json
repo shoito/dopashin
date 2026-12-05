@@ -124,6 +124,22 @@
         "vlisten2",
         "slisten"
       ]
+    },
+    {
+      "id": "w3",
+      "name": "単語の森③",
+      "sub": "入試まで使える語をふやそう",
+      "col": "#ffd23f",
+      "sk": [
+        "w2-travel",
+        "w2-health",
+        "w2-more",
+        "w2-x1",
+        "w2-x2",
+        "w2-x3",
+        "w2-x4",
+        "w2-x5"
+      ]
     }
   ]
 }
