@@ -24,7 +24,9 @@ export function subjectScript(course, subject) {
   const base = `content/${course}/${subject}`;
   const cfg = subjectConfig(course, subject);
   const gen = existsSync(join(ROOT, base, 'generators.js')) ? read(`${base}/generators.js`) : '';
-  const vis = existsSync(join(ROOT, base, 'visuals.js')) ? read(`${base}/visuals.js`) : '';
+  // include：ほかのコースの図解などを共有する（例 "chu1/science/visuals.js"）
+  const inc = (cfg.include || []).map(p => read(`content/${p}`)).join('\n');
+  const vis = inc + '\n' + (existsSync(join(ROOT, base, 'visuals.js')) ? read(`${base}/visuals.js`) : '');
   const les = existsSync(join(ROOT, base, 'lessons.js')) ? read(`${base}/lessons.js`) : '';
   const banks = (cfg.banks || []).map(b => {
     const opt = b.era ? { era: b.era } : {};
