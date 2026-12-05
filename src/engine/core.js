@@ -28,7 +28,7 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]&&!opt.era){const v=BVIZ[id](q,a,e);if(v)o.evz=v}if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e);if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]

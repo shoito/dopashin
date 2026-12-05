@@ -357,7 +357,7 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]&&!opt.era){const v=BVIZ[id](q,a,e);if(v)o.evz=v}if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e);if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -729,7 +729,7 @@ function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibo
  else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=true;setTimeout(()=>f.focus(),50)}}
 const norm=s=>String(s).replace(/[−ー－‐]/g,'-').replace(/[　\s]+/g,'').toLowerCase();
 function hud(){const c=$('#combo');c.textContent=run.combo>=2?run.combo+' COMBO!':'';c.classList.remove('pop');void c.offsetWidth;if(run.combo>=2)c.classList.add('pop');$('#xpNow').textContent='+'+run.xp+' XP'}
-function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):'<span class="ph">下の単語を順番にタップ</span>';
+function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):`<span class="ph">${q.ph||'下の単語を順番にタップ'}</span>`;
  $('#op').innerHTML=q.words.map((w,k)=>run.sel.includes(k)?`<button class="chip used" disabled>${w}</button>`:`<button class="chip" data-p="${k}">${w}</button>`).join('');$('#oc').disabled=run.sel.length!==q.words.length}
 function answer(i,btn){if(run.lock||run.done)return;[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}
 function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=run.q,c=run.card,t=TODAY(),dt=Date.now()-run.t0,mode=run.mode;
@@ -834,7 +834,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
  case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
- case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
+ case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
@@ -854,7 +854,7 @@ function stepInit(root){(root.querySelectorAll?root.querySelectorAll('.steps:not
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList&&n.classList.contains('steps'))stepInit(n.parentNode);else stepInit(n)}}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.sre');if(!b)return;const el=b.closest('.steps');el._m=1;clearInterval(el._t);stepGo(el,b.classList.contains('sre')?0:el._i+(b.classList.contains('snext')?1:-1));e.stopPropagation()},true);
 // 自動テスト用の窓口（ゲームの動作には影響しない）
-globalThis.__dopa={get run(){return run},get D(){return D},CARDS};
+globalThis.__dopa={get run(){return run},get D(){return D},CARDS,start:(m,a)=>start(m,a)};
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
 home();
 
