@@ -137,3 +137,33 @@ const gV=(q,a)=>{const s=q+a,h=k=>s.includes(k);
  if(h('立面図')||h('平面図'))return gViews(h('円錐')?'円錐':'円柱',true);if(h('1回転'))return gRot(h('直角三角形')?'直角三角形':h('半円')?'半円':'長方形');
  if(h('展開図'))return gConeNet(3,8);if(h('弦')||h('弧'))return gCircleParts(h('弦')?'弦':'弧');if(h('三角錐'))return vSolid('pyr','','')};
 BVIZ.gterm=gV;
+
+// ===== 絶対値と数の大小 =====
+def('pn-abs','絶対値と数の大小',()=>{const t=R(0,3);
+ if(t===0){const a=R(2,9)*pick([-1,1]);return V(Q(L(`${S(a)} の絶対値は？`),String(Math.abs(a)),[[S(-Math.abs(a)),'符号をつけたまま'],'0',String(Math.abs(a)+1)],`絶対値 ＝ 数直線上で <b>0 からの距離</b>（符号をとった数）<br>${S(a)} → <b>${Math.abs(a)}</b>`),{e:mNL([[a,S(a),1]],{dist:1,cap:'0からの距離'})})}
+ if(t===1){const n=R(2,5),c=2*n+1;return V(Q(L(`絶対値が ${n} 以下の整数は何個？`),c+'個',[[n+'個','負の数を数え忘れ'],[2*n+'個','0の数え忘れ'],(n+1)+'個'],`−${n} から ${n} まで：負が ${n} 個、0、正が ${n} 個 → <b>${c} 個</b>`),{e:mNL([...Array(2*n+1)].map((_,i)=>[i-n,'',1]),{abs:n,cap:`絶対値 ${n} 以下`})})}
+ if(t===2){let a=-R(1,9),b=-R(1,9);if(a===b)b=a-1;const big=Math.max(a,b);return V(Q(L(`大きいほうはどちら？　${S(a)} と ${S(b)}`),S(big),[[S(Math.min(a,b)),'負の数の大小の罠'],'同じ',S(-big)],`負の数は <b>絶対値が小さいほど大きい</b>（数直線で右にあるほうが大きい）→ <b>${S(big)}</b>`),{e:mNL([[a,S(a),a===big],[b,S(b),b===big]],{cap:'右にあるほど大きい'})})}
+ const v=sh([R(-9,-1),R(-9,-1),0,R(1,9),R(-5,5)].filter((x,i,a)=>a.indexOf(x)===i)).slice(0,4),mn=Math.min(...v);return V(Q(L(`いちばん小さい数は？　${v.map(S).join('、')}`),S(mn),v.filter(x=>x!==mn).map(x=>[S(x),x<0?'負の数の大小の罠':null]),`数直線でいちばん左 → <b>${S(mn)}</b>`,()=>S(R(-9,9))),{e:mNL(v.map(x=>[x,S(x),x===mn]),{cap:'左にあるほど小さい'})})});
+// ===== 素因数分解 =====
+const PF=(n)=>{const c={};let m=n;for(const p of[2,3,5,7,11,13])while(m%p===0){c[p]=(c[p]||0)+1;m/=p}return c};
+const PFs=c=>Object.entries(c).map(([p,e])=>e>1?sup(p,e):p).join(' × ');
+def('soin','素因数分解',()=>{const t=R(0,2);
+ if(t<2){let n;do{n=pick([2,2,2,3,3,5,7])*pick([2,3,4,5,6,9])*pick([2,3,5,7,1,2])}while(n<12||n>400||Object.keys(PF(n)).length<2);const c=PF(n),ans=PFs(c);
+  const w1=Object.keys(c).length?PFs(Object.fromEntries(Object.entries(c).map(([p,e],i)=>[p,i===0?e+1:e]))):'',ps=Object.keys(c),comp=ps[0]==='2'&&c[2]>=2?['4 × '+PFs({...c,2:c[2]-2})].map(x=>x.replace(/ × $/,'')):[];
+  return V(Q(L(`${n} を素因数分解すると？`),ans,[[w1,'指数の罠'],comp[0]?[comp[0],'素数でない数が残っている']:PFs({...c,[ps[0]]:Math.max(1,c[ps[0]]-1)}),PFs(Object.fromEntries(ps.map(p=>[p,1])))].filter(x=>(Array.isArray(x)?x[0]:x)!==ans),`素数だけの積で表す。同じ素数は累乗で<br>${n} ＝ <b>${ans}</b>`,()=>PFs({...c,[pick(ps)]:R(1,4)})),{e:mLadder(n)})}
+ const k=pick([2,3,5,6,7]),m=pick([2,3,4,5,6]),n=k*m*m;const c=PF(n),odd=Object.entries(c).filter(([p,e])=>e%2).map(([p])=>+p),ans=odd.reduce((a,b)=>a*b,1);if(ans===1)return SK.soin.g();
+ return V(Q(L(`${n} にできるだけ小さい自然数をかけて、ある数の2乗にしたい。かける数は？`),String(ans),[[String(n),'自分自身をかけた'],String(ans*2),String(Math.max(2,ans/ (odd[0]||1))===ans?ans+1:ans/(odd[0]||1))],`${n} ＝ ${PFs(c)}<br>指数が奇数の素数（${odd.join('・')}）をもう1つずつかける → <b>${ans}</b>（${n*ans} ＝ ${Math.sqrt(n*ans)}²）`),{e:mLadder(n)})});
+// ===== 等式・不等式で表す =====
+def('futo','等式・不等式で表す',()=>{const t=R(0,3);
+ if(t===0){const n=R(3,8),M=pick([500,1000,2000]);return Q(L(`1本 a 円の鉛筆を ${n} 本買い、${M} 円札で払うとおつりがあった。この関係を表す式は？`),`${n}a ＜ ${M}`,[[`${n}a ≦ ${M}`,'「おつりがある」は等号なし'],`${n}a ＞ ${M}`,`${n}a ＝ ${M}`],`おつりがある ＝ 代金が ${M} 円より<b>少ない</b>（ちょうどではない）→ ＜`)}
+ if(t===1){const k=R(3,6),r=R(2,8);return Q(L(`x 人に ${k} 個ずつ配ると ${r} 個余る。全部で y 個ある。この関係を表す式は？`),`y ＝ ${k}x ＋ ${r}`,[[`y ＝ ${k}x − ${r}`,'余りの向きの罠'],`y ＝ ${k}(x ＋ ${r})`,`x ＝ ${k}y ＋ ${r}`],`配った数 ${k}x ＋ 余り ${r} ＝ 全部 → <b>y ＝ ${k}x ＋ ${r}</b>`)}
+ if(t===2){const a=R(40,80);return Q(L(`ある数 x の3倍は、${a} 以上である。これを式で表すと？`),`3x ≧ ${a}`,[[`3x ＞ ${a}`,'「以上」はその数をふくむ'],`3x ≦ ${a}`,`x ＋ 3 ≧ ${a}`],`以上 → ≧（その数をふくむ）、より大きい → ＞`)}
+ const k=R(2,4),q=R(2,6)*10,p=R(3,6)*100;return Q(L(`1個 x g の箱 ${k} 個と ${q} g の袋。重さの合計は ${p} g 未満だった。式は？`),`${k}x ＋ ${q} ＜ ${p}`,[[`${k}x ＋ ${q} ≦ ${p}`,'「未満」はその数をふくまない'],`${k}x ＋ ${q} ＞ ${p}`,`${k}(x ＋ ${q}) ＜ ${p}`],`未満 → ＜（その数をふくまない）、以下 → ≦`)});
+// ===== 累積度数・ヒストグラム =====
+def('ruiseki','ヒストグラムと累積度数',()=>{const st=pick([0,10,20,40,140]),w=pick([10,5,10,20]),freq=[R(1,4),R(3,8),R(5,10),R(3,8),R(1,4)],N=freq.reduce((a,b)=>a+b),cls=[...Array(6)].map((_,i)=>st+i*w),unit=st>=140?'（cm）':st>=40?'（kg）':'（点）',t=R(0,3);
+ if(t===0){const k=R(1,3),cum=freq.slice(0,k+1).reduce((a,b)=>a+b);return V(Q(L(`ヒストグラムで、${cls[k]} 以上 ${cls[k+1]} 未満の階級までの累積度数は？`),cum+'人',[[freq[k]+'人','その階級だけの度数'],(cum-freq[0])+'人',N+'人'],`累積度数 ＝ 最初の階級からその階級までの度数の合計<br>${freq.slice(0,k+1).join(' ＋ ')} ＝ <b>${cum} 人</b>`,()=>(cum+R(1,6))+'人'),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,cum:k,cap:`${freq.slice(0,k+1).join('＋')} ＝ ${cum}`})})}
+ if(t===1){const k=freq.indexOf(Math.max(...freq)),cv=cls[k]+w/2;if(freq.filter(f=>f===freq[k]).length>1)return SK.ruiseki.g();return V(Q(L('ヒストグラムから、最頻値（いちばん度数が多い階級の階級値）を答えよう。'),fm(cv)+unit.replace(/[（）]/g,' ').trim(),[[cls[k]+unit.replace(/[（）]/g,' ').trim(),'階級の端の値'],fm(cls[k+1])+unit.replace(/[（）]/g,' ').trim(),fm(cv+w)+unit.replace(/[（）]/g,' ').trim()],`度数がいちばん多い階級は ${cls[k]} 以上 ${cls[k+1]} 未満<br>階級値 ＝ 真ん中の値 → <b>${fm(cv)}</b>`,()=>fm(cv+R(2,4)*w)+unit.replace(/[（）]/g,' ').trim()),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,hl:k,cap:`階級値 ＝ (${cls[k]}＋${cls[k+1]})÷2 ＝ ${fm(cv)}`})})}
+ if(t===2){const k=R(0,4),rf=fm(freq[k]/N);if(String(rf).length>5)return SK.ruiseki.g();return V(Q(L(`全体 ${N} 人。${cls[k]} 以上 ${cls[k+1]} 未満の階級の相対度数は？（小数第2位まで）`),rf,[[fm(N/freq[k]),'わる順の罠'],fm(freq[k]/100),fm((N-freq[k])/N)],`相対度数 ＝ 度数 ÷ 全体 ＝ ${freq[k]} ÷ ${N} ＝ <b>${rf}</b>`,()=>fm(+rf+R(1,9)/100)),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,hl:k,cap:`${freq[k]} ÷ ${N}`})})}
+ let acc=0,mk=0;const half=(N+1)/2;for(let i=0;i<5;i++){acc+=freq[i];if(acc>=half){mk=i;break}}return V(Q(L(`全体 ${N} 人。中央値が入っている階級は？`),`${cls[mk]} 以上 ${cls[mk+1]} 未満`,[0,1,2,3,4].filter(i=>i!==mk).slice(0,3).map(i=>[`${cls[i]} 以上 ${cls[i+1]} 未満`,i===freq.indexOf(Math.max(...freq))?'最頻値と混同':null]),`${N} 人の真ん中は ${N%2?`${(N+1)/2} 番目`:`${N/2}・${N/2+1} 番目`}。小さいほうから累積度数で数えると ${cls[mk]} 以上 ${cls[mk+1]} 未満`),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,cum:mk,cap:`累積で ${(N+1)/2|0} 番目に届く階級`})})});
+
+{const g0=SK.futo.g;SK.futo.g=()=>{const q=g0();const a=plain(q.ansH),k=a.includes('≧')?'以上':a.includes('≦')?'以下':a.includes('＞')?'より大きい':a.includes('＜')?'未満':'';q.evz=vSteps([{s:vChips([['以上<small>≧</small>','g'],['以下<small>≦</small>','g'],['より大きい<small>＞</small>','m'],['未満<small>＜</small>','m'],['等しい<small>＝</small>','x']].map(x=>x[0].startsWith(k||'等しい')?[x[0],x[1]+' a-pop hot']:[x[0],'k']),'lab'),c:'ことばを記号に。緑はその数をふくむ、赤はふくまない'},{s:vX([[a,'big']]),c:'式で表す'}]);return q}}
