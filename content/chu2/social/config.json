@@ -1,0 +1,164 @@
+{
+  "name": "社会",
+  "tagline": "日本の地域／江戸〜大正の歴史",
+  "background": "#ffd8b0",
+  "mathSize": "clamp(22px,6.5vw,32px)",
+  "storageKey": "so2quest-v1",
+  "include": [
+    "chu1/social/visuals.js",
+    "chu2/social/jgeo.js"
+  ],
+  "titles": [
+    "中2の旅人",
+    "地図記号ルーキー",
+    "県庁所在地ハンター",
+    "地方マスター",
+    "江戸の目利き",
+    "開国ナビゲーター",
+    "明治のリーダー",
+    "社会の勇者",
+    "伝説の中2"
+  ],
+  "banks": [
+    {
+      "id": "chiiki",
+      "name": "地域調査と地形図"
+    },
+    {
+      "id": "nihon",
+      "name": "日本の自然・人口・産業"
+    },
+    {
+      "id": "kyushu",
+      "name": "九州地方"
+    },
+    {
+      "id": "chushi",
+      "name": "中国・四国地方"
+    },
+    {
+      "id": "kinki",
+      "name": "近畿地方"
+    },
+    {
+      "id": "chubu",
+      "name": "中部地方"
+    },
+    {
+      "id": "kanto",
+      "name": "関東地方"
+    },
+    {
+      "id": "tohoku",
+      "name": "東北地方"
+    },
+    {
+      "id": "hokkaido",
+      "name": "北海道地方"
+    },
+    {
+      "id": "edo1",
+      "name": "江戸幕府の成立と鎖国"
+    },
+    {
+      "id": "edo2",
+      "name": "江戸の産業・文化・改革"
+    },
+    {
+      "id": "kindai",
+      "name": "欧米の近代化とアジア"
+    },
+    {
+      "id": "kaikoku",
+      "name": "開国と江戸幕府の滅亡"
+    },
+    {
+      "id": "meiji",
+      "name": "明治維新と立憲政治"
+    },
+    {
+      "id": "nichiro",
+      "name": "日清・日露戦争と条約改正"
+    },
+    {
+      "id": "taisho",
+      "name": "第一次世界大戦と大正デモクラシー"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "map",
+      "name": "地図の達人",
+      "sub": "地図記号・縮尺・都道府県",
+      "col": "#ff8a5c",
+      "sk": [
+        "kigoz",
+        "shuku",
+        "chiiki",
+        "chihoz",
+        "kenz",
+        "kench"
+      ]
+    },
+    {
+      "id": "jp",
+      "name": "日本のすがた",
+      "sub": "気候・人口・産業",
+      "col": "#7aa2ff",
+      "sk": [
+        "kikoz",
+        "nihon"
+      ]
+    },
+    {
+      "id": "rg1",
+      "name": "西の地方",
+      "sub": "九州・中国四国・近畿",
+      "col": "#3fd4b4",
+      "sk": [
+        "kyushu",
+        "chushi",
+        "kinki"
+      ]
+    },
+    {
+      "id": "rg2",
+      "name": "東の地方",
+      "sub": "中部・関東・東北・北海道",
+      "col": "#9be0bf",
+      "sk": [
+        "chubu",
+        "kanto",
+        "tohoku",
+        "hokkaido"
+      ]
+    },
+    {
+      "id": "edo",
+      "name": "江戸時代",
+      "sub": "幕藩体制と三大改革",
+      "col": "#ffd23f",
+      "sk": [
+        "edo1",
+        "edo2",
+        "kaikaku"
+      ]
+    },
+    {
+      "id": "mod",
+      "name": "近代の日本",
+      "sub": "開国から大正デモクラシーへ",
+      "col": "#c58bff",
+      "sk": [
+        "kindai",
+        "kaikoku",
+        "portz",
+        "meiji",
+        "nichiro",
+        "senso",
+        "taisho",
+        "hord2"
+      ]
+    }
+  ]
+}
