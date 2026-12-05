@@ -263,6 +263,11 @@ span.a-pop{display:inline-block}
 @media(prefers-reduced-motion:reduce){#play.fever #qc{animation:none}}
 .fbx{font-size:14px;line-height:1.7;opacity:.9;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 #lB .steps{margin-top:0}
+/* 読解の本文 */
+.psg{text-align:left;font-size:15px;line-height:1.9;background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;max-height:46vh;overflow:auto;font-weight:600}
+.psg .pt{display:block;font-size:13px;opacity:.8;margin-bottom:2px}.psg .ps{display:inline}.psg sup{font-size:9px;opacity:.6;margin:0 2px}
+.psg .ps.on{background:#ffe08a;color:#1f2f57;border-radius:6px;box-shadow:0 0 0 2px #ffe08a;animation:afade .6s both}
+.psg .blank{color:var(--beni);font-weight:900}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -558,6 +563,10 @@ function eBeSteps(say,s,isQ){const w=say.replace(/[.?]$/,'').split(' ');if(!isQ)
  const B=w[0];return vSteps([{s:eBl([[cap(s),'S'],[B.toLowerCase(),'B','hot'],[w.slice(1+s.split(' ').length).join(' '),'O']]),c:'ふつうの文'},{s:eBl([[B,'B','a-pop hot'],[s,'S'],[w.slice(1+s.split(' ').length).join(' '),'O'],['?','Q']]),c:'疑問文は <b>be動詞を主語の前</b> に出して、最後に ?'}])}
 function ePron(p,c){const H=['〜は','〜の','〜を','〜のもの'];return`<table class="ptab"><tr><th></th>${H.map((h,k)=>`<th>${h}</th>`).join('')}</tr>${PR.map(r=>`<tr class="${r===p?'on':''}"><td class="c">${r.ja}</td>${r.f.map((w,k)=>`<td class="${r===p&&k===c?'on':''}">${w}</td>`).join('')}</tr>`).join('')}</table>`}
 function eWh(w){return vChips(WH.map(x=>[`${x[0]}<small>${x[3].replace('をたずねる','')}</small>`,x===w?'r a-pop':'k']),'lab')+eJ(`${w[0]} → 答え「${w[2]}」`)}
+// 単語カードの図：つづりを大きく、最初の文字とまちがえやすい所を色で
+function eWord(w,trap){const e=w.e,hard=e.match(/(gh|ph|wh|ck|ee|ea|oo|ou|ie|ei|ai|ay|tion|ture|ght|mb|kn|wr|le$|y$)/);let h=e;if(hard)h=e.replace(hard[0],`<span class="sp-add">${hard[0]}</span>`);
+ return vSteps([{s:`<div class="spell">${h}</div><p class="jline" style="font-size:18px">${w.j}</p>`+(trap?`<p class="jline">✗ ${trap}</p>`:''),c:hard?`色の部分のつづりに注意（${hard[0]}）。声に出しながら3回書こう`:'声に出しながら3回書こう'}])}
+function eClock(h,m,say){const a=(h%12+m/60)/12*2*Math.PI,b=m/60*2*Math.PI;return vSteps([{s:vS(260,180,`<circle cx="90" cy="90" r="70" fill="var(--card,#fff)" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const t=(i+1)/12*2*Math.PI;return vT(90+56*Math.sin(t),94+56*-Math.cos(t),i+1,'text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}).join('')}<line x1="90" y1="90" x2="${90+36*Math.sin(a)}" y2="${90-36*Math.cos(a)}" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="90" y1="90" x2="${90+54*Math.sin(b)}" y2="${90-54*Math.cos(b)}" stroke="var(--c2,#ff3b5c)" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="currentColor"/>`+vT(170,80,h+'時'+(m?m+'分':''),'font-size="18" font-weight="900" fill="currentColor"'),'時計')+`<p class="jline" style="font-size:17px">${say}</p>`,c:'It\'s ＋ 時 ＋ 分（ちょうどは o\'clock）'}])}
 
 // 小6英語の図解：前置詞の位置、大文字・小文字、カレンダーなど
 const HLe='var(--c2,#ff3b5c)';

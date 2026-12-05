@@ -263,6 +263,11 @@ span.a-pop{display:inline-block}
 @media(prefers-reduced-motion:reduce){#play.fever #qc{animation:none}}
 .fbx{font-size:14px;line-height:1.7;opacity:.9;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 #lB .steps{margin-top:0}
+/* 読解の本文 */
+.psg{text-align:left;font-size:15px;line-height:1.9;background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;max-height:46vh;overflow:auto;font-weight:600}
+.psg .pt{display:block;font-size:13px;opacity:.8;margin-bottom:2px}.psg .ps{display:inline}.psg sup{font-size:9px;opacity:.6;margin:0 2px}
+.psg .ps.on{background:#ffe08a;color:#1f2f57;border-radius:6px;box-shadow:0 0 0 2px #ffe08a;animation:afade .6s both}
+.psg .blank{color:var(--beni);font-weight:900}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -684,6 +689,25 @@ function gBox(a,b,h,u='cm'){const s=Math.min(14,150/Math.max(a+b*.5,h)),A=a*s,B=
 function gTriPrism(a,b,h,u='cm'){const s=Math.min(14,140/Math.max(a,h)),A=a*s,Bh=b*s*.6,H=h*s,x0=40,y0=30+Bh,f=`fill="${GF}" fill-opacity=".55" stroke="currentColor" stroke-width="2"`;
  return vS(300,Math.max(170,y0+H+40),`<path d="M${x0} ${y0+H}h${A}l${-A*.3} ${-Bh}Z" ${f}/><path d="M${x0} ${y0+H}V${y0}l${A*.7} ${-Bh}V${y0+H-Bh}Z" fill="${GF}" fill-opacity=".3" stroke="currentColor" stroke-width="2"/><path d="M${x0} ${y0}h${A}l${-A*.3} ${-Bh}M${x0+A} ${y0}V${y0+H}" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${x0+A*.7} ${y0+H-Bh}V${y0+H}" stroke="${GH}" stroke-dasharray="4 3"/>${gt(x0+A/2,y0+H+18,'底辺 '+a+' '+u,'text-anchor="middle"')}${gt(x0+A*.7+6,y0+H-Bh/2+4,b+' '+u,'font-size="11" fill="'+GH+'"')}${gt(x0-8,y0+H/2,h+' '+u,'text-anchor="end"')}`,'三角柱')}
 
+// ---- 数直線に点を打つ（絶対値・大小）----
+function mNL(pts,o={}){const lo=Math.min(-6,...pts.map(p=>p[0]))-1,hi=Math.max(6,...pts.map(p=>p[0]))+1,W=340,px=x=>18+(x-lo)/(hi-lo)*(W-36);let g=`<line x1="10" y1="60" x2="${W-10}" y2="60" stroke="currentColor" stroke-width="2"/>`;
+ for(let x=Math.ceil(lo);x<=hi;x++)g+=`<line x1="${px(x)}" y1="${x%5?55:52}" x2="${px(x)}" y2="${x%5?65:68}" stroke="currentColor"/>`+(x%(hi-lo>16?5:1)===0?vT(px(x),84,x<0?'−'+(-x):x,`text-anchor="middle" font-size="11" fill="currentColor"${x===0?' font-weight="900"':''}`):'');
+ if(o.abs!=null)g+=`<path d="M${px(-o.abs)} 60H${px(o.abs)}" stroke="var(--c,#ffd23f)" stroke-width="10" stroke-opacity=".6" class="a-fade"/>`;
+ if(o.dist)for(const[x]of pts)g+=`<path d="M${px(0)} 44Q${(px(0)+px(x))/2} ${24} ${px(x)} 44" fill="none" stroke="${GB}" stroke-width="2" stroke-dasharray="4 3" class="a-draw" pathLength="100"/>`+gt((px(0)+px(x))/2,26,Math.abs(x),'text-anchor="middle" font-size="11" fill="'+GB+'"');
+ pts.forEach(([x,l,on],i)=>{g+=`<circle cx="${px(x)}" cy="60" r="${on?8:6}" fill="${on?GH:'currentColor'}" class="a-pop" style="animation-delay:${i*.15}s"/>`+(l?gt(px(x),104,l,'text-anchor="middle" font-size="12"'+(on?` fill="${GH}"`:'')):'')});
+ return vS(W,112,g+(o.cap?gt(W/2,16,o.cap,'text-anchor="middle" font-size="11"'):''),'数直線')}
+// ---- 素因数分解（すだれ算）----
+function mLadder(n){const steps=[];let m=n;for(const p of[2,3,5,7,11,13])while(m%p===0){steps.push([p,m]);m/=p}
+ let g='';steps.forEach(([p,v],i)=>{const y=24+i*30;g+=`<g class="a-up" style="animation-delay:${i*.35}s">${gt(40,y+6,p,'text-anchor="end" font-size="16" fill="'+GH+'"')}<path d="M48 ${y-12}V${y+12}H${110}" fill="none" stroke="currentColor" stroke-width="1.6"/>${gt(80,y+6,v,'text-anchor="middle" font-size="16"')}</g>`});g+=gt(80,24+steps.length*30+6,m,'text-anchor="middle" font-size="16" class="a-up" style="animation-delay:'+steps.length*.35+'s"');
+ const cnt={};steps.forEach(([p])=>cnt[p]=(cnt[p]||0)+1);const ans=Object.entries(cnt).map(([p,e])=>e>1?`${p}<tspan dy="-7" font-size="11">${e}</tspan><tspan dy="7"> </tspan>`:p).join(' × ');
+ return vS(300,Math.max(120,40+steps.length*30),g+`<text x="140" y="${30+steps.length*15}" font-size="17" font-weight="900" fill="${GH}" class="a-fade d4">${n} ＝ ${ans}</text>`+gt(140,14,'小さい素数から順にわる','font-size="11"'),'すだれ算')}
+// ---- ヒストグラムと度数分布表 ----
+function mHist(cls,freq,o={}){const W=330,H=200,x0=40,y0=160,mx=Math.max(...freq),bw=(W-x0-20)/freq.length,py=v=>y0-v/mx*120;let g=`<line x1="${x0}" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="currentColor" stroke-width="1.6"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="24" stroke="currentColor" stroke-width="1.6"/>`;
+ for(let v=0;v<=mx;v+=mx>10?2:1)g+=vT(x0-4,py(v)+4,v,'text-anchor="end" font-size="9" fill="currentColor"');
+ freq.forEach((f,i)=>{const on=o.hl===i||(o.cum!=null&&i<=o.cum);g+=`<rect x="${x0+i*bw}" y="${py(f)}" width="${bw}" height="${y0-py(f)}" fill="${on?GH:'#9fc3ff'}" fill-opacity="${on?.75:.9}" stroke="currentColor" class="a-up" style="animation-delay:${i*.1}s"/>`+vT(x0+i*bw+bw/2,py(f)-4,f,'text-anchor="middle" font-size="11" font-weight="800" fill="currentColor"')+vT(x0+i*bw,y0+14,cls[i],'text-anchor="middle" font-size="9" fill="currentColor"')});
+ g+=vT(x0+freq.length*bw,y0+14,cls[freq.length],'text-anchor="middle" font-size="9" fill="currentColor"')+vT(W-10,y0+28,o.unit||'',`text-anchor="end" font-size="10" fill="currentColor"`)+vT(x0+4,18,'（人）','font-size="10" fill="currentColor"');
+ return vS(W,H,g+(o.cap?gt(W/2,H-4,o.cap,'text-anchor="middle" font-size="11" fill="'+GH+'"'):''),'ヒストグラム')}
+
 const NZ=(a,b)=>{let n;do{n=R(a,b)}while(n===0);return n};
 const big=(a,b)=>{let n;do{n=NZ(a,b)}while(Math.abs(n)<2);return n};
 const S=n=>n<0?'−'+(-n):''+n;
@@ -824,6 +848,36 @@ const gV=(q,a)=>{const s=q+a,h=k=>s.includes(k);
  if(h('展開図'))return gConeNet(3,8);if(h('弦')||h('弧'))return gCircleParts(h('弦')?'弦':'弧');if(h('三角錐'))return vSolid('pyr','','')};
 BVIZ.gterm=gV;
 
+// ===== 絶対値と数の大小 =====
+def('pn-abs','絶対値と数の大小',()=>{const t=R(0,3);
+ if(t===0){const a=R(2,9)*pick([-1,1]);return V(Q(L(`${S(a)} の絶対値は？`),String(Math.abs(a)),[[S(-Math.abs(a)),'符号をつけたまま'],'0',String(Math.abs(a)+1)],`絶対値 ＝ 数直線上で <b>0 からの距離</b>（符号をとった数）<br>${S(a)} → <b>${Math.abs(a)}</b>`),{e:mNL([[a,S(a),1]],{dist:1,cap:'0からの距離'})})}
+ if(t===1){const n=R(2,5),c=2*n+1;return V(Q(L(`絶対値が ${n} 以下の整数は何個？`),c+'個',[[n+'個','負の数を数え忘れ'],[2*n+'個','0の数え忘れ'],(n+1)+'個'],`−${n} から ${n} まで：負が ${n} 個、0、正が ${n} 個 → <b>${c} 個</b>`),{e:mNL([...Array(2*n+1)].map((_,i)=>[i-n,'',1]),{abs:n,cap:`絶対値 ${n} 以下`})})}
+ if(t===2){let a=-R(1,9),b=-R(1,9);if(a===b)b=a-1;const big=Math.max(a,b);return V(Q(L(`大きいほうはどちら？　${S(a)} と ${S(b)}`),S(big),[[S(Math.min(a,b)),'負の数の大小の罠'],'同じ',S(-big)],`負の数は <b>絶対値が小さいほど大きい</b>（数直線で右にあるほうが大きい）→ <b>${S(big)}</b>`),{e:mNL([[a,S(a),a===big],[b,S(b),b===big]],{cap:'右にあるほど大きい'})})}
+ const v=sh([R(-9,-1),R(-9,-1),0,R(1,9),R(-5,5)].filter((x,i,a)=>a.indexOf(x)===i)).slice(0,4),mn=Math.min(...v);return V(Q(L(`いちばん小さい数は？　${v.map(S).join('、')}`),S(mn),v.filter(x=>x!==mn).map(x=>[S(x),x<0?'負の数の大小の罠':null]),`数直線でいちばん左 → <b>${S(mn)}</b>`,()=>S(R(-9,9))),{e:mNL(v.map(x=>[x,S(x),x===mn]),{cap:'左にあるほど小さい'})})});
+// ===== 素因数分解 =====
+const PF=(n)=>{const c={};let m=n;for(const p of[2,3,5,7,11,13])while(m%p===0){c[p]=(c[p]||0)+1;m/=p}return c};
+const PFs=c=>Object.entries(c).map(([p,e])=>e>1?sup(p,e):p).join(' × ');
+def('soin','素因数分解',()=>{const t=R(0,2);
+ if(t<2){let n;do{n=pick([2,2,2,3,3,5,7])*pick([2,3,4,5,6,9])*pick([2,3,5,7,1,2])}while(n<12||n>400||Object.keys(PF(n)).length<2);const c=PF(n),ans=PFs(c);
+  const w1=Object.keys(c).length?PFs(Object.fromEntries(Object.entries(c).map(([p,e],i)=>[p,i===0?e+1:e]))):'',ps=Object.keys(c),comp=ps[0]==='2'&&c[2]>=2?['4 × '+PFs({...c,2:c[2]-2})].map(x=>x.replace(/ × $/,'')):[];
+  return V(Q(L(`${n} を素因数分解すると？`),ans,[[w1,'指数の罠'],comp[0]?[comp[0],'素数でない数が残っている']:PFs({...c,[ps[0]]:Math.max(1,c[ps[0]]-1)}),PFs(Object.fromEntries(ps.map(p=>[p,1])))].filter(x=>(Array.isArray(x)?x[0]:x)!==ans),`素数だけの積で表す。同じ素数は累乗で<br>${n} ＝ <b>${ans}</b>`,()=>PFs({...c,[pick(ps)]:R(1,4)})),{e:mLadder(n)})}
+ const k=pick([2,3,5,6,7]),m=pick([2,3,4,5,6]),n=k*m*m;const c=PF(n),odd=Object.entries(c).filter(([p,e])=>e%2).map(([p])=>+p),ans=odd.reduce((a,b)=>a*b,1);if(ans===1)return SK.soin.g();
+ return V(Q(L(`${n} にできるだけ小さい自然数をかけて、ある数の2乗にしたい。かける数は？`),String(ans),[[String(n),'自分自身をかけた'],String(ans*2),String(Math.max(2,ans/ (odd[0]||1))===ans?ans+1:ans/(odd[0]||1))],`${n} ＝ ${PFs(c)}<br>指数が奇数の素数（${odd.join('・')}）をもう1つずつかける → <b>${ans}</b>（${n*ans} ＝ ${Math.sqrt(n*ans)}²）`),{e:mLadder(n)})});
+// ===== 等式・不等式で表す =====
+def('futo','等式・不等式で表す',()=>{const t=R(0,3);
+ if(t===0){const n=R(3,8),M=pick([500,1000,2000]);return Q(L(`1本 a 円の鉛筆を ${n} 本買い、${M} 円札で払うとおつりがあった。この関係を表す式は？`),`${n}a ＜ ${M}`,[[`${n}a ≦ ${M}`,'「おつりがある」は等号なし'],`${n}a ＞ ${M}`,`${n}a ＝ ${M}`],`おつりがある ＝ 代金が ${M} 円より<b>少ない</b>（ちょうどではない）→ ＜`)}
+ if(t===1){const k=R(3,6),r=R(2,8);return Q(L(`x 人に ${k} 個ずつ配ると ${r} 個余る。全部で y 個ある。この関係を表す式は？`),`y ＝ ${k}x ＋ ${r}`,[[`y ＝ ${k}x − ${r}`,'余りの向きの罠'],`y ＝ ${k}(x ＋ ${r})`,`x ＝ ${k}y ＋ ${r}`],`配った数 ${k}x ＋ 余り ${r} ＝ 全部 → <b>y ＝ ${k}x ＋ ${r}</b>`)}
+ if(t===2){const a=R(40,80);return Q(L(`ある数 x の3倍は、${a} 以上である。これを式で表すと？`),`3x ≧ ${a}`,[[`3x ＞ ${a}`,'「以上」はその数をふくむ'],`3x ≦ ${a}`,`x ＋ 3 ≧ ${a}`],`以上 → ≧（その数をふくむ）、より大きい → ＞`)}
+ const k=R(2,4),q=R(2,6)*10,p=R(3,6)*100;return Q(L(`1個 x g の箱 ${k} 個と ${q} g の袋。重さの合計は ${p} g 未満だった。式は？`),`${k}x ＋ ${q} ＜ ${p}`,[[`${k}x ＋ ${q} ≦ ${p}`,'「未満」はその数をふくまない'],`${k}x ＋ ${q} ＞ ${p}`,`${k}(x ＋ ${q}) ＜ ${p}`],`未満 → ＜（その数をふくまない）、以下 → ≦`)});
+// ===== 累積度数・ヒストグラム =====
+def('ruiseki','ヒストグラムと累積度数',()=>{const st=pick([0,10,20,40,140]),w=pick([10,5,10,20]),freq=[R(1,4),R(3,8),R(5,10),R(3,8),R(1,4)],N=freq.reduce((a,b)=>a+b),cls=[...Array(6)].map((_,i)=>st+i*w),unit=st>=140?'（cm）':st>=40?'（kg）':'（点）',t=R(0,3);
+ if(t===0){const k=R(1,3),cum=freq.slice(0,k+1).reduce((a,b)=>a+b);return V(Q(L(`ヒストグラムで、${cls[k]} 以上 ${cls[k+1]} 未満の階級までの累積度数は？`),cum+'人',[[freq[k]+'人','その階級だけの度数'],(cum-freq[0])+'人',N+'人'],`累積度数 ＝ 最初の階級からその階級までの度数の合計<br>${freq.slice(0,k+1).join(' ＋ ')} ＝ <b>${cum} 人</b>`,()=>(cum+R(1,6))+'人'),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,cum:k,cap:`${freq.slice(0,k+1).join('＋')} ＝ ${cum}`})})}
+ if(t===1){const k=freq.indexOf(Math.max(...freq)),cv=cls[k]+w/2;if(freq.filter(f=>f===freq[k]).length>1)return SK.ruiseki.g();return V(Q(L('ヒストグラムから、最頻値（いちばん度数が多い階級の階級値）を答えよう。'),fm(cv)+unit.replace(/[（）]/g,' ').trim(),[[cls[k]+unit.replace(/[（）]/g,' ').trim(),'階級の端の値'],fm(cls[k+1])+unit.replace(/[（）]/g,' ').trim(),fm(cv+w)+unit.replace(/[（）]/g,' ').trim()],`度数がいちばん多い階級は ${cls[k]} 以上 ${cls[k+1]} 未満<br>階級値 ＝ 真ん中の値 → <b>${fm(cv)}</b>`,()=>fm(cv+R(2,4)*w)+unit.replace(/[（）]/g,' ').trim()),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,hl:k,cap:`階級値 ＝ (${cls[k]}＋${cls[k+1]})÷2 ＝ ${fm(cv)}`})})}
+ if(t===2){const k=R(0,4),rf=fm(freq[k]/N);if(String(rf).length>5)return SK.ruiseki.g();return V(Q(L(`全体 ${N} 人。${cls[k]} 以上 ${cls[k+1]} 未満の階級の相対度数は？（小数第2位まで）`),rf,[[fm(N/freq[k]),'わる順の罠'],fm(freq[k]/100),fm((N-freq[k])/N)],`相対度数 ＝ 度数 ÷ 全体 ＝ ${freq[k]} ÷ ${N} ＝ <b>${rf}</b>`,()=>fm(+rf+R(1,9)/100)),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,hl:k,cap:`${freq[k]} ÷ ${N}`})})}
+ let acc=0,mk=0;const half=(N+1)/2;for(let i=0;i<5;i++){acc+=freq[i];if(acc>=half){mk=i;break}}return V(Q(L(`全体 ${N} 人。中央値が入っている階級は？`),`${cls[mk]} 以上 ${cls[mk+1]} 未満`,[0,1,2,3,4].filter(i=>i!==mk).slice(0,3).map(i=>[`${cls[i]} 以上 ${cls[i+1]} 未満`,i===freq.indexOf(Math.max(...freq))?'最頻値と混同':null]),`${N} 人の真ん中は ${N%2?`${(N+1)/2} 番目`:`${N/2}・${N/2+1} 番目`}。小さいほうから累積度数で数えると ${cls[mk]} 以上 ${cls[mk+1]} 未満`),{q:mHist(cls,freq,{unit}),e:mHist(cls,freq,{unit,cum:mk,cap:`累積で ${(N+1)/2|0} 番目に届く階級`})})});
+
+{const g0=SK.futo.g;SK.futo.g=()=>{const q=g0();const a=plain(q.ansH),k=a.includes('≧')?'以上':a.includes('≦')?'以下':a.includes('＞')?'より大きい':a.includes('＜')?'未満':'';q.evz=vSteps([{s:vChips([['以上<small>≧</small>','g'],['以下<small>≦</small>','g'],['より大きい<small>＞</small>','m'],['未満<small>＜</small>','m'],['等しい<small>＝</small>','x']].map(x=>x[0].startsWith(k||'等しい')?[x[0],x[1]+' a-pop hot']:[x[0],'k']),'lab'),c:'ことばを記号に。緑はその数をふくむ、赤はふくまない'},{s:vX([[a,'big']]),c:'式で表す'}]);return q}}
+
 bank("gterm","図形の性質","線分ABの垂直二等分線上の点は、どんな性質をもつ？|2点A、Bから等しい距離にある|線分ABと平行になる,点Aだけに近い,線分ABの長さの半分の位置にしかない|この性質を使って作図する\n角の二等分線上の点は、どんな性質をもつ？|角の2辺から等しい距離にある|角の頂点から等しい距離にある,どちらかの辺上にある,角の大きさが2倍になる\n円の接線は、接点を通る半径とどう交わる？|垂直に交わる|平行になる,45°で交わる,交わらない|接線⊥半径\n図形を一定の方向に一定の距離だけずらす移動は？|平行移動|回転移動,対称移動,拡大|形も向きも変わらない\n1つの直線を折り目として、図形を折り返す移動は？|対称移動|平行移動,回転移動,点対称移動|折り目の直線を対称の軸という\n180°の回転移動を特に何という？|点対称移動|対称移動,平行移動,線対称移動|回転の中心を対称の中心という\n空間で、平行でなく、交わりもしない2直線の位置関係は？|ねじれの位置|平行,垂直,一致|同じ平面上にない\n正多面体は何種類ある？|5種類|4種類,6種類,無数にある|正四面体・正六面体・正八面体・正十二面体・正二十面体\n正十二面体の面の形は？|正五角形|正三角形,正方形,正六角形|正四・正八・正二十面体の面は正三角形\n正六面体の別の名前は？|立方体|直方体,三角柱,正四角錐|面はすべて正方形\n立体を真正面から見た図を何という？|立面図|平面図,展開図,見取図|真上から見た図が平面図\n立面図が三角形、平面図が円になる立体は？|円錐|円柱,球,三角錐|円柱なら立面図は長方形\n長方形を、1辺を軸として1回転させてできる立体は？|円柱|円錐,球,三角柱|直角三角形なら円錐、半円なら球\n円周上の2点を結ぶ線分を何という？|弦|弧,接線,半径|円周の一部は弧\n三角錐の辺の数は？|6本|4本,5本,8本|頂点4つ、面4つ\n円錐の展開図で、側面のおうぎ形の弧の長さと等しいのは？|底面の円周|母線の長さ,底面の半径,高さ|組み立てるとぴったり重なる\n","",{});
 bank("dterm","データの用語と確率","データの中で、最も多く出てくる値を何という？|最頻値（モード）|中央値（メジアン）,平均値,範囲（レンジ）|度数分布表では度数が最大の階級の階級値\nデータを大きさの順に並べたとき、中央にくる値を何という？|中央値（メジアン）|最頻値（モード）,平均値,階級値|個数が偶数なら中央の2つの平均\nデータの最大値と最小値の差を何という？|範囲（レンジ）|階級の幅,中央値,相対度数|データの散らばりぐあいを表す\n各階級の度数の、全体に対する割合を何という？|相対度数|累積度数,度数,階級値|度数 ÷ 度数の合計\n相対度数の合計はいくつになる？|1|100,0,度数の合計と同じ|割合の合計だから1\n最小の階級からある階級までの相対度数を合計したものを何という？|累積相対度数|相対度数,累積度数,度数の合計|最後の階級では1になる\n度数分布表を柱状のグラフに表したものを何という？|ヒストグラム|折れ線グラフ,円グラフ,帯グラフ|柱と柱の間をあけない\nそれぞれの階級の真ん中の値を何という？|階級値|階級の幅,中央値,最頻値|10点以上20点未満なら15点\n区切られたそれぞれの区間を何という？|階級|度数,範囲,階級値|区間の幅を階級の幅という\n多数回の実験で、あることがらの起こる相対度数が近づいていく一定の値を何という？|確率|度数,中央値,割合の合計|起こりやすさの程度を表す\nさいころを何千回も投げたとき、1の目が出る相対度数はどの値に近づく？|約0.17（6分の1）|約0.5,約0.1,1|どの目も同じ程度に出やすい\nペットボトルのキャップを何回も投げて、表向きの相対度数を調べるのはなぜ？|形がかたよっていて、起こりやすさを計算だけでは求めにくいから|必ず半分ずつになるから,1回で結果がわかるから,さいころと同じだから|実験の回数が多いほど確率に近づく\n","",{});
 // 数学 中1 ミニレッスン（オリジナルの要約。1スキル30秒で読める量）
@@ -888,9 +942,13 @@ LV('gterm',vSteps([['正四面体','正三角形',4],['正六面体','正方形'
 LV('dterm',vSteps([{s:vDots([1,2,3,4,5,6,1,3,5,2,6,4],1,'1の目'),c:'回数が少ないと、ばらつく'},{s:vX(['相対度数 ＝ その目の回数 ÷ 全体'],[['約 1/6 ≒ 0.17','big']]),c:'たくさん投げるほど、相対度数は <b>1/6</b> に近づく（確率）'}]));
 lesson('heimen',{p:['移動：平行移動（ずらす）・回転移動（回す）・対称移動（折り返す）','作図：垂直二等分線（2点から等しい）・角の二等分線（2辺から等しい）','円の接線は、接点を通る半径に垂直'],q:'2点 A・B から等しい距離の点の集まりは？',a:'線分 AB の <b>垂直二等分線</b>',v:gSakuzu('垂直二等分線')});
 lesson('kukan',{p:['空間の2直線：交わる・平行・ねじれの位置（平行でも交わりもしない）','投影図：立面図（正面）＋平面図（真上）で立体を表す','回転体：長方形 → 円柱、直角三角形 → 円錐、半円 → 球'],q:'立方体で辺 AB とねじれの位置の辺は？',a:'<b>CG・DH・EH・FG</b> の4本',v:gCube({AB:GH,CG:GB,DH:GB,HE:GB,FG:GB})});
+lesson('pn-abs',{p:['絶対値：数直線で 0 からの距離（符号をとった数）','負の数は、絶対値が大きいほど小さい（−8 ＜ −3）','数直線では右にあるほど大きい'],q:'−7 と −2、大きいのは？',a:'右にある <b>−2</b>',v:mNL([[-7,'−7'],[-2,'−2',1]],{cap:'右にあるほど大きい'})});
+lesson('soin',{p:['素数：1とその数でしかわれない数（2・3・5・7・11…）。1は素数ではない','素因数分解：素数だけのかけ算で表す。小さい素数から順にわる（すだれ算）','同じ素数は累乗で：2×2×2×3 ＝ 2³×3'],q:'60 を素因数分解',a:'60 ＝ <b>2² × 3 × 5</b>',v:mLadder(60)});
+lesson('futo',{p:['等しい → ＝、以上・以下 → ≧ ≦（その数をふくむ）','より大きい・より小さい・未満 → ＞ ＜（ふくまない）','「おつりがある」は代金 ＜ 出したお金'],q:'x の2倍は 10 より大きい',a:'<b>2x ＞ 10</b>',v:vSteps([{s:vChips([['以上<small>≧</small>','g'],['以下<small>≦</small>','g'],['より大きい<small>＞</small>','m'],['未満<small>＜</small>','m']],'lab'),c:'緑はその数をふくむ、赤はふくまない'}])});
+lesson('ruiseki',{p:['度数：その階級に入る人数。階級値：階級の真ん中の値','累積度数：最初の階級からその階級までの合計','相対度数 ＝ 度数 ÷ 全体。最頻値はいちばん多い階級の階級値'],q:'度数 2・5・8 の3つ目までの累積度数',a:'2 ＋ 5 ＋ 8 ＝ <b>15</b>',v:mHist([0,10,20,30,40,50],[2,5,8,4,1],{cum:2,unit:'（点）'})});
 
 const CONFIG={"storageKey":"m1quest-v1","titles":["見習い冒険者","計算ルーキー","符号ハンター","式のつかい手","移項の剣士","方程式ナイト","比例マスター","数学の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
-const W=[{"id":"pn","name":"正負の数","sub":"符号の罠をかわせ","col":"#ff8a5c","sk":["pn-add","pn-mul","pn-pow","pn-ord"]},{"id":"ex","name":"文字の式","sub":"xを自在にあやつれ","col":"#7aa2ff","sk":["ex-sim","ex-dist","ex-sub","ex-word"]},{"id":"eq","name":"一次方程式","sub":"移項で x を追いつめろ","col":"#3fd4b4","sk":["eq-basic","eq-both","eq-paren","eq-ratio","eq-word"]},{"id":"pr","name":"比例・反比例","sub":"グラフの世界を制覇せよ","col":"#c98bff","sk":["pr-a","pr-inv","pr-quad","pr-graph"]},{"id":"fig","name":"平面・空間図形","sub":"πとおうぎ形を制せよ","col":"#ffd23f","sk":["sector","solid","gterm","heimen","kukan"]},{"id":"dat","name":"データの活用","sub":"数字の山から真実を読め","col":"#ff9ec7","sk":["data","dterm"]}];
+const W=[{"id":"pn","name":"正負の数","sub":"符号の罠をかわせ","col":"#ff8a5c","sk":["pn-add","pn-mul","pn-pow","pn-ord","pn-abs","soin"]},{"id":"ex","name":"文字の式","sub":"xを自在にあやつれ","col":"#7aa2ff","sk":["ex-sim","ex-dist","ex-sub","ex-word","futo"]},{"id":"eq","name":"一次方程式","sub":"移項で x を追いつめろ","col":"#3fd4b4","sk":["eq-basic","eq-both","eq-paren","eq-ratio","eq-word"]},{"id":"pr","name":"比例・反比例","sub":"グラフの世界を制覇せよ","col":"#c98bff","sk":["pr-a","pr-inv","pr-quad","pr-graph"]},{"id":"fig","name":"平面・空間図形","sub":"πとおうぎ形を制せよ","col":"#ffd23f","sk":["sector","solid","gterm","heimen","kukan"]},{"id":"dat","name":"データの活用","sub":"数字の山から真実を読め","col":"#ff9ec7","sk":["data","dterm","ruiseki"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン

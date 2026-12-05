@@ -85,3 +85,7 @@ BVIZ.kanyo=(q,a)=>{const m=q.match(/「(.+?)」/);if(!m)return;const ex=m[1],kin
 BVIZ.hyogen=(o=>(q,a)=>{const r=o(q,a);if(r)return r;if(sHas3(a,'擬音','擬態'))return vSteps([{s:vChips([['ザーザー<small>音</small>','x'],['ワンワン<small>声</small>','x'],['にこにこ<small>ようす</small>','g'],['きらきら<small>ようす</small>','g']],'lab'),c:'音・声 → 擬音語（擬声語）、ようす → 擬態語'}]);if(a==='切れ字')return vSteps([{s:jBig('古池<span class="sp-add">や</span>　蛙飛びこむ　水の音'),c:'「や・かな・けり」＝ 切れ字（感動の中心）'}])})(BVIZ.hyogen);
 BVIZ.kanbun=(o=>(q,a)=>o(q,a)||(a==='論語'||q.includes('己の')?vSteps([{s:jBig('子曰はく、<br>学びて時に之を習ふ'),c:'『論語』：孔子と弟子の言葉（「子」＝孔子先生）'}]):a==='孟浩然'?jOn('五言絶句'.length?'俳句':'俳句')&&vSteps([{s:jBig('春眠暁を覚えず'),c:'孟浩然「春暁」：五言絶句（1句5字・4句）'}]):null))(BVIZ.kanbun);
 BVIZ.koji=(o=>(q,a)=>o(q,a)||(q.includes('温故知新')?vSteps([{s:jBig('故きを<span class="sp-add">温</span>ねて新しきを<span class="sp-add">知</span>る'),c:'論語の言葉 → 温故知新'}]):null))(BVIZ.koji);
+// 読解：本文を表示（根拠の文を光らせる）
+function jPsg(ps,hl=-1){return`<div class="psg"><b class="pt">${ps.t}</b>${ps.p.map((s,i)=>`<span class="ps${i===hl?' on':''}"><sup>${i+1}</sup>${s.replace('（　Ａ　）','<span class="blank">（　Ａ　）</span>')}</span>`).join('')}</div>`}
+const CONJ={順接:['だから','そのため','すると'],逆接:['しかし','けれども','ところが'],並立・累加:['また','さらに','そして'],説明・補足:['なぜなら','ただし'],言いかえ・例示:['つまり','たとえば'],転換:['ところで','さて'],対比・選択:['または','それとも']};
+function jConj(w){const k=Object.keys(CONJ).find(k=>CONJ[k].includes(w));return vSteps([{s:vChips(Object.entries(CONJ).map(([n,ws])=>[`${n}<small>${ws.join('・')}</small>`,n===k?'r a-pop':'k']),'lab col'),c:`「${w}」は <b>${k}</b> のつなぎことば`}])}
