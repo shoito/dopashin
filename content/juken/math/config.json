@@ -1,0 +1,213 @@
+{
+ "name": "数学",
+ "tagline": "中1〜中3の総復習（東京書籍『新しい数学』の全章）＋入試によく出る融合問題",
+ "background": "#ffe58f",
+ "mathSize": "clamp(22px,6.8vw,34px)",
+ "storageKey": "mjquest-v1",
+ "speech": false,
+ "include": [
+  "chu1/math/visuals.js",
+  "chu2/math/visuals.js",
+  "chu3/math/visuals.js"
+ ],
+ "modules": [
+  {
+   "prefix": "c1",
+   "files": [
+    "chu1/math/generators.js"
+   ],
+   "banksFrom": "chu1/math",
+   "lessons": [
+    "chu1/math/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c2",
+   "files": [
+    "chu2/math/generators.js"
+   ],
+   "banksFrom": "chu2/math",
+   "lessons": [
+    "chu2/math/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c3",
+   "files": [
+    "chu3/math/generators.js"
+   ],
+   "banksFrom": "chu3/math",
+   "lessons": [
+    "chu3/math/lessons.js"
+   ]
+  }
+ ],
+ "titles": [
+  "受験生ルーキー",
+  "基礎固めの達人",
+  "総復習ハンター",
+  "弱点スレイヤー",
+  "過去問ファイター",
+  "融合問題マスター",
+  "模試の覇者",
+  "合格の勇者",
+  "志望校の主"
+ ],
+ "banks": [
+  {
+   "id": "jshomei",
+   "name": "証明の根拠"
+  }
+ ],
+ "worlds": [
+  {
+   "id": "kz",
+   "name": "数と式① 計算",
+   "sub": "正負・文字式・展開・平方根",
+   "col": "#ff8a5c",
+   "sk": [
+    "c1-soin",
+    "c1-pn-add",
+    "c1-pn-mul",
+    "c1-pn-pow",
+    "c1-pn-ord",
+    "c1-pn-abs",
+    "c1-ex-sim",
+    "c1-ex-dist",
+    "c1-ex-sub",
+    "c1-ex-word",
+    "c1-futo",
+    "c2-poly-as",
+    "c2-poly-k",
+    "c2-poly-frac",
+    "c2-mono",
+    "c2-atai",
+    "c2-henkei",
+    "c2-setsumei",
+    "c3-tenkai",
+    "c3-insu",
+    "c3-insu2",
+    "c3-kufu",
+    "c3-shiki3",
+    "c3-heiho",
+    "c3-rcalc",
+    "c3-yuri",
+    "c3-rsize",
+    "c3-kinji"
+   ]
+  },
+  {
+   "id": "hk",
+   "name": "数と式② 方程式",
+   "sub": "一次・連立・二次方程式",
+   "col": "#7aa2ff",
+   "sk": [
+    "c1-eq-basic",
+    "c1-eq-both",
+    "c1-eq-paren",
+    "c1-eq-ratio",
+    "c1-eq-word",
+    "c2-ren-ka",
+    "c2-ren-dai",
+    "c2-ren-word",
+    "c3-niji-k",
+    "c3-niji-h",
+    "c3-niji-f",
+    "c3-niji-w"
+   ]
+  },
+  {
+   "id": "kn",
+   "name": "関数",
+   "sub": "比例・一次関数・y＝ax²",
+   "col": "#3fd4b4",
+   "sk": [
+    "c1-pr-a",
+    "c1-pr-inv",
+    "c1-pr-quad",
+    "c1-pr-graph",
+    "c1-pr-use",
+    "c2-lf-rate",
+    "c2-lf-shiki",
+    "c2-lf-graph",
+    "c2-lf-cross",
+    "c2-lf-use",
+    "c3-ax2-val",
+    "c3-ax2-rate",
+    "c3-ax2-range",
+    "c3-ax2-graph",
+    "c3-ax2-line",
+    "c3-kansu3"
+   ]
+  },
+  {
+   "id": "z1",
+   "name": "図形① 平面・空間・三平方",
+   "sub": "作図・立体・三平方",
+   "col": "#ffd23f",
+   "sk": [
+    "c1-heimen",
+    "c1-sector",
+    "c1-gterm",
+    "c1-kukan",
+    "c1-solid",
+    "c3-sanhei",
+    "c3-tokubetsu",
+    "c3-kyori",
+    "c3-rittai3"
+   ]
+  },
+  {
+   "id": "z2",
+   "name": "図形② 合同・相似・円",
+   "sub": "証明・相似・円周角",
+   "col": "#c58bff",
+   "sk": [
+    "c2-kaku-heiko",
+    "c2-kaku-tri",
+    "c2-kaku-poly",
+    "c2-kaku-boom",
+    "c2-godo",
+    "c2-nitou",
+    "c2-pgram",
+    "c2-pg-jouken",
+    "c2-zuterm",
+    "c3-soji",
+    "c3-heikosen",
+    "c3-chuten",
+    "c3-menseki",
+    "c3-enshu",
+    "c3-engyaku"
+   ]
+  },
+  {
+   "id": "dt",
+   "name": "データと確率",
+   "sub": "代表値・箱ひげ図・確率・標本調査",
+   "col": "#ff6fa8",
+   "sk": [
+    "c1-data",
+    "c1-ruiseki",
+    "c1-dterm",
+    "c2-prob",
+    "c2-prob2",
+    "c2-hako",
+    "c3-hyohon",
+    "c3-zuterm3"
+   ]
+  },
+  {
+   "id": "ny",
+   "name": "入試実戦",
+   "sub": "等積変形・動点・規則性・確率",
+   "col": "#ff3b5c",
+   "sk": [
+    "j-toseki",
+    "j-dot",
+    "j-kisoku",
+    "j-prob",
+    "jshomei"
+   ]
+  }
+ ]
+}

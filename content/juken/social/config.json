@@ -1,0 +1,194 @@
+{
+ "name": "社会",
+ "tagline": "中1〜中3の総復習（地理・歴史・公民）＋資料の読み取りと融合問題",
+ "background": "#ffd8b0",
+ "mathSize": "clamp(22px,6.5vw,32px)",
+ "storageKey": "ojquest-v1",
+ "speech": false,
+ "include": [
+  "chu1/social/visuals.js",
+  "chu2/social/jgeo.js",
+  "chu2/social/visuals.js",
+  "chu3/social/visuals.js"
+ ],
+ "modules": [
+  {
+   "prefix": "c1",
+   "files": [
+    "chu1/social/generators.js"
+   ],
+   "banksFrom": "chu1/social",
+   "lessons": [
+    "chu1/social/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c2",
+   "files": [
+    "chu2/social/generators.js"
+   ],
+   "banksFrom": "chu2/social",
+   "lessons": [
+    "chu2/social/lessons.js"
+   ]
+  },
+  {
+   "prefix": "c3",
+   "files": [
+    "chu3/social/generators.js"
+   ],
+   "banksFrom": "chu3/social",
+   "lessons": [
+    "chu3/social/lessons.js"
+   ]
+  }
+ ],
+ "titles": [
+  "受験生ルーキー",
+  "基礎固めの達人",
+  "総復習ハンター",
+  "弱点スレイヤー",
+  "過去問ファイター",
+  "融合問題マスター",
+  "模試の覇者",
+  "合格の勇者",
+  "志望校の主"
+ ],
+ "banks": [
+  {
+   "id": "jshiryo",
+   "name": "資料・並べかえ・融合問題"
+  }
+ ],
+ "worlds": [
+  {
+   "id": "sk",
+   "name": "地理① 世界",
+   "sub": "世界のすがた・くらし・諸地域",
+   "col": "#3fd4b4",
+   "sk": [
+    "c1-globe",
+    "c1-jisa",
+    "c1-mapz",
+    "c1-japz",
+    "c1-climate",
+    "c1-religion",
+    "c1-uon",
+    "c1-asia",
+    "c1-europe",
+    "c1-world",
+    "c1-africa",
+    "c1-namerica",
+    "c1-samerica",
+    "c1-oceania"
+   ]
+  },
+  {
+   "id": "nh",
+   "name": "地理② 日本",
+   "sub": "地図・日本の特色・諸地域",
+   "col": "#7aa2ff",
+   "sk": [
+    "c2-kigoz",
+    "c2-shuku",
+    "c2-chiiki",
+    "c2-chihoz",
+    "c2-kenz",
+    "c2-kench",
+    "c2-kikoz",
+    "c2-nihon",
+    "c2-kyushu",
+    "c2-chushi",
+    "c2-kinki",
+    "c2-chubu",
+    "c2-kanto",
+    "c2-tohoku",
+    "c2-hokkaido"
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "歴史① 古代〜室町",
+   "sub": "中1〜中3",
+   "col": "#ff8a5c",
+   "sk": [
+    "c1-ancient",
+    "c1-nara",
+    "c1-heian",
+    "c1-kamakura",
+    "c1-muromachi",
+    "c1-azuchi",
+    "c1-hord"
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "歴史② 江戸〜大正",
+   "sub": "中1〜中3",
+   "col": "#ffd23f",
+   "sk": [
+    "c2-edo1",
+    "c2-edo2",
+    "c2-kaikaku",
+    "c2-kindai",
+    "c2-kaikoku",
+    "c2-portz",
+    "c2-meiji",
+    "c2-nichiro",
+    "c2-senso",
+    "c2-taisho",
+    "c2-hord2"
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "歴史③ 昭和〜現代",
+   "sub": "中1〜中3",
+   "col": "#c58bff",
+   "sk": [
+    "c3-showa",
+    "c3-sengo",
+    "c3-hord3"
+   ]
+  },
+  {
+   "id": "km",
+   "name": "公民① 憲法と政治",
+   "sub": "人権・国会・内閣・裁判所・地方自治",
+   "col": "#ff6fa8",
+   "sk": [
+    "c3-gendai",
+    "c3-kenpo",
+    "c3-seiji",
+    "c3-dhondt",
+    "c3-kokkai",
+    "c3-sankenz",
+    "c3-hourituz",
+    "c3-chiho"
+   ]
+  },
+  {
+   "id": "kk",
+   "name": "公民② 経済と国際",
+   "sub": "市場・財政・国際社会",
+   "col": "#6fd08c",
+   "sk": [
+    "c3-keizai",
+    "c3-jukyuz",
+    "c3-kawase",
+    "c3-zaisei",
+    "c3-zeiz",
+    "c3-kokusai"
+   ]
+  },
+  {
+   "id": "ny",
+   "name": "入試実戦",
+   "sub": "資料の読み取り・年代の並べかえ",
+   "col": "#ff3b5c",
+   "sk": [
+    "jshiryo"
+   ]
+  }
+ ]
+}

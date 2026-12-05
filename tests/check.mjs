@@ -29,8 +29,8 @@ for (const c of courses()) {
     // 問題集の行の形式
     for (const id of Object.keys(SK)) {
       for (const it of SK[id].items || []) {
-        if (it.length < 3 || it[2].split(',').length !== 3) fail(`${where0}/${id}`, `形式エラー: ${it.join('|')}`);
-        else if (it[2].split(',').includes(it[1])) fail(`${where0}/${id}`, `誤答に正解が入っている: ${it[0]}`);
+        if (it.length < 3 || it[2].split(/,(?! )/).length !== 3) fail(`${where0}/${id}`, `形式エラー: ${it.join('|')}`);
+        else if (it[2].split(/,(?! )/).includes(it[1])) fail(`${where0}/${id}`, `誤答に正解が入っている: ${it[0]}`);
       }
     }
     // 生成した問題のチェック
