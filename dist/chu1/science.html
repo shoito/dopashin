@@ -245,11 +245,14 @@ span.a-pop{display:inline-block}
 .cp{display:inline-block;padding:6px 12px;border-radius:12px;background:var(--soft)}
 .cp.x{background:#9fc3ff;color:#1f2f57}.cp.n{background:#ffe08a;color:#1f2f57}.cp.m{background:#ffb3a0;color:#5a1a10}.cp.g{background:#9be0bf;color:#0f3d26}.cp.p{background:#d9c2ff;color:#2d1a57}.cp.k{background:#e3e8f0;color:#3b4255}.cp.r{background:var(--beni);color:#fff}
 .chips.col{flex-direction:column;align-items:center}
+.chips.lab{gap:6px;font-size:19px}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 10px}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--beni)}.cp.q{background:none;padding:5px 2px}
+.jline{text-align:center;font-weight:800;font-size:15px;margin-top:4px;color:var(--ink2,inherit);opacity:.85}
+.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:14px;text-align:center}.ptab th{font-size:11px;opacity:.7}.ptab td{background:var(--soft);border-radius:8px;padding:6px 2px}.ptab td.on{background:var(--beni);color:#fff;animation:apop .5s both}.ptab tr.on td:not(.on){background:#ffe08a;color:#1f2f57}.ptab td.c{background:none;font-size:12px}
 /* つづりの変化 */
 .spell{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;letter-spacing:.04em;padding:10px 0}
 .sp-del{color:var(--beni);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
 .sp-add{color:var(--take);background:#cdeedb;border-radius:8px;padding:0 4px}
-.spell.done .sp-add{background:none}
+.spell.done .sp-add{background:none;padding:0}
 @media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
 </style></head><body>
 
@@ -357,7 +360,7 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e);if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]

@@ -245,11 +245,14 @@ span.a-pop{display:inline-block}
 .cp{display:inline-block;padding:6px 12px;border-radius:12px;background:var(--soft)}
 .cp.x{background:#9fc3ff;color:#1f2f57}.cp.n{background:#ffe08a;color:#1f2f57}.cp.m{background:#ffb3a0;color:#5a1a10}.cp.g{background:#9be0bf;color:#0f3d26}.cp.p{background:#d9c2ff;color:#2d1a57}.cp.k{background:#e3e8f0;color:#3b4255}.cp.r{background:var(--beni);color:#fff}
 .chips.col{flex-direction:column;align-items:center}
+.chips.lab{gap:6px;font-size:19px}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 10px}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--beni)}.cp.q{background:none;padding:5px 2px}
+.jline{text-align:center;font-weight:800;font-size:15px;margin-top:4px;color:var(--ink2,inherit);opacity:.85}
+.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:14px;text-align:center}.ptab th{font-size:11px;opacity:.7}.ptab td{background:var(--soft);border-radius:8px;padding:6px 2px}.ptab td.on{background:var(--beni);color:#fff;animation:apop .5s both}.ptab tr.on td:not(.on){background:#ffe08a;color:#1f2f57}.ptab td.c{background:none;font-size:12px}
 /* つづりの変化 */
 .spell{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;letter-spacing:.04em;padding:10px 0}
 .sp-del{color:var(--beni);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
 .sp-add{color:var(--take);background:#cdeedb;border-radius:8px;padding:0 4px}
-.spell.done .sp-add{background:none}
+.spell.done .sp-add{background:none;padding:0}
 @media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
 </style></head><body>
 
@@ -357,7 +360,7 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e);if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
@@ -529,6 +532,23 @@ function monster(seed,{stage=3,rarity='N',boss=false}={}){const r=mRng(seed),id=
  return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="${monName(seed)}">${defs}${glow}${shadow}${back}${feet}${armL}${bod}${armR}${eyes}${front}${head}${spark}</svg>`}
 function pick2(r,a){return a[Math.floor(r()*a.length)]}
 
+// 英語の図解：文のブロック（主語・動詞…を色分け）と、形が変わるようすのコマ送り
+const ROLE={S:['x','主語'],V:['m','動詞'],O:['g','〜を・どこで'],A:['p','助動詞'],B:['n','be動詞'],T:['k','時'],Q:['q','']};
+const eBl=(parts)=>vChips(parts.map(([t,r,a])=>[`${t}${ROLE[r][1]?`<small>${ROLE[r][1]}</small>`:''}`,ROLE[r][0],a||'']),'lab');
+const eJ=j=>`<p class="jline">${j}</p>`;
+function eForm(s,x,f){const T=t3(s),S=cap(s.en),b=x.v.b,o=[x.o,'O'];return{
+ pos:[[S,'S'],[T?x.v.s:b,'V'],o],neg:[[S,'S'],[T?"doesn't":"don't",'A','a-pop'],[b,'V',T?'hot':''],o],q:[[T?'Does':'Do','A','a-pop'],[s.en,'S'],[b,'V',T?'hot':''],o,['?','Q']],
+ can:[[S,'S'],['can','A','a-pop'],[b,'V',T?'hot':''],o],prog:[[S,'S'],[s.be,'B','a-pop'],[x.v.ing,'V','a-pop'],o],past:[[S,'S'],[x.v.p,'V','a-pop hot'],o,['yesterday','T','a-pop']],
+ pneg:[[S,'S'],["didn't",'A','a-pop'],[b,'V','hot'],o,['yesterday','T']],cneg:[[S,'S'],["can't",'A','a-pop'],[b,'V',T?'hot':''],o],pq:[['Did','A','a-pop'],[s.en,'S'],[b,'V','hot'],o,['yesterday','T'],['?','Q']]}[f]}
+const ECAP={neg:(s,T)=>`否定文：動詞の前に <b>${T?"doesn't":"don't"}</b>。${T?'s が取れて':'動詞は'} <b>原形</b> に`,q:(s,T)=>`疑問文：<b>${T?'Does':'Do'}</b> を文の最初に。動詞は <b>原形</b>、最後に ?`,can:()=>'<b>can</b> を動詞の前に。動詞は必ず <b>原形</b>',prog:s=>`<b>${s.be}</b>（be動詞）＋ <b>〜ing</b> で「〜しています」`,past:()=>'動詞を <b>過去形</b> に（主語が何でも同じ形）',pneg:()=>"<b>didn't</b> ＋ 原形（過去形にしない）",cneg:()=>"<b>can't</b>（cannot）＋ 原形。don't can にはしない",pq:()=>'<b>Did</b> を最初に。動詞は <b>原形</b>',pos:(s,T)=>T?`主語 ${s.en} は3人称単数 → 動詞に <b>s</b>`:'主語のあとに動詞'};
+function eSteps(s,x,f){const T=t3(s),j=(sent(s,x,f)||[])[1]||'';const fr=[{s:eBl(eForm(s,x,'pos'))+eJ(sent(s,x,'pos')[1]),c:f==='pos'?'主語（だれが）→ 動詞（する）→ 〜を':'もとの文（ふつうの文）'}];
+ if(f==='pos'){fr[0]={s:eBl([[cap(s.en),'S','hot'],[T?x.v.s:x.v.b,'V'],[x.o,'O']]),c:`主語は <b>${s.en}</b>：${T?'I・you 以外の1人・1つ ＝ 3人称単数':'3人称単数ではない'}`};fr.push({s:eBl(eForm(s,x,'pos').map((p,i)=>i===1?[p[0],p[1],T?'a-pop hot':'']:p))+eJ(j),c:ECAP.pos(s,T)});return vSteps(fr)}
+ fr.push({s:eBl(eForm(s,x,f))+eJ(j),c:ECAP[f](s,T)});return vSteps(fr)}
+// be動詞の文：Is he busy? など
+function eBeSteps(say,s,isQ){const w=say.replace(/[.?]$/,'').split(' ');if(!isQ){const bi=w.findIndex(t=>/^(am|is|are|was|were)$/i.test(t));return vSteps([{s:eBl([[w.slice(0,bi).join(' '),'S','hot'],[w[bi],'B','a-pop'],[w.slice(bi+1).join(' '),'O']]),c:`主語 <b>${w.slice(0,bi).join(' ')}</b> に合わせて be動詞を選ぶ：I → am／you・複数 → are／1人・1つ → is`}])}
+ const B=w[0];return vSteps([{s:eBl([[cap(s),'S'],[B.toLowerCase(),'B','hot'],[w.slice(1+s.split(' ').length).join(' '),'O']]),c:'ふつうの文'},{s:eBl([[B,'B','a-pop hot'],[s,'S'],[w.slice(1+s.split(' ').length).join(' '),'O'],['?','Q']]),c:'疑問文は <b>be動詞を主語の前</b> に出して、最後に ?'}])}
+function ePron(p,c){const H=['〜は','〜の','〜を','〜のもの'];return`<table class="ptab"><tr><th></th>${H.map((h,k)=>`<th>${h}</th>`).join('')}</tr>${PR.map(r=>`<tr class="${r===p?'on':''}"><td class="c">${r.ja}</td>${r.f.map((w,k)=>`<td class="${r===p&&k===c?'on':''}">${w}</td>`).join('')}</tr>`).join('')}</table>`}
+function eWh(w){return vChips(WH.map(x=>[`${x[0]}<small>${x[3].replace('をたずねる','')}</small>`,x===w?'r a-pop':'k']),'lab')+eJ(`${w[0]} → 答え「${w[2]}」`)}
 
 const SUB=[{en:'I',ja:'私',be:'am'},{en:'you',ja:'あなた',be:'are'},{en:'he',ja:'彼',be:'is'},{en:'she',ja:'彼女',be:'is'},{en:'Ken',ja:'ケン',be:'is'},{en:'Yumi',ja:'ユミ',be:'is'},
 {en:'my mother',ja:'私の母',be:'is'},{en:'my brother',ja:'私の兄',be:'is'},{en:'we',ja:'私たち',be:'are'},{en:'they',ja:'彼ら',be:'are'},{en:'Ken and Yumi',ja:'ケンとユミ',be:'are'}];
@@ -630,6 +650,17 @@ def('listen','聞いて意味を選ぶ',()=>{const f=pick(FS),s=pick(noI),x=pv()
  const q=Q(L('音声を聞いて、意味を選ぼう'),all[i][1],sh(all.filter((_,k)=>k!==i).map(a=>[a[1],'聞き取りの罠'])),`${KEY[f]}<br>→ <b>${all[i][1]}</b>`,null,all[i][0]);q.listen=true;return q});
 def('ldict','聞いて並べかえる',()=>{const o=SK.order.g();o.q='<p class="lead">聞こえた英文の順に、単語を並べよう</p>';o.listen=true;return o});
 SK.listen.listen=SK.ldict.listen=true;
+
+// ===== 解説に図をつける（どの文をつくったかを記録して、変化をコマ送りで見せる） =====
+let ELAST=null;{const s0=sent,p0=pv;sent=(s,x,f)=>{ELAST={s,x};return s0(s,x,f)}}
+for(const id of Object.keys(SK)){const g0=SK[id].g;SK[id].g=()=>{ELAST=null;const q=g0();if(q.evz)return q;try{q.evz=eViz(id,q)}catch(e){}if(!q.evz)delete q.evz;return q}}
+function eViz(id,q){const say=(q.say||q.ansH||'').replace(/<[^>]+>/g,'');
+ if(ELAST&&!['be','was','pron','wh','imp','pl','ing','pform'].includes(id)){const{s,x}=ELAST,norm=t=>t.replace(/ (every day|now)\./,'.').replace(/[.?]$/,'').toLowerCase();const f=FS.find(g=>norm(sent(s,x,g)[0])===norm(say));if(f)return eSteps(s,x,f);if(/can't/.test(say))return eSteps(s,x,'cneg')}
+ if(id==='be'||id==='was'||id==='beordo'){const isQ=/\?$/.test(say),s=isQ?SUB.map(x=>x.en).sort((a,b)=>b.length-a.length).find(e=>say.includes(' '+e+' ')):null;return eBeSteps(say,s,isQ)}
+ if(id==='pron'){const c=['主格','所有格','目的格','所有代名詞'].findIndex(t=>q.exp.includes(t));const p=PR.find(r=>r.f[c]&&r.f[c].toLowerCase()===q.ansH.toLowerCase()&&q.q.includes(r.ja))||PR.find(r=>r.f[c]&&r.f[c].toLowerCase()===q.ansH.toLowerCase());return vSteps([{s:ePron(p,c),c:`「${["〜は","〜の","〜を","〜のもの"][c]}」の列から選ぶ`}])}
+ if(id==='wh'){const w=WH.find(x=>x[0]===q.ansH);return vSteps([{s:eWh(w),c:"答えの文から、何をたずねているかを考える"}])}
+ if(['pl','ing','pform','3s'].includes(id)){const m=q.q.match(/（ (\S+) ）/);if(m){const to=id==='pl'?q.ansH.replace(/^\S+ /,''):q.ansH;if(m[1]!==to)return vSpell(m[1],to,q.exp.split('<br>')[0])}}
+ if(id==='imp'){const w=say.replace(/[.!]$/,'').split(' ');const k=w[0]==="Don't"||w[0]==="Let's"||w[0]==='Please'?1:0;return vSteps([{s:eBl([...(k?[[w[0],'A','a-pop']]:[]),[w[k],'V','hot'],[w.slice(k+1).join(' '),'O']]),c:'主語を言わず、<b>動詞の原形</b>で始める'}])}}
 
 
 // 英語 中1 ミニレッスン（オリジナルの要約）
