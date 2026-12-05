@@ -275,6 +275,14 @@ document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').class
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-w]')){world(document.activeElement.closest('[data-w]').dataset.w)}});
+// ---------- 動く解説のステップ再生 ----------
+const RM=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepGo(el,i){const n=+el.dataset.n,t=el.querySelectorAll('template');i=Math.max(0,Math.min(n-1,i));el._i=i;el.querySelector('.sview').innerHTML=t[i].innerHTML;
+ el.querySelectorAll('.sdots i').forEach((d,k)=>d.classList.toggle('on',k===i));el.querySelector('.sprev').disabled=i===0;el.querySelector('.snext').hidden=i===n-1;el.querySelector('.sre').hidden=i!==n-1||n===1;if(n===1)el.querySelector('.sctl').hidden=true}
+function stepInit(root){(root.querySelectorAll?root.querySelectorAll('.steps:not([data-on])'):[]).forEach(el=>{el.dataset.on=1;stepGo(el,0);if(RM)return;
+ el._t=setInterval(()=>{if(!document.body.contains(el)||el._m||el._i>=+el.dataset.n-1)return clearInterval(el._t);if(el.offsetParent)stepGo(el,el._i+1)},2800)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList&&n.classList.contains('steps'))stepInit(n.parentNode);else stepInit(n)}}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.sre');if(!b)return;const el=b.closest('.steps');el._m=1;clearInterval(el._t);stepGo(el,b.classList.contains('sre')?0:el._i+(b.classList.contains('snext')?1:-1));e.stopPropagation()},true);
 // 自動テスト用の窓口（ゲームの動作には影響しない）
 globalThis.__dopa={get run(){return run},get D(){return D},CARDS};
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}

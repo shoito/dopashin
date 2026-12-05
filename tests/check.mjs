@@ -3,6 +3,8 @@ import vm from 'node:vm';
 import { courses, subjectConfig, subjectScript } from '../scripts/lib.mjs';
 
 const N = Number(process.env.ROUNDS || 1500);
+// 図解は SVG 1枚か、動く解説（steps）。動く解説は各コマが空でないこと
+const okViz = v => /^<svg[\s\S]*<\/svg>$/.test(v) || (/^<div class="steps" data-n="(\d+)">[\s\S]*<\/div>$/.test(v) && (v.match(/<template>/g) || []).length === +v.match(/data-n="(\d+)"/)[1] && !/<template><div class="sf"><\/div>/.test(v));
 let failures = 0;
 const fail = (where, msg) => { failures++; if (failures <= 30) console.error(`✗ ${where}: ${msg}`); };
 
@@ -16,7 +18,7 @@ for (const c of courses()) {
     // ワールドのスキルがすべて定義されているか
     for (const id of ALL) if (!SK[id]) fail(where0, `スキル ${id} が定義されていない`);
     for (const id of ALL) if (SK[id] && !SK[id].lesson) fail(where0, `スキル ${id} にミニレッスンがない`);
-    for (const id of ALL) { const l = SK[id] && SK[id].lesson; if (l && (!Array.isArray(l.p) || !l.p.length || !l.q || !l.a || /undefined|NaN/.test(JSON.stringify(l)))) fail(where0, `ミニレッスン ${id} の形式エラー`); }
+    for (const id of ALL) { const l = SK[id] && SK[id].lesson; if (l && (!Array.isArray(l.p) || !l.p.length || !l.q || !l.a || /undefined|NaN/.test(JSON.stringify(l)) || (l.v && !okViz(l.v)))) fail(where0, `ミニレッスン ${id} の形式エラー`); }
     // 記憶カードのIDが重複していないか（同じ問題文が2回あると、同じカードとして扱われてしまう）
     const ids = new Set();
     for (const id of ALL) for (const k of SK[id].keys || [id]) { if (ids.has(k)) fail(where0, `カードIDが重複: ${k}`); ids.add(k); }
@@ -55,7 +57,7 @@ for (const c of courses()) {
           if (q.inp.kb === 'num' && !/^-?\d+(\.\d+)?$/.test(norm(q.inp.val))) fail(`${where0}/${id}`, `数字キーで入力できない答え: ${q.inp.val}`);
         }
         // 図解は SVG か
-        for (const v of [q.viz, q.evz]) if (v && !/^<svg[\s\S]*<\/svg>$/.test(v)) fail(`${where0}/${id}`, '図解が SVG ではない');
+        for (const v of [q.viz, q.evz]) if (v && !okViz(v)) fail(`${where0}/${id}`, '図解の形式エラー: ' + String(v).slice(0, 80));
       }
     }
     console.log(`✓ ${where0}  ${W.length}ワールド ${ALL.length}スキル ${ids.size}カード ${count}問を確認（入力 ${Math.round(withInp / count * 100)}%・図解 ${Math.round(withViz / count * 100)}%・罠 ${Math.round(withTrap / count * 100)}%）`);
