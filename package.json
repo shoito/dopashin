@@ -3,7 +3,7 @@
   "private": true,
   "description": "ドパシン — ドパガキたちの進学塾。中学生向けのゲーム型学習ドリル",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=26" },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node tests/check.mjs",
