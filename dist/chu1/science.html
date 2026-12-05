@@ -349,7 +349,7 @@ function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
  let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}
  const ch=sh(set),o={q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say,traps:ch.map(c=>trap[c]||null)};
  // 答えが「数（＋単位）」なら、覚えてきたら選択肢なしで数字を入力させる
- const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚)?$/.exec(ans);
+ const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚|分|円|通り|m²|L|mL|kg|ページ|km²|dL)?$/.exec(ans);
  if(m)o.inp={val:m[2],pre:m[1]?'x =':'',suf:m[3]||'',kb:'num'};return o}
 // 入力モード（選択肢なしで自分で答える）用の正解をつける。kb:'num'（数字キー）か 'text'（ふつうのキーボード）
 const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
@@ -531,6 +531,7 @@ function monster(seed,{stage=3,rarity='N',boss=false}={}){const r=mRng(seed),id=
  const spark=rarity==='SR'?[[22,30],[98,40],[94,92]].map(([x,y])=>`<path d="M${x} ${y-5}Q${x} ${y} ${x+5} ${y}Q${x} ${y} ${x} ${y+5}Q${x} ${y} ${x-5} ${y}Q${x} ${y} ${x} ${y-5}Z" fill="#d8b04a"/>`).join(''):'';
  return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="${monName(seed)}">${defs}${glow}${shadow}${back}${feet}${armL}${bod}${armR}${eyes}${front}${head}${spark}</svg>`}
 function pick2(r,a){return a[Math.floor(r()*a.length)]}
+
 
 // 理科の図解とアニメーション（オリジナルの作図）。どれも SVG 文字列か vSteps を返す
 const HL='var(--c2,#ff3b5c)',BLU='#2b6bff',GRN='#2f9e5b',WAT='#7fc8ff';
