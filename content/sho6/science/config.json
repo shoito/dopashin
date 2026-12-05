@@ -1,0 +1,17 @@
+{
+  "name": "理科",
+  "tagline": "燃焼／体のつくり／てこ／月／水溶液",
+  "background": "#c4f2d9",
+  "mathSize": "clamp(24px,7vw,34px)",
+  "storageKey": "s6sci-v1",
+  "include": ["chu1/science/visuals.js"],
+  "titles": ["理科のたまご","観察ルーキー","実験ハンター","てこの剣士","月の読み手","水溶液の探偵","理科の勇者","自然の達人","中学へ出発！"],
+  "banks": [{"id":"nensho","name":"ものの燃え方"},{"id":"body","name":"人の体のつくりとはたらき"},{"id":"plant6","name":"植物の養分と水"},{"id":"kankyo","name":"生物と環境"},{"id":"moon","name":"月と太陽"},{"id":"tochi","name":"土地のつくりと変化"},{"id":"teko6","name":"てこのはたらき"},{"id":"denki","name":"電気の利用"},{"id":"suiyo","name":"水溶液の性質"},{"id":"go5","name":"5年の復習（ふりこ・電磁石・天気・流れる水・発芽）"}],
+  "worlds": [
+    {"id":"ik","name":"いのちと体","sub":"呼吸・消化・血液のめぐり","col":"#3fd4b4","sk":["body","bodyz","plant6","kankyo"]},
+    {"id":"mn","name":"ものと燃焼","sub":"酸素と二酸化炭素のなぞ","col":"#ff8a5c","sk":["nensho","nenz","suiyo","suiz"]},
+    {"id":"en","name":"てこと電気","sub":"つり合いを見ぬけ","col":"#ffd23f","sk":["teko6","teko","denki"]},
+    {"id":"tk","name":"地球と宇宙","sub":"月の形と大地のひみつ","col":"#7aa2ff","sk":["moon","moonz","tochi"]},
+    {"id":"g5","name":"5年の復習","sub":"中学の土台をかためる","col":"#c58bff","sk":["go5","furiko"]}
+  ]
+}
