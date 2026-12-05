@@ -15,6 +15,9 @@ for (const c of courses()) {
     const { SK, W, ALL } = ctx.__;
     // ワールドのスキルがすべて定義されているか
     for (const id of ALL) if (!SK[id]) fail(where0, `スキル ${id} が定義されていない`);
+    // 記憶カードのIDが重複していないか（同じ問題文が2回あると、同じカードとして扱われてしまう）
+    const ids = new Set();
+    for (const id of ALL) for (const k of SK[id].keys || [id]) { if (ids.has(k)) fail(where0, `カードIDが重複: ${k}`); ids.add(k); }
     // 問題集の行の形式
     for (const id of Object.keys(SK)) {
       for (const it of SK[id].items || []) {
@@ -23,12 +26,12 @@ for (const c of courses()) {
       }
     }
     // 生成した問題のチェック
-    let count = 0;
+    let count = 0, withInp = 0, withViz = 0, withTrap = 0;
     for (const id of ALL) {
       if (!SK[id]) continue;
       const rounds = SK[id].items ? SK[id].items.length * 3 : N;
       for (let k = 0; k < rounds; k++) {
-        const q = SK[id].g(); count++;
+        const q = SK[id].g(); count++; if (q.inp) withInp++; if (q.viz || q.evz) withViz++; if (q.traps && q.traps.some(Boolean)) withTrap++;
         const text = JSON.stringify(q);
         if (/undefined|NaN|Infinity/.test(text)) { fail(`${where0}/${id}`, `不正な値: ${text.slice(0, 160)}`); continue; }
         if (q.type === 'order') {
@@ -39,9 +42,21 @@ for (const c of courses()) {
         if (q.ch.length !== 4) fail(`${where0}/${id}`, `選択肢が${q.ch.length}個: ${text.slice(0, 160)}`);
         else if (new Set(q.ch).size !== 4) fail(`${where0}/${id}`, `選択肢が重複: ${q.ch.join(' / ')}`);
         if (q.ok < 0 || q.ch[q.ok] !== q.ansH) fail(`${where0}/${id}`, '正解が選択肢にない');
+        // 罠タグは文字列か null
+        if (!Array.isArray(q.traps) || q.traps.some(t => t !== null && typeof t !== 'string')) fail(`${where0}/${id}`, '罠タグの形式エラー');
+        if (q.traps && q.traps[q.ok]) fail(`${where0}/${id}`, '正解に罠タグが付いている');
+        // 入力モードの正解が、選択肢の正解と一致しているか
+        if (q.inp) {
+          const norm = t => String(t).replace(/<[^>]+>/g, '').replace(/[−ー－‐]/g, '-').replace(/[\s　]+/g, '').toLowerCase();
+          const full = norm((q.inp.kb === 'text' ? '' : q.inp.pre) + q.inp.val + q.inp.suf);
+          if (q.inp.kb === 'text' ? norm(q.inp.val) !== norm(q.ansH) : full !== norm(q.ansH)) fail(`${where0}/${id}`, `入力モードの正解が選択肢の正解と違う: ${q.inp.val} / ${q.ansH}`);
+          if (q.inp.kb === 'num' && !/^-?\d+(\.\d+)?$/.test(norm(q.inp.val))) fail(`${where0}/${id}`, `数字キーで入力できない答え: ${q.inp.val}`);
+        }
+        // 図解は SVG か
+        for (const v of [q.viz, q.evz]) if (v && !/^<svg[\s\S]*<\/svg>$/.test(v)) fail(`${where0}/${id}`, '図解が SVG ではない');
       }
     }
-    console.log(`✓ ${where0}  ${W.length}ワールド ${ALL.length}スキル ${count}問を確認`);
+    console.log(`✓ ${where0}  ${W.length}ワールド ${ALL.length}スキル ${ids.size}カード ${count}問を確認（入力 ${Math.round(withInp / count * 100)}%・図解 ${Math.round(withViz / count * 100)}%・罠 ${Math.round(withTrap / count * 100)}%）`);
   }
 }
 if (failures) { console.error(`\n${failures} 件の問題が見つかりました`); process.exit(1); }

@@ -24,14 +24,17 @@ export function subjectScript(course, subject) {
   const base = `content/${course}/${subject}`;
   const cfg = subjectConfig(course, subject);
   const gen = existsSync(join(ROOT, base, 'generators.js')) ? read(`${base}/generators.js`) : '';
-  const banks = (cfg.banks || []).map(b =>
-    `bank(${JSON.stringify(b.id)},${JSON.stringify(b.name)},${JSON.stringify(read(`${base}/banks/${b.id}.txt`))}${b.lead ? ',' + JSON.stringify(b.lead) : ''});`
-  ).join('\n');
+  const banks = (cfg.banks || []).map(b => {
+    const opt = b.era ? { era: b.era } : {};
+    return `bank(${JSON.stringify(b.id)},${JSON.stringify(b.name)},${JSON.stringify(read(`${base}/banks/${b.id}.txt`))},${JSON.stringify(b.lead || '')},${JSON.stringify(opt)});`;
+  }).join('\n');
   return [
     read('src/engine/core.js'),
+    read('src/engine/viz.js'),
+    read('src/engine/monsters.js'),
     gen,
     banks,
-    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles })};`,
+    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15 })};`,
     `const W=${JSON.stringify(cfg.worlds)};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');

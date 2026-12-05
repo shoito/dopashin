@@ -9,24 +9,35 @@
 
 <section id="home" class="scr on"><div class="wrap">
 <header class="top"><div><h1><span class="brand">ドパシン</span>{{SUBJECT}}</h1><p class="tag">{{COURSE}}・{{TAGLINE}}</p><a id="portal" class="portal" href="../" hidden>← ドパシンの入口へ</a></div><button id="snd" class="mini">音 ON</button></header>
-<div class="card me"><div class="lv"><span class="dg" id="lvN">Lv.1</span><span id="lvT"></span></div><div class="bar"><i id="xpB"></i></div><div class="meta"><span id="xpTx"></span><span id="stk"></span></div></div>
-<h2 class="sec">ワールドを選べ</h2><div id="worlds" class="grid"></div>
+<div class="card me"><button id="pet" class="pet" aria-label="相棒モンスター"></button><div class="meinfo"><div class="lv"><span class="dg" id="lvN">Lv.1</span><span id="lvT"></span></div><p id="petName" class="petname"></p><div class="bar"><i id="xpB"></i></div><div class="meta"><span id="xpTx"></span><span id="stk"></span></div></div></div>
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b class="dg" id="dTitle">今日のクエスト</b><span id="dSub"></span></span></button>
+<button id="more" class="more" hidden>おかわり：苦手を10問</button>
+<h2 class="sec">ワールドマップ</h2><div id="map" class="map"></div>
 <h2 class="sec">チャレンジ</h2>
 <div class="modes">
-<button id="mTA" class="mode ta"><b class="dg">タイムアタック</b><span>60秒で何問とける？ 連続正解でボーナス</span><em id="taBest"></em></button>
-<button id="mWk" class="mode"><b class="dg">苦手つぶし</b><span>正答率が低い問題だけを集中特訓</span></button>
-<button id="mSt" class="mode"><b class="dg">記録を見る</b><span>単元ごとの正答率（おうちの人向け）</span></button>
+<button id="mTA" class="mode ta"><b class="dg">タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
+<button id="mDex" class="mode"><b class="dg">モンスター図鑑</b><span>ボス・守護者・宝箱のモンスター</span><em id="dexN"></em></button>
+<button id="mSt" class="mode"><b class="dg">記録を見る</b><span>習熟度・復習の予定・よくかかる罠（おうちの人向け）</span></button>
 </div>
-<p class="note">問題は毎回シャッフルされ、計算問題は数字が毎回変わります。記録はこの端末のブラウザに保存されます。</p>
+<p class="note">「今日のクエスト」は、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。記録はこの端末のブラウザに保存されます。</p>
+</div></section>
+
+<section id="world" class="scr"><div class="wrap">
+<div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div><button id="back2" class="mini">もどる</button></div>
+<div class="card bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b class="dg" id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go">ボスに挑む</button></div></div>
+<h2 class="sec">スキル</h2><div id="skills"></div>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓すると、正解した問題は次に出す日がのびていきます。</p>
 </div></section>
 
 <section id="play" class="scr"><div class="wrap">
 <div class="pbar"><button id="quit" class="mini" aria-label="やめる">×</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span></div>
+<div id="bhud" class="bhud" hidden><div id="bpic" class="bpic"></div><div class="bstat"><b id="bname" class="dg"></b><div class="bar hp"><i id="hp"></i></div><div id="hearts" class="hearts"></div></div></div>
 <div class="hud"><span id="combo" class="combo"></span><span id="xpNow" class="dg"></span></div>
-<div id="qc" class="card qcard"><span id="qt" class="qtag"></span><div id="qq"></div></div>
+<div id="qc" class="card qcard"><div class="qhead"><span id="qt" class="qtag"></span><span id="qbadge" class="qbadge"></span></div><div id="qq"></div><div id="qv"></div></div>
 <div id="ch" class="choices"></div>
 <div id="ord" hidden><div id="oa" class="card oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
-<div id="fb" class="card fb" hidden><div class="dg">罠にかかった！</div><div id="fbE"></div><button id="say" class="sayb">発音を聞く</button><button id="nx" class="go">わかった！次へ</button></div>
+<div id="inp" hidden><div class="ibox card"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="fb" class="card fb" hidden><div id="fbH" class="dg">罠にかかった！</div><div id="fbE"></div><button id="say" class="sayb">発音を聞く</button><button id="nx" class="go">わかった！次へ</button></div>
 </div></section>
 
 <section id="result" class="scr"><div class="wrap">
@@ -35,11 +46,18 @@
 <div id="rev"></div>
 </div></section>
 
+<section id="dex" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">モンスター図鑑</h1><button id="back3" class="mini">もどる</button></div>
+<div id="dexB"></div>
+</div></section>
+
 <section id="stats" class="scr"><div class="wrap">
-<div class="top"><h1 style="font-size:36px">記録</h1><button id="back" class="mini">もどる</button></div>
+<div class="top"><h1 class="wname">記録</h1><button id="back" class="mini">もどる</button></div>
 <div id="stB"></div>
 <button id="reset" style="width:100%;font-weight:800;margin-top:10px">記録をリセット</button>
 </div></section>
+
+<div id="modal" class="modal" hidden><div class="card mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
 
 <script>
 {
