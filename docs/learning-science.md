@@ -18,6 +18,8 @@
 | 覚えてきたら選択肢を消して自分で入力させる | 再認より再生（短答式の練習） | Kang, McDermott & Roediger（2007）、Butler & Roediger（2007） |
 | 間違えたらすぐ正解と手順を表示 | 即時の訂正フィードバック | Butler & Roediger（2008）：選択式テストの誤答の悪影響はフィードバックで消える |
 | 誤答に「罠」の名前をつけ、よくかかる罠を記録 | 誤りからの学習・メタ認知 | Metcalfe（2017）の総説 |
+| 30秒レッスン（要点3つ＋例題）。新しいスキルの最初と、2回続けて間違えたときに出す | 例題（解き方の手本）から学ぶ・初心者には説明を先に | Sweller & Cooper（1985）、Atkinson ら（2000） |
+| 例題の解き方は「まず考えてから」タップで表示 | 自分で答えを作ろうとしてから正解を見る（生成効果・事前の想起） | Kornell, Hays & Bjork（2009） |
 | 数直線・座標・天びん・年表などの図解 | 言葉と図の二重符号化 | Mayer（2009）のマルチメディア原理 |
 | XP・コンボ・ボス戦・図鑑・相棒 | ゲーミフィケーション | Sailer & Homner（2020）のメタ分析 |
 | 1日15問のノルマ、25分で休憩のすすめ | やりすぎない・毎日少しずつ | 分散学習の考え方（一度に詰めこむより、日を分けたほうが残る） |
@@ -49,6 +51,9 @@
 - 宝箱は1日1回、今日のクエストをクリアしたときだけです。「もう1回ひくために延々と続ける」形にはしていません。
 
 ## 参考文献
+- Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1), 59–89.
+- Atkinson, R. K., Derry, S. J., Renkl, A., & Wortham, D. (2000). Learning from examples: Instructional principles from the worked examples research. *Review of Educational Research*, 70(2), 181–214.
+- Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 35(4), 989–998.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *Journal of Experimental Psychology: General*, 140(3), 283–302.

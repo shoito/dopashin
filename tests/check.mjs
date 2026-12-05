@@ -15,6 +15,8 @@ for (const c of courses()) {
     const { SK, W, ALL } = ctx.__;
     // ワールドのスキルがすべて定義されているか
     for (const id of ALL) if (!SK[id]) fail(where0, `スキル ${id} が定義されていない`);
+    for (const id of ALL) if (SK[id] && !SK[id].lesson) fail(where0, `スキル ${id} にミニレッスンがない`);
+    for (const id of ALL) { const l = SK[id] && SK[id].lesson; if (l && (!Array.isArray(l.p) || !l.p.length || !l.q || !l.a || /undefined|NaN/.test(JSON.stringify(l)))) fail(where0, `ミニレッスン ${id} の形式エラー`); }
     // 記憶カードのIDが重複していないか（同じ問題文が2回あると、同じカードとして扱われてしまう）
     const ids = new Set();
     for (const id of ALL) for (const k of SK[id].keys || [id]) { if (ids.has(k)) fail(where0, `カードIDが重複: ${k}`); ids.add(k); }
