@@ -247,3 +247,12 @@ span.a-pop{display:inline-block}
 .sp-add{color:var(--take);background:#cdeedb;border-radius:8px;padding:0 4px}
 .spell.done .sp-add{background:none;padding:0}
 @media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
+
+/* フィーバー（5連続正解から） */
+#play.fever #qc{box-shadow:0 0 0 3px #f2b632,0 0 26px 4px #f2b63299;animation:fev 1.4s ease-in-out infinite}
+@keyframes fev{50%{box-shadow:0 0 0 3px #ff7a3d,0 0 34px 8px #ff7a3d88}}
+#play.fever #combo{font-size:1.3em;color:#ff7a3d;text-shadow:0 0 12px #f2b632}
+.fx.fev{font-size:22px;color:#ff7a3d}
+@media(prefers-reduced-motion:reduce){#play.fever #qc{animation:none}}
+.fbx{font-size:14px;line-height:1.7;opacity:.9;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+#lB .steps{margin-top:0}
