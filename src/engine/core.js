@@ -17,7 +17,7 @@ function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
  let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}
  const ch=sh(set),o={q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say,traps:ch.map(c=>trap[c]||null)};
  // 答えが「数（＋単位）」なら、覚えてきたら選択肢なしで数字を入力させる
- const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚)?$/.exec(ans);
+ const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚|分|円|通り|m²|L|mL|kg|ページ|km²|dL)?$/.exec(ans);
  if(m)o.inp={val:m[2],pre:m[1]?'x =':'',suf:m[3]||'',kb:'num'};return o}
 // 入力モード（選択肢なしで自分で答える）用の正解をつける。kb:'num'（数字キー）か 'text'（ふつうのキーボード）
 const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
