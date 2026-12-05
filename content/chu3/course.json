@@ -3,5 +3,5 @@
   "order": 40,
   "short": "中3",
   "description": "中3の1年間の全範囲",
-  "subjects": ["math"]
+  "subjects": ["math", "science"]
 }
