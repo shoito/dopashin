@@ -35,3 +35,23 @@ lesson('listen',{p:['最初は意味より「文の形」を聞く：don\'t・di
  q:'聞こえた音：「ユミ ダズント ライク キャッツ」',a:'doesn\'t → 否定 → <b>ユミはねこが好きではありません。</b>'});
 lesson('ldict',{p:['まず主語と動詞を聞き取る','次に、目的語・場所・時の語を順番にならべる','並べたら頭の中でもう一度読み、聞こえた音と合うか確かめる'],
  q:'聞こえた音：「ケン イズ プレイイング サッカー」',a:'主語 Ken → is playing → soccer<br><b>Ken is playing soccer.</b>'});
+// ---- ミニレッスンの図解 ----
+const LV=(id,v)=>{if(SK[id]&&SK[id].lesson)SK[id].lesson.v=v};const one=(s,c)=>vSteps([{s,c}]);
+LV('be',one(eBl([['Ken and Yumi','S','hot'],['are','B','a-pop'],['busy','O']])+`<p class="jline">I → am ／ you・2人以上 → are ／ それ以外の1人 → is</p>`,'主語に合わせて be動詞を選ぶ'));
+LV('do',vSteps([{s:eBl([['Ken','S'],['plays','V'],['soccer','O']]),c:'ふつうの文'},{s:eBl([['Ken','S','hot'],["doesn't",'A','a-pop'],['play','V','hot'],['soccer','O']]),c:"3人称単数 → doesn't。plays は原形 play に"}]));
+LV('3s',vSpell('study','studies','子音字＋y → y を i にかえて es'));
+LV('beordo',vSteps([{s:eBl([['___','Q'],['you','S'],['like','V','hot'],['cats','O'],['?','Q']]),c:'うしろに一般動詞 like がある？'},{s:eBl([['Do','A','a-pop'],['you','S'],['like','V'],['cats','O'],['?','Q']]),c:'一般動詞の疑問文 → <b>Do</b>（be動詞ではない）'}]));
+LV('pl',vSpell('box','boxes','x で終わる → es'));
+LV('pron',vSteps([{s:ePron(PR[0],1),c:'「彼の」→ 所有格 → <b>his</b>'}]));
+LV('wh',vSteps([{s:eWh(WH.find(w=>w[0]==='When')),c:'答えが日付 → <b>When</b>'}]));
+LV('can',vSteps([{s:eBl([['Yumi','S'],['plays','V'],['the piano','O']]),c:'ふつうの文'},{s:eBl([['Yumi','S'],['can','A','a-pop'],['play','V','hot'],['the piano','O']]),c:'can ＋ <b>原形</b>（plays にしない）'}]));
+LV('ing',vSpell('write','writing','e で終わる → e を消して ing'));
+LV('prog',vSteps([{s:eBl([['They','S'],['play','V'],['soccer','O']]),c:'ふつうの文'},{s:eBl([['They','S'],['are','B','a-pop'],['playing','V','a-pop'],['soccer','O'],['now','T']]),c:'be動詞 ＋ ing ＝ 〜しています'}]));
+LV('imp',vSteps([{s:eBl([['You','S'],['are','B'],['kind','O']]),c:'ふつうの文'},{s:eBl([['Be','B','a-pop hot'],['kind','O'],['to your friends','O']]),c:'主語をとって、be動詞の原形 <b>Be</b> で始める'}]));
+LV('pform',vSpell('make','made','不規則動詞：形が変わる'));
+LV('did',vSteps([{s:eBl([['You','S'],['played','V'],['tennis','O'],['yesterday','T']]),c:'過去のふつうの文'},{s:eBl([['Did','A','a-pop'],['you','S'],['play','V','hot'],['tennis','O'],['yesterday','T'],['?','Q']]),c:'Did を最初に。played は原形 play に'}]));
+LV('was',one(eBl([['We','S','hot'],['were','B','a-pop'],['tired','O'],['yesterday','T']])+`<p class="jline">am・is → was ／ are → were</p>`,'We → are の過去 → <b>were</b>'));
+LV('mean',vSteps([{s:eBl([['Ken','S'],["didn't",'A','a-pop'],['watch','V'],['TV','O'],['yesterday','T']])+`<p class="jline">ケンは昨日テレビを見ませんでした。</p>`,c:"didn't ＝ 過去の否定「〜しませんでした」"}]));
+LV('order',vSteps([{s:eBl([['I','S'],['study','V'],['English','O'],['every day','T']]),c:'主語 → 動詞 → 〜を → 時 の順'}]));
+LV('listen',vSteps([{s:eBl([['Yumi','S'],["doesn't",'A','a-pop'],['like','V'],['cats','O']])+`<p class="jline">ユミはねこが好きではありません。</p>`,c:'「ダズント」が聞こえたら否定'}]));
+LV('ldict',vSteps([{s:eBl([['Ken','S'],['is','B'],['playing','V','a-pop'],['soccer','O']]),c:'is ＋ playing ＝ 進行形'}]));
