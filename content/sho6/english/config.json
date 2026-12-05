@@ -1,0 +1,19 @@
+{
+  "name": "英語",
+  "tagline": "ABC／単語／小学校の英語表現",
+  "background": "#b9e4ff",
+  "mathSize": "clamp(22px,6.4vw,30px)",
+  "storageKey": "s6eng-v1",
+  "speech": true,
+  "include": ["chu1/english/visuals.js"],
+  "titles": ["英語のたまご","ABCルーキー","単語ハンター","あいさつ名人","I like マスター","Can ナイト","英語の勇者","リスニング達人","中学へ出発！"],
+  "banks": [{"id":"word","name":"単語の意味"},{"id":"phrase","name":"きまった表現"}],
+  "worlds": [
+    {"id":"a","name":"アルファベット","sub":"大文字・小文字と音","col":"#ff8a5c","sk":["abc","abc2","phon"]},
+    {"id":"w","name":"ことばのたから箱","sub":"曜日・月・数・単語","col":"#7aa2ff","sk":["days","months","num","word"]},
+    {"id":"e","name":"自分のことを伝える","sub":"I like / I can / I want","col":"#3fd4b4","sk":["like","can6","want","wantbe"]},
+    {"id":"q","name":"たずねる・答える","sub":"Where / When / What time","col":"#ffd23f","sk":["where","when6","phrase"]},
+    {"id":"p","name":"思い出を話す","sub":"I went to 〜","col":"#c58bff","sk":["went","ord6"]},
+    {"id":"l","name":"リスニング","sub":"耳で聞きとれ","col":"#ff6fa8","sk":["ls6","lword"]}
+  ]
+}
