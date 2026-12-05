@@ -58,6 +58,10 @@
     {
       "id": "koji",
       "name": "故事成語"
+    },
+    {
+      "id": "setsuzoku",
+      "name": "接続語（つなぎことば）"
     }
   ],
   "worlds": [
@@ -69,6 +73,16 @@
       "sk": [
         "yomi",
         "kaki"
+      ]
+    },
+    {
+      "id": "dk",
+      "name": "読解の道場",
+      "sub": "指示語・接続語・要点をつかめ",
+      "col": "#ff6fa8",
+      "sk": [
+        "dokkai",
+        "setsuzoku"
       ]
     },
     {
@@ -112,5 +126,8 @@
         "kaeri"
       ]
     }
+  ],
+  "include": [
+    "chu1/japanese/dokkai.js"
   ]
 }

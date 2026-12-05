@@ -263,6 +263,11 @@ span.a-pop{display:inline-block}
 @media(prefers-reduced-motion:reduce){#play.fever #qc{animation:none}}
 .fbx{font-size:14px;line-height:1.7;opacity:.9;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 #lB .steps{margin-top:0}
+/* 読解の本文 */
+.psg{text-align:left;font-size:15px;line-height:1.9;background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;max-height:46vh;overflow:auto;font-weight:600}
+.psg .pt{display:block;font-size:13px;opacity:.8;margin-bottom:2px}.psg .ps{display:inline}.psg sup{font-size:9px;opacity:.6;margin:0 2px}
+.psg .ps.on{background:#ffe08a;color:#1f2f57;border-radius:6px;box-shadow:0 0 0 2px #ffe08a;animation:afade .6s both}
+.psg .blank{color:var(--beni);font-weight:900}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -628,6 +633,10 @@ BVIZ.kanyo=(q,a)=>{const m=q.match(/「(.+?)」/);if(!m)return;const ex=m[1],kin
 BVIZ.hyogen=(o=>(q,a)=>{const r=o(q,a);if(r)return r;if(sHas3(a,'擬音','擬態'))return vSteps([{s:vChips([['ザーザー<small>音</small>','x'],['ワンワン<small>声</small>','x'],['にこにこ<small>ようす</small>','g'],['きらきら<small>ようす</small>','g']],'lab'),c:'音・声 → 擬音語（擬声語）、ようす → 擬態語'}]);if(a==='切れ字')return vSteps([{s:jBig('古池<span class="sp-add">や</span>　蛙飛びこむ　水の音'),c:'「や・かな・けり」＝ 切れ字（感動の中心）'}])})(BVIZ.hyogen);
 BVIZ.kanbun=(o=>(q,a)=>o(q,a)||(a==='論語'||q.includes('己の')?vSteps([{s:jBig('子曰はく、<br>学びて時に之を習ふ'),c:'『論語』：孔子と弟子の言葉（「子」＝孔子先生）'}]):a==='孟浩然'?jOn('五言絶句'.length?'俳句':'俳句')&&vSteps([{s:jBig('春眠暁を覚えず'),c:'孟浩然「春暁」：五言絶句（1句5字・4句）'}]):null))(BVIZ.kanbun);
 BVIZ.koji=(o=>(q,a)=>o(q,a)||(q.includes('温故知新')?vSteps([{s:jBig('故きを<span class="sp-add">温</span>ねて新しきを<span class="sp-add">知</span>る'),c:'論語の言葉 → 温故知新'}]):null))(BVIZ.koji);
+// 読解：本文を表示（根拠の文を光らせる）
+function jPsg(ps,hl=-1){return`<div class="psg"><b class="pt">${ps.t}</b>${ps.p.map((s,i)=>`<span class="ps${i===hl?' on':''}"><sup>${i+1}</sup>${s.replace('（　Ａ　）','<span class="blank">（　Ａ　）</span>')}</span>`).join('')}</div>`}
+const CONJ={順接:['だから','そのため','すると'],逆接:['しかし','けれども','ところが'],並立・累加:['また','さらに','そして'],説明・補足:['なぜなら','ただし'],言いかえ・例示:['つまり','たとえば'],転換:['ところで','さて'],対比・選択:['または','それとも']};
+function jConj(w){const k=Object.keys(CONJ).find(k=>CONJ[k].includes(w));return vSteps([{s:vChips(Object.entries(CONJ).map(([n,ws])=>[`${n}<small>${ws.join('・')}</small>`,n===k?'r a-pop':'k']),'lab col'),c:`「${w}」は <b>${k}</b> のつなぎことば`}])}
 
 // 小6国語の図解：熟語の組み立て、敬語の表
 const JK={似た意味:{c:'g',a:'＝',d:'似た意味の漢字を重ねる'},反対の意味:{c:'m',a:'⇔',d:'反対（対）の意味の漢字を重ねる'},上が下を修飾:{c:'x',a:'→',d:'上の字が下の字をくわしくする'},'下が「〜を・〜に」':{c:'p',a:'←',d:'下の字が上の字の「〜を・〜に」にあたる'},打ち消し:{c:'n',a:'✕',d:'上の字（不・無・未・非）が下を打ち消す'}};
