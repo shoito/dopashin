@@ -28,3 +28,7 @@ function wordQ3(w){const pool=WORDS3.filter(x=>x.c===w.c),sim=sim3(w,pool);if(Ma
  const t=missp3(w.e);const q=I(Q(L(`「${w.j}」を英語で`),w.e,[[t,'つづりの罠'],...sim.slice(0,3).map(x=>x.e)],`${w.j} ＝ <b>${w.e}</b>`,()=>pick(WORDS3).e,w.e),w.e,{kb:'text'});q.evz=eWord(w,t);return q}
 for(const[id,name]of WCAT3)deck(id,'単語：'+name,WORDS3.filter(w=>w.c===id).map(w=>[w.e,()=>wordQ3(w)]));
 def('slisten3','英文の聞き取り',()=>{const k=pick(ESK3)[0],it=pick(ESD3[k]);if(/—/.test(it.e))return SK.slisten3.g();const others=sh(ESD3[k].filter(x=>x!==it&&!/—/.test(x.e))).slice(0,3);const q=Q(L('英文を聞いて、意味を選ぼう'),it.j,others.map(x=>[x.j,'聞き取りの罠']),`${it.e}<br>→ <b>${it.j}</b>`,null,it.e);q.listen=true;q.evz=vSteps([{s:esBl3(it,'N')+eJ(it.j),c:it.x}]);return q});SK.slisten3.listen=true;
+// ===== NEW HORIZON 3 に合わせた追加（Real Life English・SVOC/SVOO・長文） =====
+BVIZ.talk3=eBankViz('申し出・意見を言うときの言い方');
+BVIZ.svoo3=eBankViz('SVOC：make / keep / find ＋ O ＋ C　SVOO：tell ＋ 人 ＋ that / what 〜');
+readDeck('read3','長文を読む',EPSG3);

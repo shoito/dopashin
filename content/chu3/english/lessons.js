@@ -12,3 +12,6 @@ lesson('genkei',{p:['want / tell / ask ＋ 人 ＋ to 〜','let / make / help �
 lesson('katei',{p:['I wish ＋ 過去形：〜ならいいのに','If ＋ 過去形, 主語 ＋ would / could ＋ 原形','be動詞は were がふつう（If I were you）'],q:'もし鳥なら飛べるのに。',a:'If I <b>were</b> a bird, I <b>could</b> fly.',v:LB3([['If I','N'],['were','K','hot'],['a bird,','N'],['I','S'],['could','M','hot'],['fly','V']])});
 lesson('slisten3',{p:['have ＋ 過去分詞、who / which に注意して聞く','時を表す語（since・for）をヒントに','聞いたあと声に出してまねする'],q:'I have been to Kyoto twice.',a:'「京都に2回行ったことがある」（経験）'});
 for(const[id,name]of WCAT3)lesson(id,{p:['日本語 → 英語は、声に出しながらつづりを書く','熟語はかたまりで覚える','例文の中で使ってみる'],q:`${name}`,a:'1日10語ずつ、くり返し出るまで続けよう'});
+lesson('talk3',{p:['申し出：Shall I 〜? / Would you like me to 〜?','意見：I think (that) 〜. I have two reasons. First, 〜.','グラフ：The graph shows 〜.'],q:'窓を開けましょうか',a:'<b>Shall I open the window?</b>'});
+lesson('svoo3',{p:['SVOC：make ＋ 人 ＋ 形容詞（〜を…にする）','keep / find / call ＋ O ＋ C','SVOO：tell / show ＋ 人 ＋ that / what 〜'],q:'その知らせで幸せになった',a:'The news <b>made me happy</b>.'});
+lesson('read3',{p:['仮定法・関係代名詞・間接疑問など3年の文法が設問のカギ','I think 〜 / 最後の文で主張をつかむ','根拠の文を見つけてから選ぶ'],q:'I wish everyone joined.',a:'みんなが参加<b>してくれたらいいのに</b>（実際はしていない）'});

@@ -130,3 +130,10 @@ def('wh2','時刻・日付・Which・Whose',()=>{const t=R(0,5);
  const p=pick([100,250,500,800,1000]);return Q(L(`「これはいくらですか。」`,`How ___ is this?`),'much',[['many','値段は much'],'old','long'],`値段をたずねる → <b>How much</b>`,null,'How much is this?')});
 const nwE=n=>n<=20?['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'][n]:(['','','twenty','thirty','forty','fifty'][Math.floor(n/10)]+(n%10?'-'+['','one','two','three','four','five','six','seven','eight','nine'][n%10]:''));
 {const g0=SK.wh2.g;SK.wh2.g=()=>{const q=g0();if(!q.evz){const a=plain(q.ansH);if(/first|second|third|th\./.test(a)){const d=ORD.findIndex(o=>a.includes(o+'.'));q.evz=vSteps([{s:vChips(ORD.slice(0,Math.max(5,d+2)).map((o,i)=>[`${o}<small>${i+1}日</small>`,i===d?'r a-pop':'k']),'lab'),c:'日付は序数。1・2・3 は first・second・third（とくべつ）'}])}else q.evz=vSteps([{s:vChips([['Which<small>どちら</small>','k'],['Whose<small>だれの</small>','k'],['How many<small>いくつ（数）</small>','k'],['How much<small>いくら</small>','k'],['What<small>何</small>','k']].map(x=>a.startsWith(x[0].split('<')[0])||a===x[0].split('<')[0].split(' ')[1]?[x[0],'r a-pop']:x),'lab'),c:'何をたずねたいかで疑問詞を選ぶ'}])}return q}}
+// ===== NEW HORIZON 1 に合わせた追加（There is・過去進行形・感嘆文・want to・会話・長文） =====
+BVIZ.there1=eBankViz('There is ＋ 単数 / There are ＋ 複数');
+BVIZ.pprog1=eBankViz('過去進行形：was / were ＋ 〜ing');
+BVIZ.kantan=eBankViz('How ＋ 形容詞！ / What a ＋ 形容詞 ＋ 名詞！');
+BVIZ.want1=eBankViz('want to ＋ 原形 / look ＋ 形容詞');
+BVIZ.talk1=eBankViz('場面ごとのきまった言い方');
+readDeck('read1','長文を読む',EPSG1);

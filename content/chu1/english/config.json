@@ -1,6 +1,6 @@
 {
   "name": "英語",
-  "tagline": "be動詞〜過去形",
+  "tagline": "東京書籍『NEW HORIZON 1』の順：be動詞・一般動詞／can／三単現／進行形・感嘆文／過去形・There is／会話・長文",
   "background": "#b9e4ff",
   "mathSize": "clamp(22px,6.4vw,30px)",
   "storageKey": "e1quest-v1",
@@ -15,18 +15,98 @@
     "英文の勇者",
     "伝説の中1"
   ],
-  "banks": [],
+  "banks": [
+    {
+      "id": "there1",
+      "name": "There is / are"
+    },
+    {
+      "id": "pprog1",
+      "name": "過去進行形"
+    },
+    {
+      "id": "kantan",
+      "name": "感嘆文（How / What）"
+    },
+    {
+      "id": "want1",
+      "name": "want to・look ＋ 形容詞"
+    },
+    {
+      "id": "talk1",
+      "name": "会話表現（Real Life English）"
+    }
+  ],
   "worlds": [
     {
       "id": "v",
-      "name": "be動詞と一般動詞",
-      "sub": "am・do・s を使いこなせ",
+      "name": "Unit 1〜2",
+      "sub": "be動詞・一般動詞・can",
       "col": "#ff8a5c",
       "sk": [
         "be",
         "do",
+        "beordo",
+        "can"
+      ]
+    },
+    {
+      "id": "n",
+      "name": "Unit 3〜4",
+      "sub": "疑問詞・複数形・命令文",
+      "col": "#ffd23f",
+      "sk": [
+        "wh",
+        "wh2",
+        "pl",
+        "imp"
+      ]
+    },
+    {
+      "id": "u5",
+      "name": "Unit 5〜6",
+      "sub": "三単現・代名詞",
+      "col": "#ff6fa8",
+      "sk": [
         "3s",
-        "beordo"
+        "pron"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "Unit 7〜8",
+      "sub": "進行形・感嘆文・want to",
+      "col": "#3fd4b4",
+      "sk": [
+        "ing",
+        "prog",
+        "kantan",
+        "want1"
+      ]
+    },
+    {
+      "id": "p",
+      "name": "Unit 9〜10",
+      "sub": "過去形・過去進行形・There is",
+      "col": "#7aa2ff",
+      "sk": [
+        "pform",
+        "did",
+        "was",
+        "pprog1",
+        "there1"
+      ]
+    },
+    {
+      "id": "s",
+      "name": "会話と長文",
+      "sub": "Real Life English・読む",
+      "col": "#c98bff",
+      "sk": [
+        "talk1",
+        "read1",
+        "mean",
+        "order"
       ]
     },
     {
@@ -59,51 +139,6 @@
       ]
     },
     {
-      "id": "n",
-      "name": "名詞・代名詞・疑問詞",
-      "sub": "his も him も見切れ",
-      "col": "#ffd23f",
-      "sk": [
-        "pl",
-        "pron",
-        "wh",
-        "wh2"
-      ]
-    },
-    {
-      "id": "c",
-      "name": "can・進行形・命令文",
-      "sub": "原形の罠をかわせ",
-      "col": "#3fd4b4",
-      "sk": [
-        "can",
-        "ing",
-        "prog",
-        "imp"
-      ]
-    },
-    {
-      "id": "p",
-      "name": "過去形",
-      "sub": "昨日の世界へタイムスリップ",
-      "col": "#7aa2ff",
-      "sk": [
-        "pform",
-        "did",
-        "was"
-      ]
-    },
-    {
-      "id": "s",
-      "name": "英文マスター",
-      "sub": "並べかえと意味で総仕上げ",
-      "col": "#c98bff",
-      "sk": [
-        "mean",
-        "order"
-      ]
-    },
-    {
       "id": "l",
       "name": "リスニング",
       "sub": "耳で英語をつかまえろ",
@@ -116,6 +151,8 @@
   ],
   "speech": true,
   "include": [
-    "chu1/english/words.js"
+    "chu1/english/words.js",
+    "chu1/english/reading.js",
+    "chu1/english/dokkai.js"
   ]
 }
