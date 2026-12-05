@@ -1,0 +1,26 @@
+{
+  "name": "国語",
+  "tagline": "漢字／用言の活用／助詞・助動詞／敬語／古典",
+  "background": "#ffd6e0",
+  "mathSize": "clamp(22px,6.5vw,32px)",
+  "storageKey": "j2quest-v1",
+  "include": ["chu1/japanese/visuals.js"],
+  "titles": ["中2の書き手","漢字ルーキー","活用ハンター","助動詞の目利き","敬語ナイト","熟語マスター","古典の旅人","国語の勇者","伝説の中2"],
+  "banks": [
+    {"id":"yomi","name":"漢字の読み","lead":"読みをひらがなで答えよう"},
+    {"id":"kaki","name":"漢字の書き","lead":"カタカナを漢字にしよう"},
+    {"id":"yogen","name":"用言の活用"},
+    {"id":"fuzoku","name":"助詞・助動詞"},
+    {"id":"keigo","name":"敬語"},
+    {"id":"jukugo","name":"熟語の構成・類義語・対義語"},
+    {"id":"koten","name":"古典（枕草子・平家物語・徒然草・漢詩）"}
+  ],
+  "worlds": [
+    {"id":"kj","name":"漢字の道場","sub":"読み・書き・同音異義語","col":"#ff8a5c","sk":["yomi","kaki"]},
+    {"id":"kt","name":"用言の活用","sub":"ないをつけて見分けろ","col":"#7aa2ff","sk":["katsu","katsukei","yogen"]},
+    {"id":"fz","name":"付属語","sub":"助詞と助動詞の識別","col":"#3fd4b4","sk":["fuzoku"]},
+    {"id":"kg","name":"敬語","sub":"尊敬語と謙譲語を使い分け","col":"#ffd23f","sk":["keigoz","keigo"]},
+    {"id":"jg","name":"熟語","sub":"構成・類義語・対義語","col":"#c58bff","sk":["kosei","jukugo"]},
+    {"id":"kb","name":"古典","sub":"をかし・無常・絶句","col":"#ff6fa8","sk":["kogo","koten"]}
+  ]
+}
