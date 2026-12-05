@@ -1,0 +1,21 @@
+{
+  "name": "国語",
+  "tagline": "6年の漢字／熟語／敬語／文の組み立て／古典",
+  "background": "#ffd6e7",
+  "mathSize": "clamp(22px,6.4vw,30px)",
+  "storageKey": "s6jpn-v1",
+  "include": ["chu1/japanese/visuals.js"],
+  "titles": ["国語のたまご","漢字ルーキー","熟語ハンター","敬語のつかい手","文の組み立て名人","ことわざマスター","国語の勇者","ことばの達人","中学へ出発！"],
+  "banks": [
+    {"id":"yomi","name":"6年の漢字（読み）","lead":"読みをひらがなで答えよう"},{"id":"kaki","name":"6年の漢字（書き）","lead":"カタカナを漢字にしよう"},
+    {"id":"doon","name":"同音異義語・同訓異字"},{"id":"okuri","name":"送りがな"},{"id":"bushu","name":"部首"},
+    {"id":"keigo","name":"敬語"},{"id":"bunsetsu","name":"主語・述語・修飾語"},{"id":"kanyo","name":"ことわざ・慣用句・故事成語"},{"id":"hyogen","name":"表現の工夫と詩・短歌・俳句"},{"id":"kobun","name":"古典に親しむ"}
+  ],
+  "worlds": [
+    {"id":"kj","name":"漢字の森","sub":"6年の漢字をマスター","col":"#ff8a5c","sk":["yomi","kaki","doon","okuri","bushu"]},
+    {"id":"jk","name":"熟語の組み立て","sub":"2字の関係を見ぬけ","col":"#7aa2ff","sk":["jukugo"]},
+    {"id":"kg","name":"敬語の城","sub":"尊敬・けんじょう・ていねい","col":"#3fd4b4","sk":["keigo","keigoz"]},
+    {"id":"bn","name":"文の組み立て","sub":"主語と述語をつかまえろ","col":"#ffd23f","sk":["bunsetsu"]},
+    {"id":"kt","name":"ことばの宝箱","sub":"ことわざ・詩・古典","col":"#c58bff","sk":["kanyo","hyogen","kobun"]}
+  ]
+}

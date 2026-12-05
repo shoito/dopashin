@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパシン 算数 小6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--subject-bg:#ffe58f;--math-size:clamp(28px,8.5vw,40px)}
+/* ドパシン デザイン「夜の学び旅」
+   - ホーム上部は藍の夜空。白く光る目の旅人キャラが映える
+   - 紙は青みの白鼠。決定ボタンは提灯の山吹色で、押しこめる立体
+   - 正解＝若竹、不正解＝紅、ごほうび＝金、ボス撃破＝朱の印
+   - 文字は丸い Zen Maru Gothic。数字とコンボだけ Dela Gothic One */
+:root{color-scheme:light dark;
+ --ai:#1f2f57;--ai2:#2c4277;--yama:#f2b632;--yama-d:#c98a12;--take:#2f9e5b;--take-d:#1f7442;--beni:#d9435a;--beni-d:#a52b40;--kin:#d8b04a;--shu:#d94a2b;
+ --paper:light-dark(#eef1f5,#121a30);--card:light-dark(#ffffff,#1b2542);--ink:light-dark(#232838,#eef1f7);--mut:light-dark(#646b7d,#a7afc4);--line:light-dark(#d8dee8,#2c3a5e);--soft:light-dark(#e3e8f0,#24304f);
+ --c:#f2b632;--sub:var(--subject-bg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","M PLUS Rounded 1c",system-ui,sans-serif;font-weight:500;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+h1,h2{margin:0;font-weight:900;line-height:1.2}
+.dg{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400}
+.scr{display:none}.scr.on{display:block}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:0;border-radius:16px;background:var(--card);min-height:48px;padding:8px 14px;box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--line)}
+button:focus-visible,[data-w]:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.go{width:100%;min-height:56px;font-size:18px;font-weight:900;background:var(--yama);color:#1f2f57;box-shadow:0 4px 0 var(--yama-d)}
+.go:active:not(:disabled){box-shadow:0 0 0 var(--yama-d)}
+.go.red{background:var(--beni);color:#fff;box-shadow:0 4px 0 var(--beni-d)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line);font-weight:700}
+.ghost.wide,.ghost.danger{width:100%}.ghost.danger{color:var(--beni);margin-top:12px}
+.mini{min-height:44px;min-width:44px;padding:4px 12px;font-size:14px}
+.note{font-size:14px;color:var(--mut);margin:12px 0}
+.sec{font-size:20px;margin:30px 0 12px}
+
+/* ---------- ホーム：藍の夜空の帯 ---------- */
+.band{background:radial-gradient(120% 90% at 80% 0%,#3a5592 0%,var(--ai) 55%,#17223f 100%);color:#eef1f7;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 32% 12%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 30%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 14%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 52% 40%,#fff6 50%,transparent 51%);pointer-events:none}
+.band .wrap{padding-bottom:22px;position:relative}
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brandline{display:flex;align-items:baseline;gap:10px}
+.brand{font-weight:900;font-size:15px;color:var(--yama)}
+.subj{font-size:clamp(30px,9vw,40px)}
+.chips{display:flex;gap:8px;align-items:center}
+.chip-streak{display:inline-flex;align-items:center;gap:4px;font-family:"Dela Gothic One";font-size:18px;color:#ffd27a}
+.chip-streak svg{width:20px;height:20px}
+.icon{min-height:40px;padding:4px 12px;font-size:13px;background:#ffffff1a;color:#fff;box-shadow:none;border-radius:99px}
+.band .tag{margin:4px 0 0;font-size:13px;color:#b9c5e3}
+.portal{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:#ffd27a}
+.partner{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.pet{width:120px;height:120px;padding:0;background:none;box-shadow:none;min-height:0}
+.pet .mon{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bubble{position:relative;margin:0;background:#fff;color:#232838;border-radius:18px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.55}
+.bubble::before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.petname{margin:6px 0 0 4px;font-size:12px;color:#b9c5e3}
+.lvrow{display:flex;align-items:baseline;gap:10px;margin-top:14px;flex-wrap:wrap}.lvrow .dg{font-size:24px;color:#fff}
+.lvt{font-weight:900}.xptx{margin-left:auto;font-size:12px;color:#b9c5e3}
+.xpbar{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:6px}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yama),#ffe08a);border-radius:99px;transition:width .5s}
+.paper{padding-top:18px}
+
+/* 今日のクエスト */
+.daily{width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 4px 0 var(--line),0 10px 30px #1f2f5714;margin-top:-34px;position:relative}
+.daily b{display:block;font-size:20px;font-weight:900}.dtx span{font-size:13px;color:var(--mut);font-weight:700}
+.go-pill{background:var(--yama);color:#1f2f57;border-radius:99px;padding:10px 18px;font-weight:900;box-shadow:0 3px 0 var(--yama-d)}
+.daily.done .go-pill{background:var(--take);color:#fff;box-shadow:0 3px 0 var(--take-d)}
+.ring svg{width:72px;height:72px;display:block}
+.more{width:100%;margin-top:12px;background:var(--soft);box-shadow:none}
+
+/* 旅の地図 */
+.map svg{width:100%;height:auto;display:block;overflow:visible}
+.map [data-w]{cursor:pointer}
+.modes{display:grid;gap:12px}
+.mode{text-align:left;display:grid;gap:2px;padding:14px 16px;border-radius:20px}
+.mode b{font-size:18px;font-weight:900}.mode span{font-size:13px;color:var(--mut)}.mode em{font-style:normal;font-size:13px;font-weight:900;color:var(--yama-d)}
+.mode.ta{background:var(--ai);color:#fff;box-shadow:0 4px 0 #0f1a36}.mode.ta span{color:#b9c5e3}.mode.ta em{color:var(--yama)}
+
+/* ---------- 下のタブ ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #1f2f5714}
+.tab{background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:0;font-size:11px;color:var(--mut);min-height:52px;padding:4px;position:relative;border-radius:12px}
+.tab svg{width:24px;height:24px;fill:currentColor}.tab.on{color:var(--ink)}.tab.on svg{fill:var(--yama-d)}
+.tab em{position:absolute;top:2px;right:18%;font-style:normal;font-size:10px;background:var(--soft);border-radius:99px;padding:0 6px}
+.tabs[hidden]{display:none!important}
+
+/* ---------- ワールド・スキル ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 18px}
+.tag{margin:0;font-size:13px;color:var(--mut);font-weight:700}
+.wname{font-size:clamp(24px,7.5vw,34px);white-space:nowrap}
+.bosscard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;padding:16px;border-radius:22px;background:var(--ai);color:#eef1f7}
+.bosspic .mon{width:120px;height:120px}
+.bossinfo b{font-size:18px;font-weight:900}.bossinfo p{margin:4px 0 10px;font-size:13px;color:#b9c5e3}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 14px;margin-bottom:10px;background:var(--card);border-radius:18px;box-shadow:0 2px 0 var(--line)}
+.skill b{font-size:16px}.skill small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.st5{color:var(--kin);letter-spacing:1px;font-size:15px}.st5 .o,.stars .o{opacity:.25}
+.skill button{min-height:44px;background:var(--yama);color:#1f2f57;box-shadow:0 3px 0 var(--yama-d);padding:6px 16px}
+
+/* ---------- プレイ ---------- */
+.pbar{display:flex;align-items:center;gap:10px}
+.pbar .x{background:none;box-shadow:none;font-size:18px;color:var(--mut)}
+.bar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;width:0;background:var(--take);border-radius:99px;transition:width .4s}
+#cnt{font-size:15px;white-space:nowrap;color:var(--mut)}
+.minipet{width:44px;height:44px;flex:none}.minipet .mon{width:44px;height:44px}
+.minipet.yay .mon{animation:yay .5s}.minipet.oops .mon{animation:oops .5s}
+@keyframes yay{40%{transform:translateY(-10px) scale(1.08)}}@keyframes oops{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--take)}.dots i.x{background:var(--beni)}
+.hud{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:4px 0}
+.combo{font-family:"Dela Gothic One";font-size:20px;color:var(--shu)}.combo.pop{animation:pop .35s}
+#xpNow{font-size:14px;color:var(--mut)}
+.qcard{background:var(--card);border-radius:24px;padding:18px 18px 22px;min-height:180px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;justify-content:center}
+.qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.qtag{display:inline-block;background:var(--c);color:#1f2f57;font-weight:900;font-size:12px;padding:3px 10px;border-radius:99px}
+.qbadge{font-size:12px;font-weight:900;color:#fff;background:var(--ai2);border-radius:99px;padding:3px 10px}.qbadge:empty{display:none}
+.lead{margin:0;font-weight:700;color:var(--mut)}
+.lead.big{color:var(--ink);font-size:18px;line-height:1.75}
+.math{font-size:var(--math-size);font-weight:900;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 .12em}.fr>span+span{border-top:2px solid currentColor}
+sup{font-size:.6em}
+.ja{font-size:20px;font-weight:900;margin:8px 0 0}
+.bl{display:inline-block;min-width:2.6em;height:1em;border-bottom:3px solid currentColor;margin:0 .15em;vertical-align:-.1em}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.choices button{min-height:64px;font-size:clamp(18px,5.2vw,22px);font-weight:900;border-radius:18px;box-shadow:0 4px 0 var(--line);display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px}
+.choices.one button{font-size:17px}
+.kbd{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--soft);font-size:13px;color:var(--mut)}
+.choices button.right{background:var(--take);color:#fff;box-shadow:0 4px 0 var(--take-d)}.choices button.right .kbd{background:#ffffff33;color:#fff}
+.choices button.wrong{background:var(--beni);color:#fff;box-shadow:0 4px 0 var(--beni-d)}.choices button.wrong .kbd{background:#ffffff33;color:#fff}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.3)}}
+/* 下からせり上がるシート */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:12;max-width:560px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;animation:sheet .25s ease-out}
+@keyframes sheet{from{transform:translateY(100%)}}
+.sheet.good{background:#dff4e6;color:#14532d;font-size:18px;text-align:center;font-weight:900;padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.sheet.bad{background:light-dark(#fff0f1,#3a1b25);box-shadow:0 -10px 30px #0003}
+.sheet-in{max-height:min(52vh,460px);overflow:auto;margin-bottom:12px}
+.fbh{font-size:20px;font-weight:900;color:var(--beni);margin-bottom:4px}
+.sheet.bad p{margin:6px 0}
+.sheet.bad .go{background:var(--beni);color:#fff;box-shadow:0 4px 0 var(--beni-d)}
+.ok{color:var(--take);font-weight:900}
+.viz{display:block;width:100%;max-width:420px;height:auto;margin:12px auto 0;color:var(--ink);--c2:#d9435a}
+.sheet .viz,#rev .viz{margin:10px 0 4px;background:var(--card);border-radius:14px;padding:6px}
+.fx{position:fixed;pointer-events:none;z-index:30}
+.fl{font-family:"Dela Gothic One";color:var(--take);font-size:22px;animation:up .8s forwards;text-shadow:0 2px 0 var(--card)}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.cf{width:9px;height:9px;border-radius:2px;animation:cf .7s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+/* ボス */
+.bhud{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px;background:var(--ai);color:#fff;border-radius:20px;padding:8px 12px}
+.bpic .mon{width:88px;height:88px}.bpic.hit .mon{animation:hit .35s}.bpic.atk .mon{animation:atk .4s}
+@keyframes hit{25%{transform:translateX(8px) rotate(6deg);filter:brightness(1.8)}75%{transform:translateX(-5px)}}
+@keyframes atk{40%{transform:scale(1.2) translateY(6px)}}
+.bstat b{font-size:15px}.bar.hp{height:14px;margin:6px 0;background:#ffffff22}.bar.hp i{background:var(--beni)}
+.hearts{font-size:20px;letter-spacing:2px;color:#ff7d8e}.hearts .o{opacity:.25}
+.dmg{font-family:"Dela Gothic One";font-size:30px;color:#ffd27a;animation:up .8s forwards}
+/* 入力 */
+.ibox{display:flex;align-items:center;gap:8px;padding:12px 16px;margin-top:16px;font-size:22px;font-weight:900;background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 3px var(--line)}
+.ibox input{flex:1;min-width:0;font:inherit;font-size:26px;border:0;background:transparent;color:var(--ink);padding:4px 2px;text-align:center}
+.ibox input:focus{outline:none}.ibox:focus-within{box-shadow:inset 0 0 0 3px #5b8cff}
+.ibox.right{background:var(--take);color:#fff;box-shadow:none}.ibox.wrong{background:var(--beni);color:#fff;box-shadow:none}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.kp button{min-height:54px;font-size:22px;font-weight:900;padding:0}
+#inp .go{margin-top:4px}
+/* 並べかえ */
+.oa{min-height:84px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 3px var(--line)}
+.oa.right{background:var(--take);color:#fff;box-shadow:none}.oa.wrong{background:var(--beni);color:#fff;box-shadow:none}.oa.right,.oa.wrong{font-size:19px;font-weight:900}
+.ph{color:var(--mut);font-weight:700}
+.op{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.chip{min-height:48px;font-weight:900;font-size:19px;padding:6px 14px;border-radius:14px}.chip.used{opacity:.2;box-shadow:none}
+/* 英語の読み上げ */
+.kara .w{border-radius:6px;padding:0 2px;transition:background .1s}.kara .w.on{background:var(--yama);color:#1f2f57}
+.sayline{font-size:20px;font-weight:900;line-height:1.7}.reveal{margin-top:12px;font-size:22px;font-weight:900;line-height:1.6;text-align:center}
+.sayrow{display:flex;gap:8px;flex-wrap:wrap}.sayb{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:44px}.spk{width:20px;height:20px}
+.listen{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.lbtn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:140px;min-height:96px;background:var(--yama);color:#1f2f57;box-shadow:0 4px 0 var(--yama-d);border-radius:22px}.lbtn .spk{width:40px;height:40px}
+/* ---------- 結果 ---------- */
+.res{text-align:center;padding:24px 16px;background:var(--ai);color:#eef1f7;border-radius:26px;position:relative;overflow:hidden}
+.res .mon{width:130px;height:130px}
+.res .big{font-size:clamp(52px,16vw,80px);line-height:1}
+.res .stars{font-size:40px;margin:6px 0;color:var(--kin)}
+.res p{font-weight:700;margin:6px 0}.res .note{color:#b9c5e3}
+.lvup{display:inline-block;background:var(--yama);color:#1f2f57;padding:4px 14px;border-radius:99px;font-weight:900;margin-top:8px;animation:pop .6s 2}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.btns .go{min-height:52px}
+.rv{padding:14px 16px;margin-top:12px;background:var(--card);border-radius:20px}.rv .math{font-size:22px}.rv p{margin:6px 0}
+/* ---------- モーダル ---------- */
+.modal{position:fixed;inset:0;background:#0c1328b3;display:grid;place-items:center;padding:16px;z-index:40}
+.mbox{max-width:420px;width:100%;padding:22px;text-align:center;background:var(--card);border-radius:26px;animation:pop .35s}
+.mbox .mon{width:170px;height:170px}.mbox h2{font-size:24px}.mbox p{font-weight:700;margin:8px 0}
+.rar{display:inline-block;padding:2px 12px;border-radius:99px;font-weight:900;font-size:12px;color:#1f2f57}
+.rar.N{background:#e3e8f0}.rar.R{background:#bfe3f7}.rar.SR{background:linear-gradient(90deg,#fff1b8,#ffd6e8,#cfefff)}.rar.BOSS{background:#ffc6bd}.rar.G{background:#cdeecf}
+/* ---------- 図鑑・記録・設定 ---------- */
+.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.dx{padding:8px;text-align:center;background:var(--card);border-radius:18px}.dx .mon{width:100%;height:auto;aspect-ratio:1}.dx b{display:block;font-size:13px}.dx small{display:block;font-size:11px;color:var(--mut)}
+.dx.lock .mon{filter:grayscale(1) brightness(.4);opacity:.25}
+.st{padding:16px;margin-bottom:14px;background:var(--card);border-radius:22px}.st h2{font-size:18px;margin-bottom:8px}
+.heat svg{width:100%;height:auto;display:block}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:13px;font-weight:700;padding:6px 0}
+.row .bar{flex:none;height:12px}.row b{text-align:right;white-space:nowrap}
+.trap{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:700;font-size:13px;padding:4px 0}.trap .bar{height:12px}.trap .bar i{background:var(--beni)}.trap b{text-align:right}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.kv div{background:var(--soft);border-radius:14px;padding:8px 12px}.kv b{display:block;font-family:"Dela Gothic One";font-size:22px;font-weight:400}.kv span{font-size:12px;color:var(--mut)}
+.vsel{width:100%;min-height:48px;font:inherit;font-size:16px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);padding:6px 10px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rates button.on{background:var(--ai);color:#fff;box-shadow:0 3px 0 #0f1a36}
+.vtest{font-size:20px;font-weight:900;text-align:center;margin:16px 0}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:12px}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- ミニレッスン ---------- */
+.lesson{position:fixed;inset:0;z-index:35;background:#0c1328b3;overflow:auto;padding:16px;display:grid;align-items:end}
+.lbox{max-width:560px;width:100%;margin:0 auto;background:var(--card);border-radius:26px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .25s ease-out}
+.ltag{margin:0;font-size:13px;font-weight:900;color:var(--yama-d)}.lbox h2{font-size:24px;margin:2px 0 10px}
+.lpts{margin:0;padding:0;list-style:none;display:grid;gap:8px}.lpts li{background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.6}
+.lex{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:12px}.lexq{margin:0 0 10px;font-weight:700}.lexq b{display:inline-block;background:var(--ai);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:13px}
+.lreveal{width:100%}.lexa{font-weight:700;line-height:1.7}
+.lbtns{display:grid;gap:10px;margin-top:16px}
+.sbtns{display:flex;gap:8px}.skill .learn{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+/* ---------- 動く解説 ---------- */
+.scap{text-align:center}
+.steps{margin:12px 0 4px;background:var(--card);border-radius:18px;padding:10px 10px 8px;box-shadow:inset 0 0 0 2px var(--soft)}
+.sheet .steps{background:var(--card)}
+.sview{min-height:60px}
+.sf{animation:sfin .35s ease-out}@keyframes sfin{from{opacity:0;transform:translateY(6px)}}
+.sf .viz{margin:2px auto 0}
+.sf svg{display:block;margin:0 auto;max-height:min(34vh,300px);width:auto;max-width:100%}.sf .viz{max-width:100%}
+.scap{margin:8px 4px 0;font-weight:700;min-height:2.6em;line-height:1.6;font-size:15px}
+.sctl{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sctl button{min-height:40px;font-size:14px;padding:4px 12px;background:var(--soft);box-shadow:none}
+.sctl .snext,.sctl .sre{background:var(--ai);color:#fff}
+.sdots{display:flex;gap:5px;flex:1;justify-content:center}.sdots i{width:8px;height:8px;border-radius:50%;background:var(--soft)}.sdots i.on{background:var(--yama-d)}
+.a-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:adraw 1s ease-out forwards}@keyframes adraw{to{stroke-dashoffset:0}}
+.a-pop{transform-box:fill-box;transform-origin:center;animation:apop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes apop{from{transform:scale(0);opacity:0}}
+.a-fade{animation:afade .6s both}@keyframes afade{from{opacity:0}}
+.a-glow{animation:aglow 1.3s ease-in-out infinite}@keyframes aglow{50%{opacity:.55}}
+.a-blink{animation:ablink 1.1s ease-in-out infinite}@keyframes ablink{50%{opacity:.25}}
+.a-up{animation:aup .6s both}@keyframes aup{from{opacity:0;transform:translateY(12px)}}
+.d1{animation-delay:.45s}.d2{animation-delay:.9s}.d3{animation-delay:1.35s}.d4{animation-delay:1.8s}
+span.a-pop{display:inline-block}
+/* 式の変形 */
+.xl{display:grid;gap:8px;padding:6px 4px;font-size:clamp(19px,5.6vw,24px);font-weight:900;text-align:center}
+.xrow>span{display:inline-block;padding:0 3px;border-radius:8px}.xrow .fr{display:inline-flex}.xrow .fr>span{padding:0 2px}
+.x-hl{background:var(--yama);color:#1f2f57}.x-new{background:#cdeedb;color:#14532d;animation:apop .5s cubic-bezier(.3,1.6,.5,1) both}.x-dim{opacity:.35;text-decoration:line-through}.x-big{font-size:1.35em;color:var(--beni)}
+:root[data-theme=dark] .x-new{background:#1f5a39;color:#e6fff0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .x-new{background:#1f5a39;color:#e6fff0}}
+/* チップ */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0;font-weight:900;font-size:20px}
+.cp{display:inline-block;padding:6px 12px;border-radius:12px;background:var(--soft)}
+.cp.x{background:#9fc3ff;color:#1f2f57}.cp.n{background:#ffe08a;color:#1f2f57}.cp.m{background:#ffb3a0;color:#5a1a10}.cp.g{background:#9be0bf;color:#0f3d26}.cp.p{background:#d9c2ff;color:#2d1a57}.cp.k{background:#e3e8f0;color:#3b4255}.cp.r{background:var(--beni);color:#fff}
+.chips.col{flex-direction:column;align-items:center}
+.chips.lab{gap:6px;font-size:19px}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 10px}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--beni)}.cp.q{background:none;padding:5px 2px}
+.jline{text-align:center;font-weight:800;font-size:15px;margin-top:4px;color:var(--ink2,inherit);opacity:.85}
+.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:14px;text-align:center}.ptab th{font-size:11px;opacity:.7}.ptab td{background:var(--soft);border-radius:8px;padding:6px 2px}.ptab td.on{background:var(--beni);color:#fff;animation:apop .5s both}.ptab tr.on td:not(.on){background:#ffe08a;color:#1f2f57}.ptab td.c{background:none;font-size:12px}
+/* つづりの変化 */
+.spell{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;letter-spacing:.04em;padding:10px 0}
+.sp-del{color:var(--beni);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
+.sp-add{color:var(--take);background:#cdeedb;border-radius:8px;padding:0 4px}
+.spell.done .sp-add{background:none;padding:0}
+@media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
+</style></head><body>
+
+<section id="home" class="scr on">
+<div class="band"><div class="wrap">
+<header class="bar-top"><div class="brandline"><span class="brand">ドパシン</span><h1 class="subj">算数</h1></div><div class="chips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></div></header>
+<p class="tag">小6の復習・分数／割合と比／速さ／図形／データ</p><a id="portal" class="portal" href="../" hidden>ドパシンの入口へ戻る</a>
+<div class="partner"><button id="pet" class="pet" aria-label="相棒をなでる"></button><div class="say"><p id="bubble" class="bubble"></p><p id="petName" class="petname"></p></div></div>
+<div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
+</div></div>
+<div class="wrap paper">
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<button id="more" class="more" hidden>おかわり：苦手を10問</button>
+<h2 class="sec">旅の地図</h2><div id="map" class="map"></div>
+<h2 class="sec">ほかの遊び方</h2>
+<div class="modes">
+<button id="mTA" class="mode ta"><b>タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
+</div>
+<p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
+</div></section>
+
+<section id="world" class="scr"><div class="wrap">
+<div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div><button id="back2" class="mini">もどる</button></div>
+<div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">ボスに挑む</button></div></div>
+<h2 class="sec">スキル</h2><div id="skills"></div>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+</div></section>
+
+<section id="play" class="scr"><div class="wrap">
+<div class="pbar"><button id="quit" class="mini x" aria-label="やめる">✕</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span><span id="mini" class="minipet" aria-hidden="true"></span></div>
+<div id="dots" class="dots" aria-hidden="true"></div>
+<div id="bhud" class="bhud" hidden><div id="bpic" class="bpic"></div><div class="bstat"><b id="bname"></b><div class="bar hp"><i id="hp"></i></div><div id="hearts" class="hearts"></div></div></div>
+<div class="hud"><span id="combo" class="combo"></span><span id="xpNow" class="dg"></span></div>
+<div id="qc" class="qcard"><div class="qhead"><span id="qt" class="qtag"></span><span id="qbadge" class="qbadge"></span></div><div id="qq"></div><div id="qv"></div></div>
+<div id="ch" class="choices"></div>
+<div id="ord" hidden><div id="oa" class="oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
+<div id="inp" hidden><div class="ibox"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="答え"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
+<div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">わかった！次へ</button></div>
+</div></section>
+
+<section id="result" class="scr"><div class="wrap">
+<div class="res" id="resC"></div>
+<div class="btns"><button id="again" class="go">もう一回</button><button id="home2" class="ghost">ホームへ</button></div>
+<div id="rev"></div>
+</div></section>
+
+<section id="dex" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">モンスター図鑑</h1><button id="back3" class="mini">もどる</button></div>
+<div id="dexB"></div>
+</div></section>
+
+<section id="stats" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">記録</h1><button id="back" class="mini">もどる</button></div>
+<div id="stB"></div>
+<button id="reset" class="ghost danger">記録をリセット</button>
+</div></section>
+
+<section id="voiceS" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">もどる</button></div>
+<div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
+<div id="vB"></div>
+</div></section>
+
+<nav id="tabs" class="tabs" aria-label="メニュー">
+<button id="tHome" class="tab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>ホーム</span></button>
+<button id="mDex" class="tab"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 4 7 9 0 4-2 7-7 7s-7-3-7-7c0-5 3-9 7-9z"/><circle cx="9.5" cy="11" r="1.3" fill="var(--paper)"/><circle cx="14.5" cy="11" r="1.3" fill="var(--paper)"/></svg><span>図鑑</span><em id="dexN"></em></button>
+<button id="mSt" class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><span>記録</span></button>
+<button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
+</nav>
+
+<div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
+
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
+
+<script>
+{
+// 全教科で共通の小さな道具。問題データ（generators.js / banks）はこれを使う。
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const fm=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const plain=h=>String(h).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/<[^>]+>/g,'');
+// 問題文。math があれば lead は小さな見出し、なければ lead を大きく表示
+const L=(lead,math)=>math?`<p class="lead">${lead}</p><div class="math">${math}</div>`:`<p class="lead big">${lead}</p>`;
+// 4択問題をつくる。
+//   cands: 誤答の候補。重複は除いて3つ使い、足りなければ fb() で補う。
+//          ['誤答', '罠の名前'] の形にすると、その誤答を選んだときに「罠」として記録される
+//   say:   英語の読み上げ用の英文
+function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
+ for(let c of cands){let t=null;if(Array.isArray(c)){t=c[1];c=c[0]}if(c!=null&&!set.includes(c)){set.push(c);if(t)trap[c]=t}if(set.length===4)break}
+ let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}
+ const ch=sh(set),o={q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say,traps:ch.map(c=>trap[c]||null)};
+ // 答えが「数（＋単位）」なら、覚えてきたら選択肢なしで数字を入力させる
+ const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚|分|円|通り|m²|L|mL|kg|ページ|km²|dL)?$/.exec(ans);
+ if(m)o.inp={val:m[2],pre:m[1]?'x =':'',suf:m[3]||'',kb:'num'};return o}
+// 入力モード（選択肢なしで自分で答える）用の正解をつける。kb:'num'（数字キー）か 'text'（ふつうのキーボード）
+const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
+// 図解をつける。q: 問題に出す図、e: 解説に出す図
+const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
+const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
+// 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
+// 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+ const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
+  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+ def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
+ SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
+function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
+// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
+//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
+const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+
+// 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
+// どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
+const vS=(w,h,body,label)=>`<svg class="viz" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label||'図'}">${body}</svg>`;
+const vT=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${plain(t)}</text>`;
+const vArrowDef=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c2,#ff3b5c)"/></marker></defs>`;
+let vId=0;
+
+// 数直線：a から d だけ動く
+function vLine(a,d){const b=a+d,lo=Math.min(a,b,0)-2,hi=Math.max(a,b,0)+2,W=360,H=96,px=x=>20+(x-lo)/(hi-lo)*(W-40),id='va'+(vId++);
+ const step=hi-lo>24?5:hi-lo>12?2:1;let t='';for(let x=Math.ceil(lo);x<=hi;x++){const big=x%step===0;t+=`<line x1="${px(x)}" y1="${big?58:62}" x2="${px(x)}" y2="${big?72:68}" stroke="currentColor"/>`;if(big)t+=vT(px(x),88,x<0?'−'+(-x):x,`text-anchor="middle" font-size="12" fill="currentColor"${x===0?' font-weight="800"':''}`)}
+ const xa=px(a),xb=px(b),mid=(xa+xb)/2;
+ return vS(W,H,vArrowDef(id)+`<line x1="14" y1="65" x2="${W-14}" y2="65" stroke="currentColor" stroke-width="2"/>${t}
+ <circle cx="${xa}" cy="65" r="6" fill="currentColor"/><circle cx="${xb}" cy="65" r="7" fill="var(--c2,#ff3b5c)"/>
+ <path d="M${xa} 54Q${mid} ${18} ${xb} 54" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="3" marker-end="url(#${id})"/>
+ ${vT(mid,22,(d<0?'−':'+')+Math.abs(d),'text-anchor="middle" font-size="15" font-weight="800" fill="var(--c2,#ff3b5c)"')}`,`数直線で ${a} から ${d} 動いて ${b}`)}
+
+// 座標平面：pts=[[x,y,'ラベル']], line=比例定数a（y=ax）, inv=反比例の比例定数（y=k/x）
+function vCoord({pts=[],line=null,inv=null,anim=false,rect=null,quad=0,mirror=null}={}){const m=Math.max(6,...pts.flatMap(p=>[Math.abs(p[0]),Math.abs(p[1])]));const lim=[6,8,10,12,20,40,60].find(v=>v>=m)||Math.ceil(m/10)*10;
+ const S=300,c=S/2,u=(S/2-18)/lim,X=x=>c+x*u,Y=y=>c-y*u,step=lim<=12?1:lim<=20?2:lim<=40?5:10;let g='';
+ for(let v=-lim;v<=lim;v+=step){if(!v)continue;g+=`<line x1="${X(v)}" y1="${Y(-lim)}" x2="${X(v)}" y2="${Y(lim)}" stroke="currentColor" stroke-opacity=".12"/><line x1="${X(-lim)}" y1="${Y(v)}" x2="${X(lim)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".12"/>`}
+ const lab=lim<=12?[lim]:[lim,lim/2];for(const v of lab){g+=vT(X(v),c+14,v,'font-size="10" text-anchor="middle" fill="currentColor"')+vT(c-5,Y(v)+4,v,'font-size="10" text-anchor="end" fill="currentColor"')}
+ g+=`<line x1="${X(-lim)}" y1="${c}" x2="${X(lim)}" y2="${c}" stroke="currentColor" stroke-width="1.6"/><line x1="${c}" y1="${Y(-lim)}" x2="${c}" y2="${Y(lim)}" stroke="currentColor" stroke-width="1.6"/>`;
+ g+=vT(X(lim)-2,c-6,'x','font-size="13" text-anchor="end" font-style="italic" fill="currentColor"')+vT(c+6,Y(lim)+10,'y','font-size="13" font-style="italic" fill="currentColor"')+vT(c-5,c+14,'O','font-size="11" text-anchor="end" fill="currentColor"');
+ const q=[['第1象限',lim/2,lim/2],['第2象限',-lim/2,lim/2],['第3象限',-lim/2,-lim/2],['第4象限',lim/2,-lim/2]];for(const[n,x,y]of q)g+=vT(X(x),Y(y),n,'font-size="11" text-anchor="middle" fill="currentColor" fill-opacity=".35"');
+ let cv='';const A=anim?' pathLength="100" class="a-draw"':'';
+ if(quad){const sx=quad===1||quad===4?1:-1,sy=quad<=2?1:-1;cv+=`<rect x="${Math.min(c,X(sx*lim))}" y="${Math.min(c,Y(sy*lim))}" width="${lim*u}" height="${lim*u}" fill="var(--c2,#ff3b5c)" fill-opacity=".14"${anim?' class="a-fade"':''}/>`}
+ if(rect){const[rx,ry]=rect;cv+=`<rect x="${Math.min(c,X(rx))}" y="${Math.min(c,Y(ry))}" width="${Math.abs(rx)*u}" height="${Math.abs(ry)*u}" fill="#f2b632" fill-opacity=".45" stroke="#c98a12" stroke-width="2"${anim?' class="a-fade"':''}/>`}
+ if(mirror){cv+=`<line x1="${X(mirror[0])}" y1="${Y(mirror[1])}" x2="${X(mirror[2])}" y2="${Y(mirror[3])}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"${anim?' class="a-fade"':''}/>`}
+ if(line!=null){const x1=Math.min(lim,lim/Math.abs(line||1));cv+=`<line x1="${X(-x1)}" y1="${Y(-x1*line)}" x2="${X(x1)}" y2="${Y(x1*line)}" stroke="var(--c2,#ff3b5c)" stroke-width="3"${A}/>`}
+ if(inv!=null){for(const sg of[1,-1]){let d='';for(let i=0;i<=60;i++){const x=sg*(Math.abs(inv)/lim+(lim-Math.abs(inv)/lim)*i/60),y=inv/x;if(Math.abs(y)>lim)continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}cv+=`<path d="${d}" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="3"${A}/>`}}
+ pts.forEach(([x,y,l],pi)=>{const last=anim&&pi===pts.length-1&&pts.length>1;cv+=`<circle${last?' class="a-pop d2"':''} cx="${X(x)}" cy="${Y(y)}" r="6" fill="var(--c2,#ff3b5c)" stroke="var(--card,#fff)" stroke-width="2"/>`;if(l){const rt=x>=0?X(x)<S-70:X(x)<70;cv+=vT(X(x)+(rt?9:-9),Y(y)+(Y(y)<20?20:-9),l,`font-size="13" font-weight="800" text-anchor="${rt?'start':'end'}" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4"${last?' class="a-fade d2"':''}`)}});
+ return vS(S,S,g+cv,'座標平面')}
+
+// 天びん：方程式は「両辺が等しい」つり合い
+function vBalance(l,r){return vS(340,130,`<path d="M170 30L170 110M120 118L220 118" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M150 118L170 104L190 118" fill="currentColor"/>
+ <line x1="40" y1="30" x2="300" y2="30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="30" r="6" fill="var(--c2,#ff3b5c)"/>
+ <path d="M40 30L18 72M40 30L62 72M300 30L278 72M300 30L322 72" stroke="currentColor"/>
+ <rect x="4" y="72" width="142" height="34" rx="8" fill="var(--c,#ffd23f)" stroke="currentColor" stroke-width="2"/><rect x="194" y="72" width="142" height="34" rx="8" fill="var(--c,#ffd23f)" stroke="currentColor" stroke-width="2"/>
+ ${vT(75,95,l,'text-anchor="middle" font-size="17" font-weight="800" fill="#1d1a2b"')}${vT(265,95,r,'text-anchor="middle" font-size="17" font-weight="800" fill="#1d1a2b"')}
+ ${vT(170,18,'＝ つり合っている','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'天びん')}
+
+// おうぎ形
+function vSector(r,a,o={}){if(a>=360)return vS(220,196,`<circle cx="110" cy="95" r="70" fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.5"/><line x1="110" y1="95" x2="180" y2="95" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${vT(145,88,r+' cm','text-anchor="middle" font-size="14" font-weight="800" fill="currentColor"')}${vT(110,188,'円ぜんぶ ＝ 360°','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'円');const R=70,cx=110,cy=95,rad=d=>(90-d)*Math.PI/180,x=cx+R*Math.cos(rad(a)),y=cy-R*Math.sin(rad(a)),big=a>180?1:0;
+ return vS(220,180,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>
+ <path d="M${cx} ${cy}L${cx} ${cy-R}A${R} ${R} 0 ${big} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" fill="var(--c,#ffd23f)" stroke="currentColor" stroke-width="2.5"/>
+ <path d="M${cx} ${cy-20}A20 20 0 ${big} 1 ${(cx+20*Math.cos(rad(a))).toFixed(1)} ${(cy-20*Math.sin(rad(a))).toFixed(1)}" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>
+ ${vT(cx-8,cy-R/2,r+' cm','text-anchor="end" font-size="14" font-weight="800" fill="currentColor"')}${vT(cx+26,cy-24,a+'°','font-size="14" font-weight="800" fill="var(--c2,#ff3b5c)"')}`,`半径${r}cm 中心角${a}度のおうぎ形`)}
+
+// 立体：kind = cyl（円柱）/ cone（円錐）/ sphere（球）/ pyr（正四角錐）
+function vSolid(kind,a,b){const f='fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.2"',d='stroke="currentColor" stroke-dasharray="5 4" fill="none" stroke-width="1.6"',lab=(x,y,t,o='')=>vT(x,y,t,`font-size="14" font-weight="800" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4" ${o}`);let g;
+ if(kind==='cyl')g=`<path d="M60 40V140A60 16 0 0 0 180 140V40" ${f}/><ellipse cx="120" cy="40" rx="60" ry="16" ${f}/><path d="M60 140A60 16 0 0 1 180 140" ${d}/><line x1="120" y1="40" x2="180" y2="40" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(150,18,a,'text-anchor="middle"')}<line x1="196" y1="40" x2="196" y2="140" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(202,95,b)}`;
+ else if(kind==='cone')g=`<path d="M120 24L60 140A60 16 0 0 0 180 140Z" ${f}/><path d="M60 140A60 16 0 0 1 180 140" ${d}/><line x1="120" y1="24" x2="120" y2="140" ${d}/><line x1="120" y1="140" x2="180" y2="140" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(150,160,a,'text-anchor="middle"')}${lab(126,96,b)}`;
+ else if(kind==='sphere')g=`<circle cx="120" cy="90" r="66" ${f}/><ellipse cx="120" cy="90" rx="66" ry="16" ${d}/><line x1="120" y1="90" x2="186" y2="90" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/><circle cx="120" cy="90" r="3" fill="currentColor"/>${lab(150,84,a,'text-anchor="middle"')}`;
+ else g=`<path d="M120 22L50 132L150 150Z" ${f}/><path d="M120 22L150 150L196 122Z" ${f}/><path d="M50 132L96 104L196 122M96 104L120 22" ${d}/><line x1="120" y1="22" x2="122" y2="128" ${d}/>${lab(100,166,a,'text-anchor="middle"')}${lab(128,82,b)}`;
+ return vS(240,175,g,'立体の図')}
+
+// 食塩水：溶質と溶媒の内訳（濃度は「全体」で割る）
+function vBeaker(s,w){const tot=s+w,W=320,bw=W-40,sx=20+bw*s/tot;
+ return vS(W,110,`<rect x="20" y="30" width="${bw}" height="34" rx="6" fill="#7fc8ff" stroke="currentColor" stroke-width="2"/><rect x="20" y="30" width="${(sx-20).toFixed(1)}" height="34" rx="6" fill="var(--c2,#ff3b5c)" stroke="currentColor" stroke-width="2"/>
+ ${vT(20,22,'食塩 '+s+' g','font-size="13" font-weight="800" fill="currentColor"')}${vT(W-20,22,'水 '+w+' g','text-anchor="end" font-size="13" font-weight="800" fill="currentColor"')}
+ <path d="M20 76V84H${W-20}V76" fill="none" stroke="currentColor" stroke-width="2"/>${vT(W/2,102,'食塩水ぜんぶ ＝ '+tot+' g（ここで割る）','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'食塩水の内訳')}
+
+// 経度と時差：経度15度で1時間
+function vMeridian(city,lon){const W=340,px=l=>20+(l+180)/360*(W-40),j=px(135),c=px(lon);let t='';for(let l=-180;l<=180;l+=45)t+=`<line x1="${px(l)}" y1="40" x2="${px(l)}" y2="64" stroke="currentColor" stroke-opacity=".35"/>`+vT(px(l),78,l===0?'0°':l<0?'西'+(-l):'東'+l,'text-anchor="middle" font-size="9" fill="currentColor"');
+ const h=Math.abs(135-lon)/15;
+ return vS(W,124,`<rect x="20" y="44" width="${W-40}" height="16" rx="8" fill="#7fc8ff" fill-opacity=".45"/>${t}
+ <circle cx="${j}" cy="52" r="7" fill="var(--c2,#ff3b5c)"/>${vT(j,32,'日本 東経135°','text-anchor="middle" font-size="11" font-weight="800" fill="currentColor"')}
+ <circle cx="${c}" cy="52" r="7" fill="currentColor"/>${vT(c,94,city,'text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}
+ <path d="M${c} 102H${j}" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${vT((c+j)/2,118,Math.abs(135-lon)+'° ÷ 15 ＝ '+h+'時間','text-anchor="middle" font-size="11" font-weight="800" fill="var(--c2,#ff3b5c)"')}`,'経度と時差')}
+
+// 歴史の年表：from〜to の時代を強調
+const ERAS=['縄文','弥生','古墳','飛鳥','奈良','平安','鎌倉','室町','戦国'];
+function vEra(a,b){const W=340,w=(W-20)/ERAS.length;
+ return vS(W,62,ERAS.map((e,i)=>{const on=i>=a&&i<=b,x=10+i*w;return`<rect x="${x+1}" y="8" width="${w-2}" height="34" rx="6" fill="${on?'var(--c2,#ff3b5c)':'currentColor'}" fill-opacity="${on?1:.08}"/>`+vT(x+w/2,30,e,`text-anchor="middle" font-size="12" font-weight="800" fill="${on?'#fff':'currentColor'}"`)}).join('')+vT(10,58,'古い','font-size="10" fill="currentColor"')+vT(W-10,58,'新しい →','text-anchor="end" font-size="10" fill="currentColor"'),'年表')}
+
+// 地震波：P波とS波の到着と初期微動継続時間
+function vWave(tp,ts){const W=340,mx=ts*1.25,px=t=>20+t/mx*(W-40);let wave='M20 60';for(let x=20;x<=W-20;x+=3){const t=(x-20)/(W-40)*mx,amp=t<tp?0:t<ts?5:16;wave+=`L${x} ${(60+amp*Math.sin(x*1.7)).toFixed(1)}`}
+ return vS(W,120,`<path d="${wave}" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${px(tp)}" y1="24" x2="${px(tp)}" y2="86" stroke="#2b6bff" stroke-width="2.5"/><line x1="${px(ts)}" y1="24" x2="${px(ts)}" y2="86" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>
+ ${vT(px(tp),18,'P波 '+fm(tp)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="#2b6bff"')}${vT(px(ts),18,'S波 '+fm(ts)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="var(--c2,#ff3b5c)"')}
+ <path d="M${px(tp)} 98H${px(ts)}" stroke="currentColor" stroke-width="2"/>${vT((px(tp)+px(ts))/2,114,'初期微動 '+fm(ts-tp)+'秒','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'地震計の記録')}
+
+// ドットプロット：データの分布と代表値
+function vDots(vals,mark,label){const W=340,lo=Math.min(...vals,0),hi=Math.max(...vals,10),px=v=>24+(v-lo)/(hi-lo)*(W-48),cnt={};let g='';
+ for(const v of[...vals].sort((a,b)=>a-b)){cnt[v]=(cnt[v]||0)+1;g+=`<circle cx="${px(v)}" cy="${78-cnt[v]*15}" r="6.5" fill="${v===mark?'var(--c2,#ff3b5c)':'var(--c,#ffd23f)'}" stroke="currentColor" stroke-width="1.5"/>`}
+ let ax='';for(let v=lo;v<=hi;v++)ax+=`<line x1="${px(v)}" y1="80" x2="${px(v)}" y2="86" stroke="currentColor"/>`+vT(px(v),100,v,'text-anchor="middle" font-size="11" fill="currentColor"');
+ const mk=mark==null?'':`<path d="M${px(mark)} 104V112" stroke="var(--c2,#ff3b5c)" stroke-width="3"/>`+vT(px(mark),126,label||'','text-anchor="middle" font-size="12" font-weight="800" fill="var(--c2,#ff3b5c)"');
+ return vS(W,134,`<line x1="16" y1="80" x2="${W-16}" y2="80" stroke="currentColor" stroke-width="2"/>${ax}${g}${mk}`,'データの分布')}
+
+// ===== 動く解説（ステップ再生） =====
+// frames: [{s: 図（SVG か HTML）, c: ひとこと}] → コマ送りの解説。自動で進み、タップで前後に動かせる
+// 図の中で使える動き（style.css）：a-draw（線を描く。pathLength="100" をつける）、a-pop（ポンと出る）、a-fade、a-glow（光る）、a-blink、d1〜d4（遅らせる）
+function vSteps(fr){fr=fr.filter(Boolean);return`<div class="steps" data-n="${fr.length}">${fr.map(f=>`<template><div class="sf">${f.s||''}</div><p class="scap">${f.c||''}</p></template>`).join('')}<div class="sview" aria-live="polite"></div><div class="sctl"><button class="sprev" aria-label="前へ">◀</button><span class="sdots">${fr.map(()=>'<i></i>').join('')}</span><button class="snext">次へ ▶</button><button class="sre" hidden>もう一度</button></div></div>`}
+// 式の変形を1行ずつ見せる（HTML）。parts: 文字列 or [文字列, 'hl'|'new'|'dim'|'big']
+const vX=(...lines)=>`<div class="xl">${lines.map(l=>`<div class="xrow">${(Array.isArray(l)?l:[l]).map(p=>Array.isArray(p)?`<span class="x-${p[1]}">${p[0]}</span>`:`<span>${p}</span>`).join('')}</div>`).join('')}</div>`;
+// 色つきのチップ（HTML）：items=[[文字, 色クラス]]
+const vChips=(items,cls='')=>`<div class="chips ${cls}">${items.map(([t,c,a])=>`<span class="cp ${c||''} ${a||''}">${t}</span>`).join('')}</div>`;
+// 文字の書きかえ（つづり・仮名遣い）：from → to の、同じ部分は残し、消える文字に線、増える文字をポン
+function vSpell(from,to,note){const a=[...from],b=[...to];let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;let s=0;while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s])s++;
+ const keep1=a.slice(0,p).join(''),del=a.slice(p,a.length-s).join(''),add=b.slice(p,b.length-s).join(''),keep2=a.slice(a.length-s).join('');
+ return vSteps([{s:`<div class="spell"><span>${keep1}</span><span class="sp-del0">${del}</span><span>${keep2}</span></div>`,c:'もとの形'},
+  {s:`<div class="spell"><span>${keep1}</span><span class="sp-del">${del}</span><span class="sp-add a-pop">${add}</span><span>${keep2}</span></div>`,c:note||'変わるところ'},
+  {s:`<div class="spell done"><span>${keep1}</span><span class="sp-add">${add}</span><span>${keep2}</span></div>`,c:`→ <b>${to}</b>`}])}
+
+// SVG で自動生成するキャラクター。同じ種（seed）からは必ず同じキャラができる。
+// デザイン：しずく形のやわらかい体、落ち着いた和の色、白く光る点の目（口はなし）、小さな手足、旅と勉強の小物
+// stage: 0=たまご 1=ちび 2=こども 3=おとな 4=ボス。rarity: N / R / SR（小物の数と珍しさが変わる）
+function mRng(seed){let s=parseInt(hash(seed),36)|0;return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const M_SYL=['ド','パ','ピ','ポ','モ','ル','ニャ','ガ','ズ','キ','ム','ベ','チ','ラ','ゴ','ノ','ペ','ク','ミ','ボ','リ','ダ','ヌ','フ'],M_END=['ン','ル','ッチ','モン','ゴン','リン','タ','ボー','ピー','ドン','マル','すけ'];
+function monName(seed){const r=mRng(seed+'name'),n=1+Math.floor(r()*2);let s='';for(let i=0;i<n;i++)s+=M_SYL[Math.floor(r()*M_SYL.length)];return s+M_END[Math.floor(r()*M_END.length)]}
+// 体の色：藍・桜・墨・栗・灰茶 を中心にした落ち着いた色
+const M_COL=['#24345e','#f0c3cb','#5b5e63','#8b5434','#9b918a','#24345e','#f0c3cb','#4a5578','#c9b8a0','#6e7f63','#b07a74'];
+const mShade=(hex,f)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const mLight=hex=>{const n=parseInt(hex.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)>150};
+let mUid=0;
+function monster(seed,{stage=3,rarity='N',boss=false}={}){const r=mRng(seed),id='m'+(mUid++),ink='#2e2b33';
+ const base=boss?pick2(r,['#24345e','#3b3d42','#5b2f2a']):M_COL[Math.floor(r()*M_COL.length)],hi=mShade(base,.28),lo=mShade(base,-.28),line=mShade(base,-.55);
+ const lightBody=mLight(base);
+ const defs=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${lo}"/></linearGradient><radialGradient id="${id}h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+ const shadow=`<ellipse cx="60" cy="110" rx="${stage===0?20:boss?34:26}" ry="4" fill="#3a3550" opacity=".16"/>`;
+ // たまご：割れ目から白い目がのぞく
+ if(stage===0){return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="たまご">${defs}${shadow}<path d="M60 40C78 40 88 66 88 82C88 98 76 108 60 108C44 108 32 98 32 82C32 66 42 40 60 40Z" fill="url(#${id}g)" stroke="${line}" stroke-width="2"/>
+  <path d="M38 76l7 -5l6 6l6 -6l6 6l6 -6l6 6l7 -5" fill="none" stroke="${line}" stroke-width="2" stroke-linejoin="round"/><path d="M40 78l5 -3l6 6l6 -6l6 6l6 -6l6 6l5 -3V86H40Z" fill="${ink}" opacity=".85"/>
+  <circle cx="53" cy="81" r="2.6" fill="#fff"/><circle cx="67" cy="81" r="2.6" fill="#fff"/><ellipse cx="50" cy="56" rx="6" ry="9" fill="#fff" opacity=".22"/></svg>`}
+ const s=[0,.72,.86,1,1.14][stage],shape=boss?0:Math.floor(r()*3),w=[28,24,30][shape]*s,H=[64,72,58][shape]*s,bot=106,top=bot-H,my=bot-H*.42,tilt=shape===2?0:(r()-.4)*10*s;
+ const tx=60+tilt,body=shape===2
+  ?`M60 ${top}C${60+w*.95} ${top} ${60+w} ${top+H*.34} ${60+w} ${my}C${60+w} ${bot-5} ${60+w*.55} ${bot} 60 ${bot}C${60-w*.55} ${bot} ${60-w} ${bot-5} ${60-w} ${my}C${60-w} ${top+H*.34} ${60-w*.95} ${top} 60 ${top}Z`
+  :`M${tx} ${top}C${tx+w*.22} ${top+H*.1} ${60+w*1.02} ${top+H*.2} ${60+w} ${my}C${60+w} ${bot-5} ${60+w*.55} ${bot} 60 ${bot}C${60-w*.55} ${bot} ${60-w} ${bot-5} ${60-w} ${my}C${60-w*1.02} ${top+H*.2} ${tx-w*.22} ${top+H*.1} ${tx} ${top}Z`;
+ const ey=shape===2?top+H*.42:bot-H*.56,ex=w*.4,er=3.6*s;
+ // 小物を選ぶ（レアほど多く・珍しく）
+ const COMMON=['scarf','camera','furoshiki','glasses','book'],SPECIAL=['kasa','wagasa','hachimaki'];
+ let acc=[];if(boss)acc=['kabuto'];else if(stage===2)acc=r()<.6?[pick2(r,COMMON)]:[];else if(stage>=3){
+  if(rarity==='N')acc=r()<.8?[pick2(r,COMMON)]:[];else if(rarity==='R')acc=[pick2(r,SPECIAL)].concat(r()<.5?[pick2(r,COMMON)]:[]);else acc=[pick2(r,SPECIAL),pick2(r,COMMON)];
+  if(acc.includes('kasa')&&acc.includes('hachimaki'))acc=acc.filter(a=>a!=='hachimaki')}
+ const has=a=>acc.includes(a);
+ const stroke=`stroke="${line}" stroke-width="1.8"`;
+ // 腕・足
+ const armY=my+6*s,armUp=has('wagasa');
+ const armL=`<ellipse cx="${60-w-1}" cy="${armY}" rx="${4.6*s}" ry="${8*s}" fill="${base}" ${stroke} transform="rotate(22 ${60-w-1} ${armY})"/>`;
+ const armR=armUp?`<ellipse cx="${60+w+1}" cy="${armY-7*s}" rx="${4.6*s}" ry="${8*s}" fill="${base}" ${stroke} transform="rotate(-35 ${60+w+1} ${armY-7*s})"/>`:`<ellipse cx="${60+w+1}" cy="${armY}" rx="${4.6*s}" ry="${8*s}" fill="${lo}" ${stroke} transform="rotate(-22 ${60+w+1} ${armY})"/>`;
+ const feet=`<ellipse cx="${60-w*.42}" cy="${bot-1}" rx="${6*s}" ry="${3.6*s}" fill="${lo}" ${stroke}/><ellipse cx="${60+w*.42}" cy="${bot-1}" rx="${6*s}" ry="${3.6*s}" fill="${lo}" ${stroke}/>`;
+ const bod=`<path d="${body}" fill="url(#${id}g)" ${stroke}/><ellipse cx="${60-w*.4}" cy="${top+H*.38}" rx="${w*.22}" ry="${H*.12}" fill="#fff" opacity=".16"/>`;
+ // 目：白く光る点
+ let eyes;if(boss)eyes=`<path d="M${60-ex-er*1.6} ${ey-er*.9}L${60-ex+er*1.5} ${ey+er*.4}L${60-ex+er*1.2} ${ey+er*1.3}L${60-ex-er*1.6} ${ey+er*.2}Z M${60+ex+er*1.6} ${ey-er*.9}L${60+ex-er*1.5} ${ey+er*.4}L${60+ex-er*1.2} ${ey+er*1.3}L${60+ex+er*1.6} ${ey+er*.2}Z" fill="#fff"/><circle cx="${60-ex}" cy="${ey}" r="${er*3}" fill="url(#${id}h)" opacity=".35"/><circle cx="${60+ex}" cy="${ey}" r="${er*3}" fill="url(#${id}h)" opacity=".35"/>`;
+ else eyes=[60-ex,60+ex].map(x=>`<circle cx="${x}" cy="${ey}" r="${er*2.6}" fill="url(#${id}h)" opacity="${lightBody?.25:.4}"/><circle cx="${x}" cy="${ey}" r="${er}" fill="#fff"${lightBody?` stroke="${mShade(base,-.18)}" stroke-width=".8"`:''}/>`).join('');
+ // ---- 小物 ----
+ let back='',front='',head='';
+ const hatY=shape===2?top+H*.12:top+H*.24;
+ if(has('kasa')){const bw=w*1.25;head+=`<path d="M${60-bw} ${hatY+3}Q60 ${hatY-H*.42} ${60+bw} ${hatY+3}Q60 ${hatY+9*s} ${60-bw} ${hatY+3}Z" fill="#d9b65a" stroke="#8a6a24" stroke-width="1.6"/>`+[-.5,-.2,.1,.4].map(f=>`<path d="M60 ${hatY-H*.17}L${60+bw*f*1.6} ${hatY+3}" stroke="#b08f3c" stroke-width=".8"/>`).join('')+
+  `<path d="M${60-w*.62} ${hatY+4}Q${60-w*.55} ${ey+12*s} 60 ${ey+14*s}Q${60+w*.55} ${ey+12*s} ${60+w*.62} ${hatY+4}" fill="none" stroke="#caa33f" stroke-width="1.3"/><path d="M57 ${ey+14*s}q-4 4 -2 7M63 ${ey+14*s}q4 4 2 7" fill="none" stroke="#caa33f" stroke-width="1.3"/>`}
+ if(has('hachimaki')){const y=ey-er*3.4,hw=w*.98;head+=`<path d="M${60-hw} ${y+2}Q60 ${y-3} ${60+hw} ${y+2}L${60+hw} ${y+7*s}Q60 ${y+2} ${60-hw} ${y+7*s}Z" fill="#fff" stroke="${ink}" stroke-width="1.2"/><circle cx="60" cy="${y+2.4*s}" r="${2.6*s}" fill="#c8322f"/><path d="M${60+hw-1} ${y+3}q9 -6 14 -2M${60+hw-1} ${y+5}q8 3 12 8" fill="none" stroke="#fff" stroke-width="${3*s}" stroke-linecap="round"/><path d="M${60+hw-1} ${y+3}q9 -6 14 -2M${60+hw-1} ${y+5}q8 3 12 8" fill="none" stroke="${ink}" stroke-width=".8"/>`}
+ if(has('glasses'))head+=[60-ex,60+ex].map(x=>`<circle cx="${x}" cy="${ey}" r="${er*2.4}" fill="#fff" fill-opacity=".08" stroke="#c9a24a" stroke-width="1.4"/>`).join('')+`<path d="M${60-ex+er*2.4} ${ey}H${60+ex-er*2.4}" stroke="#c9a24a" stroke-width="1.4"/>`;
+ if(has('scarf')){const y=ey+12*s,sw=w*.97;front+=`<path d="M${60-sw} ${y}Q60 ${y+6*s} ${60+sw} ${y}L${60+sw} ${y+7*s}Q60 ${y+13*s} ${60-sw} ${y+7*s}Z" fill="#c8322f" stroke="#7d1d1b" stroke-width="1.3"/><path d="M${60+w*.35} ${y+7*s}l${3*s} ${17*s}l${7*s} ${-1*s}l${-3*s} ${-17*s}Z" fill="#b52b28" stroke="#7d1d1b" stroke-width="1.3"/><path d="M${60+w*.35+3*s} ${y+22*s}l1 3M${60+w*.35+6*s} ${y+22*s}l1 3" stroke="#7d1d1b" stroke-width="1"/>`}
+ if(has('camera')){const y=ey+22*s;front+=`<path d="M${60-w*.75} ${ey+6*s}Q${60-w*.3} ${y} 60 ${y}Q${60+w*.3} ${y} ${60+w*.75} ${ey+6*s}" fill="none" stroke="${ink}" stroke-width="1.6"/><rect x="${60-8*s}" y="${y-3*s}" width="${16*s}" height="${11*s}" rx="${2*s}" fill="#e8964a" stroke="#8a4f1c" stroke-width="1.3"/><circle cx="60" cy="${y+2.6*s}" r="${3.4*s}" fill="#f6d7a8" stroke="#8a4f1c" stroke-width="1.2"/><circle cx="60" cy="${y+2.6*s}" r="${1.4*s}" fill="#5a3412"/><rect x="${60+3*s}" y="${y-5*s}" width="${4*s}" height="${2.4*s}" fill="#8a4f1c"/>`}
+ if(has('book')){const y=armY+2*s,x=60-w*.95;front+=`<rect x="${x-3*s}" y="${y-4*s}" width="${15*s}" height="${18*s}" rx="${1.5*s}" fill="#3e6db5" stroke="#1f3a6a" stroke-width="1.3" transform="rotate(-10 ${x} ${y})"/><path d="M${x} ${y}h${9*s}M${x} ${y+4*s}h${9*s}" stroke="#fff" stroke-width="1" opacity=".7" transform="rotate(-10 ${x} ${y})"/>`}
+ if(has('furoshiki')){const x=60+w+5*s,y=bot-6*s;front+=`<path d="M${x-9*s} ${y}Q${x-10*s} ${y-12*s} ${x} ${y-12*s}Q${x+10*s} ${y-12*s} ${x+9*s} ${y}Q${x} ${y+5*s} ${x-9*s} ${y}Z" fill="#4f8a5a" stroke="#2c5233" stroke-width="1.3"/><path d="M${x-3*s} ${y-12*s}l-3 -6l5 3M${x+3*s} ${y-12*s}l3 -6l-5 3" fill="#4f8a5a" stroke="#2c5233" stroke-width="1.2"/><path d="M${x-5*s} ${y-5*s}q2 -3 4 0q2 3 4 0M${x-3*s} ${y-1*s}q2 -2 3 0" fill="none" stroke="#e8f2e4" stroke-width="1.1"/>`}
+ if(has('wagasa')){const hx=60+w+2*s,hy=armY-12*s,cx=hx+10*s,cy=top-2*s,R=24*s;back+=`<path d="M${hx} ${hy}L${cx} ${cy}" stroke="#5a3d22" stroke-width="1.8"/>`;
+  front+=`<path d="M${cx-R} ${cy+4*s}Q${cx} ${cy-R*.85} ${cx+R} ${cy+4*s}Z" fill="#3a5a8a" stroke="#1e3557" stroke-width="1.5" transform="rotate(14 ${cx} ${cy})"/>`+[-.66,-.33,0,.33,.66].map(f=>`<path d="M${cx} ${cy-R*.4}L${cx+R*f*1.05} ${cy+4*s}" stroke="#1e3557" stroke-width=".9" transform="rotate(14 ${cx} ${cy})"/>`).join('')+`<circle cx="${cx}" cy="${cy-R*.4}" r="${1.6*s}" fill="#1e3557" transform="rotate(14 ${cx} ${cy})"/><path d="M${hx} ${hy}L${hx+3*s} ${hy+6*s}" stroke="#5a3d22" stroke-width="2.2" stroke-linecap="round"/>`}
+ if(has('kabuto')){const y=top+H*.3;head+=`<path d="M${60-w*1.02} ${y+6}Q60 ${y-H*.36} ${60+w*1.02} ${y+6}Q60 ${y-2} ${60-w*1.02} ${y+6}Z" fill="#2b2d34" stroke="#111" stroke-width="1.6"/><path d="M${60-w*1.1} ${y+5}q-4 8 2 12h${w*.5}M${60+w*1.1} ${y+5}q4 8 -2 12h${-w*.5}" fill="#2b2d34" stroke="#111" stroke-width="1.4"/><path d="M60 ${y-H*.1}C${60-12*s} ${y-H*.22} ${60-22*s} ${y-H*.4} ${60-15*s} ${y-H*.5}C${60-15*s} ${y-H*.36} ${60-7*s} ${y-H*.24} 60 ${y-H*.17}C${60+7*s} ${y-H*.24} ${60+15*s} ${y-H*.36} ${60+15*s} ${y-H*.5}C${60+22*s} ${y-H*.4} ${60+12*s} ${y-H*.22} 60 ${y-H*.1}Z" fill="#d8b04a" stroke="#7d5f16" stroke-width="1.4"/><circle cx="60" cy="${y-H*.1}" r="${3*s}" fill="#d8b04a" stroke="#7d5f16" stroke-width="1.2"/>`}
+ const glow=rarity==='SR'?`<circle cx="60" cy="${my-6}" r="${w*1.9}" fill="#f6e6b8" opacity=".55"/>`:rarity==='R'?`<circle cx="60" cy="${my-6}" r="${w*1.75}" fill="#e6ecf4" opacity=".6"/>`:'';
+ const spark=rarity==='SR'?[[22,30],[98,40],[94,92]].map(([x,y])=>`<path d="M${x} ${y-5}Q${x} ${y} ${x+5} ${y}Q${x} ${y} ${x} ${y+5}Q${x} ${y} ${x-5} ${y}Q${x} ${y} ${x} ${y-5}Z" fill="#d8b04a"/>`).join(''):'';
+ return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="${monName(seed)}">${defs}${glow}${shadow}${back}${feet}${armL}${bod}${armR}${eyes}${front}${head}${spark}</svg>`}
+function pick2(r,a){return a[Math.floor(r()*a.length)]}
+
+// 数学の動く解説。generators.js と lessons.js から使う
+// ---- 数直線：キャラが a から d だけ跳ぶ ----
+function mLine(a,d,stage){const b=a+d,lo=Math.min(a,b,0)-2,hi=Math.max(a,b,0)+2,W=340,H=118,px=x=>20+(x-lo)/(hi-lo)*(W-40),step=hi-lo>24?5:hi-lo>12?2:1;let t='';
+ for(let x=Math.ceil(lo);x<=hi;x++){const big=x%step===0;t+=`<line x1="${px(x)}" y1="${big?76:80}" x2="${px(x)}" y2="${big?90:86}" stroke="currentColor"/>`;if(big)t+=vT(px(x),106,x<0?'−'+(-x):x,`text-anchor="middle" font-size="12" fill="currentColor"${x===0?' font-weight="900"':''}`)}
+ const xa=px(a),xb=px(b),arc=`M${xa} 70Q${((xa+xb)/2).toFixed(1)} 4 ${xb} 70`,me=(x,y,cls='')=>`<g class="${cls}" transform="translate(${x} ${y})"><path d="M0 -15C6 -9 9 -4 9 1A9 9 0 0 1 -9 1C-9 -4 -6 -9 0 -15Z" fill="#24345e"/><circle cx="-3.2" cy="0" r="1.8" fill="#fff"/><circle cx="3.2" cy="0" r="1.8" fill="#fff"/></g>`;
+ let g=`<line x1="14" y1="83" x2="${W-14}" y2="83" stroke="currentColor" stroke-width="2"/>${t}<circle cx="${xa}" cy="83" r="5" fill="currentColor"/>`;
+ if(stage===0)g+=me(xa,68,'a-pop')+vT(xa,40,'スタート','text-anchor="middle" font-size="12" font-weight="900" fill="currentColor"');
+ if(stage===1)g+=`<path d="${arc}" fill="none" stroke="#d9435a" stroke-width="3" stroke-dasharray="4 5" pathLength="100" class="a-draw"/>`+`<g><path d="M0 -15C6 -9 9 -4 9 1A9 9 0 0 1 -9 1C-9 -4 -6 -9 0 -15Z" fill="#24345e"/><circle cx="-3.2" cy="0" r="1.8" fill="#fff"/><circle cx="3.2" cy="0" r="1.8" fill="#fff"/><animateMotion dur="1s" fill="freeze" calcMode="spline" keySplines=".3 0 .4 1" keyTimes="0;1" path="M${xa} 68Q${((xa+xb)/2).toFixed(1)} 2 ${xb} 68"/></g>`+vT((xa+xb)/2,16,(d<0?'−':'＋')+Math.abs(d),'text-anchor="middle" font-size="16" font-weight="900" fill="#d9435a"');
+ if(stage===2)g+=`<path d="${arc}" fill="none" stroke="#d9435a" stroke-width="2" stroke-dasharray="4 5" opacity=".5"/><circle cx="${xb}" cy="83" r="9" fill="#f2b632" class="a-glow"/>`+me(xb,68)+vT(xb,40,'答え '+(b<0?'−'+(-b):b),'text-anchor="middle" font-size="14" font-weight="900" fill="currentColor"');
+ return vS(W,H,g,'数直線')}
+function mAdd(a,b,pl){const d=pl?b:-b,ans=a+d,f=[];
+ if(!pl&&b<0)f.push({s:vX([`${S(a)} − `,[P(b),'hl']],[`${S(a)} `,['＋ '+(-b),'new']]),c:'ひく数の符号を逆にして、たし算に直す。<b>−(−'+(-b)+') は ＋'+(-b)+'</b>'});
+ else if(!pl)f.push({s:vX([`${S(a)} `,['− '+b,'hl']],[`${S(a)} `,['＋ ('+S(-b)+')','new']]),c:'ひき算は「符号を逆にしてたす」と考える'});
+ f.push({s:mLine(a,d,0),c:`スタートは ${S(a)}`},{s:mLine(a,d,1),c:d>0?`＋${d} だから、右へ ${d} 進む`:`−${-d} だから、左へ ${-d} 進む`},{s:mLine(a,d,2),c:`着いたところが答え → <b>${S(ans)}</b>`});return vSteps(f)}
+// ---- かけ算：マイナスを数える ----
+function mMul(fs,ans){const ng=fs.filter(v=>v<0).length;
+ return vSteps([{s:vChips(fs.map((v,i)=>[P(v),v<0?'m':'n'])),c:'まず数字は置いておいて、<b>マイナスの個数</b>を数える'},
+  {s:vChips(fs.map((v,i)=>[v<0?'−':'＋',v<0?'m a-pop':'n',i?'d'+Math.min(i,4):''])),c:`マイナスが <b>${ng}個</b> → ${ng%2?'奇数なので答えは <b>−</b>':'偶数なので答えは <b>＋</b>'}`},
+  {s:vX(fs.map(v=>String(Math.abs(v))).join(' × ')+' = '+Math.abs(ans)),c:'次に、符号をはずした数どうしをかける'},
+  {s:vX([[S(ans),'big']]),c:`符号と数を合わせて → <b>${S(ans)}</b>`}])}
+// ---- 式の計算を順番に（ハイライトの部分を先に）----
+function mFlow(steps){return vSteps(steps.map(([line,c])=>({s:vX(line),c})))}
+// ---- 文字式のタイル ----
+const termTxt=(c,v,first)=>{const a=Math.abs(c),body=v?(a===1?v:a+v):''+a;return first?(c<0?'−':'')+body:(c<0?'− ':'＋ ')+body};
+function mTiles(a,b,c,d){const xs=[[a,'x'],[b,''],[c,'x'],[d,'']];
+ return vSteps([{s:vChips(xs.map(([k,v],i)=>[termTxt(k,v,i===0),v?'x':'n'])),c:'青が <b>x の項</b>、黄が <b>数の項</b>'},
+  {s:vChips([[termTxt(a,'x',true),'x'],[termTxt(c,'x'),'x','a-pop'],[termTxt(b,''),'n'],[termTxt(d,''),'n','a-pop']]),c:'同じ色どうしを集める（同類項）'},
+  {s:vChips([[poly([[a+c,'x']]),'x','a-pop'],[termTxt(b+d,''),'n','a-pop d1']]),c:`x の項：${S(a)}＋${P(c)}＝${S(a+c)}、数：${S(b)}＋${P(d)}＝${S(b+d)}`},
+  {s:vX([[lin(a+c,b+d),'big']]),c:`→ <b>${lin(a+c,b+d)}</b>`}])}
+// ---- 分配法則：かっこの前の数を両方にかける矢印 ----
+function mDist(k,p,r){const kt=(k<0?'−':'')+Math.abs(k),t1=poly([[p,'x']]),t2=(r<0?'− ':'＋ ')+Math.abs(r),W=340;
+ const base=`${vT(50,74,kt,'text-anchor="middle" font-size="26" font-weight="900" fill="currentColor"')}${vT(92,74,'(','text-anchor="middle" font-size="30" fill="currentColor"')}${vT(150,74,t1,'text-anchor="middle" font-size="26" font-weight="900" fill="currentColor"')}${vT(235,74,t2,'text-anchor="middle" font-size="26" font-weight="900" fill="currentColor"')}${vT(290,74,')','text-anchor="middle" font-size="30" fill="currentColor"')}`;
+ const arcs=`<path d="M50 50Q100 2 150 48" fill="none" stroke="#d9435a" stroke-width="3" pathLength="100" class="a-draw"/><path d="M50 50Q142 -12 235 48" fill="none" stroke="#2f9e5b" stroke-width="3" pathLength="100" class="a-draw d1"/>`;
+ return vSteps([{s:vS(W,96,base,'式'),c:'かっこの前の数は、かっこの中の<b>全部の項</b>にかける'},
+  {s:vS(W,96,base+arcs,'分配の矢印'),c:`${P(k)} を ${t1} にも、${t2.replace('＋ ','')} にもかける`},
+  {s:vX([`${P(k)}×${t1} = `,[poly([[k*p,'x']]),'new']],[`${P(k)}×${P(r)} = `,[S(k*r),'new']]),c:k<0?'マイナスをかけると、符号がひっくり返る':'それぞれかけ算する'},
+  {s:vX([[lin(k*p,k*r),'big']]),c:`→ <b>${lin(k*p,k*r)}</b>`}])}
+// ---- 天びん：方程式の操作 ----
+function mBal(steps){return vSteps(steps.map(([l,r,c])=>({s:vBalance(l,r),c})))}
+// ---- 座標：比例・反比例・対称 ----
+function mProp(a,p,q,r,ans){return vSteps([{s:vCoord({pts:[[p,q,pt(p,q)]]}),c:`わかっている点 ${pt(p,q)} を打つ`},
+ {s:vCoord({pts:[[p,q,pt(p,q)]],line:a,anim:true}),c:`比例のグラフは<b>原点を通る直線</b>。a = ${S(q)} ÷ ${P(p)} = ${S(a)}`},
+ {s:vCoord({pts:[[p,q],[r,ans,pt(r,ans)]],line:a,anim:true}),c:`x = ${S(r)} のところを見ると y = <b>${S(ans)}</b>`}])}
+function mInv(a,p,q,r,ans){return vSteps([{s:vCoord({pts:[[p,q,pt(p,q)]]}),c:`わかっている点 ${pt(p,q)} を打つ`},
+ {s:vCoord({pts:[[p,q,pt(p,q)]],rect:[p,q],anim:true}),c:`原点とこの点でできる長方形の面積 = x × y = <b>${S(a)}</b>（これが比例定数）`},
+ {s:vCoord({pts:[[p,q]],inv:a,anim:true}),c:'反比例のグラフは、<b>どこでも長方形の面積が同じ</b>になる曲線（双曲線）'},
+ {s:vCoord({pts:[[p,q],[r,ans,pt(r,ans)]],inv:a,rect:[r,ans],anim:true}),c:`x = ${S(r)} なら、面積が ${S(a)} になる y は <b>${S(ans)}</b>`}])}
+function mQuad(x,y,ans){const n=x>0?(y>0?1:4):(y>0?2:3);return vSteps([{s:vCoord({pts:[[x,y,pt(x,y)]]}),c:`x 座標 ${S(x)} の${x>0?'右':'左'}、y 座標 ${S(y)} の${y>0?'上':'下'}に点を打つ`},
+ {s:vCoord({pts:[[x,y,pt(x,y)]],quad:n,anim:true}),c:`${x>0?'右':'左'}${y>0?'上':'下'}は <b>${ans}</b>（右上が第1、反時計回りに 2・3・4）`}])}
+function mSym(x,y,ax,nx,ny){return vSteps([{s:vCoord({pts:[[x,y,pt(x,y)]]}),c:`もとの点 ${pt(x,y)}`},
+ {s:vCoord({pts:[[x,y,pt(x,y)],[nx,ny,pt(nx,ny)]],mirror:[x,y,nx,ny],anim:true}),c:`${ax}${ax==='原点'?'をはさんで反対側':'を折り目にして折り返す'} → ${ax==='x軸'?'y の符号だけ逆':ax==='y軸'?'x の符号だけ逆':'x も y も符号が逆'}`}])}
+// ---- おうぎ形：円の何分のいくつか ----
+const gcd2=(a,b)=>b?gcd2(b,a%b):a;
+function mSector(r,a,kind,ans){const g=gcd2(a,360);return vSteps([{s:vSector(r,360),c:kind==='arc'?`円ぜんぶの周の長さは 2π × ${r} = ${2*r}π`:`円ぜんぶの面積は π × ${r}² = ${r*r}π`},
+ {s:vSector(r,a),c:`中心角 ${a}° は、360° の <b>${a/g}/${360/g}</b>`},
+ {s:vX([kind==='arc'?`${2*r}π × ${fr(a/g,360/g)}`:`${r*r}π × ${fr(a/g,360/g)}`],[[ans,'big']]),c:'円ぜんぶに、その割合をかける'}])}
+// ---- 立体：円錐は円柱の 1/3 ----
+function mCone(r,h,ans){const pour=`<path d="M60 40V140A60 16 0 0 0 180 140V40" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="120" cy="40" rx="60" ry="16" fill="none" stroke="currentColor" stroke-width="2.2"/>
+ <rect x="61" y="${140-33}" width="118" height="33" fill="#7fc8ff" opacity=".6" class="a-fade"/><rect x="61" y="${140-66}" width="118" height="33" fill="#7fc8ff" opacity=".6" class="a-fade d2"/><rect x="61" y="${140-99}" width="118" height="33" fill="#7fc8ff" opacity=".6" class="a-fade d4"/>
+ <path d="M205 40l20 0l-10 26z" fill="#f2b632" stroke="currentColor" stroke-width="1.5"/>${vT(215,86,'3杯','text-anchor="middle" font-size="14" font-weight="900" fill="currentColor"')}`;
+ return vSteps([{s:vSolid('cone',r+' cm',h+' cm'),c:'円錐の体積は、同じ底面・同じ高さの円柱と比べると…'},
+  {s:vS(240,175,pour,'円錐で水を3杯'),c:'円錐の入れ物で水を入れると、<b>3杯</b>でちょうど円柱がいっぱいになる'},
+  {s:vX(`${fr(1,3)} × π × ${r}² × ${h}`,[[ans,'big']]),c:'だから 体積 ＝ <b>1/3</b> × 底面積 × 高さ'}])}
+// ---- データ：並べて真ん中 ----
+function mMedian(v,med){const s=[...v].sort((a,b)=>a-b),n=s.length,mid=n%2?[3]:[3,4];
+ return vSteps([{s:vChips(v.map(x=>[x,'k'])),c:'このままでは真ん中がわからない'},
+  {s:vChips(s.map((x,i)=>[x,mid.includes(i)?'n a-pop':'k'])),c:`小さい順に並べる。${n}個なので真ん中は ${n%2?'4番目':'4番目と5番目'}`},
+  {s:vDots(v,med,'中央値 '+fm(med)),c:`→ 中央値は <b>${fm(med)} 点</b>`}])}
+function mMode(v,m){return vSteps([{s:vChips(v.map(x=>[x,x===m?'n':'k'])),c:`いちばん多く出てくる値をさがす`},{s:vDots(v,m,'最頻値 '+m),c:`${m} が3回 → 最頻値は <b>${m} 点</b>`}])}
+function mRange(v){const s=[...v].sort((a,b)=>a-b),mx=s[s.length-1],mn=s[0];return vSteps([{s:vChips(s.map((x,i)=>[x,i===0||i===s.length-1?'m':'k'])),c:`いちばん大きい値 ${mx} と、いちばん小さい値 ${mn}`},{s:vX(`${mx} − ${mn} = `,[[mx-mn,'big']]),c:'範囲 ＝ 最大値 − 最小値'}])}
+
+// 小6算数の図解
+const S=n=>n<0?"−"+(-n):""+n,P=n=>n<0?"("+S(n)+")":""+n,pt=(x,y)=>`(${S(x)}, ${S(y)})`;
+const FR=(n,d)=>d===1?String(n):`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};const lcm=(a,b)=>a/gcd(a,b)*b;
+const red=(n,d)=>{const g=gcd(n,d);return[n/g,d/g]};const FRr=(n,d)=>{const[a,b]=red(n,d);return FR(a,b)};
+const HL6='var(--c2,#ff3b5c)',BL6='#2b6bff';
+const t6=(x,y,t,o='')=>vT(x,y,t,`font-size="13" font-weight="800" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4" ${o}`);
+// 面積図：a/b × c/d（たてを b 等分して a、よこを d 等分して c）
+function aFracMul(a,b,c,d){const W=220,H=150,x0=60,y0=20,w=W-80,h=H-40;let g=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-width="2"/>`;
+ const cell=(i,j,fill,cls)=>`<rect x="${x0+j*w/d}" y="${y0+i*h/b}" width="${w/d}" height="${h/b}" fill="${fill}" stroke="currentColor" stroke-opacity=".4" ${cls}/>`;
+ const f1=[],f2=[],f3=[];for(let i=0;i<b;i++)for(let j=0;j<d;j++){f1.push(cell(i,j,i<a?'var(--c,#ffd23f)':'none',''));f2.push(cell(i,j,j<c?'#9fc3ff':'none','fill-opacity=".7"'));f3.push(cell(i,j,i<a&&j<c?HL6:'none',i<a&&j<c?'class="a-pop"':''))}
+ const lab=(t)=>t6(10,y0+h/2,t);
+ return vSteps([{s:vS(W+40,H,f1.join('')+g+lab(`${a}/${b}`),'面積図'),c:`1 m² のうち たての ${FR(a,b)} をぬる`},{s:vS(W+40,H,f1.join('')+f2.join('')+g,'面積図'),c:`そのうち よこの ${FR(c,d)} を重ねる`},{s:vS(W+40,H,f3.join('')+g,'面積図'),c:`重なりは ${b*d} こに分けたうちの ${a*c} こ → ${FR(a*c,b*d)}（分子どうし・分母どうしをかける）`}])}
+// わり算 → 逆数のかけ算
+function aFracDiv(a,b,c,d){return mFlow([[[FR(a,b),' ÷ ',[FR(c,d),'hl']],'わる数をひっくり返して（逆数）'],[[FR(a,b),' × ',[FR(d,c),'new']],'かけ算にする'],[[`${FR(a*d,b*c)}`],'分子どうし・分母どうしをかける'],[[[FRr(a*d,b*c),'big']],'約分できるときは約分']])}
+// 割合のテープ図
+function aTape(base,ratio,cmp,unit=''){const W=320,bw=260,x0=30,pw=Math.min(bw*ratio,bw*1.2);return vS(W+20,120,`<rect x="${x0}" y="30" width="${bw}" height="26" rx="6" fill="#9fc3ff" stroke="currentColor"/><rect x="${x0}" y="66" width="${pw}" height="26" rx="6" fill="var(--c,#ffd23f)" stroke="currentColor" class="a-up"/>
+ ${t6(x0+bw/2,48,`もとにする量 ${base}${unit}（＝1）`,'text-anchor="middle" font-size="12"')}${t6(pw<140?x0+pw+6:x0+pw/2,84,`くらべる量 ${cmp}${unit}`,`text-anchor="${pw<140?'start':'middle'}" font-size="12"`)}<path d="M${x0+pw} 20V102" stroke="${HL6}" stroke-dasharray="4 3"/>${t6(x0+pw,114,`割合 ${fm(ratio)}`,'text-anchor="middle" font-size="12" fill="'+HL6+'"')}`,'テープ図')}
+// 比例配分：全体を a:b に分ける
+function aBun(tot,a,b,unit){const W=320,x0=30,bw=260,u=bw/(a+b);let g='';for(let i=0;i<a+b;i++)g+=`<rect x="${x0+i*u}" y="40" width="${u}" height="30" fill="${i<a?'#9fc3ff':'var(--c,#ffd23f)'}" stroke="currentColor" class="a-pop" style="animation-delay:${i*.12}s"/>`;
+ return vS(W+20,120,g+t6(x0+bw/2,26,`全体 ${tot}${unit} を ${a + b} 等分`,'text-anchor="middle"')+t6(x0+a*u/2,94,`${a}つ分 ＝ ${fm(tot/(a+b)*a)}${unit}`,'text-anchor="middle" fill="'+BL6+'"')+t6(x0+a*u+b*u/2,112,`${b}つ分 ＝ ${fm(tot/(a+b)*b)}${unit}`,'text-anchor="middle"'),'比例配分')}
+// 速さの三角形（は・じ・き）
+function aHaji(hide){return vS(300,170,`<path d="M150 14L270 150H30Z" fill="var(--c,#ffd23f)" fill-opacity=".35" stroke="currentColor" stroke-width="2"/><line x1="90" y1="84" x2="210" y2="84" stroke="currentColor" stroke-width="2"/><line x1="150" y1="84" x2="150" y2="150" stroke="currentColor" stroke-width="2"/>${[['道のり',150,66,'d'],['速さ',100,124,'v'],['時間',200,124,'t']].map(([t,x,y,k])=>t6(x,y,t,`text-anchor="middle" font-size="${k===hide?17:14}"${k===hide?` fill="${HL6}" class="a-blink"`:''}`)).join('')}${t6(150,166,'かくした所：上 ÷ 下、下どうしは ×','text-anchor="middle" font-size="11"')}`,'速さ・時間・道のり')}
+// 進む線：v で t 時間 → d
+function aRun(v,t,d,u){const W=330,px=x=>20+x/d*(W-50);let g=`<line x1="20" y1="70" x2="${W-30}" y2="70" stroke="currentColor" stroke-width="2"/>`;for(let i=0;i<=t&&t<=10;i++)g+=`<line x1="${px(v*i)}" y1="62" x2="${px(v*i)}" y2="78" stroke="currentColor"/>`+(i?t6(px(v*i),96,`${i}${u}`,'text-anchor="middle" font-size="10"'):'');
+ return vS(W,110,g+`<circle cx="20" cy="56" r="9" fill="${HL6}"><animate attributeName="cx" values="20;${W-30}" dur="2.4s" repeatCount="indefinite"/></circle>`+t6(W/2,30,`1${u}に ${v} 進む × ${t}${u} ＝ ${d}`,'text-anchor="middle"'),'進むようす')}
+// 円の面積：おうぎを並べかえて長方形
+function aCircle(r){const n=12,R=60;let pie='',re='';for(let i=0;i<n;i++){const a1=i/n*2*Math.PI,a2=(i+1)/n*2*Math.PI;pie+=`<path d="M80 80L${80+R*Math.cos(a1)} ${80+R*Math.sin(a1)}A${R} ${R} 0 0 1 ${80+R*Math.cos(a2)} ${80+R*Math.sin(a2)}Z" fill="${i%2?'var(--c,#ffd23f)':'#9fc3ff'}" stroke="currentColor" stroke-width=".8"/>`;
+  const w=2*Math.PI*R/n,x=20+Math.floor(i/1)*w/2,up=i%2===0;re+=`<path d="${up?`M${x} 140L${x+w/2} ${140-R}L${x+w} 140Z`:`M${x} ${140-R}L${x+w/2} 140L${x+w} ${140-R}Z`}" fill="${i%2?'var(--c,#ffd23f)':'#9fc3ff'}" stroke="currentColor" stroke-width=".8" class="a-pop" style="animation-delay:${i*.08}s"/>`}
+ return vSteps([{s:vS(180,170,pie+t6(80,160,`半径 ${r}`,'text-anchor="middle"'),'円'),c:'円を細かいおうぎ形に切って…'},{s:vS(240,170,re+t6(120,160,`よこ ＝ 円周の半分（半径 × 3.14）`,'text-anchor="middle" font-size="11"')+t6(4,110,'たて＝半径','font-size="11"'),'並べかえ'),c:'交互に並べると、ほぼ長方形に！'},{s:vX(['円の面積 ＝ 半径 × 半径 × 3.14'],[`${r} × ${r} × 3.14 ＝ `,[fm(r*r*3.14),'big']]),c:'たて × よこ ＝ 半径 ×（半径 × 3.14）'}])}
+// 角柱・円柱の体積：底面積をつみ上げる
+function aVol(kind,a,b,h,ans){const base=kind==='cyl'?`<ellipse cx="110" cy="140" rx="60" ry="16" fill="var(--c,#ffd23f)" stroke="currentColor"/>`:`<path d="M50 140L110 156L170 140L110 124Z" fill="var(--c,#ffd23f)" stroke="currentColor"/>`;let lay='';for(let i=1;i<=Math.min(h,6);i++){const y=140-i*16;lay+=(kind==='cyl'?`<ellipse cx="110" cy="${y}" rx="60" ry="16" fill="var(--c,#ffd23f)" fill-opacity=".7" stroke="currentColor"/>`:`<path d="M50 ${y}L110 ${y+16}L170 ${y}L110 ${y-16}Z" fill="var(--c,#ffd23f)" fill-opacity=".7" stroke="currentColor"/>`).replace('/>',` class="a-up" style="animation-delay:${i*.2}s"/>`)}
+ return vSteps([{s:vS(240,180,base+t6(200,146,'底面積','font-size="12" fill="'+HL6+'"'),'底面'),c:kind==='cyl'?`底面は円：${a} × ${a} × 3.14`:`底面積 ＝ ${a} × ${b}${kind==='tri'?' ÷ 2':''}`},{s:vS(240,180,base+lay+t6(200,70,`高さ ${h}`,'font-size="12"'),'つみ上げ'),c:'底面を高さの分だけつみ上げる'},{s:vX(['柱の体積 ＝ 底面積 × 高さ'],[[ans,'big']]),c:'計算する'}])}
+// 線対称・点対称
+const SHAPES={正方形:{p:[[-50,-50],[50,-50],[50,50],[-50,50]],ax:4,pt:1},長方形:{p:[[-70,-40],[70,-40],[70,40],[-70,40]],ax:2,pt:1},正三角形:{p:[[0,-60],[52,30],[-52,30]],ax:3,pt:0},二等辺三角形:{p:[[0,-60],[40,40],[-40,40]],ax:1,pt:0},平行四辺形:{p:[[-60,-35],[40,-35],[60,35],[-40,35]],ax:0,pt:1},ひし形:{p:[[0,-60],[40,0],[0,60],[-40,0]],ax:2,pt:1},正六角形:{p:[...Array(6)].map((_,i)=>[60*Math.cos(i*Math.PI/3),60*Math.sin(i*Math.PI/3)]),ax:6,pt:1},台形:{p:[[-35,-35],[35,-35],[60,35],[-60,35]],ax:1,pt:0},正五角形:{p:[...Array(5)].map((_,i)=>[60*Math.cos(i*2*Math.PI/5-Math.PI/2),60*Math.sin(i*2*Math.PI/5-Math.PI/2)]),ax:5,pt:0}};
+function aSym(n,show=true){const s=SHAPES[n],c=[110,90];let g=`<path d="M${s.p.map(([x,y])=>(c[0]+x).toFixed(1)+' '+(c[1]+y).toFixed(1)).join('L')}Z" fill="var(--c,#ffd23f)" fill-opacity=".5" stroke="currentColor" stroke-width="2"/>`;
+ if(show){const k=s.ax;for(let i=0;i<k;i++){let a;if(n==='正方形')a=i*Math.PI/4;else if(n==='長方形'||n==='ひし形')a=i*Math.PI/2;else if(n==='正六角形')a=i*Math.PI/6;else if(n==='正三角形')a=-Math.PI/2+i*Math.PI/3*2/2*2/2*3/3*(1)*(2/2)+i*Math.PI/3*0;else a=-Math.PI/2+i*Math.PI/k;if(n==='正三角形')a=-Math.PI/2+i*2*Math.PI/3;if(n==='正五角形')a=-Math.PI/2+i*2*Math.PI/5;if(n==='二等辺三角形'||n==='台形')a=Math.PI/2;
+  g+=`<line x1="${c[0]-85*Math.cos(a)}" y1="${c[1]-85*Math.sin(a)}" x2="${c[0]+85*Math.cos(a)}" y2="${c[1]+85*Math.sin(a)}" stroke="${BL6}" stroke-width="2" stroke-dasharray="5 4" class="a-fade" style="animation-delay:${i*.2}s"/>`}
+  if(s.pt)g+=`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="${HL6}" class="a-pop d3"/>`}
+ return vS(330,180,g+(show?t6(220,40,`対称の軸：${s.ax}本`,'fill="'+BL6+'"')+t6(220,64,s.pt?'点対称：〇（赤い点が中心）':'点対称：×','fill="'+HL6+'"')+t6(220,150,'線対称：軸で折ると重なる','font-size="10.5"')+t6(220,166,'点対称：180°回すと重なる','font-size="10.5"'):''),n)}
+// 平均：ならす
+function aAvg(v){const mx=Math.max(...v),avg=v.reduce((a,b)=>a+b)/v.length,W=300,bw=(W-40)/v.length,py=x=>140-x/mx*110;let g='',g2='';v.forEach((x,i)=>{g+=`<rect x="${20+i*bw+4}" y="${py(x)}" width="${bw-8}" height="${140-py(x)}" fill="#9fc3ff" stroke="currentColor"/>`+t6(20+i*bw+bw/2,py(x)-4,x,'text-anchor="middle" font-size="11"');g2+=`<rect x="${20+i*bw+4}" y="${py(x)}" width="${bw-8}" height="${140-py(x)}" fill="#9fc3ff" stroke="currentColor"><animate attributeName="y" to="${py(avg)}" dur="1.4s" fill="freeze"/><animate attributeName="height" to="${140-py(avg)}" dur="1.4s" fill="freeze"/></rect>`});
+ return vSteps([{s:vS(W,160,g+`<line x1="16" y1="140" x2="${W-16}" y2="140" stroke="currentColor"/>`,'データ'),c:'でこぼこを…'},{s:vS(W,160,g2+`<line x1="16" y1="${py(avg)}" x2="${W-16}" y2="${py(avg)}" stroke="${HL6}" stroke-width="2.5" stroke-dasharray="5 3"/>`+t6(W-18,py(avg)-6,`平均 ${fm(avg)}`,'text-anchor="end" fill="'+HL6+'"')+`<line x1="16" y1="140" x2="${W-16}" y2="140" stroke="currentColor"/>`,'ならす'),c:`ならして同じ高さにする ＝ <b>平均</b>（合計 ${v.reduce((a,b)=>a+b)} ÷ ${v.length} こ）`}])}
+// 樹形図
+function aTree(items,k){const lines=[];const rec=p=>{if(p.length===k){lines.push(p);return}for(const x of items)if(!p.includes(x))rec([...p,x])};rec([]);const show=lines.filter(l=>l[0]===items[0]);
+ const H=Math.max(80,24+show.length*24),Y=(i)=>16+i*24;let g=t6(30,H/2+5,items[0],'text-anchor="middle" font-size="16" fill="'+HL6+'"');
+ const nodes={};show.forEach((l,i)=>{for(let j=1;j<k;j++){const key=l.slice(0,j+1).join('');if(!nodes[key])nodes[key]={y:[],x:30+j*80,t:l[j],par:l.slice(0,j).join('')};nodes[key].y.push(Y(i))}});
+ const pos=key=>key.length===1?H/2:(nodes[key].y.reduce((a,b)=>a+b)/nodes[key].y.length);
+ Object.entries(nodes).forEach(([key,n],m)=>{const y=pos(key),py=pos(n.par),px=n.x-80;g+=`<g class="a-fade" style="animation-delay:${m*.1}s"><line x1="${px+12}" y1="${py}" x2="${n.x-12}" y2="${y}" stroke="currentColor" stroke-opacity=".5"/>${t6(n.x,y+5,n.t,'text-anchor="middle" font-size="14"')}</g>`});
+ return vS(330,H,g+t6(320,H/2+5,`${show.length} 通り × ${items.length}`,'text-anchor="end" fill="'+HL6+'" font-size="12"'),'樹形図')}
+// 小6算数の問題
+const fpair=()=>{let d,n;do{d=R(2,9);n=R(1,d-1)}while(gcd(n,d)>1);return[n,d]};
+const FA=(n,d)=>{const[a,b]=red(n,d);return FR(a,b)};
+def('f-mul','分数のかけ算',()=>{let[a,b]=fpair(),[c,d]=fpair();if(Math.random()<.3){c=R(2,6);d=1}
+ const ans=FA(a*c,b*d),naive=FR(a*c,b*d);return V(Q(L('計算しよう',`${FR(a,b)} × ${FR(c,d)}`),ans,[[FA(a+c,b+d),'分子・分母をたす罠'],naive!==ans?[naive,'約分わすれ']:FA(a*d,b*c),[FA(a*d,b*c),'わり算と混同'],FA(a*c+1,b*d)],`分子どうし・分母どうしをかける<br>${FR(a,b)} × ${FR(c,d)} ＝ ${FR(a*c,b*d)}${naive!==ans?' ＝ <b>'+ans+'</b>（約分）':''}`,()=>FA(R(1,20),R(2,30))),{e:d>1&&b*d<=36?aFracMul(a,b,c,d):mFlow([[[FR(a,b),' × ',c],'整数は分子にかける'],[[FR(a*c,b)],'分母はそのまま'],[[[ans,'big']],'約分できたら約分']])})});
+def('f-div','分数のわり算',()=>{let[a,b]=fpair(),[c,d]=fpair();if(Math.random()<.25){c=R(2,6);d=1}
+ const ans=FA(a*d,b*c);return V(Q(L('計算しよう',`${FR(a,b)} ÷ ${FR(c,d)}`),ans,[[FA(a*c,b*d),'ひっくり返し忘れ'],[FA(b*c,a*d),'わられる数をひっくり返した'],FA(a*d+1,b*c)],`わる数の <b>逆数</b> をかける<br>${FR(a,b)} × ${FR(d,c)} ＝ ${FR(a*d,b*c)} ＝ <b>${ans}</b>`,()=>FA(R(1,20),R(2,30))),{e:aFracDiv(a,b,c,d)})});
+def('f-mix','小数・分数・整数のまじった計算',()=>{const t=R(0,2);
+ if(t===0){const x=pick([[0.2,1,5],[0.4,2,5],[0.5,1,2],[0.6,3,5],[0.8,4,5],[0.25,1,4],[0.75,3,4]]),[c,d]=fpair();const ans=FA(x[1]*c,x[2]*d);return V(Q(L('計算しよう',`${x[0]} × ${FR(c,d)}`),ans,[[FA(x[1]+c,x[2]+d),'たし算と混同'],FA(x[1]*d,x[2]*c),FA(x[1]*c+1,x[2]*d)],`小数を分数に：${x[0]} ＝ ${FR(x[1],x[2])}<br>${FR(x[1],x[2])} × ${FR(c,d)} ＝ <b>${ans}</b>`,()=>FA(R(1,12),R(2,40))),{e:mFlow([[[[String(x[0]),'hl'],' × ',FR(c,d)],'小数は分数になおす'],[[[FR(x[1],x[2]),'new'],' × ',FR(c,d)],`${x[0]} ＝ ${FR(x[1],x[2])}`],[[[ans,'big']],'分数のかけ算']])})}
+ if(t===1){const[a,b]=fpair(),k=R(2,6),[c,d]=fpair();const ans=FA(a*k*d,b*c);return V(Q(L('計算しよう',`${FR(a,b)} × ${k} ÷ ${FR(c,d)}`),ans,[[FA(a*k*c,b*d),'ひっくり返し忘れ'],FA(a*d,b*c*k),FA(a+k,b)],`÷ ${FR(c,d)} は × ${FR(d,c)}<br>${FR(a,b)} × ${FR(k,1)} × ${FR(d,c)} ＝ <b>${ans}</b>`,()=>FA(R(1,30),R(2,30))),{e:mFlow([[[FR(a,b),' × ',k,' ',['÷ '+FR(c,d),'hl']],'わり算をかけ算に'],[[FR(a,b),' × ',FR(k,1),' × ',[FR(d,c),'new']],'整数は「/1」の分数と考える'],[[[ans,'big']],'まとめて計算・約分']])})}
+ const a=pick([1.2,2.4,3.6,0.9,1.5]),b=pick([0.3,0.4,0.6,0.5]),ans=fm(a/b);if(!Number.isInteger(a/b*10))return SK['f-mix'].g();return Q(L('計算しよう',`${a} ÷ ${b}`),ans,[[fm(a*b),'かけ算と混同'],[fm(a/b/10),'小数点の位置の罠'],fm(a/b*10)],`わる数が整数になるように、両方を10倍：${fm(a*10)} ÷ ${fm(b*10)} ＝ <b>${ans}</b>`,()=>fm(a/b+R(1,5)))});
+def('yaku','約数と倍数',()=>{const t=R(0,1),a=pick([6,8,9,12,14,15,16,18,20,24]),b=pick([4,6,8,9,10,12,15,16,18,30]);if(a===b)return SK.yaku.g();
+ if(t===0){const g=gcd(a,b);return V(Q(L(`${a} と ${b} の最大公約数は？`),String(g),[[String(a*b),'公倍数と混同'],String(lcm(a,b)),String(g===1?2:g/ (g%2?1:2))],`${a} の約数と ${b} の約数で、共通でいちばん大きい数 → <b>${g}</b>`,()=>String(R(1,12))),{e:vSteps([{s:vChips([...Array(a)].map((_,i)=>i+1).filter(i=>a%i===0).map(i=>[i,b%i===0?(i===g?'r a-pop':'g'):'k'])),c:`${a} の約数（緑は ${b} の約数でもある）`},{s:vChips([...Array(b)].map((_,i)=>i+1).filter(i=>b%i===0).map(i=>[i,a%i===0?(i===g?'r a-pop':'g'):'k'])),c:`${b} の約数。共通でいちばん大きいのは <b>${g}</b>`}])})}
+ const l=lcm(a,b);return V(Q(L(`${a} と ${b} の最小公倍数は？`),String(l),[[String(gcd(a,b)),'公約数と混同'],[String(a*b),'かけただけ'],String(l*2)].filter((x,i,ar)=>ar.findIndex(y=>(Array.isArray(y)?y[0]:y)===(Array.isArray(x)?x[0]:x))===i),`${a} の倍数と ${b} の倍数で、共通でいちばん小さい数 → <b>${l}</b>`,()=>String(l+R(1,20))),{e:vSteps([{s:vChips([...Array(Math.min(12,l/a+2))].map((_,i)=>a*(i+1)).map(x=>[x,x===l?'r a-pop':x%b===0?'g':'k'])),c:`${a} の倍数`},{s:vChips([...Array(Math.min(12,l/b+2))].map((_,i)=>b*(i+1)).map(x=>[x,x===l?'r a-pop':x%a===0?'g':'k'])),c:`${b} の倍数。共通でいちばん小さいのは <b>${l}</b>`}])})});
+
+def('wari','割合と百分率',()=>{const t=R(0,2),base=pick([40,50,80,120,200,250,400,500,800]),p=pick([10,15,20,25,30,40,60,75,80,120]),cmp=base*p/100;if(!Number.isInteger(cmp))return SK.wari.g();
+ if(t===0)return V(Q(L(`${base} 人のうち ${cmp} 人が賛成した。賛成した人の割合は何%？`),p+'%',[[fm(base/cmp*100)+'%','わる順の罠'],fm(p/10)+'%',fm(cmp)+'%'],`割合 ＝ くらべる量 ÷ もとにする量<br>${cmp} ÷ ${base} ＝ ${fm(p/100)} → <b>${p}%</b>`,()=>(p+R(1,9))+'%'),{e:aTape(base,p/100,cmp,'人')});
+ if(t===1)return V(Q(L(`${base} 円の ${p}% は何円？`),cmp+'円',[[fm(base/p*100)+'円','わり算の罠'],fm(base*p)+'円',(base-cmp)+'円'],`くらべる量 ＝ もとにする量 × 割合<br>${base} × ${fm(p/100)} ＝ <b>${cmp} 円</b>`,()=>(cmp+R(1,20))+'円'),{e:aTape(base,p/100,cmp,'円')});
+ return V(Q(L(`ある数の ${p}% が ${cmp} です。ある数は？`),String(base),[[fm(cmp*p/100),'かけ算の罠'],String(cmp),String(base*2)],`もとにする量 ＝ くらべる量 ÷ 割合<br>${cmp} ÷ ${fm(p/100)} ＝ <b>${base}</b>`,()=>String(base+R(1,50))),{e:aTape(base,p/100,cmp)})});
+def('hi-simp','比を簡単にする',()=>{const t=R(0,2);let a,b,txt;if(t===0){const g=R(2,9);a=R(1,9);b=R(1,9);if(gcd(a,b)>1||a===b)return SK['hi-simp'].g();txt=`${a*g} : ${b*g}`;const ans=`${a} : ${b}`;return V(Q(L('比を簡単にしよう',txt),ans,[[`${b} : ${a}`,'順番の罠'],`${a*2} : ${b*2}`,`${a+1} : ${b}`],`両方を ${g} でわる → <b>${ans}</b>`,()=>`${R(1,9)} : ${R(1,9)}`),{e:mFlow([[[[txt,'hl']],'両方を同じ数でわっても比は同じ'],[[`${a*g} ÷ ${g} : ${b*g} ÷ ${g}`],`最大公約数 ${g} でわる`],[[[ans,'big']],'これ以上われない']])})}
+ if(t===1){a=R(1,9);b=R(1,9);if(gcd(a,b)>1||a===b)return SK['hi-simp'].g();const x=fm(a/10),y=fm(b/10),ans=`${a} : ${b}`;return Q(L('比を簡単にしよう',`${x} : ${y}`),ans,[[`${x*1} : ${y*1}`.replace(/^/,''),'小数のまま'],`${b} : ${a}`,`${a*10} : ${b*10}`],`両方を10倍して整数に → <b>${ans}</b>`,()=>`${R(1,9)} : ${R(1,9)}`)}
+ const[p,q]=fpair(),[r,s]=fpair();if(p*s===q*r)return SK['hi-simp'].g();const L2=lcm(q,s),A=p*L2/q,B=r*L2/s,g=gcd(A,B),ans=`${A/g} : ${B/g}`;return Q(L('比を簡単にしよう',`${FR(p,q)} : ${FR(r,s)}`),ans,[[`${p} : ${r}`,'分子だけ見た'],`${B/g} : ${A/g}`,`${q} : ${s}`],`両方に分母の最小公倍数 ${L2} をかける → ${A} : ${B} → <b>${ans}</b>`,()=>`${R(1,9)} : ${R(1,9)}`)});
+def('hi-x','比の値・等しい比',()=>{if(Math.random()<.4){const a=R(1,9),b=R(2,9);if(a===b)return SK['hi-x'].g();const ans=FA(a,b);return Q(L(`${a} : ${b} の比の値は？`),ans,[[FA(b,a),'逆の罠'],FR(a+b,b),String(a*b)],`比の値 ＝ 前 ÷ 後 → ${a} ÷ ${b} ＝ <b>${ans}</b>`,()=>FA(R(1,9),R(2,9)))}
+ const a=R(1,9),b=R(1,9),k=R(2,9);if(a===b)return SK['hi-x'].g();return V(Q(L('x にあてはまる数は？',`${a} : ${b} ＝ x : ${b*k}`),String(a*k),[[String(a+b*k-b),'たし算の罠'],String(b*k/a|0||1),String(a*k+k)],`後ろが ${b} → ${b*k}（${k} 倍）→ 前も ${k} 倍<br>x ＝ ${a} × ${k} ＝ <b>${a*k}</b>`,()=>String(R(2,60))),{e:mFlow([[[`${a} : ${b} ＝ x : `,[String(b*k),'hl']],`${b} が ${b*k} に → ${k} 倍`],[[[`${a} × ${k}`,'new'],` : ${b} × ${k}`],'前も同じだけ倍にする'],[[[`x ＝ ${a*k}`,'big']],'等しい比']])})});
+def('hi-bun','比例配分',()=>{const a=R(1,5),b=R(1,5);if(a===b)return SK['hi-bun'].g();const u=pick([100,150,200,300,40,60]),tot=u*(a+b);const n=pick(['兄と弟','姉と妹','A と B']),[x,y]=n.split('と'),ans=(u*a)+'円';
+ return V(Q(L(`${tot} 円を${n}で ${a} : ${b} に分ける。${x}は何円？`),ans,[[(tot/a|0)+'円','割る数の罠'],(u*b)+'円',(tot-u)+'円'],`全体を ${a} ＋ ${b} ＝ ${a+b} 等分 → 1つ分 ${u} 円<br>${x}は ${a} つ分 → <b>${u*a} 円</b>`,()=>(u*a+R(1,9)*10)+'円'),{e:aBun(tot,a,b,'円')})});
+
+def('spd','速さ・時間・道のり',()=>{const t=R(0,2),u=pick([['時速','時間','km'],['分速','分','m']]),v=u[0]==='時速'?pick([4,5,40,45,50,60,80]):pick([60,70,80,150,200,250]),h=R(2,6),d=v*h;
+ if(t===0)return V(Q(L(`${d} ${u[2]} を ${h} ${u[1]}で進んだ。速さは${u[0]}何 ${u[2]}？`),`${u[0]}${v} ${u[2]}`,[[`${u[0]}${d*h} ${u[2]}`,'かけ算の罠'],`${u[0]}${v+10} ${u[2]}`,`${u[0]}${fm(h/d)} ${u[2]}`],`速さ ＝ 道のり ÷ 時間<br>${d} ÷ ${h} ＝ <b>${v}</b>`,()=>`${u[0]}${v+R(1,9)} ${u[2]}`),{e:vSteps([{s:aHaji('v'),c:'速さは 道のり ÷ 時間'},{s:aRun(v,h,d,u[1]),c:`${u[1]}あたり ${v} ${u[2]}`}])});
+ if(t===1)return V(Q(L(`${u[0]} ${v} ${u[2]}で ${h} ${u[1]}進むと、道のりは？`),`${d} ${u[2]}`,[[`${fm(v/h)} ${u[2]}`,'わり算の罠'],`${v+h} ${u[2]}`,`${d*2} ${u[2]}`],`道のり ＝ 速さ × 時間<br>${v} × ${h} ＝ <b>${d}</b>`,()=>`${d+R(1,9)*10} ${u[2]}`),{e:vSteps([{s:aHaji('d'),c:'道のりは 速さ × 時間'},{s:aRun(v,h,d,u[1]),c:`${h} ${u[1]}分つみ重ねる`}])});
+ return V(Q(L(`${d} ${u[2]} を${u[0]} ${v} ${u[2]}で進むと、何${u[1]}かかる？`),`${h} ${u[1]}`,[[`${d*v} ${u[1]}`,'かけ算の罠'],`${h+1} ${u[1]}`,`${fm(v/d)} ${u[1]}`],`時間 ＝ 道のり ÷ 速さ<br>${d} ÷ ${v} ＝ <b>${h}</b>`,()=>`${h+R(2,5)} ${u[1]}`),{e:vSteps([{s:aHaji('t'),c:'時間は 道のり ÷ 速さ'},{s:aRun(v,h,d,u[1]),c:`${v} ${u[2]}ずつ進んで ${h} 回`}])})});
+def('spd-u','速さの単位',()=>{const t=R(0,1);if(t===0){const v=pick([60,90,120,180,240,300,360,480,600]),ans=(v*60/1000);if(!Number.isInteger(ans*10))return SK['spd-u'].g();return V(Q(L(`分速 ${v} m は時速何 km？`),`時速${fm(ans)} km`,[[`時速${fm(v/60)} km`,'60 でわった罠'],`時速${v*60} km`,`時速${fm(ans*10)} km`],`1時間＝60分 → ${v} × 60 ＝ ${v*60} m<br>${v*60} m ＝ <b>${fm(ans)} km</b>`,()=>`時速${fm(ans+R(1,9))} km`),{e:mFlow([[[`分速 ${v} m`],'1分で進む道のり'],[[[`× 60`,'hl'],' → ',`時速 ${v*60} m`],'1時間（60分）では 60 倍'],[[[`${v*60} m ＝ ${fm(ans)} km`,'big']],'1 km ＝ 1000 m']])})}
+ const v=pick([36,54,72,90,108,144]),ans=v*1000/3600;return Q(L(`時速 ${v} km は秒速何 m？`),`秒速${fm(ans)} m`,[[`秒速${fm(v/60)} m`,'60 で1回だけわった'],`秒速${v*1000} m`,`秒速${fm(ans*2)} m`],`${v} km ＝ ${v*1000} m、1時間 ＝ 3600 秒<br>${v*1000} ÷ 3600 ＝ <b>${fm(ans)} m</b>`,()=>`秒速${fm(ans+R(1,9))} m`)});
+
+def('circle','円の面積・円周',()=>{const r=pick([2,3,4,5,6,10]),t=R(0,2);
+ if(t===0){const ans=fm(r*r*3.14);return V(Q(L(`半径 ${r} cm の円の面積は？（円周率 3.14）`),ans+' cm²',[[fm(r*2*3.14)+' cm²','円周と混同'],[fm(r*2*r*2*3.14)+' cm²','直径を使った罠'],fm(r*3.14)+' cm²'],`円の面積 ＝ 半径 × 半径 × 3.14<br>${r} × ${r} × 3.14 ＝ <b>${ans} cm²</b>`,()=>fm(r*r*3.14+R(1,9))+' cm²'),{e:aCircle(r)})}
+ if(t===1){const ans=fm(r*2*3.14);return Q(L(`半径 ${r} cm の円の円周は？（円周率 3.14）`),ans+' cm',[[fm(r*r*3.14)+' cm','面積と混同'],[fm(r*3.14)+' cm','直径でなく半径にかけた'],fm(r*4*3.14)+' cm'],`円周 ＝ 直径 × 3.14<br>${r*2} × 3.14 ＝ <b>${ans} cm</b>`,()=>fm(r*2*3.14+R(1,9))+' cm')}
+ const ans=fm(r*r*3.14/2);return V(Q(L(`半径 ${r} cm の半円の面積は？（円周率 3.14）`),ans+' cm²',[[fm(r*r*3.14)+' cm²','2でわり忘れ'],fm(r*3.14)+' cm²',fm(r*r*3.14/4)+' cm²'],`円の面積の半分<br>${r} × ${r} × 3.14 ÷ 2 ＝ <b>${ans} cm²</b>`,()=>fm(r*r*3.14/2+R(1,9))+' cm²'),{e:aCircle(r)})});
+def('vol','角柱・円柱の体積',()=>{const t=R(0,2),h=R(2,10);
+ if(t===0){const a=R(2,8),b=R(2,8),ans=a*b*h;return V(Q(L(`底面が たて ${a} cm・よこ ${b} cm の長方形で、高さ ${h} cm の四角柱の体積は？`),ans+' cm³',[[(a*b+h)+' cm³','たした罠'],2*(a*b+a*h+b*h)+' cm³',(a*b)+' cm³'],`底面積 ${a}×${b}＝${a*b} cm²<br>× 高さ ${h} ＝ <b>${ans} cm³</b>`,()=>(ans+R(1,20))+' cm³'),{e:aVol('box',a,b,h,ans+' cm³')})}
+ if(t===1){const a=R(2,8)*2,b=R(2,8),ans=a*b/2*h;return V(Q(L(`底面が 底辺 ${a} cm・高さ ${b} cm の三角形で、高さ ${h} cm の三角柱の体積は？`),ans+' cm³',[[(a*b*h)+' cm³','÷2 わすれ'],(a*b/2+h)+' cm³',(a*b/2)+' cm³'],`底面積 ${a}×${b}÷2＝${a*b/2} cm²<br>× 高さ ${h} ＝ <b>${ans} cm³</b>`,()=>(ans+R(1,20))+' cm³'),{e:aVol('tri',a,b,h,ans+' cm³')})}
+ const r=pick([1,2,3,5,10]),ans=fm(r*r*3.14*h);return V(Q(L(`底面の半径 ${r} cm、高さ ${h} cm の円柱の体積は？（円周率 3.14）`),ans+' cm³',[[fm(r*2*3.14*h)+' cm³','円周を使った罠'],fm(r*r*3.14)+' cm³',fm(r*r*3.14*h*2)+' cm³'],`底面積 ${r}×${r}×3.14＝${fm(r*r*3.14)} cm²<br>× 高さ ${h} ＝ <b>${ans} cm³</b>`,()=>fm(r*r*3.14*h+R(1,20))+' cm³'),{e:aVol('cyl',r,0,h,ans+' cm³')})});
+deck('taisho','線対称と点対称',Object.keys(SHAPES).flatMap(n=>[[n+'ax',()=>V(Q(L(`この図形（${n}）に対称の軸は何本ある？`),SHAPES[n].ax+'本',[0,1,2,3,4,5,6].filter(k=>k!==SHAPES[n].ax).map(k=>k+'本'),`${n}の対称の軸は <b>${SHAPES[n].ax} 本</b>`),{q:aSym(n,false),e:aSym(n)})],
+ [n+'pt',()=>V(Q(L(`${n}は点対称な図形？`),SHAPES[n].pt?'点対称である':'点対称ではない',[SHAPES[n].pt?'点対称ではない':'点対称である','線対称でも点対称でもない','見る向きで変わる'],`180°回転させて${SHAPES[n].pt?'ぴったり重なる → 点対称':'重ならない → 点対称ではない'}`),{q:aSym(n,false),e:aSym(n)})]]));
+def('shuku','縮図と縮尺',()=>{const t=R(0,1),s=pick([1000,2000,5000,10000,25000,50000]),cm=R(2,9);
+ if(t===0){const m=cm*s/100,ans=m>=1000?fm(m/1000)+' km':m+' m';return Q(L(`縮尺 1 : ${s} の地図で ${cm} cm の長さは、実際には何 ${m>=1000?'km':'m'}？`),ans,[[(cm*s)+(m>=1000?' km':' m'),'単位を直していない'],m>=1000?fm(m/100)+' km':fm(m/10)+' m',m>=1000?fm(m/10000)+' km':fm(m*10)+' m'],`${cm} × ${s} ＝ ${cm*s} cm ＝ ${m} m${m>=1000?' ＝ <b>'+fm(m/1000)+' km</b>':'（<b>'+m+' m</b>）'}<br>1 m ＝ 100 cm、1 km ＝ 1000 m`,()=>ans.replace(/[\d.]+/,x=>fm(+x+R(1,9))))}
+ const k=pick([2,3,4]),a=R(2,6),b=R(3,8);return Q(L(`三角形の各辺を ${k} 倍にした拡大図。もとの辺 ${a} cm に対応する辺は？`),(a*k)+' cm',[[(a+k)+' cm','たした罠'],(a*k*k)+' cm',fm(a/k)+' cm'],`拡大図は対応する辺の長さがすべて ${k} 倍（角の大きさは同じ）<br>${a} × ${k} ＝ <b>${a*k} cm</b>`,()=>(a*k+R(1,5))+' cm')});
+
+def('moji','文字と式',()=>{const t=R(0,2);
+ if(t===0){const p=pick([80,120,150,200]),n=R(2,6);return Q(L(`1本 x 円のペンを ${n} 本と、${p} 円のノートを1冊買った。代金を式で表すと？`),`x × ${n} ＋ ${p}`,[[`x ＋ ${n} ＋ ${p}`,'かけ算をたし算にした'],`x × (${n} ＋ ${p})`,`${n} × ${p} ＋ x`],`ペン：x × ${n}、ノート：${p} → <b>x × ${n} ＋ ${p}</b>`,null)}
+ if(t===1){const a=R(2,9),x=R(2,12),b=a*x;return V(Q(L('x にあてはまる数は？',`x × ${a} ＝ ${b}`),String(x),[[String(b*a),'かけた罠'],String(b-a),String(x+1)],`x ＝ ${b} ÷ ${a} ＝ <b>${x}</b>`,()=>String(R(1,20))),{e:mFlow([[[['x','hl'],` × ${a} ＝ ${b}`],'わからない数を x とする'],[[`x ＝ ${b} ÷ ${a}`],'かけ算の逆はわり算'],[[[`x ＝ ${x}`,'big']],'答え']])})}
+ const a=R(2,9),x=R(2,9),b=R(10,90),y=a*x+b;return Q(L('x にあてはまる数は？',`${a} × x ＋ ${b} ＝ ${y}`),String(x),[[String((y+b)/a|0),'ひく所をたした'],String(y-b),String(x+2)],`${y} − ${b} ＝ ${y-b}<br>${y-b} ÷ ${a} ＝ <b>${x}</b>`,()=>String(R(1,20)))});
+def('prop6','比例と反比例',()=>{const t=R(0,2),a=R(2,9),x1=R(1,4),x2=x1+R(2,5);
+ if(t===0)return V(Q(L(`y は x に比例し、x が ${x1} のとき y は ${a*x1}。x が ${x2} のとき y は？`),String(a*x2),[[String(a*x1+x2-x1),'たし算で考えた'],String(a*x1*x2),String(Math.round(a*x1/x2))],`y ＝ 決まった数 × x、決まった数 ＝ ${a*x1} ÷ ${x1} ＝ ${a}<br>y ＝ ${a} × ${x2} ＝ <b>${a*x2}</b>`,()=>String(a*x2+R(1,9))),{e:mProp(a,x1,a*x1,x2,String(a*x2))});
+ if(t===1){const k=pick([12,18,24,36,48,60]),p=pick([2,3,4,6].filter(v=>k%v===0)),q=pick([2,3,4,6,12].filter(v=>k%v===0&&v!==p));return V(Q(L(`y は x に反比例し、x が ${p} のとき y は ${k/p}。x が ${q} のとき y は？`),String(k/q),[[String(k/p*q/p),'比例と混同'],String(k/p+q),String(k)],`x × y ＝ 決まった数 ＝ ${p} × ${k/p} ＝ ${k}<br>y ＝ ${k} ÷ ${q} ＝ <b>${k/q}</b>`,()=>String(k/q+R(1,9))),{e:mInv(k,p,k/p,q,String(k/q))})}
+ const kind=pick(['比例','反比例','どちらでもない']),ex={比例:['1 m 80 円のリボンの長さ x m と代金 y 円','正方形の1辺 x cm とまわりの長さ y cm','時速 4 km で歩く時間 x と道のり y'],反比例:['面積 24 cm² の長方形のたて x とよこ y','60 km の道のりを進む速さ x と時間 y','12 L の水を x 人で分ける1人分 y L'],どちらでもない:['年れい x 才と身長 y cm','正方形の1辺 x cm と面積 y cm²','100 円持っていて x 円使った残り y 円']}[kind];
+ return Q(L(`「${pick(ex)}」は比例？反比例？`),kind,['比例','反比例','どちらでもない','比例でも反比例でもある'].filter(x=>x!==kind),`比例：x が2倍 → y も2倍（y ＝ 決まった数 × x）<br>反比例：x が2倍 → y は 1/2 倍（x × y ＝ 決まった数）`)});
+def('avg','平均値・中央値・最頻値',()=>{const n=pick([4,5,6]),v=[...Array(n)].map(()=>R(2,10)),s=v.reduce((a,b)=>a+b);if(s%n)return SK.avg.g();const t=R(0,2);
+ if(t===0)return V(Q(L(`${v.join('、')} の平均値は？`),String(s/n),[[String(s),'合計のまま'],String(Math.max(...v)),String(s/n+1)],`合計 ${s} ÷ 個数 ${n} ＝ <b>${s/n}</b>`,()=>String(s/n+R(2,4))),{e:aAvg(v)});
+ const w=[...Array(7)].map(()=>R(1,10)).concat([pick([3,5,7])]),srt=[...w].sort((a,b)=>a-b),med=(srt[3]+srt[4])/2;
+ if(t===1)return V(Q(L(`${w.join('、')} の中央値は？`),fm(med),[[String(w[3]),'並べずに真ん中'],fm(srt[3]),fm(w.reduce((a,b)=>a+b)/8)],`小さい順に並べる：${srt.join('、')}<br>8こなので真ん中は4番目と5番目の平均 → <b>${fm(med)}</b>`,()=>fm(med+R(1,3))),{e:mMedian(w,med)});
+ const m=pick([2,4,6,8]),u=[m,m,m,...[...Array(5)].map(()=>R(1,9)).filter(x=>x!==m)];const cnt={};u.forEach(x=>cnt[x]=(cnt[x]||0)+1);if(Object.values(cnt).filter(c=>c>=3).length>1)return SK.avg.g();const uu=sh(u);return V(Q(L(`${uu.join('、')} の最頻値は？`),String(m),[[String(Math.max(...uu)),'いちばん大きい値と混同'],String(uu.length),String(uu[0])],`いちばん多く出てくる値 → <b>${m}</b>`,()=>String(R(1,9))),{e:mMode(uu,m)})});
+def('baai','並べ方と組み合わせ方',()=>{const t=R(0,2),names=['A','B','C','D','E'];
+ if(t===0){const n=pick([3,4]);const f=n===3?6:24;return V(Q(L(`${names.slice(0,n).join('・')} の ${n} 人が1列に並ぶ。並び方は何通り？`),f+'通り',[[n*n+'通り','かけ算の罠'],n+'通り',(f/2)+'通り'],`先頭は ${n} 通り、2番目は ${n-1} 通り…<br>${[...Array(n)].map((_,i)=>n-i).join(' × ')} ＝ <b>${f} 通り</b>`,()=>(f+R(1,6))+'通り'),{e:aTree(names.slice(0,n),n)})}
+ if(t===1){const n=pick([4,5]),c=n*(n-1)/2;return Q(L(`${names.slice(0,n).join('・')} の ${n} チームが、どのチームとも1回ずつ試合をする。全部で何試合？`),c+'試合',[[n*(n-1)+'試合','同じ試合を2回数えた'],n+'試合',(n-1)+'試合'],`A-B と B-A は同じ試合 → 並べ方の半分<br>${n} × ${n-1} ÷ 2 ＝ <b>${c} 試合</b>`,()=>(c+R(1,5))+'試合')}
+ const n=pick([3,4]),k=2,p=n*(n-1);return V(Q(L(`${names.slice(0,n).join('・')} の ${n} 人から、委員長と副委員長を1人ずつ選ぶ。選び方は何通り？`),p+'通り',[[p/2+'通り','組み合わせと混同'],n*n+'通り',n+'通り'],`委員長 ${n} 通り × 副委員長 ${n-1} 通り ＝ <b>${p} 通り</b>（役割がちがうので順番を区別）`,()=>(p+R(1,4))+'通り'),{e:aTree(names.slice(0,n),2)})});
+
+bank("zterm","図形とデータのことば","円周率はおよそいくつ？|3.14|3.41,31.4,2.14|円周 ÷ 直径\n円の中心を通り、円周から円周まで引いた直線は？|直径|半径,円周,弦|直径 ＝ 半径 × 2\n線対称な図形で、折り目になる直線を何という？|対称の軸|対称の中心,対角線,中心線|折ると両側がぴったり重なる\n点対称な図形で、回転の中心になる点を何という？|対称の中心|対称の軸,頂点,重心|180°回すと重なる\n1 L は何 cm³？|1000 cm³|100 cm³,10 cm³,10000 cm³|1 辺 10 cm の立方体\n1 m³ は何 L？|1000 L|100 L,10 L,10000 L|1 m³ ＝ 1000000 cm³\n1 a（アール）は何 m²？|100 m²|10 m²,1000 m²,10000 m²|1 辺 10 m の正方形\n1 ha（ヘクタール）は何 m²？|10000 m²|1000 m²,100 m²,100000 m²|1 辺 100 m の正方形\n1 km² は何 m²？|1000000 m²|1000 m²,10000 m²,100000 m²|1000 × 1000\n角柱の側面の形は？|長方形（または正方形）|三角形,円,台形|底面は多角形\n円柱の展開図で、側面の長方形のよこの長さは？|底面の円周|底面の直径,底面の半径,高さ|側面をまくと底面の円にぴったり巻きつく\nデータの値をすべてたして個数でわった値を何という？|平均値|中央値,最頻値,範囲|代表値の1つ\nデータを大きさの順に並べたとき、真ん中にくる値は？|中央値|平均値,最頻値,階級値|個数が偶数なら真ん中2つの平均\nデータの中で、いちばん多く出てくる値は？|最頻値|中央値,平均値,最大値|モードともいう\nデータをいくつかの区間に分けて、それぞれの個数を表した表は？|度数分布表|樹形図,帯グラフ,折れ線グラフ|区間を「階級」、個数を「度数」という\n度数分布を柱状に表したグラフは？|柱状グラフ（ヒストグラム）|円グラフ,折れ線グラフ,帯グラフ|柱をすき間なく並べる\n全体を100%として割合を円で表したグラフは？|円グラフ|帯グラフ,棒グラフ,折れ線グラフ|帯で表すと帯グラフ\n拡大図や縮図で、等しくなるのは？|対応する角の大きさ|対応する辺の長さ,面積,周りの長さ|辺の長さの比も等しい\n0.25 を百分率で表すと？|25%|2.5%,250%,0.25%|割合 × 100\n歩合で「3割5分」を小数で表すと？|0.35|3.5,0.035,35|1割 ＝ 0.1、1分 ＝ 0.01\n","",{});
+lesson('f-mul',{p:['分数 × 分数：分子どうし・分母どうしをかける','計算のとちゅうで約分すると楽','整数は「整数/1」と考える'],q:'2/3 × 3/4',a:'(2×3)/(3×4) ＝ 6/12 ＝ <b>1/2</b>',v:aFracMul(2,3,3,4)});
+lesson('f-div',{p:['分数 ÷ 分数：わる数をひっくり返して（逆数）かける','わられる数はひっくり返さない','答えは約分する'],q:'3/4 ÷ 2/5',a:'3/4 × 5/2 ＝ <b>15/8</b>',v:aFracDiv(3,4,2,5)});
+lesson('f-mix',{p:['小数は分数に直す（0.2 ＝ 1/5、0.25 ＝ 1/4、0.5 ＝ 1/2）','÷ は × 逆数 にして、かけ算だけの式にする','小数 ÷ 小数は、わる数が整数になるように両方を10倍'],q:'0.4 × 5/6',a:'2/5 × 5/6 ＝ <b>1/3</b>',v:mFlow([[[['0.4','hl'],' × ',FR(5,6)],'小数を分数に'],[[[FR(2,5),'new'],' × ',FR(5,6)],'0.4 ＝ 2/5'],[[[FR(1,3),'big']],'約分']])});
+lesson('yaku',{p:['約数：その数をわり切れる数。公約数のうちいちばん大きいのが最大公約数','倍数：その数に1,2,3…をかけた数。公倍数のうちいちばん小さいのが最小公倍数','分数の約分には最大公約数、通分には最小公倍数を使う'],q:'12 と 18 の最大公約数',a:'12 の約数 1,2,3,4,6,12／18 の約数 1,2,3,6,9,18 → <b>6</b>',v:vSteps([{s:vChips([1,2,3,4,6,12].map(i=>[i,18%i===0?(i===6?'r':'g'):'k'])),c:'12 の約数（緑は 18 の約数でもある）'}])});
+lesson('wari',{p:['割合 ＝ くらべる量 ÷ もとにする量','くらべる量 ＝ もとにする量 × 割合','もとにする量 ＝ くらべる量 ÷ 割合。百分率は割合 × 100（0.3 ＝ 30%）'],q:'200 円の 30% は？',a:'200 × 0.3 ＝ <b>60 円</b>',v:aTape(200,.3,60,'円')});
+lesson('hi-simp',{p:['比の両方に同じ数をかけたり、わったりしても比は等しい','整数の比は最大公約数でわる','小数は10倍、分数は分母の最小公倍数をかけて整数に'],q:'12 : 18 を簡単に',a:'6 でわる → <b>2 : 3</b>',v:mFlow([[[['12 : 18','hl']]],[['12÷6 : 18÷6'],'6 でわる'],[[['2 : 3','big']],'これ以上われない']])});
+lesson('hi-x',{p:['比の値 ＝ 前の数 ÷ 後ろの数','等しい比は、何倍になったかを見つける','a : b ＝ c : d なら a × d ＝ b × c（中1でも使う）'],q:'3 : 4 ＝ x : 20',a:'4 → 20 は 5 倍 → x ＝ 3 × 5 ＝ <b>15</b>',v:mFlow([[['3 : 4 ＝ x : ',['20','hl']],'4 が 20 に → 5倍'],[[['3 × 5','new'],' : 4 × 5'],'前も5倍'],[[['x ＝ 15','big']]]])});
+lesson('hi-bun',{p:['全体を a : b に分ける → 全体を (a＋b) 等分','1つ分 ＝ 全体 ÷ (a＋b)','A の分 ＝ 1つ分 × a'],q:'1000 円を 2 : 3 に分ける',a:'1000 ÷ 5 ＝ 200 → 200 × 2 ＝ <b>400 円</b> と 600 円',v:aBun(1000,2,3,'円')});
+lesson('spd',{p:['速さ ＝ 道のり ÷ 時間','道のり ＝ 速さ × 時間','時間 ＝ 道のり ÷ 速さ（は・じ・き の図で覚える）'],q:'時速 40 km で 3 時間進むと？',a:'40 × 3 ＝ <b>120 km</b>',v:aHaji('d')});
+lesson('spd-u',{p:['秒速 → 分速：× 60、分速 → 時速：× 60','1 km ＝ 1000 m','時速 → 秒速：× 1000 して ÷ 3600'],q:'分速 300 m は時速何 km？',a:'300 × 60 ＝ 18000 m ＝ <b>時速 18 km</b>',v:mFlow([[['分速 300 m']],[['× 60',' → 時速 18000 m'],'1時間は60分'],[[['時速 18 km','big']],'1000 m ＝ 1 km']])});
+lesson('circle',{p:['円周 ＝ 直径 × 3.14','円の面積 ＝ 半径 × 半径 × 3.14','半円・4分の1円はその分だけわる'],q:'半径 3 cm の円の面積',a:'3 × 3 × 3.14 ＝ <b>28.26 cm²</b>',v:aCircle(3)});
+lesson('vol',{p:['角柱・円柱の体積 ＝ 底面積 × 高さ','三角柱の底面積は 底辺 × 高さ ÷ 2','円柱の底面積は 半径 × 半径 × 3.14'],q:'底面の半径 2 cm、高さ 5 cm の円柱',a:'2 × 2 × 3.14 × 5 ＝ <b>62.8 cm³</b>',v:aVol('cyl',2,0,5,'62.8 cm³')});
+lesson('taisho',{p:['線対称：1本の直線（対称の軸）で折るとぴったり重なる','点対称：1つの点（対称の中心）のまわりに180°回すと重なる','正方形は軸4本で点対称。正三角形は軸3本で点対称ではない'],q:'平行四辺形は線対称？点対称？',a:'軸はないが180°回すと重なる → <b>点対称だけ</b>',v:aSym('平行四辺形')});
+lesson('shuku',{p:['縮尺 1 : 25000 → 地図の 1 cm が実際の 25000 cm','cm → m は ÷100、m → km は ÷1000','拡大図・縮図は角の大きさが同じで、辺の長さの比が等しい'],q:'1 : 25000 の地図で 4 cm',a:'4 × 25000 ＝ 100000 cm ＝ <b>1 km</b>',v:mFlow([[['4 cm × 25000'],'実際の長さ（cm）'],[['100000 cm ＝ 1000 m'],'÷ 100'],[[['1 km','big']],'÷ 1000']])});
+lesson('zterm',{p:['1 L ＝ 1000 cm³、1 m³ ＝ 1000 L','1 a ＝ 100 m²、1 ha ＝ 10000 m²','代表値：平均値・中央値・最頻値'],q:'1 ha は何 m²？',a:'100 m × 100 m ＝ <b>10000 m²</b>'});
+lesson('moji',{p:['わからない数を x などの文字で表す','x × 3 ＋ 50 のように、ことばの順に式をつくる','x を求めるときは、逆の計算（たし算↔ひき算、かけ算↔わり算）'],q:'x × 4 ＝ 36',a:'x ＝ 36 ÷ 4 ＝ <b>9</b>',v:mFlow([[[['x','hl'],' × 4 ＝ 36']],[['x ＝ 36 ÷ 4'],'逆の計算'],[[['x ＝ 9','big']]]])});
+lesson('prop6',{p:['比例：y ＝ 決まった数 × x。x が2倍・3倍 → y も2倍・3倍','反比例：x × y ＝ 決まった数。x が2倍 → y は 1/2','比例のグラフは0の点を通る直線'],q:'y は x に比例し、x ＝ 2 のとき y ＝ 6。x ＝ 5 のとき？',a:'決まった数 6 ÷ 2 ＝ 3 → 3 × 5 ＝ <b>15</b>',v:mProp(3,2,6,5,'15')});
+lesson('avg',{p:['平均値 ＝ 合計 ÷ 個数（ならした値）','中央値：小さい順に並べて真ん中の値（偶数個なら真ん中2つの平均）','最頻値：いちばん多く出てくる値'],q:'4、7、5、8 の平均値',a:'(4＋7＋5＋8) ÷ 4 ＝ <b>6</b>',v:aAvg([4,7,5,8])});
+lesson('baai',{p:['並べ方：先頭 n 通り × 次 (n−1) 通り × …','樹形図をかくと落ちや重なりがない','組み合わせ（A-B と B-A を同じとみる）は並べ方の半分（2つ選ぶとき）'],q:'A・B・C の3人の並び方',a:'3 × 2 × 1 ＝ <b>6 通り</b>',v:aTree(['A','B','C'],3)});
+
+const CONFIG={"storageKey":"s6math-v1","titles":["算数のたまご","分数ルーキー","割合ハンター","比のつかい手","速さの剣士","図形マスター","データ探偵","算数の勇者","中学へ出発！"],"dailyGoal":15,"speech":false};
+const W=[{"id":"fr","name":"分数の計算","sub":"ひっくり返してかけ算だ","col":"#ff8a5c","sk":["f-mul","f-div","f-mix","yaku"]},{"id":"wr","name":"割合と比","sub":"もとにする量を見ぬけ","col":"#7aa2ff","sk":["wari","hi-simp","hi-x","hi-bun"]},{"id":"sp","name":"速さ","sub":"は・じ・き を使いこなせ","col":"#3fd4b4","sk":["spd","spd-u"]},{"id":"zk","name":"図形","sub":"円・体積・対称・縮図","col":"#ffd23f","sk":["circle","vol","taisho","shuku","zterm"]},{"id":"hk","name":"変化と関係","sub":"文字と比例の世界へ","col":"#c58bff","sk":["moji","prop6"]},{"id":"dt","name":"データと場合の数","sub":"平均・中央値・並べ方","col":"#ff6fa8","sk":["avg","baai"]}];
+const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
+//--UI--
+// ドパシン v2 ゲームエンジン
+// 学習のしくみ（根拠は docs/learning-science.md）
+//  - 1問ずつが記憶カード。正解するたびに次に出す日をのばす（間隔反復）
+//  - 今日のクエスト：期限が来た復習＋新しい問題を、単元をまぜて出す（インターリーブ）
+//  - 間違えた問題は同じセッションの少しあとで解き直す（成功するまで再学習）
+//  - 覚えてきたら選択肢を消して、自分で答えを入力させる（再認より再生）
+//  - 間違えたらすぐに手順と図で解説（フィードバック・二重符号化）
+const $=s=>document.querySelector(s);
+const SKEY=CONFIG.storageKey,GOAL=CONFIG.dailyGoal||15;
+const TODAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const dayStr=n=>{const d=new Date(n*864e5);return`${d.getUTCMonth()+1}/${d.getUTCDate()}`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- 保存データ（v1 からの移行つき）----------
+let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
+if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
+for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
+
+// ---------- カードと間隔反復 ----------
+const INT=[0,1,2,4,7,14,30,60,120];// 箱（b）ごとの次の出題までの日数
+const CARDS=[],CARD={};
+for(const w of W)for(const sk of w.sk){const S=SK[sk];(S.keys||[sk]).forEach((k,i)=>{const c={k,sk,w:w.id,i:S.keys?i:-1};CARDS.push(c);CARD[k]=c})}
+const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
+const box=k=>D.cards[k]?D.cards[k].b:0;
+const mastery=sk=>{const cs=cardsOf(sk);return cs.reduce((t,c)=>t+Math.min(box(c.k),5),0)/(cs.length*5)};
+const stars5=sk=>Math.round(mastery(sk)*5);
+const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t)};
+const dueIn=(sk,t)=>cardsOf(sk).filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t).length;
+// 正解：箱を1つ（すばやく正解なら2つ）進める。ただし同じ日に何度正解しても進むのは1回だけ（間隔をあけた想起だけが記憶を強くするため）
+// 不正解：箱1に戻して翌日に出す
+function srs(k,ok,fast){const t=TODAY(),c=D.cards[k]||(D.cards[k]={b:0,due:t,r:0,l:0}),same=c.r>0&&c.last===t;c.r++;
+ if(ok){if(same)return;c.b=Math.min(8,c.b+(fast&&c.b>=1?2:1))}else{c.l++;c.b=1}c.last=t;c.due=t+INT[c.b]}
+function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
+function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
+function buildDaily(){const t=TODAY(),due=dueCards().sort((a,b)=>D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
+ const nDue=Math.min(due.length,GOAL-3),nNew=GOAL-nDue,list=due.slice(0,nDue);
+ const pools=W.flatMap(w=>w.sk).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
+ while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)list.push(p.shift());i++}
+ if(list.length<GOAL){const rest=sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k])).sort((a,b)=>box(a.k)-box(b.k));list.push(...rest.slice(0,GOAL-list.length))}
+ return interleave(sh(list))}
+function buildWeak(n=10){const seen=CARDS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CARDS;
+ return interleave(sh(src).sort((a,b)=>((D.cards[b.k]?.l||0)-box(b.k))-((D.cards[a.k]?.l||0)-box(a.k))).slice(0,n))}
+function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);const t=TODAY();
+ const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
+function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
+
+// ---------- レベル・相棒 ----------
+const TT=CONFIG.titles;
+const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
+const stageOf=L=>L<3?0:L<6?1:L<10?2:3;
+const PET=SKEY+'-pet';
+function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
+const ring=(p,col='#fff')=>`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="${col}" stroke-opacity=".25" stroke-width="10"/>${p>0?`<circle cx="40" cy="40" r="32" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(201*Math.min(1,p)).toFixed(1)} 201" transform="rotate(-90 40 40)"/>`:''}<text x="40" y="47" text-anchor="middle" font-size="20" font-weight="800" fill="${col}">${Math.round(Math.min(1,p)*100)}%</text></svg>`;
+const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">★</span>`).join('');
+
+// ---------- 画面 ----------
+const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0)}
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd27a"/></svg>';
+function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくはまだたまご。いっしょに問題を解いたら、かえるかも。';
+ if(done)return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。';
+ if(due)return`忘れかけの問題が ${due} 問あるよ。今のうちに思い出せば、もっと長く覚えていられる！`+(st>=2?`（${st}日連続中）`:'');
+ return'今日は新しい問題に挑戦しよう。15問クリアで宝箱がもらえるよ。'}
+function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
+ $('#pet').innerHTML=monster(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'});$('#petName').textContent='相棒 '+monName(PET)+(stageOf(L1)===0?'（たまご）':'');
+ const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
+ $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
+ const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
+ $('#bubble').textContent=bubbleText(L1,due,done,st);
+ $('#dRing').innerHTML=ring(today/GOAL,done?'var(--take)':'var(--yama-d)');$('#daily').classList.toggle('done',done);
+ $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
+ $('#dSub').textContent=done?'もう一回やってもOK。宝箱は明日また出るよ':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#more').hidden=!done;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
+ const dn=D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
+ drawMap();show('home')}
+// 旅の地図：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
+ W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
+  const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
+  nodes+=`<g data-w="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}・習熟度${Math.round(m*100)}%${due?'・復習'+due+'問':''}">
+  <circle cx="${x}" cy="${y}" r="50" fill="var(--paper)"/><circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--soft)" stroke-width="7"/>
+  ${m>0?`<circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--take)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(301.6*m).toFixed(1)} 302" transform="rotate(-90 ${x} ${y})"/>`:''}
+  <circle cx="${x}" cy="${y}" r="38" fill="${w.col}"/><circle cx="${x}" cy="${y}" r="38" fill="none" stroke="#1f2f57" stroke-opacity=".12" stroke-width="2"/>
+  <text x="${x}" y="${y+7}" text-anchor="middle" font-size="21" font-family="Dela Gothic One" fill="#1f2f57">${Math.round(m*100)}<tspan font-size="12">%</tspan></text>
+  ${due?`<circle cx="${x+36}" cy="${y-34}" r="14" fill="var(--beni)"/><text x="${x+36}" y="${y-29}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${due>99?'99+':due}</text>`:''}
+  ${bs?`<g transform="rotate(-14 ${x-36} ${y-32})"><circle cx="${x-36}" cy="${y-32}" r="16" fill="#fff" fill-opacity=".85" stroke="var(--shu)" stroke-width="2.5"/><text x="${x-36}" y="${y-28}" text-anchor="middle" font-size="11" font-weight="900" fill="var(--shu)">制覇</text></g>`:''}
+  <rect x="${x-64}" y="${y+54}" width="128" height="28" rx="14" fill="var(--card)"/><text x="${x}" y="${y+73}" text-anchor="middle" font-size="${lab}" font-weight="900" fill="currentColor">${esc(w.name)}</text></g>`});
+ $('#map').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="group" aria-label="旅の地図"><path d="${path}" fill="none" stroke="var(--soft)" stroke-width="26" stroke-linecap="round"/><path d="${path}" fill="none" stroke="var(--card)" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>${nodes}</svg>`}
+let curW=null;
+function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[wid]||0;document.documentElement.style.setProperty('--c',w.col);
+ $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
+ $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
+ $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+
+// ---------- 効果 ----------
+let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function burst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cs=['#ff8a5c','#7aa2ff','#3fd4b4','#c98bff','#ffd23f'];
+ for(let i=0;i<14;i++){const s=document.createElement('i');s.className='fx cf';s.style.cssText=`left:${cx}px;top:${cy}px;background:${pick(cs)};--x:${R(-110,110)}px;--y:${R(-120,40)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function floatT(t,el,cls='fl'){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='fx '+cls;s.textContent=t;s.style.cssText=`left:${r.left+10}px;top:${r.top-10}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),820)}
+// ---------- 英語の読み上げ ----------
+// 端末にある英語の声から一番自然なもの（Natural / Neural / Enhanced など）を自動で選ぶ。設定画面で変更できる
+const SP={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',voices:[],voice:null,unlocked:false};
+const RATES={slow:.65,normal:.9,fast:1.05};
+function vScore(v){let s=0;if(/^en[-_]US/i.test(v.lang))s+=3;else if(/^en[-_](GB|AU|CA|IE|NZ)/i.test(v.lang))s+=2;
+ if(/natural|neural|premium|enhanced|online/i.test(v.name))s+=6;if(/google/i.test(v.name))s+=3;
+ if(/samantha|ava|allison|susan|zoe|evan|nathan|joelle|noelle|aria|jenny|guy|libby|sonia|serena|daniel|karen|moira|tessa|emma|brian|andrew/i.test(v.name))s+=2;
+ if(/compact|eloquence|espeak|fred|albert|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|whisper|wobble|jester|organ|superstar|ralph|junior|kathy|bahh|good news|hysterical|deranged|pipe|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed/i.test(v.name))s-=10;return s}
+function loadVoices(){if(!SP.ok)return;try{SP.voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));SP.voice=(D.voice&&SP.voices.find(v=>v.name===D.voice))||SP.voices[0]||null;if($('#voiceS')&&$('#voiceS').classList.contains('on'))voiceUI()}catch(e){}}
+if(SP.ok){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+// iPhone などは、最初の読み上げをタップの中で始めないと音が出ないため、最初のタップで無音の読み上げをしておく
+function unlockSpeech(){if(!SP.ok||SP.unlocked)return;SP.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+// 英文を単語ごとの <span> にする（読み上げ中の単語を光らせるため）
+const kara=t=>{let i=0;return'<span class="kara" lang="en">'+String(t).split(' ').map(w=>{const st=i;i+=w.length+1;return`<span class="w" data-s="${st}" data-e="${st+w.length}">${esc(w)}</span>`}).join(' ')+'</span>'};
+function speak(t,o={}){return new Promise(res=>{if(!t||!SP.ok||(!D.snd&&!o.force))return res();
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(SP.voice){u.voice=SP.voice;u.lang=SP.voice.lang}else u.lang='en-US';u.rate=o.slow?RATES.slow:RATES[D.rate||'normal'];
+  const ws=o.el?[...o.el.querySelectorAll('.w')]:[];ws.forEach(w=>w.classList.remove('on'));let last=-1;
+  const mark=i=>{if(i===last)return;last=i;ws.forEach(w=>w.classList.toggle('on',+w.dataset.s<=i&&i<=+w.dataset.e))};
+  u.onboundary=e=>{if(ws.length&&(!e.name||e.name==='word'))mark(e.charIndex)};
+  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);ws.forEach(w=>w.classList.remove('on'));res()};
+  u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+t.length*110/u.rate);SP.unlocked=true;speechSynthesis.speak(u)}catch(e){res()}})}
+const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button></span>`;
+const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
+let modals=[];function modal(html,btn){modals.push([html,btn]);if(modals.length===1)nextModal()}
+function nextModal(){if(!modals.length){$('#modal').hidden=true;return}const[h,b]=modals[0];$('#mBody').innerHTML=h;$('#mOk').textContent=b||'やったね！';$('#modal').hidden=false;$('#mOk').focus()}
+const RAR={N:'ノーマル',R:'レア',SR:'スーパーレア',BOSS:'ボス',G:'守護者'};
+function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)}<p><span class="rar ${rar}">${RAR[rar]}</span></p><p class="dg" style="font-size:22px">${esc(monName(seed))}</p>${sub?`<p>${sub}</p>`:''}`}
+
+// ---------- セッション ----------
+let run=null,timer=null;
+function start(mode,arg){let q=[];
+ if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
+ clearInterval(timer);$('#bhud').hidden=mode!=='boss';
+ if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
+ if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
+ $('#mini').innerHTML=monster(PET,{stage:Math.max(1,stageOf(lvl(D.xp))),rarity:'N'});$('#mini').className='minipet';run.res=[];$('#dots').innerHTML='';
+ show('play');next()}
+function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
+function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
+function next(){if(run.done)return;let c;
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen));else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
+ document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
+ $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
+ $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
+ if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('')}
+ if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
+  else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
+ $('#okb').hidden=true;$('#mini').className='minipet';
+ if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
+ progress();hud()}
+function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
+ if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
+ else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=true;setTimeout(()=>f.focus(),50)}}
+const norm=s=>String(s).replace(/[−ー－‐]/g,'-').replace(/[　\s]+/g,'').toLowerCase();
+function hud(){const c=$('#combo');c.textContent=run.combo>=2?run.combo+' COMBO!':'';c.classList.remove('pop');void c.offsetWidth;if(run.combo>=2)c.classList.add('pop');$('#xpNow').textContent='+'+run.xp+' XP'}
+function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):`<span class="ph">${q.ph||'下の単語を順番にタップ'}</span>`;
+ $('#op').innerHTML=q.words.map((w,k)=>run.sel.includes(k)?`<button class="chip used" disabled>${w}</button>`:`<button class="chip" data-p="${k}">${w}</button>`).join('');$('#oc').disabled=run.sel.length!==q.words.length}
+function answer(i,btn){if(run.lock||run.done)return;[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}
+function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=run.q,c=run.card,t=TODAY(),dt=Date.now()-run.t0,mode=run.mode;
+ const st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
+ const first=!run.seen[c.k];run.seen[c.k]=1;const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode?5000:0);
+ if(first)srs(c.k,ok,fast);
+ const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
+ if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
+  run.wr[c.sk]=0;react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
+  save();progress();hud();
+  if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
+  setTimeout(next,mode==='ta'?300:750);return}
+ run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
+ save();progress();hud();
+ if(mode==='ta')return setTimeout(next,1300);
+ const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
+ $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
+ $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
+const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
+function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
+ const m=$('#mini');m.className='minipet';void m.offsetWidth;m.className='minipet '+(ok?'yay':'oops');
+ try{navigator.vibrate&&navigator.vibrate(ok?12:[30,40,30])}catch(e){}
+ if(ok&&run.mode!=='ta'){$('#okT').textContent=(run.combo>=2?run.combo+1+' COMBO！ ':'')+pick(PRAISE);$('#okb').hidden=false}}
+function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;const ok=norm(v)===norm(q.inp.val);$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
+function afterFb(){if(run.mode==='boss'&&run.boss.hearts<=0)return finish();if(run.mode==='boss'&&!run.queue.length)return finish();next()}
+
+function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);try{speechSynthesis.cancel()}catch(e){}
+ const t=TODAY(),m=run.mode;let head,sub,extra='';
+ if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
+ else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'撃破！':'敗北…';sub=win?`ハート ${b.hearts} つ残し`:'解説を読んで特訓してから再挑戦しよう';
+  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg])modal(monCard(b.seed,{stage:4,boss:true},'BOSS','ボスが仲間になった！','図鑑に登録されたよ'));D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
+ else{head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=m==='daily'?'今日のクエスト クリア！':'特訓おつかれさま！';
+  if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
+   modal(`<h2>宝箱をゲット！</h2><svg viewBox="0 0 120 90" width="140" style="margin:6px auto;display:block"><rect x="14" y="36" width="92" height="46" rx="6" fill="#c47a2c" stroke="#1d1a2b" stroke-width="3"/><path d="M14 40Q60 0 106 40Z" fill="#e09a45" stroke="#1d1a2b" stroke-width="3"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/></svg><p>今日のノルマ達成。ひらいてみよう！</p>`,'ひらく');
+   modal(monCard(seed,{stage:3,rarity:rar},rar,'新しいモンスター！','明日も復習すると、また宝箱が出るよ'))}}
+ // スキルの守護者（★3 に届いたスキル）
+ for(const sk of ALL)if(!D.guard[sk]&&stars5(sk)>=3){D.guard[sk]=t;modal(monCard('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G','スキルの守護者が仲間に！',`「${esc(SK[sk].name)}」を★3まで覚えた証`))}
+ const L2=lvl(D.xp);if(stageOf(L2)>run.st0)modal(`<h2>${run.st0===0?'たまごがかえった！':'相棒が進化した！'}</h2>${monster(PET,{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:22px">${esc(monName(PET))}</p>`,'すごい！');
+ if(Date.now()-D.sess.start>25*60000&&!D.sess.brk){D.sess.brk=1;modal('<h2>ひと休みしよう</h2><p>25分以上がんばったね。<br>目を休めて、水を飲んで、少し体を動かそう。<br>今日の分が終わっているなら、続きは明日がいちばん効くよ。</p>','休憩する')}
+ save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
+ $('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
+ $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
+ $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
+ show('result')}
+
+// ---------- 音声の設定 ----------
+function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=D.snd?'音：オン（タップでオフ）':'音：オフ（タップでオン）';
+ if(!CONFIG.speech){$('#vB').innerHTML='';return}
+ $('#vB').innerHTML=!SP.ok?'<p>このブラウザは読み上げに対応していません。</p>':`<div class="st"><h2>英語の声</h2>${vs.length?`<select id="vsel" class="vsel">${vs.map(v=>`<option value="${esc(v.name)}"${SP.voice&&v.name===SP.voice.name?' selected':''}>${esc(v.name)}（${esc(v.lang)}）${vScore(v)>=6?' ★おすすめ':''}</option>`).join('')}</select>`:'<p>英語の声が見つかりません。</p>'}
+ <p class="note">★のついた声（Natural・Neural・Enhanced など）ほど自然です。最初は自動でいちばん自然な声を選んでいます。</p></div>
+ <div class="st"><h2>話す速さ</h2><div class="rates">${[['slow','ゆっくり'],['normal','ふつう'],['fast','はやい']].map(([k,n])=>`<button data-rate="${k}" class="${k===r?'on':''}">${n}</button>`).join('')}</div>
+ <p class="vtest" id="vtest">${kara("Hello! Let's study English together.")}</p><button id="vtry" class="go">${SPK} ためしに聞く</button></div>
+ <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
+document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
+document.addEventListener('pointerdown',unlockSpeech,{once:true});
+// ---------- ミニレッスン ----------
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+let lctx=null;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+ $('#lB').innerHTML=`<ul class="lpts">${L.p.map(x=>`<li>${x}</li>`).join('')}</ul>${L.v||''}<div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
+// ---------- 図鑑・記録 ----------
+function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
+ const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
+ h+=`<h2 class="sec">ボス（${Object.keys(D.boss).length}/${W.length}）</h2><div class="dexg">${W.map(w=>box('boss-'+SKEY+w.id,{stage:4,boss:true},'BOSS',D.boss[w.id],'',w.name)).join('')}</div>`;
+ h+=`<h2 class="sec">スキルの守護者（${Object.keys(D.guard).length}/${ALL.length}）</h2><p class="note">スキルを★3まで覚えると仲間になる</p><div class="dexg">${ALL.map(sk=>box('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G',D.guard[sk],'',SK[sk].name)).join('')}</div>`;
+ h+=`<h2 class="sec">宝箱のモンスター（${D.mons.length}）</h2><p class="note">今日のクエストをクリアすると1日1体</p><div class="dexg">${D.mons.length?[...D.mons].reverse().map(m=>box(m.seed,{stage:3,rarity:m.rar},m.rar,1,'',RAR[m.rar]+'・'+dayStr(m.day))).join(''):'<p class="note">まだいないよ</p>'}</div>`;
+ $('#dexB').innerHTML=h;show('dex')}
+function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date(t*864e5).getUTCDay()+6)%7)+6;let g='';const max=Math.max(GOAL,...Object.values(D.log).map(l=>l.n||0));
+ for(let i=0;i<weeks*7;i++){const d=t-(weeks*7-1)+i,n=D.log[d]?.n||0,col=Math.floor(i/7),row=i%7,a=n?.25+.75*Math.min(1,n/max):0;
+  g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--ok)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
+ return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
+function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due===t+1).length,seen=CARDS.filter(c=>D.cards[c.k]).length;
+ const longT=CARDS.filter(c=>box(c.k)>=4).length,recent=Object.entries(D.log).filter(([d])=>d>t-14).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);
+ const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,6),tmax=traps[0]?traps[0][1]:1;
+ let h=`<div class="st"><h2>まとめ</h2><div class="kv"><div><b>${streak()}</b><span>連続日数</span></div><div><b>${D.total}</b><span>解いた問題（合計）</span></div><div><b>${seen}/${CARDS.length}</b><span>一度は解いたカード</span></div><div><b>${longT}</b><span>1週間以上覚えているカード</span></div><div><b>${due}</b><span>今日の復習</span></div><div><b>${recent[1]?Math.round(recent[0]/recent[1]*100)+'%':'—'}</b><span>最近2週間の正答率</span></div></div><p class="note" style="margin:0">明日の復習予定：${tom}問</p></div>`;
+ h+=`<div class="st heat"><h2>学習カレンダー</h2>${heat()}<p class="note" style="margin:4px 0 0">毎日少しずつ（色がとぎれない）が一番記憶に残ります。</p></div>`;
+ if(traps.length)h+=`<div class="st"><h2>よくかかる罠</h2>${traps.map(([k,v])=>`<div class="trap"><span>${esc(k)}</span><div class="bar"><i style="width:${v/tmax*100}%"></i></div><b>${v}回</b></div>`).join('')}<p class="note" style="margin:6px 0 0">誤答の中身から、どんなミスが多いかを数えています。</p></div>`;
+ h+=W.map(w=>`<div class="st"><h2>${esc(w.name)}</h2>`+w.sk.map(sk=>{const s=D.sk[sk],a=s&&s.n?s.c/s.n:null,m=mastery(sk);return`<div class="row"><span>${esc(SK[sk].name)}</span><div class="bar"><i style="width:${m*100}%;background:${w.col}"></i></div><b>${a===null?'未挑戦':Math.round(a*100)+'%（'+s.n+'）'}</b></div>`}).join('')+'</div>').join('');
+ h+='<p class="note">バーの長さは習熟度（何日先まで覚えていられるか）、右は正答率（解いた数）です。</p>';
+ $('#stB').innerHTML=h;$('#reset').textContent='記録をリセット';show('stats')}
+
+// ---------- 操作 ----------
+document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
+ if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
+ if(b.dataset.sk)return start('skill',b.dataset.sk);
+ if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
+ if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
+ if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
+ if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
+ if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
+ if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
+ switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
+ case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
+ case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
+ case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
+ case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
+ case'snd':D.snd=!D.snd;save();home();break;
+ case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
+document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+ if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
+ if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
+ if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
+ if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-w]')){world(document.activeElement.closest('[data-w]').dataset.w)}});
+// ---------- 動く解説のステップ再生 ----------
+const RM=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepGo(el,i){const n=+el.dataset.n,t=el.querySelectorAll('template');i=Math.max(0,Math.min(n-1,i));el._i=i;el.querySelector('.sview').innerHTML=t[i].innerHTML;
+ el.querySelectorAll('.sdots i').forEach((d,k)=>d.classList.toggle('on',k===i));el.querySelector('.sprev').disabled=i===0;el.querySelector('.snext').hidden=i===n-1;el.querySelector('.sre').hidden=i!==n-1||n===1;if(n===1)el.querySelector('.sctl').hidden=true}
+function stepInit(root){(root.querySelectorAll?root.querySelectorAll('.steps:not([data-on])'):[]).forEach(el=>{el.dataset.on=1;stepGo(el,0);if(RM)return;
+ el._t=setInterval(()=>{if(!document.body.contains(el)||el._m||el._i>=+el.dataset.n-1)return clearInterval(el._t);if(el.offsetParent)stepGo(el,el._i+1)},2800)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList&&n.classList.contains('steps'))stepInit(n.parentNode);else stepInit(n)}}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.sre');if(!b)return;const el=b.closest('.steps');el._m=1;clearInterval(el._t);stepGo(el,b.classList.contains('sre')?0:el._i+(b.classList.contains('snext')?1:-1));e.stopPropagation()},true);
+// 自動テスト用の窓口（ゲームの動作には影響しない）
+globalThis.__dopa={get run(){return run},get D(){return D},CARDS,start:(m,a)=>start(m,a)};
+try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
+home();
+
+}
+</script>
+</body></html>

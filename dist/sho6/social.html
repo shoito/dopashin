@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパシン 社会 小6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--subject-bg:#ffd9c2;--math-size:clamp(24px,7vw,34px)}
+/* ドパシン デザイン「夜の学び旅」
+   - ホーム上部は藍の夜空。白く光る目の旅人キャラが映える
+   - 紙は青みの白鼠。決定ボタンは提灯の山吹色で、押しこめる立体
+   - 正解＝若竹、不正解＝紅、ごほうび＝金、ボス撃破＝朱の印
+   - 文字は丸い Zen Maru Gothic。数字とコンボだけ Dela Gothic One */
+:root{color-scheme:light dark;
+ --ai:#1f2f57;--ai2:#2c4277;--yama:#f2b632;--yama-d:#c98a12;--take:#2f9e5b;--take-d:#1f7442;--beni:#d9435a;--beni-d:#a52b40;--kin:#d8b04a;--shu:#d94a2b;
+ --paper:light-dark(#eef1f5,#121a30);--card:light-dark(#ffffff,#1b2542);--ink:light-dark(#232838,#eef1f7);--mut:light-dark(#646b7d,#a7afc4);--line:light-dark(#d8dee8,#2c3a5e);--soft:light-dark(#e3e8f0,#24304f);
+ --c:#f2b632;--sub:var(--subject-bg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","M PLUS Rounded 1c",system-ui,sans-serif;font-weight:500;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+h1,h2{margin:0;font-weight:900;line-height:1.2}
+.dg{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400}
+.scr{display:none}.scr.on{display:block}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:0;border-radius:16px;background:var(--card);min-height:48px;padding:8px 14px;box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--line)}
+button:focus-visible,[data-w]:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.go{width:100%;min-height:56px;font-size:18px;font-weight:900;background:var(--yama);color:#1f2f57;box-shadow:0 4px 0 var(--yama-d)}
+.go:active:not(:disabled){box-shadow:0 0 0 var(--yama-d)}
+.go.red{background:var(--beni);color:#fff;box-shadow:0 4px 0 var(--beni-d)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line);font-weight:700}
+.ghost.wide,.ghost.danger{width:100%}.ghost.danger{color:var(--beni);margin-top:12px}
+.mini{min-height:44px;min-width:44px;padding:4px 12px;font-size:14px}
+.note{font-size:14px;color:var(--mut);margin:12px 0}
+.sec{font-size:20px;margin:30px 0 12px}
+
+/* ---------- ホーム：藍の夜空の帯 ---------- */
+.band{background:radial-gradient(120% 90% at 80% 0%,#3a5592 0%,var(--ai) 55%,#17223f 100%);color:#eef1f7;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 32% 12%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 30%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 14%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 52% 40%,#fff6 50%,transparent 51%);pointer-events:none}
+.band .wrap{padding-bottom:22px;position:relative}
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brandline{display:flex;align-items:baseline;gap:10px}
+.brand{font-weight:900;font-size:15px;color:var(--yama)}
+.subj{font-size:clamp(30px,9vw,40px)}
+.chips{display:flex;gap:8px;align-items:center}
+.chip-streak{display:inline-flex;align-items:center;gap:4px;font-family:"Dela Gothic One";font-size:18px;color:#ffd27a}
+.chip-streak svg{width:20px;height:20px}
+.icon{min-height:40px;padding:4px 12px;font-size:13px;background:#ffffff1a;color:#fff;box-shadow:none;border-radius:99px}
+.band .tag{margin:4px 0 0;font-size:13px;color:#b9c5e3}
+.portal{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:#ffd27a}
+.partner{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.pet{width:120px;height:120px;padding:0;background:none;box-shadow:none;min-height:0}
+.pet .mon{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bubble{position:relative;margin:0;background:#fff;color:#232838;border-radius:18px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.55}
+.bubble::before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.petname{margin:6px 0 0 4px;font-size:12px;color:#b9c5e3}
+.lvrow{display:flex;align-items:baseline;gap:10px;margin-top:14px;flex-wrap:wrap}.lvrow .dg{font-size:24px;color:#fff}
+.lvt{font-weight:900}.xptx{margin-left:auto;font-size:12px;color:#b9c5e3}
+.xpbar{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:6px}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yama),#ffe08a);border-radius:99px;transition:width .5s}
+.paper{padding-top:18px}
+
+/* 今日のクエスト */
+.daily{width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 4px 0 var(--line),0 10px 30px #1f2f5714;margin-top:-34px;position:relative}
+.daily b{display:block;font-size:20px;font-weight:900}.dtx span{font-size:13px;color:var(--mut);font-weight:700}
+.go-pill{background:var(--yama);color:#1f2f57;border-radius:99px;padding:10px 18px;font-weight:900;box-shadow:0 3px 0 var(--yama-d)}
+.daily.done .go-pill{background:var(--take);color:#fff;box-shadow:0 3px 0 var(--take-d)}
+.ring svg{width:72px;height:72px;display:block}
+.more{width:100%;margin-top:12px;background:var(--soft);box-shadow:none}
+
+/* 旅の地図 */
+.map svg{width:100%;height:auto;display:block;overflow:visible}
+.map [data-w]{cursor:pointer}
+.modes{display:grid;gap:12px}
+.mode{text-align:left;display:grid;gap:2px;padding:14px 16px;border-radius:20px}
+.mode b{font-size:18px;font-weight:900}.mode span{font-size:13px;color:var(--mut)}.mode em{font-style:normal;font-size:13px;font-weight:900;color:var(--yama-d)}
+.mode.ta{background:var(--ai);color:#fff;box-shadow:0 4px 0 #0f1a36}.mode.ta span{color:#b9c5e3}.mode.ta em{color:var(--yama)}
+
+/* ---------- 下のタブ ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #1f2f5714}
+.tab{background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:0;font-size:11px;color:var(--mut);min-height:52px;padding:4px;position:relative;border-radius:12px}
+.tab svg{width:24px;height:24px;fill:currentColor}.tab.on{color:var(--ink)}.tab.on svg{fill:var(--yama-d)}
+.tab em{position:absolute;top:2px;right:18%;font-style:normal;font-size:10px;background:var(--soft);border-radius:99px;padding:0 6px}
+.tabs[hidden]{display:none!important}
+
+/* ---------- ワールド・スキル ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 18px}
+.tag{margin:0;font-size:13px;color:var(--mut);font-weight:700}
+.wname{font-size:clamp(24px,7.5vw,34px);white-space:nowrap}
+.bosscard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;padding:16px;border-radius:22px;background:var(--ai);color:#eef1f7}
+.bosspic .mon{width:120px;height:120px}
+.bossinfo b{font-size:18px;font-weight:900}.bossinfo p{margin:4px 0 10px;font-size:13px;color:#b9c5e3}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 14px;margin-bottom:10px;background:var(--card);border-radius:18px;box-shadow:0 2px 0 var(--line)}
+.skill b{font-size:16px}.skill small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.st5{color:var(--kin);letter-spacing:1px;font-size:15px}.st5 .o,.stars .o{opacity:.25}
+.skill button{min-height:44px;background:var(--yama);color:#1f2f57;box-shadow:0 3px 0 var(--yama-d);padding:6px 16px}
+
+/* ---------- プレイ ---------- */
+.pbar{display:flex;align-items:center;gap:10px}
+.pbar .x{background:none;box-shadow:none;font-size:18px;color:var(--mut)}
+.bar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;width:0;background:var(--take);border-radius:99px;transition:width .4s}
+#cnt{font-size:15px;white-space:nowrap;color:var(--mut)}
+.minipet{width:44px;height:44px;flex:none}.minipet .mon{width:44px;height:44px}
+.minipet.yay .mon{animation:yay .5s}.minipet.oops .mon{animation:oops .5s}
+@keyframes yay{40%{transform:translateY(-10px) scale(1.08)}}@keyframes oops{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--take)}.dots i.x{background:var(--beni)}
+.hud{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:4px 0}
+.combo{font-family:"Dela Gothic One";font-size:20px;color:var(--shu)}.combo.pop{animation:pop .35s}
+#xpNow{font-size:14px;color:var(--mut)}
+.qcard{background:var(--card);border-radius:24px;padding:18px 18px 22px;min-height:180px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;justify-content:center}
+.qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.qtag{display:inline-block;background:var(--c);color:#1f2f57;font-weight:900;font-size:12px;padding:3px 10px;border-radius:99px}
+.qbadge{font-size:12px;font-weight:900;color:#fff;background:var(--ai2);border-radius:99px;padding:3px 10px}.qbadge:empty{display:none}
+.lead{margin:0;font-weight:700;color:var(--mut)}
+.lead.big{color:var(--ink);font-size:18px;line-height:1.75}
+.math{font-size:var(--math-size);font-weight:900;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 .12em}.fr>span+span{border-top:2px solid currentColor}
+sup{font-size:.6em}
+.ja{font-size:20px;font-weight:900;margin:8px 0 0}
+.bl{display:inline-block;min-width:2.6em;height:1em;border-bottom:3px solid currentColor;margin:0 .15em;vertical-align:-.1em}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.choices button{min-height:64px;font-size:clamp(18px,5.2vw,22px);font-weight:900;border-radius:18px;box-shadow:0 4px 0 var(--line);display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px}
+.choices.one button{font-size:17px}
+.kbd{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--soft);font-size:13px;color:var(--mut)}
+.choices button.right{background:var(--take);color:#fff;box-shadow:0 4px 0 var(--take-d)}.choices button.right .kbd{background:#ffffff33;color:#fff}
+.choices button.wrong{background:var(--beni);color:#fff;box-shadow:0 4px 0 var(--beni-d)}.choices button.wrong .kbd{background:#ffffff33;color:#fff}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.3)}}
+/* 下からせり上がるシート */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:12;max-width:560px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;animation:sheet .25s ease-out}
+@keyframes sheet{from{transform:translateY(100%)}}
+.sheet.good{background:#dff4e6;color:#14532d;font-size:18px;text-align:center;font-weight:900;padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.sheet.bad{background:light-dark(#fff0f1,#3a1b25);box-shadow:0 -10px 30px #0003}
+.sheet-in{max-height:min(52vh,460px);overflow:auto;margin-bottom:12px}
+.fbh{font-size:20px;font-weight:900;color:var(--beni);margin-bottom:4px}
+.sheet.bad p{margin:6px 0}
+.sheet.bad .go{background:var(--beni);color:#fff;box-shadow:0 4px 0 var(--beni-d)}
+.ok{color:var(--take);font-weight:900}
+.viz{display:block;width:100%;max-width:420px;height:auto;margin:12px auto 0;color:var(--ink);--c2:#d9435a}
+.sheet .viz,#rev .viz{margin:10px 0 4px;background:var(--card);border-radius:14px;padding:6px}
+.fx{position:fixed;pointer-events:none;z-index:30}
+.fl{font-family:"Dela Gothic One";color:var(--take);font-size:22px;animation:up .8s forwards;text-shadow:0 2px 0 var(--card)}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.cf{width:9px;height:9px;border-radius:2px;animation:cf .7s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+/* ボス */
+.bhud{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px;background:var(--ai);color:#fff;border-radius:20px;padding:8px 12px}
+.bpic .mon{width:88px;height:88px}.bpic.hit .mon{animation:hit .35s}.bpic.atk .mon{animation:atk .4s}
+@keyframes hit{25%{transform:translateX(8px) rotate(6deg);filter:brightness(1.8)}75%{transform:translateX(-5px)}}
+@keyframes atk{40%{transform:scale(1.2) translateY(6px)}}
+.bstat b{font-size:15px}.bar.hp{height:14px;margin:6px 0;background:#ffffff22}.bar.hp i{background:var(--beni)}
+.hearts{font-size:20px;letter-spacing:2px;color:#ff7d8e}.hearts .o{opacity:.25}
+.dmg{font-family:"Dela Gothic One";font-size:30px;color:#ffd27a;animation:up .8s forwards}
+/* 入力 */
+.ibox{display:flex;align-items:center;gap:8px;padding:12px 16px;margin-top:16px;font-size:22px;font-weight:900;background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 3px var(--line)}
+.ibox input{flex:1;min-width:0;font:inherit;font-size:26px;border:0;background:transparent;color:var(--ink);padding:4px 2px;text-align:center}
+.ibox input:focus{outline:none}.ibox:focus-within{box-shadow:inset 0 0 0 3px #5b8cff}
+.ibox.right{background:var(--take);color:#fff;box-shadow:none}.ibox.wrong{background:var(--beni);color:#fff;box-shadow:none}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.kp button{min-height:54px;font-size:22px;font-weight:900;padding:0}
+#inp .go{margin-top:4px}
+/* 並べかえ */
+.oa{min-height:84px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 3px var(--line)}
+.oa.right{background:var(--take);color:#fff;box-shadow:none}.oa.wrong{background:var(--beni);color:#fff;box-shadow:none}.oa.right,.oa.wrong{font-size:19px;font-weight:900}
+.ph{color:var(--mut);font-weight:700}
+.op{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.chip{min-height:48px;font-weight:900;font-size:19px;padding:6px 14px;border-radius:14px}.chip.used{opacity:.2;box-shadow:none}
+/* 英語の読み上げ */
+.kara .w{border-radius:6px;padding:0 2px;transition:background .1s}.kara .w.on{background:var(--yama);color:#1f2f57}
+.sayline{font-size:20px;font-weight:900;line-height:1.7}.reveal{margin-top:12px;font-size:22px;font-weight:900;line-height:1.6;text-align:center}
+.sayrow{display:flex;gap:8px;flex-wrap:wrap}.sayb{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:44px}.spk{width:20px;height:20px}
+.listen{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.lbtn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:140px;min-height:96px;background:var(--yama);color:#1f2f57;box-shadow:0 4px 0 var(--yama-d);border-radius:22px}.lbtn .spk{width:40px;height:40px}
+/* ---------- 結果 ---------- */
+.res{text-align:center;padding:24px 16px;background:var(--ai);color:#eef1f7;border-radius:26px;position:relative;overflow:hidden}
+.res .mon{width:130px;height:130px}
+.res .big{font-size:clamp(52px,16vw,80px);line-height:1}
+.res .stars{font-size:40px;margin:6px 0;color:var(--kin)}
+.res p{font-weight:700;margin:6px 0}.res .note{color:#b9c5e3}
+.lvup{display:inline-block;background:var(--yama);color:#1f2f57;padding:4px 14px;border-radius:99px;font-weight:900;margin-top:8px;animation:pop .6s 2}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.btns .go{min-height:52px}
+.rv{padding:14px 16px;margin-top:12px;background:var(--card);border-radius:20px}.rv .math{font-size:22px}.rv p{margin:6px 0}
+/* ---------- モーダル ---------- */
+.modal{position:fixed;inset:0;background:#0c1328b3;display:grid;place-items:center;padding:16px;z-index:40}
+.mbox{max-width:420px;width:100%;padding:22px;text-align:center;background:var(--card);border-radius:26px;animation:pop .35s}
+.mbox .mon{width:170px;height:170px}.mbox h2{font-size:24px}.mbox p{font-weight:700;margin:8px 0}
+.rar{display:inline-block;padding:2px 12px;border-radius:99px;font-weight:900;font-size:12px;color:#1f2f57}
+.rar.N{background:#e3e8f0}.rar.R{background:#bfe3f7}.rar.SR{background:linear-gradient(90deg,#fff1b8,#ffd6e8,#cfefff)}.rar.BOSS{background:#ffc6bd}.rar.G{background:#cdeecf}
+/* ---------- 図鑑・記録・設定 ---------- */
+.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.dx{padding:8px;text-align:center;background:var(--card);border-radius:18px}.dx .mon{width:100%;height:auto;aspect-ratio:1}.dx b{display:block;font-size:13px}.dx small{display:block;font-size:11px;color:var(--mut)}
+.dx.lock .mon{filter:grayscale(1) brightness(.4);opacity:.25}
+.st{padding:16px;margin-bottom:14px;background:var(--card);border-radius:22px}.st h2{font-size:18px;margin-bottom:8px}
+.heat svg{width:100%;height:auto;display:block}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:13px;font-weight:700;padding:6px 0}
+.row .bar{flex:none;height:12px}.row b{text-align:right;white-space:nowrap}
+.trap{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:700;font-size:13px;padding:4px 0}.trap .bar{height:12px}.trap .bar i{background:var(--beni)}.trap b{text-align:right}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.kv div{background:var(--soft);border-radius:14px;padding:8px 12px}.kv b{display:block;font-family:"Dela Gothic One";font-size:22px;font-weight:400}.kv span{font-size:12px;color:var(--mut)}
+.vsel{width:100%;min-height:48px;font:inherit;font-size:16px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);padding:6px 10px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rates button.on{background:var(--ai);color:#fff;box-shadow:0 3px 0 #0f1a36}
+.vtest{font-size:20px;font-weight:900;text-align:center;margin:16px 0}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:12px}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- ミニレッスン ---------- */
+.lesson{position:fixed;inset:0;z-index:35;background:#0c1328b3;overflow:auto;padding:16px;display:grid;align-items:end}
+.lbox{max-width:560px;width:100%;margin:0 auto;background:var(--card);border-radius:26px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .25s ease-out}
+.ltag{margin:0;font-size:13px;font-weight:900;color:var(--yama-d)}.lbox h2{font-size:24px;margin:2px 0 10px}
+.lpts{margin:0;padding:0;list-style:none;display:grid;gap:8px}.lpts li{background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.6}
+.lex{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:12px}.lexq{margin:0 0 10px;font-weight:700}.lexq b{display:inline-block;background:var(--ai);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:13px}
+.lreveal{width:100%}.lexa{font-weight:700;line-height:1.7}
+.lbtns{display:grid;gap:10px;margin-top:16px}
+.sbtns{display:flex;gap:8px}.skill .learn{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+/* ---------- 動く解説 ---------- */
+.scap{text-align:center}
+.steps{margin:12px 0 4px;background:var(--card);border-radius:18px;padding:10px 10px 8px;box-shadow:inset 0 0 0 2px var(--soft)}
+.sheet .steps{background:var(--card)}
+.sview{min-height:60px}
+.sf{animation:sfin .35s ease-out}@keyframes sfin{from{opacity:0;transform:translateY(6px)}}
+.sf .viz{margin:2px auto 0}
+.sf svg{display:block;margin:0 auto;max-height:min(34vh,300px);width:auto;max-width:100%}.sf .viz{max-width:100%}
+.scap{margin:8px 4px 0;font-weight:700;min-height:2.6em;line-height:1.6;font-size:15px}
+.sctl{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sctl button{min-height:40px;font-size:14px;padding:4px 12px;background:var(--soft);box-shadow:none}
+.sctl .snext,.sctl .sre{background:var(--ai);color:#fff}
+.sdots{display:flex;gap:5px;flex:1;justify-content:center}.sdots i{width:8px;height:8px;border-radius:50%;background:var(--soft)}.sdots i.on{background:var(--yama-d)}
+.a-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:adraw 1s ease-out forwards}@keyframes adraw{to{stroke-dashoffset:0}}
+.a-pop{transform-box:fill-box;transform-origin:center;animation:apop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes apop{from{transform:scale(0);opacity:0}}
+.a-fade{animation:afade .6s both}@keyframes afade{from{opacity:0}}
+.a-glow{animation:aglow 1.3s ease-in-out infinite}@keyframes aglow{50%{opacity:.55}}
+.a-blink{animation:ablink 1.1s ease-in-out infinite}@keyframes ablink{50%{opacity:.25}}
+.a-up{animation:aup .6s both}@keyframes aup{from{opacity:0;transform:translateY(12px)}}
+.d1{animation-delay:.45s}.d2{animation-delay:.9s}.d3{animation-delay:1.35s}.d4{animation-delay:1.8s}
+span.a-pop{display:inline-block}
+/* 式の変形 */
+.xl{display:grid;gap:8px;padding:6px 4px;font-size:clamp(19px,5.6vw,24px);font-weight:900;text-align:center}
+.xrow>span{display:inline-block;padding:0 3px;border-radius:8px}.xrow .fr{display:inline-flex}.xrow .fr>span{padding:0 2px}
+.x-hl{background:var(--yama);color:#1f2f57}.x-new{background:#cdeedb;color:#14532d;animation:apop .5s cubic-bezier(.3,1.6,.5,1) both}.x-dim{opacity:.35;text-decoration:line-through}.x-big{font-size:1.35em;color:var(--beni)}
+:root[data-theme=dark] .x-new{background:#1f5a39;color:#e6fff0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .x-new{background:#1f5a39;color:#e6fff0}}
+/* チップ */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0;font-weight:900;font-size:20px}
+.cp{display:inline-block;padding:6px 12px;border-radius:12px;background:var(--soft)}
+.cp.x{background:#9fc3ff;color:#1f2f57}.cp.n{background:#ffe08a;color:#1f2f57}.cp.m{background:#ffb3a0;color:#5a1a10}.cp.g{background:#9be0bf;color:#0f3d26}.cp.p{background:#d9c2ff;color:#2d1a57}.cp.k{background:#e3e8f0;color:#3b4255}.cp.r{background:var(--beni);color:#fff}
+.chips.col{flex-direction:column;align-items:center}
+.chips.lab{gap:6px;font-size:19px}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 10px}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--beni)}.cp.q{background:none;padding:5px 2px}
+.jline{text-align:center;font-weight:800;font-size:15px;margin-top:4px;color:var(--ink2,inherit);opacity:.85}
+.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:14px;text-align:center}.ptab th{font-size:11px;opacity:.7}.ptab td{background:var(--soft);border-radius:8px;padding:6px 2px}.ptab td.on{background:var(--beni);color:#fff;animation:apop .5s both}.ptab tr.on td:not(.on){background:#ffe08a;color:#1f2f57}.ptab td.c{background:none;font-size:12px}
+/* つづりの変化 */
+.spell{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;letter-spacing:.04em;padding:10px 0}
+.sp-del{color:var(--beni);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
+.sp-add{color:var(--take);background:#cdeedb;border-radius:8px;padding:0 4px}
+.spell.done .sp-add{background:none;padding:0}
+@media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
+</style></head><body>
+
+<section id="home" class="scr on">
+<div class="band"><div class="wrap">
+<header class="bar-top"><div class="brandline"><span class="brand">ドパシン</span><h1 class="subj">社会</h1></div><div class="chips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></div></header>
+<p class="tag">小6の復習・政治／日本の歴史（縄文〜現代）／国土と産業</p><a id="portal" class="portal" href="../" hidden>ドパシンの入口へ戻る</a>
+<div class="partner"><button id="pet" class="pet" aria-label="相棒をなでる"></button><div class="say"><p id="bubble" class="bubble"></p><p id="petName" class="petname"></p></div></div>
+<div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
+</div></div>
+<div class="wrap paper">
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<button id="more" class="more" hidden>おかわり：苦手を10問</button>
+<h2 class="sec">旅の地図</h2><div id="map" class="map"></div>
+<h2 class="sec">ほかの遊び方</h2>
+<div class="modes">
+<button id="mTA" class="mode ta"><b>タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
+</div>
+<p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
+</div></section>
+
+<section id="world" class="scr"><div class="wrap">
+<div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div><button id="back2" class="mini">もどる</button></div>
+<div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">ボスに挑む</button></div></div>
+<h2 class="sec">スキル</h2><div id="skills"></div>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+</div></section>
+
+<section id="play" class="scr"><div class="wrap">
+<div class="pbar"><button id="quit" class="mini x" aria-label="やめる">✕</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span><span id="mini" class="minipet" aria-hidden="true"></span></div>
+<div id="dots" class="dots" aria-hidden="true"></div>
+<div id="bhud" class="bhud" hidden><div id="bpic" class="bpic"></div><div class="bstat"><b id="bname"></b><div class="bar hp"><i id="hp"></i></div><div id="hearts" class="hearts"></div></div></div>
+<div class="hud"><span id="combo" class="combo"></span><span id="xpNow" class="dg"></span></div>
+<div id="qc" class="qcard"><div class="qhead"><span id="qt" class="qtag"></span><span id="qbadge" class="qbadge"></span></div><div id="qq"></div><div id="qv"></div></div>
+<div id="ch" class="choices"></div>
+<div id="ord" hidden><div id="oa" class="oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
+<div id="inp" hidden><div class="ibox"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="答え"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
+<div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">わかった！次へ</button></div>
+</div></section>
+
+<section id="result" class="scr"><div class="wrap">
+<div class="res" id="resC"></div>
+<div class="btns"><button id="again" class="go">もう一回</button><button id="home2" class="ghost">ホームへ</button></div>
+<div id="rev"></div>
+</div></section>
+
+<section id="dex" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">モンスター図鑑</h1><button id="back3" class="mini">もどる</button></div>
+<div id="dexB"></div>
+</div></section>
+
+<section id="stats" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">記録</h1><button id="back" class="mini">もどる</button></div>
+<div id="stB"></div>
+<button id="reset" class="ghost danger">記録をリセット</button>
+</div></section>
+
+<section id="voiceS" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">もどる</button></div>
+<div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
+<div id="vB"></div>
+</div></section>
+
+<nav id="tabs" class="tabs" aria-label="メニュー">
+<button id="tHome" class="tab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>ホーム</span></button>
+<button id="mDex" class="tab"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 4 7 9 0 4-2 7-7 7s-7-3-7-7c0-5 3-9 7-9z"/><circle cx="9.5" cy="11" r="1.3" fill="var(--paper)"/><circle cx="14.5" cy="11" r="1.3" fill="var(--paper)"/></svg><span>図鑑</span><em id="dexN"></em></button>
+<button id="mSt" class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><span>記録</span></button>
+<button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
+</nav>
+
+<div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
+
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
+
+<script>
+{
+// 全教科で共通の小さな道具。問題データ（generators.js / banks）はこれを使う。
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const fm=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const plain=h=>String(h).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/<[^>]+>/g,'');
+// 問題文。math があれば lead は小さな見出し、なければ lead を大きく表示
+const L=(lead,math)=>math?`<p class="lead">${lead}</p><div class="math">${math}</div>`:`<p class="lead big">${lead}</p>`;
+// 4択問題をつくる。
+//   cands: 誤答の候補。重複は除いて3つ使い、足りなければ fb() で補う。
+//          ['誤答', '罠の名前'] の形にすると、その誤答を選んだときに「罠」として記録される
+//   say:   英語の読み上げ用の英文
+function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
+ for(let c of cands){let t=null;if(Array.isArray(c)){t=c[1];c=c[0]}if(c!=null&&!set.includes(c)){set.push(c);if(t)trap[c]=t}if(set.length===4)break}
+ let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}
+ const ch=sh(set),o={q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say,traps:ch.map(c=>trap[c]||null)};
+ // 答えが「数（＋単位）」なら、覚えてきたら選択肢なしで数字を入力させる
+ const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚|分|円|通り|m²|L|mL|kg|ページ|km²|dL)?$/.exec(ans);
+ if(m)o.inp={val:m[2],pre:m[1]?'x =':'',suf:m[3]||'',kb:'num'};return o}
+// 入力モード（選択肢なしで自分で答える）用の正解をつける。kb:'num'（数字キー）か 'text'（ふつうのキーボード）
+const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
+// 図解をつける。q: 問題に出す図、e: 解説に出す図
+const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
+const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
+// 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
+// 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
+function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];
+ const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(',')),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
+  o.card=id+'#'+hash(q);if(BVIZ[id]){const v=BVIZ[id](q,a,e,w.split(','));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+ def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
+ SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
+function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
+// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
+//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
+const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+
+// 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
+// どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
+const vS=(w,h,body,label)=>`<svg class="viz" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label||'図'}">${body}</svg>`;
+const vT=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${plain(t)}</text>`;
+const vArrowDef=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c2,#ff3b5c)"/></marker></defs>`;
+let vId=0;
+
+// 数直線：a から d だけ動く
+function vLine(a,d){const b=a+d,lo=Math.min(a,b,0)-2,hi=Math.max(a,b,0)+2,W=360,H=96,px=x=>20+(x-lo)/(hi-lo)*(W-40),id='va'+(vId++);
+ const step=hi-lo>24?5:hi-lo>12?2:1;let t='';for(let x=Math.ceil(lo);x<=hi;x++){const big=x%step===0;t+=`<line x1="${px(x)}" y1="${big?58:62}" x2="${px(x)}" y2="${big?72:68}" stroke="currentColor"/>`;if(big)t+=vT(px(x),88,x<0?'−'+(-x):x,`text-anchor="middle" font-size="12" fill="currentColor"${x===0?' font-weight="800"':''}`)}
+ const xa=px(a),xb=px(b),mid=(xa+xb)/2;
+ return vS(W,H,vArrowDef(id)+`<line x1="14" y1="65" x2="${W-14}" y2="65" stroke="currentColor" stroke-width="2"/>${t}
+ <circle cx="${xa}" cy="65" r="6" fill="currentColor"/><circle cx="${xb}" cy="65" r="7" fill="var(--c2,#ff3b5c)"/>
+ <path d="M${xa} 54Q${mid} ${18} ${xb} 54" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="3" marker-end="url(#${id})"/>
+ ${vT(mid,22,(d<0?'−':'+')+Math.abs(d),'text-anchor="middle" font-size="15" font-weight="800" fill="var(--c2,#ff3b5c)"')}`,`数直線で ${a} から ${d} 動いて ${b}`)}
+
+// 座標平面：pts=[[x,y,'ラベル']], line=比例定数a（y=ax）, inv=反比例の比例定数（y=k/x）
+function vCoord({pts=[],line=null,inv=null,anim=false,rect=null,quad=0,mirror=null}={}){const m=Math.max(6,...pts.flatMap(p=>[Math.abs(p[0]),Math.abs(p[1])]));const lim=[6,8,10,12,20,40,60].find(v=>v>=m)||Math.ceil(m/10)*10;
+ const S=300,c=S/2,u=(S/2-18)/lim,X=x=>c+x*u,Y=y=>c-y*u,step=lim<=12?1:lim<=20?2:lim<=40?5:10;let g='';
+ for(let v=-lim;v<=lim;v+=step){if(!v)continue;g+=`<line x1="${X(v)}" y1="${Y(-lim)}" x2="${X(v)}" y2="${Y(lim)}" stroke="currentColor" stroke-opacity=".12"/><line x1="${X(-lim)}" y1="${Y(v)}" x2="${X(lim)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".12"/>`}
+ const lab=lim<=12?[lim]:[lim,lim/2];for(const v of lab){g+=vT(X(v),c+14,v,'font-size="10" text-anchor="middle" fill="currentColor"')+vT(c-5,Y(v)+4,v,'font-size="10" text-anchor="end" fill="currentColor"')}
+ g+=`<line x1="${X(-lim)}" y1="${c}" x2="${X(lim)}" y2="${c}" stroke="currentColor" stroke-width="1.6"/><line x1="${c}" y1="${Y(-lim)}" x2="${c}" y2="${Y(lim)}" stroke="currentColor" stroke-width="1.6"/>`;
+ g+=vT(X(lim)-2,c-6,'x','font-size="13" text-anchor="end" font-style="italic" fill="currentColor"')+vT(c+6,Y(lim)+10,'y','font-size="13" font-style="italic" fill="currentColor"')+vT(c-5,c+14,'O','font-size="11" text-anchor="end" fill="currentColor"');
+ const q=[['第1象限',lim/2,lim/2],['第2象限',-lim/2,lim/2],['第3象限',-lim/2,-lim/2],['第4象限',lim/2,-lim/2]];for(const[n,x,y]of q)g+=vT(X(x),Y(y),n,'font-size="11" text-anchor="middle" fill="currentColor" fill-opacity=".35"');
+ let cv='';const A=anim?' pathLength="100" class="a-draw"':'';
+ if(quad){const sx=quad===1||quad===4?1:-1,sy=quad<=2?1:-1;cv+=`<rect x="${Math.min(c,X(sx*lim))}" y="${Math.min(c,Y(sy*lim))}" width="${lim*u}" height="${lim*u}" fill="var(--c2,#ff3b5c)" fill-opacity=".14"${anim?' class="a-fade"':''}/>`}
+ if(rect){const[rx,ry]=rect;cv+=`<rect x="${Math.min(c,X(rx))}" y="${Math.min(c,Y(ry))}" width="${Math.abs(rx)*u}" height="${Math.abs(ry)*u}" fill="#f2b632" fill-opacity=".45" stroke="#c98a12" stroke-width="2"${anim?' class="a-fade"':''}/>`}
+ if(mirror){cv+=`<line x1="${X(mirror[0])}" y1="${Y(mirror[1])}" x2="${X(mirror[2])}" y2="${Y(mirror[3])}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"${anim?' class="a-fade"':''}/>`}
+ if(line!=null){const x1=Math.min(lim,lim/Math.abs(line||1));cv+=`<line x1="${X(-x1)}" y1="${Y(-x1*line)}" x2="${X(x1)}" y2="${Y(x1*line)}" stroke="var(--c2,#ff3b5c)" stroke-width="3"${A}/>`}
+ if(inv!=null){for(const sg of[1,-1]){let d='';for(let i=0;i<=60;i++){const x=sg*(Math.abs(inv)/lim+(lim-Math.abs(inv)/lim)*i/60),y=inv/x;if(Math.abs(y)>lim)continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}cv+=`<path d="${d}" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="3"${A}/>`}}
+ pts.forEach(([x,y,l],pi)=>{const last=anim&&pi===pts.length-1&&pts.length>1;cv+=`<circle${last?' class="a-pop d2"':''} cx="${X(x)}" cy="${Y(y)}" r="6" fill="var(--c2,#ff3b5c)" stroke="var(--card,#fff)" stroke-width="2"/>`;if(l){const rt=x>=0?X(x)<S-70:X(x)<70;cv+=vT(X(x)+(rt?9:-9),Y(y)+(Y(y)<20?20:-9),l,`font-size="13" font-weight="800" text-anchor="${rt?'start':'end'}" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4"${last?' class="a-fade d2"':''}`)}});
+ return vS(S,S,g+cv,'座標平面')}
+
+// 天びん：方程式は「両辺が等しい」つり合い
+function vBalance(l,r){return vS(340,130,`<path d="M170 30L170 110M120 118L220 118" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M150 118L170 104L190 118" fill="currentColor"/>
+ <line x1="40" y1="30" x2="300" y2="30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="30" r="6" fill="var(--c2,#ff3b5c)"/>
+ <path d="M40 30L18 72M40 30L62 72M300 30L278 72M300 30L322 72" stroke="currentColor"/>
+ <rect x="4" y="72" width="142" height="34" rx="8" fill="var(--c,#ffd23f)" stroke="currentColor" stroke-width="2"/><rect x="194" y="72" width="142" height="34" rx="8" fill="var(--c,#ffd23f)" stroke="currentColor" stroke-width="2"/>
+ ${vT(75,95,l,'text-anchor="middle" font-size="17" font-weight="800" fill="#1d1a2b"')}${vT(265,95,r,'text-anchor="middle" font-size="17" font-weight="800" fill="#1d1a2b"')}
+ ${vT(170,18,'＝ つり合っている','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'天びん')}
+
+// おうぎ形
+function vSector(r,a,o={}){if(a>=360)return vS(220,196,`<circle cx="110" cy="95" r="70" fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.5"/><line x1="110" y1="95" x2="180" y2="95" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${vT(145,88,r+' cm','text-anchor="middle" font-size="14" font-weight="800" fill="currentColor"')}${vT(110,188,'円ぜんぶ ＝ 360°','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'円');const R=70,cx=110,cy=95,rad=d=>(90-d)*Math.PI/180,x=cx+R*Math.cos(rad(a)),y=cy-R*Math.sin(rad(a)),big=a>180?1:0;
+ return vS(220,180,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>
+ <path d="M${cx} ${cy}L${cx} ${cy-R}A${R} ${R} 0 ${big} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" fill="var(--c,#ffd23f)" stroke="currentColor" stroke-width="2.5"/>
+ <path d="M${cx} ${cy-20}A20 20 0 ${big} 1 ${(cx+20*Math.cos(rad(a))).toFixed(1)} ${(cy-20*Math.sin(rad(a))).toFixed(1)}" fill="none" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>
+ ${vT(cx-8,cy-R/2,r+' cm','text-anchor="end" font-size="14" font-weight="800" fill="currentColor"')}${vT(cx+26,cy-24,a+'°','font-size="14" font-weight="800" fill="var(--c2,#ff3b5c)"')}`,`半径${r}cm 中心角${a}度のおうぎ形`)}
+
+// 立体：kind = cyl（円柱）/ cone（円錐）/ sphere（球）/ pyr（正四角錐）
+function vSolid(kind,a,b){const f='fill="var(--c,#ffd23f)" fill-opacity=".55" stroke="currentColor" stroke-width="2.2"',d='stroke="currentColor" stroke-dasharray="5 4" fill="none" stroke-width="1.6"',lab=(x,y,t,o='')=>vT(x,y,t,`font-size="14" font-weight="800" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4" ${o}`);let g;
+ if(kind==='cyl')g=`<path d="M60 40V140A60 16 0 0 0 180 140V40" ${f}/><ellipse cx="120" cy="40" rx="60" ry="16" ${f}/><path d="M60 140A60 16 0 0 1 180 140" ${d}/><line x1="120" y1="40" x2="180" y2="40" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(150,18,a,'text-anchor="middle"')}<line x1="196" y1="40" x2="196" y2="140" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(202,95,b)}`;
+ else if(kind==='cone')g=`<path d="M120 24L60 140A60 16 0 0 0 180 140Z" ${f}/><path d="M60 140A60 16 0 0 1 180 140" ${d}/><line x1="120" y1="24" x2="120" y2="140" ${d}/><line x1="120" y1="140" x2="180" y2="140" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${lab(150,160,a,'text-anchor="middle"')}${lab(126,96,b)}`;
+ else if(kind==='sphere')g=`<circle cx="120" cy="90" r="66" ${f}/><ellipse cx="120" cy="90" rx="66" ry="16" ${d}/><line x1="120" y1="90" x2="186" y2="90" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/><circle cx="120" cy="90" r="3" fill="currentColor"/>${lab(150,84,a,'text-anchor="middle"')}`;
+ else g=`<path d="M120 22L50 132L150 150Z" ${f}/><path d="M120 22L150 150L196 122Z" ${f}/><path d="M50 132L96 104L196 122M96 104L120 22" ${d}/><line x1="120" y1="22" x2="122" y2="128" ${d}/>${lab(100,166,a,'text-anchor="middle"')}${lab(128,82,b)}`;
+ return vS(240,175,g,'立体の図')}
+
+// 食塩水：溶質と溶媒の内訳（濃度は「全体」で割る）
+function vBeaker(s,w){const tot=s+w,W=320,bw=W-40,sx=20+bw*s/tot;
+ return vS(W,110,`<rect x="20" y="30" width="${bw}" height="34" rx="6" fill="#7fc8ff" stroke="currentColor" stroke-width="2"/><rect x="20" y="30" width="${(sx-20).toFixed(1)}" height="34" rx="6" fill="var(--c2,#ff3b5c)" stroke="currentColor" stroke-width="2"/>
+ ${vT(20,22,'食塩 '+s+' g','font-size="13" font-weight="800" fill="currentColor"')}${vT(W-20,22,'水 '+w+' g','text-anchor="end" font-size="13" font-weight="800" fill="currentColor"')}
+ <path d="M20 76V84H${W-20}V76" fill="none" stroke="currentColor" stroke-width="2"/>${vT(W/2,102,'食塩水ぜんぶ ＝ '+tot+' g（ここで割る）','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'食塩水の内訳')}
+
+// 経度と時差：経度15度で1時間
+function vMeridian(city,lon){const W=340,px=l=>20+(l+180)/360*(W-40),j=px(135),c=px(lon);let t='';for(let l=-180;l<=180;l+=45)t+=`<line x1="${px(l)}" y1="40" x2="${px(l)}" y2="64" stroke="currentColor" stroke-opacity=".35"/>`+vT(px(l),78,l===0?'0°':l<0?'西'+(-l):'東'+l,'text-anchor="middle" font-size="9" fill="currentColor"');
+ const h=Math.abs(135-lon)/15;
+ return vS(W,124,`<rect x="20" y="44" width="${W-40}" height="16" rx="8" fill="#7fc8ff" fill-opacity=".45"/>${t}
+ <circle cx="${j}" cy="52" r="7" fill="var(--c2,#ff3b5c)"/>${vT(j,32,'日本 東経135°','text-anchor="middle" font-size="11" font-weight="800" fill="currentColor"')}
+ <circle cx="${c}" cy="52" r="7" fill="currentColor"/>${vT(c,94,city,'text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}
+ <path d="M${c} 102H${j}" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>${vT((c+j)/2,118,Math.abs(135-lon)+'° ÷ 15 ＝ '+h+'時間','text-anchor="middle" font-size="11" font-weight="800" fill="var(--c2,#ff3b5c)"')}`,'経度と時差')}
+
+// 歴史の年表：from〜to の時代を強調
+const ERAS=['縄文','弥生','古墳','飛鳥','奈良','平安','鎌倉','室町','戦国'];
+function vEra(a,b){const W=340,w=(W-20)/ERAS.length;
+ return vS(W,62,ERAS.map((e,i)=>{const on=i>=a&&i<=b,x=10+i*w;return`<rect x="${x+1}" y="8" width="${w-2}" height="34" rx="6" fill="${on?'var(--c2,#ff3b5c)':'currentColor'}" fill-opacity="${on?1:.08}"/>`+vT(x+w/2,30,e,`text-anchor="middle" font-size="12" font-weight="800" fill="${on?'#fff':'currentColor'}"`)}).join('')+vT(10,58,'古い','font-size="10" fill="currentColor"')+vT(W-10,58,'新しい →','text-anchor="end" font-size="10" fill="currentColor"'),'年表')}
+
+// 地震波：P波とS波の到着と初期微動継続時間
+function vWave(tp,ts){const W=340,mx=ts*1.25,px=t=>20+t/mx*(W-40);let wave='M20 60';for(let x=20;x<=W-20;x+=3){const t=(x-20)/(W-40)*mx,amp=t<tp?0:t<ts?5:16;wave+=`L${x} ${(60+amp*Math.sin(x*1.7)).toFixed(1)}`}
+ return vS(W,120,`<path d="${wave}" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${px(tp)}" y1="24" x2="${px(tp)}" y2="86" stroke="#2b6bff" stroke-width="2.5"/><line x1="${px(ts)}" y1="24" x2="${px(ts)}" y2="86" stroke="var(--c2,#ff3b5c)" stroke-width="2.5"/>
+ ${vT(px(tp),18,'P波 '+fm(tp)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="#2b6bff"')}${vT(px(ts),18,'S波 '+fm(ts)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="var(--c2,#ff3b5c)"')}
+ <path d="M${px(tp)} 98H${px(ts)}" stroke="currentColor" stroke-width="2"/>${vT((px(tp)+px(ts))/2,114,'初期微動 '+fm(ts-tp)+'秒','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'地震計の記録')}
+
+// ドットプロット：データの分布と代表値
+function vDots(vals,mark,label){const W=340,lo=Math.min(...vals,0),hi=Math.max(...vals,10),px=v=>24+(v-lo)/(hi-lo)*(W-48),cnt={};let g='';
+ for(const v of[...vals].sort((a,b)=>a-b)){cnt[v]=(cnt[v]||0)+1;g+=`<circle cx="${px(v)}" cy="${78-cnt[v]*15}" r="6.5" fill="${v===mark?'var(--c2,#ff3b5c)':'var(--c,#ffd23f)'}" stroke="currentColor" stroke-width="1.5"/>`}
+ let ax='';for(let v=lo;v<=hi;v++)ax+=`<line x1="${px(v)}" y1="80" x2="${px(v)}" y2="86" stroke="currentColor"/>`+vT(px(v),100,v,'text-anchor="middle" font-size="11" fill="currentColor"');
+ const mk=mark==null?'':`<path d="M${px(mark)} 104V112" stroke="var(--c2,#ff3b5c)" stroke-width="3"/>`+vT(px(mark),126,label||'','text-anchor="middle" font-size="12" font-weight="800" fill="var(--c2,#ff3b5c)"');
+ return vS(W,134,`<line x1="16" y1="80" x2="${W-16}" y2="80" stroke="currentColor" stroke-width="2"/>${ax}${g}${mk}`,'データの分布')}
+
+// ===== 動く解説（ステップ再生） =====
+// frames: [{s: 図（SVG か HTML）, c: ひとこと}] → コマ送りの解説。自動で進み、タップで前後に動かせる
+// 図の中で使える動き（style.css）：a-draw（線を描く。pathLength="100" をつける）、a-pop（ポンと出る）、a-fade、a-glow（光る）、a-blink、d1〜d4（遅らせる）
+function vSteps(fr){fr=fr.filter(Boolean);return`<div class="steps" data-n="${fr.length}">${fr.map(f=>`<template><div class="sf">${f.s||''}</div><p class="scap">${f.c||''}</p></template>`).join('')}<div class="sview" aria-live="polite"></div><div class="sctl"><button class="sprev" aria-label="前へ">◀</button><span class="sdots">${fr.map(()=>'<i></i>').join('')}</span><button class="snext">次へ ▶</button><button class="sre" hidden>もう一度</button></div></div>`}
+// 式の変形を1行ずつ見せる（HTML）。parts: 文字列 or [文字列, 'hl'|'new'|'dim'|'big']
+const vX=(...lines)=>`<div class="xl">${lines.map(l=>`<div class="xrow">${(Array.isArray(l)?l:[l]).map(p=>Array.isArray(p)?`<span class="x-${p[1]}">${p[0]}</span>`:`<span>${p}</span>`).join('')}</div>`).join('')}</div>`;
+// 色つきのチップ（HTML）：items=[[文字, 色クラス]]
+const vChips=(items,cls='')=>`<div class="chips ${cls}">${items.map(([t,c,a])=>`<span class="cp ${c||''} ${a||''}">${t}</span>`).join('')}</div>`;
+// 文字の書きかえ（つづり・仮名遣い）：from → to の、同じ部分は残し、消える文字に線、増える文字をポン
+function vSpell(from,to,note){const a=[...from],b=[...to];let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;let s=0;while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s])s++;
+ const keep1=a.slice(0,p).join(''),del=a.slice(p,a.length-s).join(''),add=b.slice(p,b.length-s).join(''),keep2=a.slice(a.length-s).join('');
+ return vSteps([{s:`<div class="spell"><span>${keep1}</span><span class="sp-del0">${del}</span><span>${keep2}</span></div>`,c:'もとの形'},
+  {s:`<div class="spell"><span>${keep1}</span><span class="sp-del">${del}</span><span class="sp-add a-pop">${add}</span><span>${keep2}</span></div>`,c:note||'変わるところ'},
+  {s:`<div class="spell done"><span>${keep1}</span><span class="sp-add">${add}</span><span>${keep2}</span></div>`,c:`→ <b>${to}</b>`}])}
+
+// SVG で自動生成するキャラクター。同じ種（seed）からは必ず同じキャラができる。
+// デザイン：しずく形のやわらかい体、落ち着いた和の色、白く光る点の目（口はなし）、小さな手足、旅と勉強の小物
+// stage: 0=たまご 1=ちび 2=こども 3=おとな 4=ボス。rarity: N / R / SR（小物の数と珍しさが変わる）
+function mRng(seed){let s=parseInt(hash(seed),36)|0;return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const M_SYL=['ド','パ','ピ','ポ','モ','ル','ニャ','ガ','ズ','キ','ム','ベ','チ','ラ','ゴ','ノ','ペ','ク','ミ','ボ','リ','ダ','ヌ','フ'],M_END=['ン','ル','ッチ','モン','ゴン','リン','タ','ボー','ピー','ドン','マル','すけ'];
+function monName(seed){const r=mRng(seed+'name'),n=1+Math.floor(r()*2);let s='';for(let i=0;i<n;i++)s+=M_SYL[Math.floor(r()*M_SYL.length)];return s+M_END[Math.floor(r()*M_END.length)]}
+// 体の色：藍・桜・墨・栗・灰茶 を中心にした落ち着いた色
+const M_COL=['#24345e','#f0c3cb','#5b5e63','#8b5434','#9b918a','#24345e','#f0c3cb','#4a5578','#c9b8a0','#6e7f63','#b07a74'];
+const mShade=(hex,f)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const mLight=hex=>{const n=parseInt(hex.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)>150};
+let mUid=0;
+function monster(seed,{stage=3,rarity='N',boss=false}={}){const r=mRng(seed),id='m'+(mUid++),ink='#2e2b33';
+ const base=boss?pick2(r,['#24345e','#3b3d42','#5b2f2a']):M_COL[Math.floor(r()*M_COL.length)],hi=mShade(base,.28),lo=mShade(base,-.28),line=mShade(base,-.55);
+ const lightBody=mLight(base);
+ const defs=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${lo}"/></linearGradient><radialGradient id="${id}h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+ const shadow=`<ellipse cx="60" cy="110" rx="${stage===0?20:boss?34:26}" ry="4" fill="#3a3550" opacity=".16"/>`;
+ // たまご：割れ目から白い目がのぞく
+ if(stage===0){return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="たまご">${defs}${shadow}<path d="M60 40C78 40 88 66 88 82C88 98 76 108 60 108C44 108 32 98 32 82C32 66 42 40 60 40Z" fill="url(#${id}g)" stroke="${line}" stroke-width="2"/>
+  <path d="M38 76l7 -5l6 6l6 -6l6 6l6 -6l6 6l7 -5" fill="none" stroke="${line}" stroke-width="2" stroke-linejoin="round"/><path d="M40 78l5 -3l6 6l6 -6l6 6l6 -6l6 6l5 -3V86H40Z" fill="${ink}" opacity=".85"/>
+  <circle cx="53" cy="81" r="2.6" fill="#fff"/><circle cx="67" cy="81" r="2.6" fill="#fff"/><ellipse cx="50" cy="56" rx="6" ry="9" fill="#fff" opacity=".22"/></svg>`}
+ const s=[0,.72,.86,1,1.14][stage],shape=boss?0:Math.floor(r()*3),w=[28,24,30][shape]*s,H=[64,72,58][shape]*s,bot=106,top=bot-H,my=bot-H*.42,tilt=shape===2?0:(r()-.4)*10*s;
+ const tx=60+tilt,body=shape===2
+  ?`M60 ${top}C${60+w*.95} ${top} ${60+w} ${top+H*.34} ${60+w} ${my}C${60+w} ${bot-5} ${60+w*.55} ${bot} 60 ${bot}C${60-w*.55} ${bot} ${60-w} ${bot-5} ${60-w} ${my}C${60-w} ${top+H*.34} ${60-w*.95} ${top} 60 ${top}Z`
+  :`M${tx} ${top}C${tx+w*.22} ${top+H*.1} ${60+w*1.02} ${top+H*.2} ${60+w} ${my}C${60+w} ${bot-5} ${60+w*.55} ${bot} 60 ${bot}C${60-w*.55} ${bot} ${60-w} ${bot-5} ${60-w} ${my}C${60-w*1.02} ${top+H*.2} ${tx-w*.22} ${top+H*.1} ${tx} ${top}Z`;
+ const ey=shape===2?top+H*.42:bot-H*.56,ex=w*.4,er=3.6*s;
+ // 小物を選ぶ（レアほど多く・珍しく）
+ const COMMON=['scarf','camera','furoshiki','glasses','book'],SPECIAL=['kasa','wagasa','hachimaki'];
+ let acc=[];if(boss)acc=['kabuto'];else if(stage===2)acc=r()<.6?[pick2(r,COMMON)]:[];else if(stage>=3){
+  if(rarity==='N')acc=r()<.8?[pick2(r,COMMON)]:[];else if(rarity==='R')acc=[pick2(r,SPECIAL)].concat(r()<.5?[pick2(r,COMMON)]:[]);else acc=[pick2(r,SPECIAL),pick2(r,COMMON)];
+  if(acc.includes('kasa')&&acc.includes('hachimaki'))acc=acc.filter(a=>a!=='hachimaki')}
+ const has=a=>acc.includes(a);
+ const stroke=`stroke="${line}" stroke-width="1.8"`;
+ // 腕・足
+ const armY=my+6*s,armUp=has('wagasa');
+ const armL=`<ellipse cx="${60-w-1}" cy="${armY}" rx="${4.6*s}" ry="${8*s}" fill="${base}" ${stroke} transform="rotate(22 ${60-w-1} ${armY})"/>`;
+ const armR=armUp?`<ellipse cx="${60+w+1}" cy="${armY-7*s}" rx="${4.6*s}" ry="${8*s}" fill="${base}" ${stroke} transform="rotate(-35 ${60+w+1} ${armY-7*s})"/>`:`<ellipse cx="${60+w+1}" cy="${armY}" rx="${4.6*s}" ry="${8*s}" fill="${lo}" ${stroke} transform="rotate(-22 ${60+w+1} ${armY})"/>`;
+ const feet=`<ellipse cx="${60-w*.42}" cy="${bot-1}" rx="${6*s}" ry="${3.6*s}" fill="${lo}" ${stroke}/><ellipse cx="${60+w*.42}" cy="${bot-1}" rx="${6*s}" ry="${3.6*s}" fill="${lo}" ${stroke}/>`;
+ const bod=`<path d="${body}" fill="url(#${id}g)" ${stroke}/><ellipse cx="${60-w*.4}" cy="${top+H*.38}" rx="${w*.22}" ry="${H*.12}" fill="#fff" opacity=".16"/>`;
+ // 目：白く光る点
+ let eyes;if(boss)eyes=`<path d="M${60-ex-er*1.6} ${ey-er*.9}L${60-ex+er*1.5} ${ey+er*.4}L${60-ex+er*1.2} ${ey+er*1.3}L${60-ex-er*1.6} ${ey+er*.2}Z M${60+ex+er*1.6} ${ey-er*.9}L${60+ex-er*1.5} ${ey+er*.4}L${60+ex-er*1.2} ${ey+er*1.3}L${60+ex+er*1.6} ${ey+er*.2}Z" fill="#fff"/><circle cx="${60-ex}" cy="${ey}" r="${er*3}" fill="url(#${id}h)" opacity=".35"/><circle cx="${60+ex}" cy="${ey}" r="${er*3}" fill="url(#${id}h)" opacity=".35"/>`;
+ else eyes=[60-ex,60+ex].map(x=>`<circle cx="${x}" cy="${ey}" r="${er*2.6}" fill="url(#${id}h)" opacity="${lightBody?.25:.4}"/><circle cx="${x}" cy="${ey}" r="${er}" fill="#fff"${lightBody?` stroke="${mShade(base,-.18)}" stroke-width=".8"`:''}/>`).join('');
+ // ---- 小物 ----
+ let back='',front='',head='';
+ const hatY=shape===2?top+H*.12:top+H*.24;
+ if(has('kasa')){const bw=w*1.25;head+=`<path d="M${60-bw} ${hatY+3}Q60 ${hatY-H*.42} ${60+bw} ${hatY+3}Q60 ${hatY+9*s} ${60-bw} ${hatY+3}Z" fill="#d9b65a" stroke="#8a6a24" stroke-width="1.6"/>`+[-.5,-.2,.1,.4].map(f=>`<path d="M60 ${hatY-H*.17}L${60+bw*f*1.6} ${hatY+3}" stroke="#b08f3c" stroke-width=".8"/>`).join('')+
+  `<path d="M${60-w*.62} ${hatY+4}Q${60-w*.55} ${ey+12*s} 60 ${ey+14*s}Q${60+w*.55} ${ey+12*s} ${60+w*.62} ${hatY+4}" fill="none" stroke="#caa33f" stroke-width="1.3"/><path d="M57 ${ey+14*s}q-4 4 -2 7M63 ${ey+14*s}q4 4 2 7" fill="none" stroke="#caa33f" stroke-width="1.3"/>`}
+ if(has('hachimaki')){const y=ey-er*3.4,hw=w*.98;head+=`<path d="M${60-hw} ${y+2}Q60 ${y-3} ${60+hw} ${y+2}L${60+hw} ${y+7*s}Q60 ${y+2} ${60-hw} ${y+7*s}Z" fill="#fff" stroke="${ink}" stroke-width="1.2"/><circle cx="60" cy="${y+2.4*s}" r="${2.6*s}" fill="#c8322f"/><path d="M${60+hw-1} ${y+3}q9 -6 14 -2M${60+hw-1} ${y+5}q8 3 12 8" fill="none" stroke="#fff" stroke-width="${3*s}" stroke-linecap="round"/><path d="M${60+hw-1} ${y+3}q9 -6 14 -2M${60+hw-1} ${y+5}q8 3 12 8" fill="none" stroke="${ink}" stroke-width=".8"/>`}
+ if(has('glasses'))head+=[60-ex,60+ex].map(x=>`<circle cx="${x}" cy="${ey}" r="${er*2.4}" fill="#fff" fill-opacity=".08" stroke="#c9a24a" stroke-width="1.4"/>`).join('')+`<path d="M${60-ex+er*2.4} ${ey}H${60+ex-er*2.4}" stroke="#c9a24a" stroke-width="1.4"/>`;
+ if(has('scarf')){const y=ey+12*s,sw=w*.97;front+=`<path d="M${60-sw} ${y}Q60 ${y+6*s} ${60+sw} ${y}L${60+sw} ${y+7*s}Q60 ${y+13*s} ${60-sw} ${y+7*s}Z" fill="#c8322f" stroke="#7d1d1b" stroke-width="1.3"/><path d="M${60+w*.35} ${y+7*s}l${3*s} ${17*s}l${7*s} ${-1*s}l${-3*s} ${-17*s}Z" fill="#b52b28" stroke="#7d1d1b" stroke-width="1.3"/><path d="M${60+w*.35+3*s} ${y+22*s}l1 3M${60+w*.35+6*s} ${y+22*s}l1 3" stroke="#7d1d1b" stroke-width="1"/>`}
+ if(has('camera')){const y=ey+22*s;front+=`<path d="M${60-w*.75} ${ey+6*s}Q${60-w*.3} ${y} 60 ${y}Q${60+w*.3} ${y} ${60+w*.75} ${ey+6*s}" fill="none" stroke="${ink}" stroke-width="1.6"/><rect x="${60-8*s}" y="${y-3*s}" width="${16*s}" height="${11*s}" rx="${2*s}" fill="#e8964a" stroke="#8a4f1c" stroke-width="1.3"/><circle cx="60" cy="${y+2.6*s}" r="${3.4*s}" fill="#f6d7a8" stroke="#8a4f1c" stroke-width="1.2"/><circle cx="60" cy="${y+2.6*s}" r="${1.4*s}" fill="#5a3412"/><rect x="${60+3*s}" y="${y-5*s}" width="${4*s}" height="${2.4*s}" fill="#8a4f1c"/>`}
+ if(has('book')){const y=armY+2*s,x=60-w*.95;front+=`<rect x="${x-3*s}" y="${y-4*s}" width="${15*s}" height="${18*s}" rx="${1.5*s}" fill="#3e6db5" stroke="#1f3a6a" stroke-width="1.3" transform="rotate(-10 ${x} ${y})"/><path d="M${x} ${y}h${9*s}M${x} ${y+4*s}h${9*s}" stroke="#fff" stroke-width="1" opacity=".7" transform="rotate(-10 ${x} ${y})"/>`}
+ if(has('furoshiki')){const x=60+w+5*s,y=bot-6*s;front+=`<path d="M${x-9*s} ${y}Q${x-10*s} ${y-12*s} ${x} ${y-12*s}Q${x+10*s} ${y-12*s} ${x+9*s} ${y}Q${x} ${y+5*s} ${x-9*s} ${y}Z" fill="#4f8a5a" stroke="#2c5233" stroke-width="1.3"/><path d="M${x-3*s} ${y-12*s}l-3 -6l5 3M${x+3*s} ${y-12*s}l3 -6l-5 3" fill="#4f8a5a" stroke="#2c5233" stroke-width="1.2"/><path d="M${x-5*s} ${y-5*s}q2 -3 4 0q2 3 4 0M${x-3*s} ${y-1*s}q2 -2 3 0" fill="none" stroke="#e8f2e4" stroke-width="1.1"/>`}
+ if(has('wagasa')){const hx=60+w+2*s,hy=armY-12*s,cx=hx+10*s,cy=top-2*s,R=24*s;back+=`<path d="M${hx} ${hy}L${cx} ${cy}" stroke="#5a3d22" stroke-width="1.8"/>`;
+  front+=`<path d="M${cx-R} ${cy+4*s}Q${cx} ${cy-R*.85} ${cx+R} ${cy+4*s}Z" fill="#3a5a8a" stroke="#1e3557" stroke-width="1.5" transform="rotate(14 ${cx} ${cy})"/>`+[-.66,-.33,0,.33,.66].map(f=>`<path d="M${cx} ${cy-R*.4}L${cx+R*f*1.05} ${cy+4*s}" stroke="#1e3557" stroke-width=".9" transform="rotate(14 ${cx} ${cy})"/>`).join('')+`<circle cx="${cx}" cy="${cy-R*.4}" r="${1.6*s}" fill="#1e3557" transform="rotate(14 ${cx} ${cy})"/><path d="M${hx} ${hy}L${hx+3*s} ${hy+6*s}" stroke="#5a3d22" stroke-width="2.2" stroke-linecap="round"/>`}
+ if(has('kabuto')){const y=top+H*.3;head+=`<path d="M${60-w*1.02} ${y+6}Q60 ${y-H*.36} ${60+w*1.02} ${y+6}Q60 ${y-2} ${60-w*1.02} ${y+6}Z" fill="#2b2d34" stroke="#111" stroke-width="1.6"/><path d="M${60-w*1.1} ${y+5}q-4 8 2 12h${w*.5}M${60+w*1.1} ${y+5}q4 8 -2 12h${-w*.5}" fill="#2b2d34" stroke="#111" stroke-width="1.4"/><path d="M60 ${y-H*.1}C${60-12*s} ${y-H*.22} ${60-22*s} ${y-H*.4} ${60-15*s} ${y-H*.5}C${60-15*s} ${y-H*.36} ${60-7*s} ${y-H*.24} 60 ${y-H*.17}C${60+7*s} ${y-H*.24} ${60+15*s} ${y-H*.36} ${60+15*s} ${y-H*.5}C${60+22*s} ${y-H*.4} ${60+12*s} ${y-H*.22} 60 ${y-H*.1}Z" fill="#d8b04a" stroke="#7d5f16" stroke-width="1.4"/><circle cx="60" cy="${y-H*.1}" r="${3*s}" fill="#d8b04a" stroke="#7d5f16" stroke-width="1.2"/>`}
+ const glow=rarity==='SR'?`<circle cx="60" cy="${my-6}" r="${w*1.9}" fill="#f6e6b8" opacity=".55"/>`:rarity==='R'?`<circle cx="60" cy="${my-6}" r="${w*1.75}" fill="#e6ecf4" opacity=".6"/>`:'';
+ const spark=rarity==='SR'?[[22,30],[98,40],[94,92]].map(([x,y])=>`<path d="M${x} ${y-5}Q${x} ${y} ${x+5} ${y}Q${x} ${y} ${x} ${y+5}Q${x} ${y} ${x-5} ${y}Q${x} ${y} ${x} ${y-5}Z" fill="#d8b04a"/>`).join(''):'';
+ return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="${monName(seed)}">${defs}${glow}${shadow}${back}${feet}${armL}${bod}${armR}${eyes}${front}${head}${spark}</svg>`}
+function pick2(r,a){return a[Math.floor(r()*a.length)]}
+
+// 社会の図解（オリジナルの略地図・雨温図・しくみ図）
+const HL='var(--c2,#ff3b5c)',BLU='#2b6bff',GRN='#2f9e5b',SEA='#cfe6f7',LAND='#e9dfc7';
+const sT=(x,y,t,o='')=>vT(x,y,t,`font-size="12" font-weight="800" fill="currentColor" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="4" stroke-linejoin="round" ${o}`);
+let gId=0;const gid=()=>'gv'+(gId++);
+// ---- 世界の略地図（経度・緯度の折れ線。正距円筒） ----
+const WP={
+ eu:[[-10,36],[-9,43],[-1,44],[-4,48],[2,51],[8,54],[9,57],[5,59],[6,62],[14,68],[25,71],[40,67],[60,69],[60,50],[50,45],[40,42],[29,41],[26,40],[23,40],[22,37],[20,40],[19,42],[13,45],[16,41],[18,40],[16,38],[12,42],[8,44],[3,43],[-1,37],[-5,36]],
+ as:[[60,69],[70,73],[80,72],[100,77],[120,73],[140,72],[160,70],[180,68],[180,64],[170,60],[163,60],[155,59],[142,54],[140,48],[135,43],[129,41],[127,38],[126,35],[122,40],[118,38],[122,31],[121,28],[117,23],[109,21],[106,18],[109,12],[105,9],[100,13],[99,8],[103,1],[100,4],[98,10],[97,16],[94,18],[92,22],[87,21],[80,15],[77,8],[73,17],[70,22],[66,25],[57,25],[56,27],[50,30],[48,29],[51,24],[56,26],[59,22],[52,16],[44,12],[43,15],[39,21],[35,28],[34,31],[36,36],[30,36],[27,37],[26,40],[29,41],[40,42],[50,45],[60,50]],
+ af:[[-17,21],[-17,14],[-12,8],[-8,4],[0,5],[9,4],[9,-1],[13,-6],[12,-17],[18,-34],[26,-34],[33,-28],[35,-23],[40,-15],[40,-5],[51,12],[43,12],[38,18],[33,28],[32,31],[20,32],[10,37],[0,36],[-6,35],[-10,30],[-16,24]],
+ mg:[[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]],
+ na:[[-165,64],[-160,71],[-140,70],[-120,74],[-95,72],[-80,74],[-62,66],[-56,52],[-66,45],[-70,42],[-76,35],[-81,31],[-80,25],[-82,29],[-90,30],[-97,26],[-97,20],[-92,18],[-87,21],[-88,16],[-83,10],[-78,8],[-80,8],[-86,12],[-92,14],[-105,20],[-110,24],[-112,31],[-117,32],[-124,40],[-124,48],[-133,56],[-150,60],[-158,58],[-165,60]],
+ gl:[[-55,60],[-45,60],[-20,70],[-18,80],[-40,83],[-65,80],[-73,77],[-55,68]],
+ sa:[[-80,8],[-75,11],[-62,10],[-52,5],[-35,-5],[-39,-14],[-41,-22],[-48,-26],[-53,-34],[-58,-38],[-65,-41],[-66,-55],[-72,-50],[-74,-40],[-71,-30],[-70,-18],[-76,-14],[-81,-6],[-80,0],[-78,7]],
+ au:[[114,-22],[114,-34],[118,-35],[124,-33],[131,-31],[138,-35],[141,-38],[147,-38],[150,-37],[153,-30],[153,-25],[146,-19],[142,-10],[141,-16],[136,-12],[130,-12],[126,-14],[122,-18]],
+ nz:[[172,-34],[178,-38],[174,-41],[167,-46],[170,-46],[174,-41]],
+ ng:[[131,-1],[141,-3],[150,-10],[141,-9],[135,-4]],
+ id:[[95,5],[106,-6],[115,-8],[120,-9],[119,-5],[118,1],[110,2],[104,1]],
+ ph:[[120,18],[122,18],[126,7],[122,7]],
+ uk:[[-5,50],[1,51],[0,53],[-2,56],[-5,58],[-6,56],[-3,54],[-5,52]],
+ jp:[[130,31],[131,34],[135,34],[140,35],[141,38],[142,41],[140,41],[139,38],[137,37],[133,35]],
+ hk:[[140,42],[141,45],[145,44],[143,42]],
+ an:[[-180,-70],[-120,-74],[-60,-64],[0,-70],[60,-67],[120,-66],[180,-70],[180,-90],[-180,-90]]};
+const WSTATE={アジア州:['as','jp','hk','id','ph'],ヨーロッパ州:['eu','uk'],アフリカ州:['af','mg'],北アメリカ州:['na','gl'],南アメリカ州:['sa'],オセアニア州:['au','nz','ng']};
+const WCONT={ユーラシア大陸:['eu','as'],アフリカ大陸:['af'],北アメリカ大陸:['na'],南アメリカ大陸:['sa'],オーストラリア大陸:['au'],南極大陸:['an']};
+const WLAB={アジア州:[95,45],ヨーロッパ州:[20,52],アフリカ州:[20,5],北アメリカ州:[-100,45],南アメリカ州:[-60,-15],オセアニア州:[140,-25],ユーラシア大陸:[80,50],アフリカ大陸:[20,5],北アメリカ大陸:[-100,45],南アメリカ大陸:[-60,-15],オーストラリア大陸:[134,-25],南極大陸:[0,-78],太平洋:[-150,10],大西洋:[-35,20],インド洋:[78,-22]};
+// o: {hl:[名前], ant:南極も描く, eq:赤道, pm:本初子午線, pts:[[経度,緯度,ラベル]], lab:[名前], marks:{名前:'A'}, lat:[緯度線]}
+function gWorld(o={}){const W=340,top=84,bot=o.ant?-90:-58,k=W/360,X=l=>((l+180)*k).toFixed(1),Y=t=>((top-t)*k).toFixed(1),H=(top-bot)*k;
+ const hl=new Set((o.hl||[]).flatMap(n=>WSTATE[n]||WCONT[n]||[n]));let g=`<rect width="${W}" height="${H}" fill="${SEA}"/>`;
+ for(const[id,pts]of Object.entries(WP)){if(id==='an'&&!o.ant)continue;const on=hl.has(id);g+=`<path d="M${pts.map(([a,b])=>X(a)+' '+Y(b)).join('L')}Z" fill="${on?HL:LAND}" fill-opacity="${on?.85:1}" stroke="${on?HL:'#a89a7a'}" stroke-width=".8"${on?' class="a-fade"':''}/>`}
+ for(const t of o.lat||[])g+=`<line x1="0" y1="${Y(t)}" x2="${W}" y2="${Y(t)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>`+vT(W-2,+Y(t)-2,(t>0?'北緯':'南緯')+Math.abs(t)+'°','text-anchor="end" font-size="8" fill="currentColor"');
+ if(o.eq)g+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="${HL}" stroke-width="1.6"/>`+sT(4,+Y(0)-3,'赤道（緯度0°）','font-size="10" fill="'+HL+'"');
+ if(o.pm)g+=`<line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="${BLU}" stroke-width="1.6"/>`+sT(+X(0)+3,12,'本初子午線（経度0°）','font-size="10" fill="'+BLU+'"');
+ if(o.j135)g+=`<line x1="${X(135)}" y1="0" x2="${X(135)}" y2="${H}" stroke="${HL}" stroke-width="1.6" stroke-dasharray="4 3"/>`+sT(+X(135)-3,H-4,'東経135°','font-size="10" text-anchor="end" fill="'+HL+'"');
+ for(const n of o.lab||[]){const p=WLAB[n];if(p)g+=sT(X(p[0]),Y(p[1]),o.marks&&o.marks[n]?o.marks[n]:n,`text-anchor="${X(p[0])>285?'end':X(p[0])<55?'start':'middle'}" font-size="${o.marks?15:10}"${hl.has((WSTATE[n]||WCONT[n]||[])[0])?` fill="${HL}"`:''}`)}
+ for(const[a,b,t]of o.pts||[])g+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="${HL}" stroke="#fff" stroke-width="1.5" class="a-pop"/>`+(t?sT(+X(a)+(a>120?-6:6),+Y(b)+4,t,`font-size="10.5" text-anchor="${a>120?'end':'start'}"`):'');
+ return vS(W,H,g,'世界の略地図')}
+// 地図の州・大陸・海洋を答える問題用
+const STATES=Object.keys(WSTATE),CONTS=Object.keys(WCONT),OCEANS=['太平洋','大西洋','インド洋'];
+
+// ---- 日本の略地図と東西南北の端 ----
+const JP={hk:[[140,41.5],[140.3,42.6],[139.9,42.7],[141.5,45.4],[142,45.5],[143,44.5],[145.3,44.3],[145.8,43.4],[144,42.9],[143.3,42],[141.6,42.5],[140.9,41.8]],
+ hs:[[130.9,34.3],[131.5,34.6],[132.5,35.4],[133.5,35.5],[135.2,35.7],[136,35.9],[136.7,37.3],[137.3,36.8],[138.5,37.4],[139.5,38.4],[140,39.6],[140,40.8],[141.3,41.4],[141.5,40.5],[142,39.5],[141.5,38.3],[141,37],[140.8,35.7],[140,35],[139.2,35.2],[138.8,34.6],[138,34.6],[137,34.6],[136.8,35],[136.5,34.4],[135.8,33.5],[135.1,34.2],[135.2,34.7],[134,34.6],[133,34.4],[132,34],[131,33.9]],
+ ky:[[129.7,33.2],[130,33.9],[131,33.9],[131.6,33.3],[132,32.8],[131.4,31.4],[130.7,31],[130.2,31.3],[130.5,32.5],[129.8,32.7]],
+ sk:[[132.5,33.3],[133,34],[134.2,34.3],[134.7,34.1],[134.3,33.6],[133.6,33.4],[133,32.8]],
+ ok:[[127.6,26.1],[128.3,26.8],[128,26.9],[127.7,26.5]],et:[[146.9,44.5],[148.9,45.5],[148.6,45.2],[147.3,44.5]]};
+const JEND={北端:['択捉島',148.8,45.5],東端:['南鳥島',153.98,24.28],南端:['沖ノ鳥島',136.08,20.42],西端:['与那国島',122.93,24.45]};
+function gJapan(o={}){const W=340,H=300,lo=120,hi=157,la=47,lb=19,X=l=>(10+(l-lo)/(hi-lo)*(W-20)).toFixed(1),Y=t=>(10+(la-t)/(la-lb)*(H-20)).toFixed(1);let g=`<rect width="${W}" height="${H}" fill="${SEA}"/>`;
+ if(o.eez)g+=`<path d="M${X(122)} ${Y(27)}Q${X(125)} ${Y(20)} ${X(133)} ${Y(18.5)}Q${X(140)} ${Y(18.5)} ${X(141)} ${Y(23)}Q${X(150)} ${Y(20)} ${X(157)} ${Y(23)}L${X(157)} ${Y(27)}Q${X(152)} ${Y(30)} ${X(146)} ${Y(32)}Q${X(150)} ${Y(42)} ${X(152)} ${Y(46)}L${X(141)} ${Y(46.5)}L${X(136)} ${Y(40)}L${X(128)} ${Y(33)}Z" fill="${BLU}" fill-opacity=".12" stroke="${BLU}" stroke-dasharray="4 3" class="a-fade"/>`+sT(X(146),Y(27),'排他的経済水域','font-size="11" fill="'+BLU+'"');
+ for(const p of Object.values(JP))g+=`<path d="M${p.map(([a,b])=>X(a)+' '+Y(b)).join('L')}Z" fill="${LAND}" stroke="#8a7a5a" stroke-width="1"/>`;
+ for(const[k,[n,a,b]]of Object.entries(JEND)){const on=o.hl===k||o.hl===n,t=o.marks?o.marks[k]:`${k}：${n}`;g+=`<circle cx="${X(a)}" cy="${Y(b)}" r="${on?7:5}" fill="${on?HL:'currentColor'}" stroke="#fff" stroke-width="1.5"${on?' class="a-blink"':''}/>`+(t?sT(+X(a)+(a>150?-8:8),+Y(b)+(b<21?-8:4),t,`font-size="${o.marks?15:11}" text-anchor="${a>150?'end':'start'}"${on?` fill="${HL}"`:''}`):'')}
+ if(o.terr){g+=sT(X(149),Y(44),'北方領土','font-size="10"')+`<circle cx="${X(131.87)}" cy="${Y(37.24)}" r="3" fill="currentColor"/>`+sT(X(132),Y(38),'竹島','font-size="10"')+`<circle cx="${X(123.5)}" cy="${Y(25.75)}" r="3" fill="currentColor"/>`+sT(X(124),Y(26.7),'尖閣諸島','font-size="10"')}
+ return vS(W,H,g,'日本の略地図')}
+
+// ---- 雨温図 ----
+const CLIM={シンガポール:{t:[27,27,28,28,28,28,28,28,27,27,27,27],p:[240,160,180,170,170,160,160,170,170,190,250,290],c:'熱帯雨林気候',z:'熱帯'},
+ ダーウィン:{t:[28,28,28,28,27,25,25,26,28,29,29,29],p:[420,370,320,100,20,2,1,5,15,70,140,250],c:'サバナ気候',z:'熱帯',s:1},
+ カイロ:{t:[14,15,18,21,25,27,28,28,26,24,19,15],p:[5,4,3,1,0,0,0,0,0,1,3,5],c:'砂漠気候',z:'乾燥帯'},
+ ローマ:{t:[8,9,11,14,18,22,25,25,22,17,12,9],p:[70,70,60,60,40,20,15,30,70,110,110,80],c:'地中海性気候',z:'温帯'},
+ ロンドン:{t:[5,5,7,9,13,16,18,18,15,12,8,6],p:[55,40,40,45,50,45,45,50,50,70,60,55],c:'西岸海洋性気候',z:'温帯'},
+ 東京:{t:[5,6,9,14,19,22,26,27,23,18,13,8],p:[52,56,118,125,138,168,154,168,210,198,93,51],c:'温暖湿潤気候',z:'温帯'},
+ モスクワ:{t:[-7,-6,-1,6,13,17,19,17,11,5,-1,-5],p:[42,36,34,37,49,80,85,82,68,71,55,52],c:'冷帯（亜寒帯）',z:'冷帯'},
+ バロー:{t:[-25,-27,-25,-17,-6,2,5,4,-1,-9,-18,-23],p:[4,4,3,3,4,8,25,25,15,10,6,4],c:'ツンドラ気候',z:'寒帯'},
+ ラパス:{t:[9,9,9,8,7,5,5,6,7,8,9,9],p:[120,100,70,30,10,5,8,13,30,40,50,90],c:'高山気候',z:'高山',s:1}};
+const CHINT={熱帯雨林気候:'一年中暑く、雨が多い',サバナ気候:'一年中暑く、雨季と乾季がある',砂漠気候:'雨がほとんど降らない',地中海性気候:'夏に雨が少なく乾燥、冬に雨',西岸海洋性気候:'緯度のわりに冬が暖かく、気温・雨の差が小さい',温暖湿潤気候:'四季があり、夏に雨が多い','冷帯（亜寒帯）':'冬の寒さがきびしく、夏は気温が上がる',ツンドラ気候:'夏でも気温が10℃に届かない',高山気候:'標高が高く、一年中すずしい'};
+function gRain(city,hide=false,hl=''){const d=CLIM[city],W=330,H=220,x0=38,x1=W-38,y0=184,cw=(x1-x0)/12,pt=t=>y0-(t+30)/70*160,pp=p=>y0-Math.min(p,500)/500*160;
+ let g=`<rect x="${x0}" y="${y0-160}" width="${x1-x0}" height="160" fill="currentColor" fill-opacity=".03"/>`;for(const t of[-30,-20,-10,0,10,20,30,40])g+=`<line x1="${x0}" y1="${pt(t)}" x2="${x1}" y2="${pt(t)}" stroke="currentColor" stroke-opacity="${t===0?.45:.1}"/>`+vT(x0-4,pt(t)+4,t,'text-anchor="end" font-size="9" fill="'+HL+'"');
+ for(const p of[0,100,200,300,400,500])g+=vT(x1+4,pp(p)+4,p,'font-size="9" fill="'+BLU+'"');
+ d.p.forEach((p,i)=>g+=`<rect x="${(x0+i*cw+3).toFixed(1)}" y="${pp(p).toFixed(1)}" width="${(cw-6).toFixed(1)}" height="${(y0-pp(p)).toFixed(1)}" fill="${BLU}" fill-opacity="${hl==='p'?.9:.6}" class="a-up"/>`+vT(x0+i*cw+cw/2,y0+12,i+1,'text-anchor="middle" font-size="9" fill="currentColor"'));
+ g+=`<path d="M${d.t.map((t,i)=>(x0+i*cw+cw/2).toFixed(1)+' '+pt(t).toFixed(1)).join('L')}" fill="none" stroke="${HL}" stroke-width="${hl==='t'?4:2.6}" pathLength="100" class="a-draw"/>`+d.t.map((t,i)=>`<circle cx="${(x0+i*cw+cw/2).toFixed(1)}" cy="${pt(t).toFixed(1)}" r="2.6" fill="${HL}"/>`).join('');
+ const avg=(d.t.reduce((a,b)=>a+b)/12).toFixed(1),sum=d.p.reduce((a,b)=>a+b);
+ g+=vT(x0-4,y0-166,'気温(℃)','font-size="9" fill="'+HL+'" text-anchor="middle"')+vT(x1+4,y0-166,'降水量(mm)','font-size="9" fill="'+BLU+'" text-anchor="middle"')+sT(W/2,14,hide?'？？？':`${city}（${d.c}）`,'text-anchor="middle"')+vT(W/2,y0+28,`年平均 ${avg}℃／年降水量 ${sum}mm${d.s?'（南半球）':''}`,'text-anchor="middle" font-size="10" font-weight="700" fill="currentColor"');
+ return vS(W,H+12,g,'雨温図')}
+
+// ---- 時差：地球を回る時計 ----
+function gClock(h,label,x,col){const a=(h%12)/12*2*Math.PI,ln=24;return`<circle cx="${x}" cy="60" r="34" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/>${[...Array(12)].map((_,i)=>{const b=i/12*2*Math.PI;return`<line x1="${x+30*Math.sin(b)}" y1="${60-30*Math.cos(b)}" x2="${x+34*Math.sin(b)}" y2="${60-34*Math.cos(b)}" stroke="currentColor"/>`}).join('')}<line x1="${x}" y1="60" x2="${(x+ln*Math.sin(a)).toFixed(1)}" y2="${(60-ln*Math.cos(a)).toFixed(1)}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="60" r="3" fill="currentColor"/>`+sT(x,112,label,'text-anchor="middle" font-size="11"')}
+function gJisa(city,lon,jh=null){const diff=(135-lon)/15,ad=Math.abs(diff),toh=h=>((h%24)+24)%24,fmt=h=>`${toh(h)<12?'午前':'午後'}${toh(h)%12}時`;
+ const f=[{s:vMeridian(city,lon),c:`経度の差は ${Math.abs(135-lon)}°。<b>15° で 1 時間</b> → ${ad} 時間の差`},
+  {s:vS(340,150,`<path d="M20 130H320" stroke="currentColor" stroke-opacity=".3"/>${sT(170,142,'← 西（時間がおくれる）　　東（時間が進む）→','text-anchor="middle" font-size="11"')}<circle cx="${lon<135?70:270}" cy="60" r="14" fill="${BLU}" fill-opacity=".3"/><circle cx="${lon<135?270:70}" cy="60" r="14" fill="${HL}" fill-opacity=".3"/>${sT(lon<135?70:270,64,city,'text-anchor="middle" font-size="11"')}${sT(lon<135?270:70,64,'日本','text-anchor="middle" font-size="11"')}${sT(170,30,'日付変更線から東へ進むほど、1日が早く始まる','text-anchor="middle" font-size="10.5"')}`,'東と西'),c:`日本（東経135°）より${lon<135?'西':'東'}にある → ${city}は <b>${ad} 時間${lon<135?'おくれている':'進んでいる'}</b>`}];
+ if(jh!=null)f.push({s:vS(340,124,gClock(jh,'日本 '+fmt(jh),90,HL)+gClock(jh-diff,city+' '+fmt(jh-diff),250,BLU)+`<path d="M130 60H210" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>`+sT(170,52,(diff>0?'−':'＋')+ad+'時間','text-anchor="middle" fill="'+HL+'"'),'時計'),c:`日本の時刻から${diff>0?'ひく':'たす'}（日付が変わらないか注意）`});
+ return vSteps(f)}
+
+// ---- 歴史のしくみ図 ----
+function gBox(x,y,w,t,on,col){return`<rect x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="8" fill="${on?HL:col||'var(--c,#ffd23f)'}" fill-opacity="${on?1:.55}" stroke="currentColor" stroke-width="1.4"${on?' class="a-pop"':''}/>`+vT(x,y+5,t,`text-anchor="middle" font-size="12" font-weight="900" fill="${on?'#fff':'currentColor'}"`)}
+function gLink(x1,y1,x2,y2){return`<path d="M${x1} ${y1}V${(y1+y2)/2}H${x2}V${y2}" fill="none" stroke="currentColor" stroke-width="1.4"/>`}
+function gGoon(){const id=gid();return vS(340,190,`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${gBox(170,30,110,'将軍',0)}${gBox(170,160,110,'御家人',0,'#9fd3a8')}
+ <path d="M140 46Q90 95 140 144" fill="none" stroke="${HL}" stroke-width="3" marker-end="url(#${id})" pathLength="100" class="a-draw"/><path d="M200 144Q250 95 200 46" fill="none" stroke="${BLU}" stroke-width="3" marker-end="url(#${id})" pathLength="100" class="a-draw d2"/>
+ ${sT(20,88,'御恩','font-size="15" fill="'+HL+'"')}${sT(20,106,'領地を守る','font-size="10.5"')}${sT(20,122,'新しい領地をあたえる','font-size="10.5"')}${sT(252,88,'奉公','font-size="15" fill="'+BLU+'" class="a-fade d2"')}${sT(250,106,'命がけで戦う','font-size="10.5" class="a-fade d2"')}${sT(250,122,'京都・鎌倉を警備','font-size="10.5" class="a-fade d2"')}`,'御恩と奉公')}
+function gBakufu(kind='kamakura',hl=''){const k=kind==='kamakura';let g=gBox(170,24,90,'将軍',hl==='将軍')+gBox(170,72,100,k?'執権':'管領',hl===(k?'執権':'管領'))+gLink(170,38,170,58);
+ const sub=k?[['侍所',50,'御家人を統率'],['政所',130,'政治・財政'],['問注所',210,'裁判'],['六波羅探題',295,'朝廷の監視']]:[['侍所',60,'京都の警備'],['政所',170,'財政'],['問注所',280,'記録']];
+ sub.forEach(([n,x,d])=>{g+=gLink(170,86,x,118)+gBox(x,132,n.length*13+14,n,hl===n,'#cfe0ff')+vT(x,162,d,'text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor"')});
+ g+=k?gBox(80,196,70,'守護',hl==='守護','#9fd3a8')+gBox(170,196,70,'地頭',hl==='地頭','#9fd3a8')+vT(214,200,'国ごと・荘園ごと','font-size="9.5" font-weight="700" fill="currentColor"'):gBox(110,196,120,'鎌倉府（関東）',hl==='鎌倉府','#9fd3a8')+gBox(250,196,90,'守護大名',hl==='守護','#9fd3a8');
+ return vS(340,214,g,k?'鎌倉幕府のしくみ':'室町幕府のしくみ')}
+function gSekkan(){return vSteps([{s:vS(340,150,gBox(80,40,90,'藤原氏',0)+gBox(260,40,80,'天皇',0,'#cfe0ff')+`<path d="M80 56V90H180" stroke="currentColor" fill="none"/><path d="M260 56V90H180" stroke="currentColor" fill="none"/>`+gBox(180,110,110,'娘がきさきに',1),'娘を天皇のきさきに'),c:'藤原氏は <b>娘を天皇のきさき</b> にした'},{s:vS(340,150,gBox(170,30,140,'生まれた子 → 天皇',0,'#cfe0ff')+gBox(170,100,200,'藤原氏は天皇の祖父（外戚）',1),'外戚'),c:'その子が天皇になると、藤原氏は <b>天皇の祖父</b> として力をにぎる'},{s:vS(340,150,gBox(90,60,130,'天皇が幼い',0,'#cfe0ff')+gBox(90,110,100,'→ 摂政',1)+gBox(250,60,130,'天皇が成人',0,'#cfe0ff')+gBox(250,110,100,'→ 関白',1),'摂政と関白'),c:'天皇が幼いときは <b>摂政</b>、成人後は <b>関白</b> ＝ 摂関政治（藤原道長・頼通のころ最盛）'}])}
+function gInsei(){return vS(340,130,gBox(90,40,120,'天皇',0,'#cfe0ff')+`<path d="M150 40H200" stroke="${HL}" stroke-width="3"/>`+gBox(270,40,130,'上皇（院）',1)+sT(170,30,'位をゆずる','text-anchor="middle" font-size="10.5"')+sT(170,90,'位をゆずった上皇が、院で政治を行う ＝ 院政','text-anchor="middle"')+sT(170,110,'1086年 白河上皇が始めた','text-anchor="middle" font-size="11"'),'院政')}
+function gKofun(){return vS(340,170,`<path d="M110 40A50 50 0 1 1 110 140L170 125L230 150V30L170 55Z" fill="#9fd3a8" stroke="currentColor" stroke-width="2" class="a-fade"/><circle cx="100" cy="90" r="34" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>${sT(100,94,'円','text-anchor="middle"')}${sT(205,94,'方','text-anchor="middle"')}${sT(70,22,'後ろが円','font-size="11"')}${sT(230,22,'前が方（四角）','font-size="11"')}${sT(170,166,'前方後円墳（大仙古墳など）・まわりに はにわ','text-anchor="middle" font-size="11"')}`,'前方後円墳')}
+const EA={ch:[[73,40],[80,45],[88,49],[100,42],[110,42],[120,50],[127,53],[135,48],[131,43],[125,40],[121,39],[122,37],[119,35],[121,32],[122,30],[119,25],[110,21],[108,22],[100,22],[98,28],[92,28],[80,30],[75,35]],kr:[[125,40],[129,42],[129.5,36],[129,35],[126.5,34.5],[126,37],[125,39]],jp:[[130,31],[131,34],[135,34],[140,35],[141,38],[142,41],[140,41],[139,38],[137,37],[133,35],[131,34.5],[129.5,33.5]],hk:[[140,42],[141,45],[145,44],[143,42]]};
+function gEastAsia(route=''){const W=340,H=230,lo=100,hi=148,la=46,lb=22,X=l=>((l-lo)/(hi-lo)*W).toFixed(1),Y=t=>((la-t)/(la-lb)*H).toFixed(1),id=gid();let g=`<rect width="${W}" height="${H}" fill="${SEA}"/><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${HL}"/></marker></defs>`;
+ for(const p of Object.values(EA))g+=`<path d="M${p.map(([a,b])=>X(a)+' '+Y(b)).join('L')}Z" fill="${LAND}" stroke="#8a7a5a"/>`;
+ g+=sT(X(110),Y(36),'中国','text-anchor="middle"')+sT(X(127.5),Y(38),'朝鮮','text-anchor="middle" font-size="10.5"')+sT(X(137),Y(36.5),'日本','text-anchor="middle"');
+ const R={kento:{p:[[135.5,34.6],[130.4,33.6],[126,31.5],[121.5,31]],t:'遣唐使（唐の長安をめざす）',cap:'のちに危険な南路も'},genko:{p:[[127,37],[129,34.5],[130.4,33.6]],t:'元軍が博多湾へ（1274・1281）',cap:'てつはう・集団戦法'},kango:{p:[[132.5,33.9],[126,31.5],[121.5,31]],t:'勘合貿易（足利義満と明）',cap:'倭寇と区別するため勘合を使う'}}[route];
+ if(R)g+=`<path d="M${R.p.map(([a,b])=>X(a)+' '+Y(b)).join('L')}" fill="none" stroke="${HL}" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#${id})" pathLength="100" class="a-draw"/>`+sT(W/2,H-24,R.t,'text-anchor="middle" fill="'+HL+'"')+sT(W/2,H-8,R.cap,'text-anchor="middle" font-size="11"');
+ return vS(W,H,g,'東アジアの略地図')}
+function gCivil(hl=''){const C=[['エジプト文明',31,27,'ナイル川・ピラミッド・象形文字'],['メソポタミア文明',45,33,'チグリス川・ユーフラテス川・くさび形文字'],['インダス文明',70,27,'インダス川・モヘンジョ＝ダロ'],['中国文明',113,35,'黄河・甲骨文字']];
+ return gWorld({pts:C.map(([n,a,b])=>[a,b,'']),hl:[]}).replace('</svg>',C.map(([n,a,b,d],i)=>{const on=n===hl,x=((a+180)*340/360),y=((84-b)*340/360);return sT(x+(i===3?6:i===2?2:-4),y-(i%2?10:-14),n.replace('文明',''),`font-size="${on?13:10.5}" text-anchor="${i>=2?'start':'end'}"${on?` fill="${HL}"`:''}`)}).join('')+sT(170,128,hl?C.find(c=>c[0]===hl)[3]:'大河の流域で文明が生まれた','text-anchor="middle" font-size="11"')+'</svg>')}
+function gRitsu(){return vS(340,170,gBox(170,26,150,'戸籍に登録（6歳以上）',0,'#cfe0ff')+`<path d="M170 40V64" stroke="currentColor"/>`+gBox(170,80,150,'口分田をあたえる',1)+`<path d="M170 94V118" stroke="currentColor"/>`+gBox(170,134,150,'死ぬと国に返す',0)+sT(250,60,'班田収授法','font-size="12" fill="'+HL+'"')+sT(14,166,'税：租（稲）・調（特産物）・庸（布）＋兵役','font-size="10.5"'),'班田収授法')}
+
+// ---- 問題集カードへの図 ----
+const WHERE={中国:[105,35],インド:[78,22],サウジアラビア:[45,24],韓国:[128,36],インドネシア:[115,-2],タイ:[101,15],フランス:[2,47],ドイツ:[10,51],イギリス:[-2,53],イタリア:[12,43],ロシア:[90,60],アメリカ:[-100,40],カナダ:[-100,58],ブラジル:[-52,-10],アルゼンチン:[-64,-35],オーストラリア:[134,-25],エジプト:[30,27],南アフリカ:[25,-29],ケニア:[37,0],ナイジェリア:[8,9],メキシコ:[-102,23],ニュージーランド:[172,-41],シンガポール:[104,1],マレーシア:[102,4],フィリピン:[122,12],ベトナム:[106,16],スペイン:[-4,40],オランダ:[5,52],スイス:[8,47],ノルウェー:[9,61],ペルー:[-75,-10],チリ:[-71,-33]};
+const wherePts=s=>Object.entries(WHERE).filter(([n])=>s.includes(n)).slice(0,3).map(([n,[a,b]])=>[a,b,n]);
+BVIZ.globe=(q,a)=>{const s=q+a;
+ for(const n of STATES)if(a===n||(s.includes(n)&&a.endsWith('州')))return gWorld({hl:[a.endsWith('州')?a:n],lab:STATES});
+ for(const n of CONTS)if(a===n)return gWorld({hl:[n],lab:CONTS,ant:n==='南極大陸'});
+ for(const n of OCEANS)if(a===n)return gWorld({lab:OCEANS.concat(['ユーラシア大陸']),marks:{[n]:'★'+n}});
+ if(sHas2(s,'択捉','南鳥','沖ノ鳥','与那国','東端','西端','南端','北端'))return gJapan({hl:Object.keys(JEND).find(k=>s.includes(k))||Object.values(JEND).find(v=>a.includes(v[0]))?.[0]});
+ if(sHas2(s,'排他的経済水域','領海','200海里'))return gJapan({eez:1});if(sHas2(s,'北方領土','竹島','尖閣'))return gJapan({terr:1});
+ if(sHas2(s,'赤道'))return gWorld({eq:1});if(sHas2(s,'本初子午線','経度0','グリニッジ'))return gWorld({pm:1});if(sHas2(s,'緯度','経度'))return gWorld({eq:1,pm:1,j135:1});
+ if(sHas2(s,'標準時子午線','東経135','明石'))return gWorld({j135:1,pts:[[135,35,'日本']]});
+ if(sHas2(s,'六大陸','大陸'))return gWorld({lab:CONTS,ant:1});if(sHas2(s,'三大洋','海洋'))return gWorld({lab:OCEANS});
+ if(sHas2(s,'地球儀','メルカトル','正距方位','面積'))return gWorld({eq:1,pm:1,lat:[60,-60]});
+ const p=wherePts(s);if(p.length)return gWorld({pts:p})};
+const sHas2=(s,...k)=>k.some(x=>s.includes(x));
+BVIZ.climate=(q,a)=>{const s=q+a;const c=Object.entries(CLIM).find(([n,d])=>s.includes(d.c)||(d.c==='冷帯（亜寒帯）'&&sHas2(s,'冷帯','亜寒帯','タイガ')));if(c)return gRain(c[0]);
+ if(sHas2(s,'熱帯'))return gRain('シンガポール');if(sHas2(s,'乾燥','砂漠','オアシス','遊牧'))return gRain('カイロ');if(sHas2(s,'寒帯','イヌイット','永久凍土'))return gRain('バロー');if(sHas2(s,'高山','アンデス','リャマ','アルパカ'))return gRain('ラパス');if(sHas2(s,'温帯','偏西風','オリーブ'))return gRain(sHas2(s,'オリーブ','地中海')?'ローマ':'ロンドン');
+ const p=wherePts(s);if(p.length)return gWorld({pts:p,eq:1})};
+const RELI={仏教:[[100,20,'東南アジア'],[138,36,'日本']],キリスト教:[[10,48,'ヨーロッパ'],[-95,40,'アメリカ'],[-55,-12,'南アメリカ']],イスラム教:[[45,24,'西アジア'],[10,25,'北アフリカ'],[115,-2,'インドネシア']],ヒンドゥー教:[[78,22,'インド']]};
+BVIZ.religion=(q,a)=>{const s=q+a;const r=Object.keys(RELI).find(n=>a.includes(n))||Object.keys(RELI).find(n=>q.includes(n));if(r)return gWorld({pts:RELI[r]}).replace('</svg>',sT(170,128,r+' のおもな広がり','text-anchor="middle" fill="'+HL+'"')+'</svg>');const p=wherePts(s);if(p.length)return gWorld({pts:p})};
+const regionMap=st=>(q,a)=>{const p=wherePts(q+a);return gWorld({hl:[st],pts:p})};
+BVIZ.asia=regionMap('アジア州');BVIZ.europe=regionMap('ヨーロッパ州');
+BVIZ.world=(q,a)=>{const s=q+a;const st=sHas2(s,'アフリカ','ナイジェリア','ケニア','エジプト','モノカルチャー','カカオ','サハラ')?'アフリカ州':sHas2(s,'ブラジル','アマゾン','アンデス','アルゼンチン','南アメリカ','チリ','ペルー')?'南アメリカ州':sHas2(s,'オーストラリア','ニュージーランド','アボリジニ','マオリ','オセアニア')?'オセアニア州':'北アメリカ州';return gWorld({hl:[st],pts:wherePts(s)})};
+// 歴史：ことばで図を選ぶ（なければ年表）
+const histViz=(era)=>(q,a)=>{const s=q+a;
+ if(sHas2(s,'御恩','奉公'))return gGoon();if(sHas2(s,'執権','六波羅','問注所','守護','地頭')&&!sHas2(s,'守護大名'))return gBakufu('kamakura',['執権','六波羅探題','問注所','守護','地頭','侍所','政所'].find(n=>a.includes(n))||'');
+ if(sHas2(s,'管領','鎌倉府','守護大名'))return gBakufu('muromachi',['管領','鎌倉府'].find(n=>a.includes(n))||'');
+ if(sHas2(s,'摂政','関白','摂関','藤原道長','藤原頼通'))return gSekkan();if(sHas2(s,'院政','上皇'))return gInsei();
+ if(sHas2(s,'前方後円墳','古墳','はにわ','埴輪'))return gKofun();if(sHas2(s,'遣唐使','鑑真','遣隋使'))return gEastAsia('kento');if(sHas2(s,'元寇','元軍','文永','弘安','フビライ','てつはう'))return gEastAsia('genko');if(sHas2(s,'勘合','倭寇','明との'))return gEastAsia('kango');
+ if(sHas2(s,'班田','口分田','租','調','庸','戸籍'))return gRitsu();
+ const cv=['エジプト文明','メソポタミア文明','インダス文明','中国文明'].find(n=>s.includes(n)||s.includes(n.replace('文明','')))||(sHas2(s,'甲骨','殷','黄河')?'中国文明':sHas2(s,'くさび形','ハンムラビ','チグリス')?'メソポタミア文明':sHas2(s,'象形','ピラミッド','ナイル')?'エジプト文明':sHas2(s,'モヘンジョ')?'インダス文明':'');if(cv)return gCivil(cv);
+ return vEra(era[0],era[1])};
+BVIZ.ancient=histViz([0,2]);BVIZ.nara=histViz([3,4]);BVIZ.heian=histViz([5,5]);BVIZ.kamakura=histViz([6,6]);BVIZ.muromachi=histViz([7,8]);
+function gTimeline(ev){const W=340,lo=ev[0][1],hi=ev[ev.length-1][1],px=y=>30+(y-lo)/Math.max(1,hi-lo)*(W-60);return vS(W,40+ev.length*30,`<line x1="20" y1="24" x2="${W-20}" y2="24" stroke="currentColor" stroke-width="2"/>`+ev.map(([n,y],i)=>`<circle cx="${px(y)}" cy="24" r="5" fill="${HL}" class="a-pop d${Math.min(i,4)}"/><path d="M${px(y)} 29V${44+i*30}" stroke="currentColor" stroke-opacity=".35"/>`+sT(Math.min(px(y),W-10),56+i*30,`${y}年 ${n}`,`font-size="11" text-anchor="${px(y)>200?'end':'start'}" class="a-fade d${Math.min(i,4)}"`)).join(''),'年表')}
+
+// 小6社会の図解
+const ERA6=['縄文','弥生','古墳','飛鳥','奈良','平安','鎌倉','室町','安土桃山','江戸','明治','大正','昭和','平成','令和'];
+function vEra6(a,b=a){const W=340,n=ERA6.length,w=(W-10)/n;return vS(W,70,ERA6.map((e,i)=>{const on=i>=a&&i<=b,x=5+i*w;return`<rect x="${x+1}" y="8" width="${w-2}" height="44" rx="5" fill="${on?'var(--c2,#ff3b5c)':'currentColor'}" fill-opacity="${on?1:.08}"${on?' class="a-pop"':''}/>`+vT(x+w/2,16,e,`writing-mode="tb" font-size="9.5" font-weight="900" fill="${on?'#fff':'currentColor'}" letter-spacing="-1"`)}).join('')+vT(5,66,'古い','font-size="9" font-weight="700" fill="currentColor"')+vT(W-5,66,'新しい →','text-anchor="end" font-size="9" font-weight="700" fill="currentColor"'),'時代の年表')}
+function gSanken(hl=''){const id=gid(),on=n=>hl===n,P={国会:[170,34],内閣:[66,206],裁判所:[274,206]},R={国会:'立法',内閣:'行政',裁判所:'司法'};let g=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+ const ln=(a,b,k=.2)=>{const[x1,y1]=P[a],[x2,y2]=P[b];return`<path d="M${x1+(x2-x1)*k} ${y1+(y2-y1)*k}L${x1+(x2-x1)*(1-k)} ${y1+(y2-y1)*(1-k)}" stroke="currentColor" stroke-width="1.6" marker-start="url(#${id})" marker-end="url(#${id})"/>`};
+ g+=ln('国会','内閣')+ln('国会','裁判所')+ln('内閣','裁判所',.32);
+ g+=sT(104,104,'↓ 総理大臣を指名','text-anchor="end" font-size="10.5"')+sT(104,120,'↑ 衆議院を解散','text-anchor="end" font-size="10.5"');
+ g+=sT(236,104,'↓ 弾劾裁判','font-size="10.5"')+sT(236,120,'↑ 違憲審査（法律）','font-size="10.5"');
+ g+=sT(170,196,'→ 最高裁長官を指名','text-anchor="middle" font-size="10.5"')+sT(170,236,'← 政治の違憲審査','text-anchor="middle" font-size="10.5"');
+ for(const[n,[x,y]]of Object.entries(P))g+=gBox(x,y,112,`${n}（${R[n]}）`,on(n));
+ g+=`<circle cx="170" cy="138" r="30" fill="#9fd3a8" fill-opacity=".5"/>`+sT(170,136,'国民','text-anchor="middle" font-size="14"')+sT(170,152,'選挙・世論・国民審査','text-anchor="middle" font-size="9"');
+ return vS(340,250,g,'三権分立')}
+function gKenpo(hl=''){const P=[['国民主権','国の政治を決める力は国民にある'],['基本的人権の尊重','だれもが生まれながらに持つ権利を大切に'],['平和主義','戦争を放棄し、戦力を持たない（第9条）']];return vSteps([{s:vChips(P.map(([n,d])=>[`${n}<small>${d}</small>`,n===hl?'r a-pop':'k']),'lab col'),c:'日本国憲法の3つの原則（1946年11月3日公布・1947年5月3日施行）'}])}
+const KOGYO=[['中京工業地帯',136.9,35.2,'自動車など機械工業。生産額日本一'],['阪神工業地帯',135.4,34.7,'金属・化学'],['京浜工業地帯',139.7,35.5,'印刷・機械'],['北九州工業地域',130.9,33.9,'八幡製鉄所から発展'],['瀬戸内工業地域',133.5,34.4,'石油化学コンビナート'],['東海工業地域',138.4,34.9,'楽器・オートバイ・製紙'],['京葉工業地域',140.1,35.6,'化学・鉄鋼'],['北関東工業地域',139.5,36.4,'自動車・電気機械']];
+function gKogyo(hl='',marks=null){const W=340,H=260,lo=128,hi=143,la=38,lb=31,X=l=>((l-lo)/(hi-lo)*W).toFixed(1),Y=t=>((la-t)/(la-lb)*H).toFixed(1);let g=`<rect width="${W}" height="${H}" fill="${SEA}"/>`;
+ for(const k of['hs','ky','sk'])g+=`<path d="M${JP[k].map(([a,b])=>X(a)+' '+Y(b)).join('L')}Z" fill="${LAND}" stroke="#8a7a5a"/>`;
+ g+=`<path d="M${X(130.8)} ${Y(33.9)}Q${X(133)} ${Y(34.5)} ${X(135.5)} ${Y(34.7)}Q${X(137)} ${Y(35)} ${X(139.8)} ${Y(35.6)}" fill="none" stroke="${HL}" stroke-width="14" stroke-opacity=".15" stroke-linecap="round"/>`+sT(X(134),Y(33.2),'太平洋ベルト','text-anchor="middle" font-size="10" fill="'+HL+'"');
+ const OFF={中京工業地帯:[-8,-10,'end'],阪神工業地帯:[-6,16,'end'],京浜工業地帯:[-8,14,'end'],北九州工業地域:[6,16,'start'],瀬戸内工業地域:[0,-10,'middle'],東海工業地域:[8,14,'start'],京葉工業地域:[10,4,'start'],北関東工業地域:[10,-4,'start']};KOGYO.forEach(([n,a,b],i)=>{const on=n===hl,t=marks?marks[n]:n.replace(/工業(地帯|地域)/,''),o=OFF[n];g+=`<circle cx="${X(a)}" cy="${Y(b)}" r="${on?9:6}" fill="${on?HL:BLU}" stroke="#fff" stroke-width="1.5"${on?' class="a-blink"':''}/>`+(t?sT(+X(a)+o[0],+Y(b)+o[1],t,`font-size="${marks?14:10.5}" text-anchor="${o[2]}"${on?` fill="${HL}"`:''}`):'')});
+ return vS(W,H,g,'日本の工業地帯・地域')}
+// 歴史カード：時代と人物
+const JIN=[['卑弥呼','弥生',1,'邪馬台国の女王。魏に使いを送った'],['聖徳太子','飛鳥',3,'十七条の憲法・冠位十二階・法隆寺'],['中大兄皇子','飛鳥',3,'中臣鎌足と大化の改新'],['聖武天皇','奈良',4,'東大寺の大仏・国分寺'],['行基','奈良',4,'大仏づくりに協力した僧'],['鑑真','奈良',4,'唐から来日し唐招提寺を開く'],['藤原道長','平安',5,'娘を天皇のきさきにして摂関政治'],['紫式部','平安',5,'源氏物語'],['清少納言','平安',5,'枕草子'],['平清盛','平安',5,'武士で初めて太政大臣'],
+ ['源頼朝','鎌倉',6,'鎌倉幕府を開く'],['北条時宗','鎌倉',6,'元との戦い（元寇）の執権'],['足利義満','室町',7,'金閣・明との貿易'],['足利義政','室町',7,'銀閣・書院造'],['雪舟','室町',7,'水墨画'],['織田信長','安土桃山',8,'長篠の戦い・楽市楽座'],['豊臣秀吉','安土桃山',8,'太閤検地・刀狩・全国統一'],['徳川家康','江戸',9,'関ヶ原の戦い・江戸幕府'],['徳川家光','江戸',9,'参勤交代・鎖国'],['近松門左衛門','江戸',9,'人形浄瑠璃の脚本'],['歌川広重','江戸',9,'浮世絵「東海道五十三次」'],['本居宣長','江戸',9,'国学「古事記伝」'],['杉田玄白','江戸',9,'蘭学「解体新書」'],['伊能忠敬','江戸',9,'正確な日本地図'],
+ ['ペリー','江戸',9,'黒船で来航し開国をせまる'],['西郷隆盛','明治',10,'江戸城の無血開城・西南戦争'],['大久保利通','明治',10,'明治政府の中心・富国強兵'],['木戸孝允','明治',10,'倒幕・明治政府'],['福沢諭吉','明治',10,'学問のすゝめ'],['板垣退助','明治',10,'自由民権運動'],['伊藤博文','明治',10,'初代内閣総理大臣・憲法づくり'],['陸奥宗光','明治',10,'領事裁判権（治外法権）をなくす'],['小村寿太郎','明治',10,'関税自主権を回復'],['野口英世','大正',11,'黄熱病の研究'],['平塚らいてう','大正',11,'女性の地位向上の運動']];
+function gJin(n){const r=JIN.find(x=>x[0]===n);return vSteps([{s:vEra6(r[2]),c:`<b>${r[0]}</b>（${r[1]}時代）：${r[3]}`}])}
+const eraOf=s=>{const i=ERA6.findIndex(e=>s.includes(e+'時代'));return i};
+const hv6=(a,b)=>(q,e2,ex)=>{const s=q+e2+(ex||'');const j=JIN.find(r=>s.includes(r[0]));if(j)return gJin(j[0]);if(s.includes('三権分立')||s.includes('裁判員')||s.includes('国民審査'))return gSanken();return vEra6(a,b)};
+BVIZ.kodai=hv6(0,5);BVIZ.chusei=hv6(6,8);BVIZ.kinsei=hv6(9,9);BVIZ.kindai=hv6(10,12);BVIZ.gendai=hv6(12,14);
+BVIZ.kenpo=(q,a)=>{const s=q+a;const p=['国民主権','基本的人権の尊重','平和主義'].find(x=>s.includes(x))||(s.includes('第9条')||s.includes('戦争')||s.includes('非核')?'平和主義':s.includes('権')?'基本的人権の尊重':'');return gKenpo(p)};
+BVIZ.seiji=(q,a)=>{const s=q+a;return gSanken(['国会','内閣','裁判所'].find(x=>a.includes(x))||['国会','内閣','裁判所'].find(x=>s.includes(x))||'')};
+BVIZ.kokudo=(q,a)=>gJapan({});BVIZ.sangyo=(q,a)=>{const s=q+a;const k=KOGYO.find(x=>s.includes(x[0]));return k||s.includes('工業')?gKogyo(k?k[0]:''):null};
+
+// 小6社会
+deck('sanken','三権分立（図）',[['国会','国会'],['内閣','内閣'],['裁判所','裁判所']].flatMap(([n])=>[[n,()=>{const d={国会:'法律をつくる（立法）',内閣:'法律にもとづいて政治を行う（行政）',裁判所:'争いを法にもとづいて解決する（司法）'};return V(Q(L(`三権分立で「${d[n]}」のはたらきをするのは？`),n,['国会','内閣','裁判所','市役所'].filter(x=>x!==n),`${n}：${d[n]}`),{e:gSanken(n)})}]]).concat([['a',()=>V(Q(L('国会が内閣に対して行うことは？'),'内閣総理大臣を指名する',[['衆議院を解散する','内閣が国会に行うこと'],['法律が憲法に違反していないか調べる','裁判所が国会に行うこと'],'最高裁判所長官を指名する'],'国会 → 内閣：総理大臣の指名・内閣不信任の決議'),{e:gSanken('国会')})],['b',()=>V(Q(L('内閣が国会に対して行うことは？'),'衆議院を解散する',[['内閣総理大臣を指名する','国会が内閣に行うこと'],'裁判官をやめさせる裁判','国民審査'],'内閣 → 国会：衆議院の解散'),{e:gSanken('内閣')})],['c',()=>V(Q(L('国民が裁判所に対して行うことは？'),'最高裁判所の裁判官の国民審査',[['選挙','国会に対して'],['世論','内閣に対して'],'衆議院の解散'],'国民 → 国会：選挙、内閣：世論、裁判所：国民審査'),{e:gSanken('裁判所')})],['d',()=>V(Q(L('三権分立のしくみがある目的は？'),'権力が1か所に集中しないようにするため',['政治を速く決めるため','国会議員を減らすため','税金を集めやすくするため'],'たがいにおさえ合い、国民の権利を守る'),{e:gSanken()})]]));
+const JS=(a,b)=>JIN.filter(r=>r[2]>=a&&r[2]<=b);
+const jinDeck=(id,name,a,b)=>deck(id,name,JS(a,b).flatMap(r=>[[r[0],()=>V(Q(L(`「${r[3]}」に関係の深い人物は？`),r[0],sh(JS(Math.max(0,a-1),b+1).filter(x=>x[0]!==r[0])).slice(0,3).map(x=>[x[0],x[1]===r[1]?'同じ時代の人物':null]),`<b>${r[0]}</b>（${r[1]}時代）`),{e:gJin(r[0])})],[r[0]+'e',()=>V(Q(L(`${r[0]}が活やくした時代は？`),r[1]+'時代',sh(ERA6.filter(e=>e!==r[1])).slice(0,3).map(e=>e+'時代'),`${r[0]}：${r[3]}`),{e:gJin(r[0])})]]));
+jinDeck('jin1','人物と時代①',0,5);jinDeck('jin2','人物と時代②',6,9);jinDeck('jin3','人物と時代③',10,14);
+deck('era6','時代の順番',ERA6.slice(0,14).map((e,i)=>['e'+i,()=>{const nx=ERA6[i+1];return V(Q(L(`${e}時代の次の時代は？`),nx+'時代',sh(ERA6.filter(x=>x!==nx&&x!==e)).slice(0,3).map(x=>x+'時代'),`${e} → <b>${nx}</b>`),{e:vEra6(i,i+1)})}]));
+const HEV6=[['米づくりが広まる',-300],['卑弥呼が魏に使い',239],['聖徳太子が十七条の憲法',604],['大化の改新',645],['平城京',710],['平安京',794],['鎌倉幕府',1192],['元寇',1274],['室町幕府',1338],['鉄砲の伝来',1543],['関ヶ原の戦い',1600],['ペリー来航',1853],['明治維新（五箇条の御誓文）',1868],['大日本帝国憲法',1889],['日清戦争',1894],['日露戦争',1904],['関東大震災',1923],['太平洋戦争が始まる',1941],['日本国憲法の公布',1946],['東京オリンピック',1964],['沖縄の日本復帰',1972]];
+deck('hord6','できごとの並べかえ',Array.from({length:12},(_,i)=>['o'+i,()=>{const st=Math.min(i*2,HEV6.length-5),pool=HEV6.slice(Math.max(0,st-2),st+6),ev=sh(pool).slice(0,4).sort((a,b)=>a[1]-b[1]);let w=sh(ev.map(e=>e[0]));while(w.join()===ev.map(e=>e[0]).join())w=sh(w);
+ return{type:'order',sep:' → ',ph:'古い順にタップ',q:'<p class="lead">古い順に並べかえよう</p>',words:w,toks:ev.map(e=>e[0]),ansH:ev.map(e=>e[0]).join(' → '),exp:ev.map(e=>`${e[1]<0?'紀元前'+(-e[1])+'年ごろ':e[1]+'年'} ${e[0]}`).join('<br>'),evz:gTimeline(ev.map(e=>[e[0],e[1]]))}}]));
+deck('kogyo','工業地帯（地図）',KOGYO.map(([n,a,b,d])=>[n,()=>{const ks=sh(['ア','イ','ウ','エ']),pick4=sh(KOGYO.filter(k=>k[0]!==n)).slice(0,3).concat([KOGYO.find(k=>k[0]===n)]),mk={};pick4.forEach((k,i)=>mk[k[0]]=ks[i]);return V(Q(L(`地図で${n}はどれ？`),mk[n],pick4.filter(k=>k[0]!==n).map(k=>mk[k[0]]),`${n}：${d}`),{q:gKogyo('',mk),e:gKogyo(n)})}]).concat(KOGYO.slice(0,6).map(([n,a,b,d])=>[n+'d',()=>V(Q(L(`「${d}」にあてはまる工業地帯・地域は？`),n,sh(KOGYO.filter(k=>k[0]!==n)).slice(0,3).map(k=>k[0]),`→ <b>${n}</b>`),{e:gKogyo(n)})])));
+
+bank("kenpo","日本国憲法","日本国憲法の3つの原則にふくまれないものは？|天皇主権|国民主権,基本的人権の尊重,平和主義|大日本帝国憲法は天皇主権だった\n日本国憲法が施行された日（今の憲法記念日）は？|5月3日|11月3日,2月11日,8月15日|1947年5月3日施行\n日本国憲法が公布された日（今の文化の日）は？|11月3日|5月3日,4月29日,12月23日|1946年11月3日公布\n憲法で、天皇はどのような存在とされている？|日本の国や国民のまとまりの象徴|国の元首として政治を行う,国会の代表,軍隊の指揮者|政治については権限を持たない\n天皇が行う、憲法に定められた形式的・儀礼的な行為を何という？|国事行為|政治活動,行政行為,立法行為|内閣の助言と承認が必要\n戦争を放棄し、戦力を持たないことを定めた憲法の条文は？|第9条|第1条,第25条,第96条|平和主義\n国民の三大義務にふくまれないものは？|選挙に行く義務|子どもに教育を受けさせる義務,働く義務,税金を納める義務|選挙で投票するのは権利\n「健康で文化的な最低限度の生活を営む権利」を何という？|生存権|参政権,自由権,請求権|第25条\n選挙で投票したり、立候補したりする権利は？|参政権|生存権,教育を受ける権利,自由権|18才以上で選挙権\n日本の選挙権は何才以上？|18才以上|20才以上,16才以上,25才以上|2016年から18才に\n核兵器を「持たず・つくらず・持ちこませず」という方針は？|非核三原則|三権分立,三大義務,平和三原則|唯一の被爆国としての立場\n憲法を改正するときに必要な、国民による投票は？|国民投票|国民審査,住民投票,総選挙|国会が発議し、国民投票で過半数の賛成\n","",{});
+bank("seiji","国の政治のしくみ","法律をつくる国の機関は？|国会|内閣,裁判所,市役所|立法\n国会は何と何の二院制？|衆議院と参議院|上院と下院,貴族院と衆議院,国会と内閣|慎重に話し合うため\n国会で、予算や法律の議決で優先される院は？|衆議院|参議院,どちらも同じ,天皇|衆議院の優越\n内閣の最高責任者は？|内閣総理大臣|国務大臣,最高裁判所長官,衆議院議長|国会議員の中から国会が指名\n法律にもとづいて実際に政治を行う機関は？|内閣|国会,裁判所,議会|行政\n裁判を行い、争いを解決する機関は？|裁判所|内閣,国会,警察|司法\n国会・内閣・裁判所が権力を分けあい、おさえ合うしくみは？|三権分立|三大義務,地方自治,議院内閣制|権力が集中しないようにする\n国民が裁判に参加し、裁判官といっしょに判決を考える制度は？|裁判員制度|国民審査,陪審制度,住民投票|20才以上（2022年から18才以上）の国民から選ばれる\n最高裁判所の裁判官がふさわしいかを国民が判断する制度は？|国民審査|国民投票,裁判員制度,総選挙|衆議院選挙のときに行う\n国の収入の中心になっているものは？|税金|寄付,借金だけ,宝くじ|消費税・所得税など\n市町村などが地域の政治を行うことを何という？|地方自治|三権分立,国会,裁判|市町村長や議会\n災害が起きたとき、被災地の救助や復旧を行う国の組織にふくまれるのは？|自衛隊|国会,裁判所,国民審査|国や県、市が協力して対応する\n","",{});
+bank("kodai","縄文〜平安","縄文時代の人々がくらしていた住居は？|たて穴住居|高床倉庫,寝殿造,書院造|地面をほり下げて屋根をかけた\n縄文時代の人々が食べ物の残りなどを捨てた場所は？|貝塚|古墳,集落,水田|当時のくらしがわかる\n米づくりが大陸から伝わって広まった時代は？|弥生時代|縄文時代,古墳時代,奈良時代|むらからくにへ\n弥生時代、米をたくわえた倉庫は？|高床倉庫|たて穴住居,貝塚,古墳|ねずみや湿気をふせぐ\n大阪府にある、日本最大の前方後円墳は？|大仙古墳（仁徳天皇陵古墳）|稲荷山古墳,石舞台古墳,江田船山古墳|世界遺産\n大王を中心に、近畿地方の豪族が力を合わせてつくった政府は？|大和朝廷（大和政権）|鎌倉幕府,邪馬台国,律令国家|5〜6世紀に勢力を広げる\n聖徳太子が、役人の心がまえを示したものは？|十七条の憲法|大宝律令,御成敗式目,武家諸法度|604年\n645年に始まった、蘇我氏をたおして天皇中心の国をめざした改革は？|大化の改新|建武の新政,明治維新,承久の乱|中大兄皇子・中臣鎌足\n710年に奈良につくられた都は？|平城京|平安京,藤原京,長岡京|唐の長安にならう\n聖武天皇が国を守るために奈良につくらせたものは？|東大寺の大仏|金閣,平等院鳳凰堂,法隆寺|仏教の力で国を安定させようとした\n奈良時代に聖武天皇の宝物などをおさめた倉は？|正倉院|東大寺,唐招提寺,金閣|シルクロードを通って伝わった品も\n794年に京都につくられた都は？|平安京|平城京,鎌倉,大阪|約400年続く平安時代\n平安時代の貴族の屋しきのつくりは？|寝殿造|書院造,たて穴住居,武家造|庭や池がある\n平安時代に、漢字をもとにつくられた文字は？|かな文字|甲骨文字,ローマ字,くさび形文字|ひらがな・かたかな\n","",{});
+bank("chusei","鎌倉〜安土桃山","源頼朝が幕府を開いた場所は？|鎌倉|京都,奈良,江戸|1192年に征夷大将軍\n将軍と御家人の「ご恩と奉公」の関係で、奉公にあたるのは？|戦いのときに命がけで戦う|領地を守ってもらう,新しい領地をもらう,年貢を集める|ご恩：領地を守る・あたえる\n元の大軍がせめてきた戦いを何という？|元寇（蒙古襲来）|応仁の乱,壇ノ浦の戦い,関ヶ原の戦い|1274年・1281年\n元寇のあと、幕府と御家人の関係が悪くなった理由は？|恩賞の土地をもらえなかったから|戦いに負けたから,将軍が京都に移ったから,米がとれなかったから|守っても新しい領地がなかった\n足利尊氏が開いた幕府は？|室町幕府|鎌倉幕府,江戸幕府,大和朝廷|京都の室町に置いた\n足利義満が京都の北山に建てた建物は？|金閣|銀閣,平等院,東大寺|室町時代\n足利義政が京都の東山に建てた建物は？|銀閣|金閣,清水寺,姫路城|書院造の部屋がある\n今の和室のもとになった、たたみ・ふすま・床の間がある建築は？|書院造|寝殿造,武家造,たて穴住居|室町時代に生まれた\n室町時代に生まれ、今に伝わる文化にふくまれないものは？|浮世絵|生け花,茶の湯,能|浮世絵は江戸時代\n1543年に種子島に伝わった武器は？|鉄砲|刀,大砲,弓矢|ポルトガル人が伝えた\n1549年にキリスト教を伝えた人物は？|ザビエル|ペリー,ラクスマン,シーボルト|鹿児島に来た\n織田信長が鉄砲を使って武田氏をやぶった戦いは？|長篠の戦い|関ヶ原の戦い,桶狭間の戦い,壇ノ浦の戦い|1575年\n織田信長が市場の税を免除し、だれでも商売できるようにした政策は？|楽市・楽座|刀狩,太閤検地,参勤交代|商工業をさかんにした\n豊臣秀吉が全国の田畑の広さや土地のよしあしを調べたことは？|太閤検地|刀狩,楽市・楽座,廃藩置県|年貢を確実に取るため\n豊臣秀吉が百姓から刀や鉄砲を取り上げたことは？|刀狩|太閤検地,鎖国,参勤交代|武士と百姓の身分を分けた\n","",{});
+bank("kinsei","江戸時代","1600年、徳川家康が勝利し天下をとった戦いは？|関ヶ原の戦い|長篠の戦い,桶狭間の戦い,大坂の陣|1603年に江戸幕府\n江戸幕府が大名を取りしまるために定めたきまりは？|武家諸法度|御成敗式目,十七条の憲法,大宝律令|城の修理や結婚に許可が必要\n大名が1年おきに江戸と領地を行き来する制度は？|参勤交代|鎖国,刀狩,楽市・楽座|徳川家光が制度化\n関ヶ原の戦いのあとに徳川氏に従った大名は？|外様大名|親藩,譜代大名,旗本|江戸から遠い所に置かれた\nキリスト教を禁止し、外国との交流を限った政策を後に何という？|鎖国|開国,廃藩置県,地租改正|オランダと中国とは長崎で貿易\n鎖国中に、長崎で貿易を許されたヨーロッパの国は？|オランダ|イギリス,ポルトガル,スペイン|出島\n江戸時代、朝鮮から将軍がかわるたびに来た使節は？|朝鮮通信使|遣唐使,遣隋使,岩倉使節団|友好の使節\n江戸時代の町人の文化で、歌舞伎とならんで人気だった人形劇は？|人形浄瑠璃|能,狂言,雅楽|近松門左衛門が脚本を書いた\n多色刷りの版画で、多くの人が楽しんだ絵は？|浮世絵|水墨画,大和絵,油絵|葛飾北斎・歌川広重\nオランダ語の医学書をほん訳した「解体新書」の中心人物は？|杉田玄白|本居宣長,伊能忠敬,福沢諭吉|蘭学\n日本古来の考え方を研究する学問は？|国学|蘭学,儒学,朱子学|本居宣長\n全国を歩いて測量し、正確な日本地図をつくった人物は？|伊能忠敬|杉田玄白,間宮林蔵,シーボルト|55才から測量を始めた\n町人や百姓の子どもが読み・書き・そろばんを学んだところは？|寺子屋|藩校,大学,私塾|江戸時代に広まった\n1853年、黒船を率いて浦賀に来て開国を求めたアメリカ人は？|ペリー|ハリス,ザビエル,ラクスマン|翌年 日米和親条約\n","",{});
+bank("kindai","明治〜昭和（戦争まで）","江戸幕府が政権を朝廷に返したことを何という？|大政奉還|廃藩置県,版籍奉還,王政復古|1867年 徳川慶喜\n明治政府が出した、新しい政治の方針は？|五箇条の御誓文|十七条の憲法,武家諸法度,教育勅語|1868年\n藩を廃止して県を置き、政府が任命した役人に治めさせた改革は？|廃藩置県|大政奉還,地租改正,学制|1871年\n国を豊かにし、強い軍隊をもつことをめざした明治政府の方針は？|富国強兵|文明開化,殖産興業,自由民権|徴兵令・地租改正など\n西洋の制度や生活様式を取り入れ、くらしが変化したことを何という？|文明開化|富国強兵,殖産興業,大政奉還|ガス灯・洋服・鉄道\n国が経営する工場をつくって産業をさかんにした政策は？|殖産興業|文明開化,富国強兵,地租改正|富岡製糸場など\n国会を開くことなどを求めた運動は？|自由民権運動|米騒動,大正デモクラシー,打ちこわし|板垣退助ら\n1889年に発布された、天皇が国を治めると定めた憲法は？|大日本帝国憲法|日本国憲法,十七条の憲法,武家諸法度|伊藤博文らがドイツの憲法を参考にした\n1894年に起こった、日本と清の戦争は？|日清戦争|日露戦争,第一次世界大戦,太平洋戦争|下関条約\n1904年に起こった、日本とロシアの戦争は？|日露戦争|日清戦争,第二次世界大戦,西南戦争|ポーツマス条約\n1911年、小村寿太郎が回復したものは？|関税自主権|領事裁判権,選挙権,参政権|不平等条約の改正が完了\n1923年に関東地方をおそった大地震は？|関東大震災|阪神・淡路大震災,東日本大震災,濃尾地震|9月1日は防災の日\n1941年、日本がハワイの真珠湾を攻撃して始まった戦争は？|太平洋戦争|日中戦争,日露戦争,第一次世界大戦|アメリカ・イギリスなどと戦う\n1945年8月6日に原子爆弾が投下された都市は？|広島|長崎,東京,沖縄|8月9日には長崎\n戦争中、都市の子どもたちが空襲をさけて地方へ移ったことを何という？|集団疎開（学童疎開）|集団就職,移民,開拓|親元をはなれてくらした\n","",{});
+bank("gendai","戦後〜現代","第二次世界大戦が終わった日（終戦記念日）は？|1945年8月15日|1941年12月8日,1946年11月3日,1964年10月10日|ポツダム宣言を受け入れた\n戦後、日本を占領して改革を進めた連合国軍の最高司令官は？|マッカーサー|ペリー,ルーズベルト,リンカン|民主化を進めた\n戦後の改革で、女性に初めて認められたものは？|選挙権（参政権）|教育を受ける権利,働く権利,税金を納める義務|20才以上の男女に選挙権\n1951年に日本が独立を回復するために結んだ条約は？|サンフランシスコ平和条約|ポーツマス条約,下関条約,日米修好通商条約|同時に日米安全保障条約\n1956年に日本が加盟した国際組織は？|国際連合|国際連盟,EU,ASEAN|国際社会に復帰\n1964年にアジアで初めて開かれたオリンピックの都市は？|東京|大阪,札幌,長野|東海道新幹線も開通\n1950年代後半から経済が急成長した時期を何という？|高度経済成長|文明開化,バブル経済,殖産興業|テレビ・冷蔵庫・洗濯機が広まる\n高度経済成長のころに深刻になった、工場の排水などによる健康被害は？|公害|災害,不況,戦争|水俣病など\n1972年に日本に返還された県は？|沖縄県|北海道,鹿児島県,長崎県|今もアメリカ軍基地が多い\n1995年に兵庫県などで起こった大地震は？|阪神・淡路大震災|東日本大震災,関東大震災,熊本地震|ボランティア活動が広がった\n2011年3月11日に起こった大地震は？|東日本大震災|阪神・淡路大震災,関東大震災,新潟県中越地震|大きな津波の被害\n持続可能な社会のために国連で定められた17の目標は？|SDGs|ODA,NGO,PKO|2030年までの目標\n","",{});
+bank("kokudo","日本の国土と気候","日本の国土のおよそ何分の何が山地？|約4分の3|約2分の1,約4分の1,約10分の9|平地が少ない\n日本でいちばん長い川は？|信濃川|利根川,石狩川,最上川|長野県・新潟県\n日本でいちばん流域面積が広い川は？|利根川|信濃川,石狩川,北上川|関東地方\n日本でいちばん大きい湖は？|琵琶湖|霞ヶ浦,サロマ湖,猪苗代湖|滋賀県\n日本でいちばん高い山は？|富士山|北岳,奥穂高岳,槍ヶ岳|3776 m\n「日本の屋根」とよばれる、中部地方の3つの山脈をまとめて何という？|日本アルプス|奥羽山脈,中国山地,四国山地|飛驒・木曽・赤石山脈\n夏に南東から、冬に北西からふく風は？|季節風|偏西風,貿易風,やませ|冬の日本海側に雪をもたらす\n冬に雪が多いのは日本海側・太平洋側のどちら？|日本海側|太平洋側,どちらも同じ,瀬戸内|北西の季節風が山にあたる\n1年を通して雨が少なく温暖な気候の地域は？|瀬戸内|日本海側,北海道,南西諸島|山地で季節風がさえぎられる\n台風が多く、1年中あたたかい気候の地域は？|南西諸島（沖縄）|北海道,中央高地,日本海側|石垣で家を守る工夫\n梅雨がほとんどない地域は？|北海道|九州,四国,関東|冬の寒さがきびしい\n都道府県の数は？|47|43,50,36|1都1道2府43県\n","",{});
+bank("sangyo","日本の産業","米の生産量が多い地方は？|東北地方・北陸|九州地方,四国地方,関東地方|新潟県・北海道・秋田県など\n寒い地域でも育つように改良された米を何という？|品種改良した米|ブランド米だけ,輸入米,古代米|コシヒカリなど\n野菜を、ビニールハウスなどで時期を早めて育てる方法は？|促成栽培|抑制栽培,二期作,輪作|高知県・宮崎県\nすずしい気候を利用して、夏にレタスなどを育てる方法は？|抑制栽培（高原野菜）|促成栽培,二毛作,焼畑|長野県など\n魚や貝をいけすで大きくなるまで育てる漁業は？|養殖業|栽培漁業,遠洋漁業,沖合漁業|かき・はまち・のり\n卵からかえした稚魚を放流し、大きくなってからとる漁業は？|栽培漁業|養殖業,遠洋漁業,沿岸漁業|さけ・ひらめなど\n日本の食料のうち、国内で生産される割合を何という？|食料自給率|貿易率,生産性,消費率|日本はおよそ4割（カロリー）\n自動車の部品をつくる工場が、組み立て工場の近くに多い理由は？|必要な時間に必要な数を届けるため|土地が安いから,海の近くだから,電気が安いから|関連工場\n工業地帯・工業地域が海ぞいに多い理由は？|原料の輸入や製品の輸出に船を使うから|雨が多いから,気温が高いから,山が多いから|太平洋ベルト\n日本の工業生産額でいちばん多い工業地帯は？|中京工業地帯|京浜工業地帯,阪神工業地帯,北九州工業地域|愛知県の自動車工業\n原料を輸入して製品をつくり、輸出する貿易を何という？|加工貿易|中継貿易,自由貿易,保護貿易|かつての日本の貿易の特色\n大量の情報を集めて、天気予報や交通に役立てる技術にふくまれるのは？|AI（人工知能）や ICT|手紙,のろし,伝書ばと|情報化社会\n","",{});
+lesson('kenpo',{p:['3つの原則：国民主権・基本的人権の尊重・平和主義','1946年11月3日公布、1947年5月3日施行。天皇は日本の象徴','国民の三大義務：教育を受けさせる・働く・税金を納める'],q:'戦争の放棄を定めた条文は？',a:'<b>第9条</b>',v:gKenpo('平和主義')});
+lesson('seiji',{p:['国会：法律をつくる（衆議院・参議院）','内閣：法律にもとづき政治を行う（内閣総理大臣）','裁判所：裁判を行う。裁判員制度で国民も参加'],q:'内閣総理大臣を指名するのは？',a:'<b>国会</b>',v:gSanken('国会')});
+lesson('sanken',{p:['国会（立法）・内閣（行政）・裁判所（司法）','たがいにおさえ合い、権力の集中をふせぐ','国民は 選挙・世論・国民審査 で関わる'],q:'衆議院を解散できるのは？',a:'<b>内閣</b>',v:gSanken('内閣')});
+lesson('kodai',{p:['縄文：たて穴住居・貝塚 → 弥生：米づくり・高床倉庫','古墳：大仙古墳・大和朝廷 → 飛鳥：聖徳太子・大化の改新','奈良：平城京・大仏 → 平安：平安京・藤原道長・かな文字'],q:'東大寺の大仏をつくらせたのは？',a:'<b>聖武天皇</b>',v:vEra6(0,5)});
+lesson('jin1',{p:['卑弥呼（弥生）・聖徳太子（飛鳥）・聖武天皇（奈良）','藤原道長・紫式部・清少納言（平安）','人物は「何をした人か」とセットで覚える'],q:'「源氏物語」を書いたのは？',a:'<b>紫式部</b>（平安時代）',v:gJin('紫式部')});
+lesson('chusei',{p:['鎌倉：源頼朝・ご恩と奉公・元寇','室町：足利尊氏・義満（金閣）・義政（銀閣）・書院造','戦国〜安土桃山：鉄砲とキリスト教の伝来、信長・秀吉の天下統一'],q:'刀狩を行ったのは？',a:'<b>豊臣秀吉</b>',v:vEra6(6,8)});
+lesson('kinsei',{p:['1600 関ヶ原の戦い → 1603 江戸幕府','武家諸法度・参勤交代・鎖国で約260年の安定','町人文化：歌舞伎・浮世絵。学問：国学・蘭学。1853 ペリー来航'],q:'参勤交代を制度にした将軍は？',a:'<b>徳川家光</b>',v:vEra6(9)});
+lesson('jin2',{p:['源頼朝・北条時宗（鎌倉）','足利義満・足利義政・雪舟（室町）','織田信長・豊臣秀吉（安土桃山）、徳川家康・家光・伊能忠敬（江戸）'],q:'長篠の戦いで鉄砲を使ったのは？',a:'<b>織田信長</b>',v:gJin('織田信長')});
+lesson('kindai',{p:['明治維新：五箇条の御誓文・廃藩置県・富国強兵・文明開化','1889 大日本帝国憲法、日清・日露戦争、条約改正','1941 太平洋戦争、1945 原爆投下と終戦'],q:'関税自主権を回復したのは？',a:'<b>小村寿太郎</b>（1911年）',v:vEra6(10,12)});
+lesson('gendai',{p:['戦後改革：日本国憲法・女性の参政権・農地改革','1951 サンフランシスコ平和条約、1956 国際連合に加盟','1964 東京オリンピック・高度経済成長、1972 沖縄返還'],q:'1964年の東京オリンピックと同じ年に開通したのは？',a:'<b>東海道新幹線</b>',v:vEra6(12,14)});
+lesson('jin3',{p:['西郷隆盛・大久保利通・木戸孝允（明治維新）','福沢諭吉・板垣退助・伊藤博文','陸奥宗光（領事裁判権）・小村寿太郎（関税自主権）・野口英世'],q:'初代内閣総理大臣は？',a:'<b>伊藤博文</b>',v:gJin('伊藤博文')});
+lesson('era6',{p:['縄文・弥生・古墳・飛鳥・奈良・平安','鎌倉・室町・安土桃山・江戸','明治・大正・昭和・平成・令和'],q:'室町の次は？',a:'<b>安土桃山</b>（戦国時代をへて）',v:vEra6(7,8)});
+lesson('hord6',{p:['年号の「ごろあわせ」で覚えるのも効果的','794 なくよ うぐいす 平安京','1192 いいくに…（今は1185年説も）。並べかえで前後関係をつかむ'],q:'大化の改新と平城京、先なのは？',a:'<b>大化の改新</b>（645）→ 平城京（710）',v:gTimeline([['大化の改新',645],['平城京',710],['平安京',794],['鎌倉幕府',1192]])});
+lesson('kokudo',{p:['国土の約4分の3が山地。長い川：信濃川、広い流域：利根川','日本海側は冬に雪、太平洋側は夏に雨が多い（季節風）','北海道は梅雨がほぼない、沖縄は1年中あたたかい'],q:'冬に雪が多いのは？',a:'<b>日本海側</b>（北西の季節風）',v:gJapan({})});
+lesson('sangyo',{p:['米：東北・北陸。促成栽培（高知・宮崎）と抑制栽培（長野）','漁業：養殖業・栽培漁業。食料自給率は約4割','工業：太平洋ベルトに集中。中京工業地帯が生産額1位'],q:'稚魚を放流してとる漁業は？',a:'<b>栽培漁業</b>',v:gKogyo('中京工業地帯')});
+lesson('kogyo',{p:['中京（自動車）・阪神・京浜・北九州','瀬戸内（石油化学）・東海・京葉・北関東','海ぞいに多い → 原料の輸入・製品の輸出に便利'],q:'自動車工業で生産額1位の工業地帯は？',a:'<b>中京工業地帯</b>',v:gKogyo('中京工業地帯')});
+
+const CONFIG={"storageKey":"s6soc-v1","titles":["社会のたまご","地図ルーキー","歴史ハンター","人物マスター","憲法の読み手","政治のつかい手","社会の勇者","日本の達人","中学へ出発！"],"dailyGoal":15,"speech":false};
+const W=[{"id":"pl","name":"わたしたちの政治","sub":"憲法と三権分立","col":"#7aa2ff","sk":["kenpo","seiji","sanken"]},{"id":"h1","name":"歴史① 国のはじまり","sub":"縄文から平安まで","col":"#3fd4b4","sk":["kodai","jin1"]},{"id":"h2","name":"歴史② 武士の世","sub":"鎌倉から江戸まで","col":"#ffd23f","sk":["chusei","kinsei","jin2"]},{"id":"h3","name":"歴史③ 近代から今へ","sub":"明治から現代まで","col":"#ff8a5c","sk":["kindai","gendai","jin3"]},{"id":"tl","name":"年表マスター","sub":"時代を並べよ","col":"#c58bff","sk":["era6","hord6"]},{"id":"kd","name":"国土と産業（5年）","sub":"中学の地理の土台","col":"#ff6fa8","sk":["kokudo","sangyo","kogyo"]}];
+const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
+//--UI--
+// ドパシン v2 ゲームエンジン
+// 学習のしくみ（根拠は docs/learning-science.md）
+//  - 1問ずつが記憶カード。正解するたびに次に出す日をのばす（間隔反復）
+//  - 今日のクエスト：期限が来た復習＋新しい問題を、単元をまぜて出す（インターリーブ）
+//  - 間違えた問題は同じセッションの少しあとで解き直す（成功するまで再学習）
+//  - 覚えてきたら選択肢を消して、自分で答えを入力させる（再認より再生）
+//  - 間違えたらすぐに手順と図で解説（フィードバック・二重符号化）
+const $=s=>document.querySelector(s);
+const SKEY=CONFIG.storageKey,GOAL=CONFIG.dailyGoal||15;
+const TODAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const dayStr=n=>{const d=new Date(n*864e5);return`${d.getUTCMonth()+1}/${d.getUTCDate()}`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- 保存データ（v1 からの移行つき）----------
+let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
+if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
+for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
+
+// ---------- カードと間隔反復 ----------
+const INT=[0,1,2,4,7,14,30,60,120];// 箱（b）ごとの次の出題までの日数
+const CARDS=[],CARD={};
+for(const w of W)for(const sk of w.sk){const S=SK[sk];(S.keys||[sk]).forEach((k,i)=>{const c={k,sk,w:w.id,i:S.keys?i:-1};CARDS.push(c);CARD[k]=c})}
+const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
+const box=k=>D.cards[k]?D.cards[k].b:0;
+const mastery=sk=>{const cs=cardsOf(sk);return cs.reduce((t,c)=>t+Math.min(box(c.k),5),0)/(cs.length*5)};
+const stars5=sk=>Math.round(mastery(sk)*5);
+const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t)};
+const dueIn=(sk,t)=>cardsOf(sk).filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t).length;
+// 正解：箱を1つ（すばやく正解なら2つ）進める。ただし同じ日に何度正解しても進むのは1回だけ（間隔をあけた想起だけが記憶を強くするため）
+// 不正解：箱1に戻して翌日に出す
+function srs(k,ok,fast){const t=TODAY(),c=D.cards[k]||(D.cards[k]={b:0,due:t,r:0,l:0}),same=c.r>0&&c.last===t;c.r++;
+ if(ok){if(same)return;c.b=Math.min(8,c.b+(fast&&c.b>=1?2:1))}else{c.l++;c.b=1}c.last=t;c.due=t+INT[c.b]}
+function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
+function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
+function buildDaily(){const t=TODAY(),due=dueCards().sort((a,b)=>D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
+ const nDue=Math.min(due.length,GOAL-3),nNew=GOAL-nDue,list=due.slice(0,nDue);
+ const pools=W.flatMap(w=>w.sk).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
+ while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)list.push(p.shift());i++}
+ if(list.length<GOAL){const rest=sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k])).sort((a,b)=>box(a.k)-box(b.k));list.push(...rest.slice(0,GOAL-list.length))}
+ return interleave(sh(list))}
+function buildWeak(n=10){const seen=CARDS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CARDS;
+ return interleave(sh(src).sort((a,b)=>((D.cards[b.k]?.l||0)-box(b.k))-((D.cards[a.k]?.l||0)-box(a.k))).slice(0,n))}
+function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);const t=TODAY();
+ const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
+function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
+
+// ---------- レベル・相棒 ----------
+const TT=CONFIG.titles;
+const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
+const stageOf=L=>L<3?0:L<6?1:L<10?2:3;
+const PET=SKEY+'-pet';
+function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
+const ring=(p,col='#fff')=>`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="${col}" stroke-opacity=".25" stroke-width="10"/>${p>0?`<circle cx="40" cy="40" r="32" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(201*Math.min(1,p)).toFixed(1)} 201" transform="rotate(-90 40 40)"/>`:''}<text x="40" y="47" text-anchor="middle" font-size="20" font-weight="800" fill="${col}">${Math.round(Math.min(1,p)*100)}%</text></svg>`;
+const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">★</span>`).join('');
+
+// ---------- 画面 ----------
+const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0)}
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd27a"/></svg>';
+function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくはまだたまご。いっしょに問題を解いたら、かえるかも。';
+ if(done)return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。';
+ if(due)return`忘れかけの問題が ${due} 問あるよ。今のうちに思い出せば、もっと長く覚えていられる！`+(st>=2?`（${st}日連続中）`:'');
+ return'今日は新しい問題に挑戦しよう。15問クリアで宝箱がもらえるよ。'}
+function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
+ $('#pet').innerHTML=monster(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'});$('#petName').textContent='相棒 '+monName(PET)+(stageOf(L1)===0?'（たまご）':'');
+ const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
+ $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
+ const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
+ $('#bubble').textContent=bubbleText(L1,due,done,st);
+ $('#dRing').innerHTML=ring(today/GOAL,done?'var(--take)':'var(--yama-d)');$('#daily').classList.toggle('done',done);
+ $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
+ $('#dSub').textContent=done?'もう一回やってもOK。宝箱は明日また出るよ':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#more').hidden=!done;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
+ const dn=D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
+ drawMap();show('home')}
+// 旅の地図：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
+ W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
+  const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
+  nodes+=`<g data-w="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}・習熟度${Math.round(m*100)}%${due?'・復習'+due+'問':''}">
+  <circle cx="${x}" cy="${y}" r="50" fill="var(--paper)"/><circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--soft)" stroke-width="7"/>
+  ${m>0?`<circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--take)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(301.6*m).toFixed(1)} 302" transform="rotate(-90 ${x} ${y})"/>`:''}
+  <circle cx="${x}" cy="${y}" r="38" fill="${w.col}"/><circle cx="${x}" cy="${y}" r="38" fill="none" stroke="#1f2f57" stroke-opacity=".12" stroke-width="2"/>
+  <text x="${x}" y="${y+7}" text-anchor="middle" font-size="21" font-family="Dela Gothic One" fill="#1f2f57">${Math.round(m*100)}<tspan font-size="12">%</tspan></text>
+  ${due?`<circle cx="${x+36}" cy="${y-34}" r="14" fill="var(--beni)"/><text x="${x+36}" y="${y-29}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${due>99?'99+':due}</text>`:''}
+  ${bs?`<g transform="rotate(-14 ${x-36} ${y-32})"><circle cx="${x-36}" cy="${y-32}" r="16" fill="#fff" fill-opacity=".85" stroke="var(--shu)" stroke-width="2.5"/><text x="${x-36}" y="${y-28}" text-anchor="middle" font-size="11" font-weight="900" fill="var(--shu)">制覇</text></g>`:''}
+  <rect x="${x-64}" y="${y+54}" width="128" height="28" rx="14" fill="var(--card)"/><text x="${x}" y="${y+73}" text-anchor="middle" font-size="${lab}" font-weight="900" fill="currentColor">${esc(w.name)}</text></g>`});
+ $('#map').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="group" aria-label="旅の地図"><path d="${path}" fill="none" stroke="var(--soft)" stroke-width="26" stroke-linecap="round"/><path d="${path}" fill="none" stroke="var(--card)" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>${nodes}</svg>`}
+let curW=null;
+function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[wid]||0;document.documentElement.style.setProperty('--c',w.col);
+ $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
+ $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
+ $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+
+// ---------- 効果 ----------
+let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function burst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cs=['#ff8a5c','#7aa2ff','#3fd4b4','#c98bff','#ffd23f'];
+ for(let i=0;i<14;i++){const s=document.createElement('i');s.className='fx cf';s.style.cssText=`left:${cx}px;top:${cy}px;background:${pick(cs)};--x:${R(-110,110)}px;--y:${R(-120,40)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function floatT(t,el,cls='fl'){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='fx '+cls;s.textContent=t;s.style.cssText=`left:${r.left+10}px;top:${r.top-10}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),820)}
+// ---------- 英語の読み上げ ----------
+// 端末にある英語の声から一番自然なもの（Natural / Neural / Enhanced など）を自動で選ぶ。設定画面で変更できる
+const SP={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',voices:[],voice:null,unlocked:false};
+const RATES={slow:.65,normal:.9,fast:1.05};
+function vScore(v){let s=0;if(/^en[-_]US/i.test(v.lang))s+=3;else if(/^en[-_](GB|AU|CA|IE|NZ)/i.test(v.lang))s+=2;
+ if(/natural|neural|premium|enhanced|online/i.test(v.name))s+=6;if(/google/i.test(v.name))s+=3;
+ if(/samantha|ava|allison|susan|zoe|evan|nathan|joelle|noelle|aria|jenny|guy|libby|sonia|serena|daniel|karen|moira|tessa|emma|brian|andrew/i.test(v.name))s+=2;
+ if(/compact|eloquence|espeak|fred|albert|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|whisper|wobble|jester|organ|superstar|ralph|junior|kathy|bahh|good news|hysterical|deranged|pipe|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed/i.test(v.name))s-=10;return s}
+function loadVoices(){if(!SP.ok)return;try{SP.voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));SP.voice=(D.voice&&SP.voices.find(v=>v.name===D.voice))||SP.voices[0]||null;if($('#voiceS')&&$('#voiceS').classList.contains('on'))voiceUI()}catch(e){}}
+if(SP.ok){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+// iPhone などは、最初の読み上げをタップの中で始めないと音が出ないため、最初のタップで無音の読み上げをしておく
+function unlockSpeech(){if(!SP.ok||SP.unlocked)return;SP.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+// 英文を単語ごとの <span> にする（読み上げ中の単語を光らせるため）
+const kara=t=>{let i=0;return'<span class="kara" lang="en">'+String(t).split(' ').map(w=>{const st=i;i+=w.length+1;return`<span class="w" data-s="${st}" data-e="${st+w.length}">${esc(w)}</span>`}).join(' ')+'</span>'};
+function speak(t,o={}){return new Promise(res=>{if(!t||!SP.ok||(!D.snd&&!o.force))return res();
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(SP.voice){u.voice=SP.voice;u.lang=SP.voice.lang}else u.lang='en-US';u.rate=o.slow?RATES.slow:RATES[D.rate||'normal'];
+  const ws=o.el?[...o.el.querySelectorAll('.w')]:[];ws.forEach(w=>w.classList.remove('on'));let last=-1;
+  const mark=i=>{if(i===last)return;last=i;ws.forEach(w=>w.classList.toggle('on',+w.dataset.s<=i&&i<=+w.dataset.e))};
+  u.onboundary=e=>{if(ws.length&&(!e.name||e.name==='word'))mark(e.charIndex)};
+  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);ws.forEach(w=>w.classList.remove('on'));res()};
+  u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+t.length*110/u.rate);SP.unlocked=true;speechSynthesis.speak(u)}catch(e){res()}})}
+const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button></span>`;
+const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
+let modals=[];function modal(html,btn){modals.push([html,btn]);if(modals.length===1)nextModal()}
+function nextModal(){if(!modals.length){$('#modal').hidden=true;return}const[h,b]=modals[0];$('#mBody').innerHTML=h;$('#mOk').textContent=b||'やったね！';$('#modal').hidden=false;$('#mOk').focus()}
+const RAR={N:'ノーマル',R:'レア',SR:'スーパーレア',BOSS:'ボス',G:'守護者'};
+function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)}<p><span class="rar ${rar}">${RAR[rar]}</span></p><p class="dg" style="font-size:22px">${esc(monName(seed))}</p>${sub?`<p>${sub}</p>`:''}`}
+
+// ---------- セッション ----------
+let run=null,timer=null;
+function start(mode,arg){let q=[];
+ if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
+ clearInterval(timer);$('#bhud').hidden=mode!=='boss';
+ if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
+ if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
+ $('#mini').innerHTML=monster(PET,{stage:Math.max(1,stageOf(lvl(D.xp))),rarity:'N'});$('#mini').className='minipet';run.res=[];$('#dots').innerHTML='';
+ show('play');next()}
+function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
+function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
+function next(){if(run.done)return;let c;
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen));else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
+ document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
+ $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
+ $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
+ if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('')}
+ if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
+  else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
+ $('#okb').hidden=true;$('#mini').className='minipet';
+ if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
+ progress();hud()}
+function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
+ if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
+ else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=true;setTimeout(()=>f.focus(),50)}}
+const norm=s=>String(s).replace(/[−ー－‐]/g,'-').replace(/[　\s]+/g,'').toLowerCase();
+function hud(){const c=$('#combo');c.textContent=run.combo>=2?run.combo+' COMBO!':'';c.classList.remove('pop');void c.offsetWidth;if(run.combo>=2)c.classList.add('pop');$('#xpNow').textContent='+'+run.xp+' XP'}
+function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):`<span class="ph">${q.ph||'下の単語を順番にタップ'}</span>`;
+ $('#op').innerHTML=q.words.map((w,k)=>run.sel.includes(k)?`<button class="chip used" disabled>${w}</button>`:`<button class="chip" data-p="${k}">${w}</button>`).join('');$('#oc').disabled=run.sel.length!==q.words.length}
+function answer(i,btn){if(run.lock||run.done)return;[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}
+function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=run.q,c=run.card,t=TODAY(),dt=Date.now()-run.t0,mode=run.mode;
+ const st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
+ const first=!run.seen[c.k];run.seen[c.k]=1;const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode?5000:0);
+ if(first)srs(c.k,ok,fast);
+ const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
+ if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
+  run.wr[c.sk]=0;react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
+  save();progress();hud();
+  if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
+  setTimeout(next,mode==='ta'?300:750);return}
+ run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
+ save();progress();hud();
+ if(mode==='ta')return setTimeout(next,1300);
+ const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
+ $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
+ $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
+const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
+function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
+ const m=$('#mini');m.className='minipet';void m.offsetWidth;m.className='minipet '+(ok?'yay':'oops');
+ try{navigator.vibrate&&navigator.vibrate(ok?12:[30,40,30])}catch(e){}
+ if(ok&&run.mode!=='ta'){$('#okT').textContent=(run.combo>=2?run.combo+1+' COMBO！ ':'')+pick(PRAISE);$('#okb').hidden=false}}
+function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;const ok=norm(v)===norm(q.inp.val);$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
+function afterFb(){if(run.mode==='boss'&&run.boss.hearts<=0)return finish();if(run.mode==='boss'&&!run.queue.length)return finish();next()}
+
+function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);try{speechSynthesis.cancel()}catch(e){}
+ const t=TODAY(),m=run.mode;let head,sub,extra='';
+ if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
+ else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'撃破！':'敗北…';sub=win?`ハート ${b.hearts} つ残し`:'解説を読んで特訓してから再挑戦しよう';
+  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg])modal(monCard(b.seed,{stage:4,boss:true},'BOSS','ボスが仲間になった！','図鑑に登録されたよ'));D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
+ else{head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=m==='daily'?'今日のクエスト クリア！':'特訓おつかれさま！';
+  if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
+   modal(`<h2>宝箱をゲット！</h2><svg viewBox="0 0 120 90" width="140" style="margin:6px auto;display:block"><rect x="14" y="36" width="92" height="46" rx="6" fill="#c47a2c" stroke="#1d1a2b" stroke-width="3"/><path d="M14 40Q60 0 106 40Z" fill="#e09a45" stroke="#1d1a2b" stroke-width="3"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/></svg><p>今日のノルマ達成。ひらいてみよう！</p>`,'ひらく');
+   modal(monCard(seed,{stage:3,rarity:rar},rar,'新しいモンスター！','明日も復習すると、また宝箱が出るよ'))}}
+ // スキルの守護者（★3 に届いたスキル）
+ for(const sk of ALL)if(!D.guard[sk]&&stars5(sk)>=3){D.guard[sk]=t;modal(monCard('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G','スキルの守護者が仲間に！',`「${esc(SK[sk].name)}」を★3まで覚えた証`))}
+ const L2=lvl(D.xp);if(stageOf(L2)>run.st0)modal(`<h2>${run.st0===0?'たまごがかえった！':'相棒が進化した！'}</h2>${monster(PET,{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:22px">${esc(monName(PET))}</p>`,'すごい！');
+ if(Date.now()-D.sess.start>25*60000&&!D.sess.brk){D.sess.brk=1;modal('<h2>ひと休みしよう</h2><p>25分以上がんばったね。<br>目を休めて、水を飲んで、少し体を動かそう。<br>今日の分が終わっているなら、続きは明日がいちばん効くよ。</p>','休憩する')}
+ save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
+ $('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
+ $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
+ $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
+ show('result')}
+
+// ---------- 音声の設定 ----------
+function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=D.snd?'音：オン（タップでオフ）':'音：オフ（タップでオン）';
+ if(!CONFIG.speech){$('#vB').innerHTML='';return}
+ $('#vB').innerHTML=!SP.ok?'<p>このブラウザは読み上げに対応していません。</p>':`<div class="st"><h2>英語の声</h2>${vs.length?`<select id="vsel" class="vsel">${vs.map(v=>`<option value="${esc(v.name)}"${SP.voice&&v.name===SP.voice.name?' selected':''}>${esc(v.name)}（${esc(v.lang)}）${vScore(v)>=6?' ★おすすめ':''}</option>`).join('')}</select>`:'<p>英語の声が見つかりません。</p>'}
+ <p class="note">★のついた声（Natural・Neural・Enhanced など）ほど自然です。最初は自動でいちばん自然な声を選んでいます。</p></div>
+ <div class="st"><h2>話す速さ</h2><div class="rates">${[['slow','ゆっくり'],['normal','ふつう'],['fast','はやい']].map(([k,n])=>`<button data-rate="${k}" class="${k===r?'on':''}">${n}</button>`).join('')}</div>
+ <p class="vtest" id="vtest">${kara("Hello! Let's study English together.")}</p><button id="vtry" class="go">${SPK} ためしに聞く</button></div>
+ <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
+document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
+document.addEventListener('pointerdown',unlockSpeech,{once:true});
+// ---------- ミニレッスン ----------
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+let lctx=null;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+ $('#lB').innerHTML=`<ul class="lpts">${L.p.map(x=>`<li>${x}</li>`).join('')}</ul>${L.v||''}<div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
+// ---------- 図鑑・記録 ----------
+function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
+ const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
+ h+=`<h2 class="sec">ボス（${Object.keys(D.boss).length}/${W.length}）</h2><div class="dexg">${W.map(w=>box('boss-'+SKEY+w.id,{stage:4,boss:true},'BOSS',D.boss[w.id],'',w.name)).join('')}</div>`;
+ h+=`<h2 class="sec">スキルの守護者（${Object.keys(D.guard).length}/${ALL.length}）</h2><p class="note">スキルを★3まで覚えると仲間になる</p><div class="dexg">${ALL.map(sk=>box('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G',D.guard[sk],'',SK[sk].name)).join('')}</div>`;
+ h+=`<h2 class="sec">宝箱のモンスター（${D.mons.length}）</h2><p class="note">今日のクエストをクリアすると1日1体</p><div class="dexg">${D.mons.length?[...D.mons].reverse().map(m=>box(m.seed,{stage:3,rarity:m.rar},m.rar,1,'',RAR[m.rar]+'・'+dayStr(m.day))).join(''):'<p class="note">まだいないよ</p>'}</div>`;
+ $('#dexB').innerHTML=h;show('dex')}
+function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date(t*864e5).getUTCDay()+6)%7)+6;let g='';const max=Math.max(GOAL,...Object.values(D.log).map(l=>l.n||0));
+ for(let i=0;i<weeks*7;i++){const d=t-(weeks*7-1)+i,n=D.log[d]?.n||0,col=Math.floor(i/7),row=i%7,a=n?.25+.75*Math.min(1,n/max):0;
+  g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--ok)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
+ return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
+function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due===t+1).length,seen=CARDS.filter(c=>D.cards[c.k]).length;
+ const longT=CARDS.filter(c=>box(c.k)>=4).length,recent=Object.entries(D.log).filter(([d])=>d>t-14).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);
+ const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,6),tmax=traps[0]?traps[0][1]:1;
+ let h=`<div class="st"><h2>まとめ</h2><div class="kv"><div><b>${streak()}</b><span>連続日数</span></div><div><b>${D.total}</b><span>解いた問題（合計）</span></div><div><b>${seen}/${CARDS.length}</b><span>一度は解いたカード</span></div><div><b>${longT}</b><span>1週間以上覚えているカード</span></div><div><b>${due}</b><span>今日の復習</span></div><div><b>${recent[1]?Math.round(recent[0]/recent[1]*100)+'%':'—'}</b><span>最近2週間の正答率</span></div></div><p class="note" style="margin:0">明日の復習予定：${tom}問</p></div>`;
+ h+=`<div class="st heat"><h2>学習カレンダー</h2>${heat()}<p class="note" style="margin:4px 0 0">毎日少しずつ（色がとぎれない）が一番記憶に残ります。</p></div>`;
+ if(traps.length)h+=`<div class="st"><h2>よくかかる罠</h2>${traps.map(([k,v])=>`<div class="trap"><span>${esc(k)}</span><div class="bar"><i style="width:${v/tmax*100}%"></i></div><b>${v}回</b></div>`).join('')}<p class="note" style="margin:6px 0 0">誤答の中身から、どんなミスが多いかを数えています。</p></div>`;
+ h+=W.map(w=>`<div class="st"><h2>${esc(w.name)}</h2>`+w.sk.map(sk=>{const s=D.sk[sk],a=s&&s.n?s.c/s.n:null,m=mastery(sk);return`<div class="row"><span>${esc(SK[sk].name)}</span><div class="bar"><i style="width:${m*100}%;background:${w.col}"></i></div><b>${a===null?'未挑戦':Math.round(a*100)+'%（'+s.n+'）'}</b></div>`}).join('')+'</div>').join('');
+ h+='<p class="note">バーの長さは習熟度（何日先まで覚えていられるか）、右は正答率（解いた数）です。</p>';
+ $('#stB').innerHTML=h;$('#reset').textContent='記録をリセット';show('stats')}
+
+// ---------- 操作 ----------
+document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
+ if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
+ if(b.dataset.sk)return start('skill',b.dataset.sk);
+ if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
+ if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
+ if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
+ if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
+ if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
+ if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
+ switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
+ case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
+ case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
+ case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
+ case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
+ case'snd':D.snd=!D.snd;save();home();break;
+ case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
+document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+ if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
+ if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
+ if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
+ if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-w]')){world(document.activeElement.closest('[data-w]').dataset.w)}});
+// ---------- 動く解説のステップ再生 ----------
+const RM=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepGo(el,i){const n=+el.dataset.n,t=el.querySelectorAll('template');i=Math.max(0,Math.min(n-1,i));el._i=i;el.querySelector('.sview').innerHTML=t[i].innerHTML;
+ el.querySelectorAll('.sdots i').forEach((d,k)=>d.classList.toggle('on',k===i));el.querySelector('.sprev').disabled=i===0;el.querySelector('.snext').hidden=i===n-1;el.querySelector('.sre').hidden=i!==n-1||n===1;if(n===1)el.querySelector('.sctl').hidden=true}
+function stepInit(root){(root.querySelectorAll?root.querySelectorAll('.steps:not([data-on])'):[]).forEach(el=>{el.dataset.on=1;stepGo(el,0);if(RM)return;
+ el._t=setInterval(()=>{if(!document.body.contains(el)||el._m||el._i>=+el.dataset.n-1)return clearInterval(el._t);if(el.offsetParent)stepGo(el,el._i+1)},2800)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList&&n.classList.contains('steps'))stepInit(n.parentNode);else stepInit(n)}}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.sre');if(!b)return;const el=b.closest('.steps');el._m=1;clearInterval(el._t);stepGo(el,b.classList.contains('sre')?0:el._i+(b.classList.contains('snext')?1:-1));e.stopPropagation()},true);
+// 自動テスト用の窓口（ゲームの動作には影響しない）
+globalThis.__dopa={get run(){return run},get D(){return D},CARDS,start:(m,a)=>start(m,a)};
+try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
+home();
+
+}
+</script>
+</body></html>
