@@ -98,3 +98,14 @@ def('listen','聞いて意味を選ぶ',()=>{const f=pick(FS),s=pick(noI),x=pv()
  const q=Q(L('音声を聞いて、意味を選ぼう'),all[i][1],sh(all.filter((_,k)=>k!==i).map(a=>[a[1],'聞き取りの罠'])),`${KEY[f]}<br>→ <b>${all[i][1]}</b>`,null,all[i][0]);q.listen=true;return q});
 def('ldict','聞いて並べかえる',()=>{const o=SK.order.g();o.q='<p class="lead">聞こえた英文の順に、単語を並べよう</p>';o.listen=true;return o});
 SK.listen.listen=SK.ldict.listen=true;
+
+// ===== 解説に図をつける（どの文をつくったかを記録して、変化をコマ送りで見せる） =====
+let ELAST=null;{const s0=sent,p0=pv;sent=(s,x,f)=>{ELAST={s,x};return s0(s,x,f)}}
+for(const id of Object.keys(SK)){const g0=SK[id].g;SK[id].g=()=>{ELAST=null;const q=g0();if(q.evz)return q;try{q.evz=eViz(id,q)}catch(e){}if(!q.evz)delete q.evz;return q}}
+function eViz(id,q){const say=(q.say||q.ansH||'').replace(/<[^>]+>/g,'');
+ if(ELAST&&!['be','was','pron','wh','imp','pl','ing','pform'].includes(id)){const{s,x}=ELAST,norm=t=>t.replace(/ (every day|now)\./,'.').replace(/[.?]$/,'').toLowerCase();const f=FS.find(g=>norm(sent(s,x,g)[0])===norm(say));if(f)return eSteps(s,x,f);if(/can't/.test(say))return eSteps(s,x,'cneg')}
+ if(id==='be'||id==='was'||id==='beordo'){const isQ=/\?$/.test(say),s=isQ?SUB.map(x=>x.en).sort((a,b)=>b.length-a.length).find(e=>say.includes(' '+e+' ')):null;return eBeSteps(say,s,isQ)}
+ if(id==='pron'){const c=['主格','所有格','目的格','所有代名詞'].findIndex(t=>q.exp.includes(t));const p=PR.find(r=>r.f[c]&&r.f[c].toLowerCase()===q.ansH.toLowerCase()&&q.q.includes(r.ja))||PR.find(r=>r.f[c]&&r.f[c].toLowerCase()===q.ansH.toLowerCase());return vSteps([{s:ePron(p,c),c:`「${["〜は","〜の","〜を","〜のもの"][c]}」の列から選ぶ`}])}
+ if(id==='wh'){const w=WH.find(x=>x[0]===q.ansH);return vSteps([{s:eWh(w),c:"答えの文から、何をたずねているかを考える"}])}
+ if(['pl','ing','pform','3s'].includes(id)){const m=q.q.match(/（ (\S+) ）/);if(m){const to=id==='pl'?q.ansH.replace(/^\S+ /,''):q.ansH;if(m[1]!==to)return vSpell(m[1],to,q.exp.split('<br>')[0])}}
+ if(id==='imp'){const w=say.replace(/[.!]$/,'').split(' ');const k=w[0]==="Don't"||w[0]==="Let's"||w[0]==='Please'?1:0;return vSteps([{s:eBl([...(k?[[w[0],'A','a-pop']]:[]),[w[k],'V','hot'],[w.slice(k+1).join(' '),'O']]),c:'主語を言わず、<b>動詞の原形</b>で始める'}])}}
