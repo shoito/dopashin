@@ -15,7 +15,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
-for(const k of['cards','traps','log','boss','guard','daily'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
+for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
 
 // ---------- カードと間隔反復 ----------
@@ -93,7 +93,7 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
  $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><button data-sk="${sk}">特訓</button></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -133,7 +133,7 @@ function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)
 let run=null,timer=null;
 function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
- run={mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
@@ -152,6 +152,7 @@ function next(){if(run.done)return;let c;
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
+ if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -167,12 +168,12 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(first)srs(c.k,ok,fast);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
-  react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  run.wr[c.sk]=0;react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'?300:750);return}
- react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
@@ -180,7 +181,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
  $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
- $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
@@ -219,6 +220,14 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
  <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
+// ---------- ミニレッスン ----------
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+let lctx=null;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+ $('#lB').innerHTML=`<ul class="lpts">${L.p.map(x=>`<li>${x}</li>`).join('')}</ul>${L.v||''}<div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
@@ -243,6 +252,8 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
 // ---------- 操作 ----------
 document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
+ if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
@@ -252,14 +263,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
-document.addEventListener('keydown',e=>{if($('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
  if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}

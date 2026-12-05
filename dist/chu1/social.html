@@ -204,6 +204,15 @@ sup{font-size:.6em}
 .vtest{font-size:20px;font-weight:900;text-align:center;margin:16px 0}
 @media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:12px}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- ミニレッスン ---------- */
+.lesson{position:fixed;inset:0;z-index:35;background:#0c1328b3;overflow:auto;padding:16px;display:grid;align-items:end}
+.lbox{max-width:560px;width:100%;margin:0 auto;background:var(--card);border-radius:26px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .25s ease-out}
+.ltag{margin:0;font-size:13px;font-weight:900;color:var(--yama-d)}.lbox h2{font-size:24px;margin:2px 0 10px}
+.lpts{margin:0;padding:0;list-style:none;display:grid;gap:8px}.lpts li{background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.6}
+.lex{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:12px}.lexq{margin:0 0 10px;font-weight:700}.lexq b{display:inline-block;background:var(--ai);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:13px}
+.lreveal{width:100%}.lexa{font-weight:700;line-height:1.7}
+.lbtns{display:grid;gap:10px;margin-top:16px}
+.sbtns{display:flex;gap:8px}.skill .learn{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -274,6 +283,8 @@ sup{font-size:.6em}
 <button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
 </nav>
 
+<div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
+
 <div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
 
 <script>
@@ -311,6 +322,9 @@ function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=
   o.card=id+'#'+hash(q);if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
+//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
+const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -477,6 +491,32 @@ bank("nara","飛鳥時代・奈良時代","聖徳太子が定めた、役人の�
 bank("heian","平安時代","794年、桓武天皇が都を移した場所は？|平安京|平城京,藤原京,長岡京|現在の京都市\n東北地方の蝦夷をおさえるため、征夷大将軍に任命された人物は？|坂上田村麻呂|源頼朝,藤原道長,平清盛|アテルイと戦った\n比叡山に延暦寺を建て、天台宗を開いた僧は？|最澄|空海,鑑真,行基|空海は真言宗（高野山 金剛峯寺）\n高野山に金剛峯寺を建て、真言宗を開いた僧は？|空海|最澄,鑑真,行基|最澄は天台宗（比叡山 延暦寺）\n娘を天皇のきさきにし、生まれた子を天皇にして実権をにぎった政治は？|摂関政治|院政,大化の改新,律令政治|摂政・関白として政治を行った\n「この世をば わが世とぞ思ふ 望月の…」とよんだ人物は？|藤原道長|藤原頼通,菅原道真,平清盛|摂関政治の全盛期\n宇治に平等院鳳凰堂を建てた人物は？|藤原頼通|藤原道長,聖武天皇,平清盛|藤原道長の子\n894年に遣唐使の停止を提案した人物は？|菅原道真|藤原道長,坂上田村麻呂,紀貫之|のちに学問の神様としてまつられた\n日本の風土や生活に合った、平安時代の貴族の文化は？|国風文化|天平文化,飛鳥文化,南蛮文化|遣唐使の停止後に発達した\n紫式部が書いた長編物語は？|源氏物語|枕草子,竹取物語,土佐日記|光源氏が主人公\n清少納言が書いた随筆は？|枕草子|源氏物語,徒然草,方丈記|「春はあけぼの」で始まる\n漢字をくずしたり、一部をとったりしてつくられた文字は？|仮名文字（かな文字）|甲骨文字,象形文字,くさび形文字|ひらがな・カタカナ\n平安時代の貴族の住宅の様式は？|寝殿造|書院造,たて穴住居,高床倉庫|庭に池がある\n念仏を唱えて阿弥陀如来にすがり、死後に極楽浄土に生まれ変わることを願う信仰は？|浄土信仰|儒教,禅宗,神道|平等院鳳凰堂もこの信仰から\n天皇が位をゆずって上皇となったあとも政治を行うことを何という？|院政|摂関政治,幕府,大化の改新|白河上皇が始めた\n武士として初めて太政大臣になった人物は？|平清盛|源頼朝,坂上田村麻呂,藤原道長|娘を天皇のきさきにした\n平清盛が日宋貿易のために整備した港は？|大輪田泊|博多,堺,長崎|現在の神戸港の一部\n紀貫之らがまとめた、天皇の命令による和歌集は？|古今和歌集|万葉集,新古今和歌集,枕草子|最初の勅撰和歌集\n","",{"era":[5,5]});
 bank("kamakura","鎌倉時代","1185年、壇ノ浦の戦いで平氏をほろぼした源氏の武将は？|源義経|源頼朝,足利尊氏,平清盛|源頼朝の弟\n征夷大将軍に任命され、鎌倉幕府を開いた人物は？|源頼朝|源義経,北条時宗,足利尊氏|1192年に征夷大将軍\n将軍が御家人の領地を保護し、御家人が戦いのときに命をかけて戦う関係は？|御恩と奉公|公地・公民,下剋上,摂関政治|土地を仲立ちとした主従関係\n国ごとに置かれ、軍事や警察の役割をになった役職は？|守護|地頭,執権,管領|地頭は荘園・公領ごとに置かれた\n荘園や公領ごとに置かれ、年貢の取り立てや土地の管理をした役職は？|地頭|守護,執権,防人|守護は国ごと\n鎌倉幕府で将軍を補佐した役職で、北条氏が代々独占したものは？|執権|管領,関白,摂政|このしくみを執権政治という\n1221年、後鳥羽上皇が幕府をたおそうとして兵をあげた戦いは？|承久の乱|応仁の乱,壬申の乱,壇ノ浦の戦い|幕府が勝ち、支配が西日本にも広がった\n承久の乱のあと、朝廷を監視するために京都に置かれた機関は？|六波羅探題|大宰府,管領,鎌倉府|西国の御家人の統制も行った\n1232年に北条泰時が定めた、武士の裁判の基準となる法律は？|御成敗式目|大宝律令,十七条の憲法,武家諸法度|貞永式目ともいう\n元寇のときの元の皇帝は？|フビライ・ハン|チンギス・ハン,始皇帝,ムハンマド|モンゴル帝国を築いたチンギス・ハンの孫\n元寇のときの鎌倉幕府の執権は？|北条時宗|北条泰時,源頼朝,北条政子|2度の襲来を退けた\n元寇の2度の戦いは？|文永の役と弘安の役|承久の乱と応仁の乱,壇ノ浦の戦いと屋島の戦い,保元の乱と平治の乱|1274年と1281年\n生活に苦しむ御家人を救うために幕府が出した法令は？|徳政令（永仁の徳政令）|御成敗式目,墾田永年私財法,分国法|借金を帳消しにしたが、かえって混乱した\n東大寺南大門の金剛力士像をつくった人物は？|運慶ら|雪舟,世阿弥,鑑真|力強い武士の文化を表している\n琵琶法師によって語り伝えられた軍記物は？|平家物語|源氏物語,枕草子,徒然草|「祇園精舎の鐘の声」で始まる\n念仏を唱えれば誰でも極楽往生できると説き、浄土宗を開いた僧は？|法然|親鸞,日蓮,道元|弟子の親鸞は浄土真宗\n題目（南無妙法蓮華経）を唱えれば救われると説いた僧は？|日蓮|法然,一遍,栄西|日蓮宗（法華宗）\n座禅によってさとりを開く禅宗のうち、曹洞宗を開いた僧は？|道元|栄西,法然,親鸞|栄西は臨済宗\n同じ田畑で1年に米と麦などをつくる農業は？|二毛作|二期作,焼畑農業,混合農業|鎌倉時代に西日本で広まった\n","",{"era":[6,6]});
 bank("muromachi","室町時代と戦国","鎌倉幕府がほろんだあと、後醍醐天皇が始めた天皇中心の政治は？|建武の新政|大化の改新,院政,摂関政治|武士の不満が高まり2年あまりでくずれた\n京都に室町幕府を開いた人物は？|足利尊氏|足利義満,源頼朝,後醍醐天皇|1338年に征夷大将軍\n南北朝を統一した室町幕府3代将軍は？|足利義満|足利尊氏,足利義政,北条時宗|1392年に統一\n足利義満が明と行った貿易で、正式な貿易船に持たせた証明書は？|勘合|朱印状,御成敗式目,分国法|倭寇と区別するため\n室町幕府で将軍を補佐した役職は？|管領|執権,関白,老中|鎌倉幕府の執権にあたる\n1467年、将軍のあとつぎ問題などから京都で始まった戦乱は？|応仁の乱|承久の乱,壬申の乱,元寇|約11年続き、戦国時代のきっかけになった\n下の身分の者が実力で上の身分の者をたおす風潮は？|下剋上|御恩と奉公,公地・公民,一揆|戦国時代の特徴\n戦国大名が領国を治めるために独自に定めたきまりは？|分国法|御成敗式目,大宝律令,武家諸法度|けんか両成敗などを定めた\n足利義満が京都の北山に建てた建物は？|金閣|銀閣,平等院鳳凰堂,法隆寺|北山文化\n足利義政が京都の東山に建てた建物は？|銀閣|金閣,東大寺,唐招提寺|東山文化\n銀閣と同じ敷地にある東求堂同仁斎に見られる、たたみやふすまのある建築様式は？|書院造|寝殿造,高床倉庫,たて穴住居|現在の和室のもとになった\n墨一色で自然などをえがく水墨画を大成した僧は？|雪舟|運慶,世阿弥,狩野永徳|中国（明）でも絵を学んだ\n観阿弥・世阿弥の親子が大成した芸能は？|能|狂言,歌舞伎,人形浄瑠璃|足利義満に保護された\n能の合間に演じられた、民衆の生活を題材にした喜劇は？|狂言|能,歌舞伎,茶の湯|こっけいなせりふのやりとり\n室町時代の農村で、農民がつくった自治的な組織は？|惣（惣村）|座,株仲間,五人組|寄合で村のおきてを決めた\n土倉や酒屋をおそい、借金の帳消しを求めた農民の一揆は？|土一揆|一向一揆,百姓一揆,打ちこわし|1428年の正長の土一揆が有名\n浄土真宗（一向宗）の信者が起こした一揆は？|一向一揆|土一揆,山城国一揆,島原・天草一揆|加賀では約100年間自治を行った\n商工業者が営業を独占するためにつくった同業者の組合は？|座|惣,株仲間,土倉|公家や寺社に税を納めて保護を受けた\n15世紀に沖縄島を統一し、中継貿易で栄えた国は？|琉球王国|蝦夷地,倭寇,高麗|首里を都とした\n蝦夷地（北海道）に古くから住んでいた人々は？|アイヌ民族|琉球の人々,渡来人,倭寇|本州の人々と交易を行った\n1543年、種子島に漂着したポルトガル人が伝えたものは？|鉄砲|キリスト教,仏教,火薬だけ|戦い方や城のつくりが変わった\n1549年、鹿児島に来てキリスト教を伝えた宣教師は？|フランシスコ・ザビエル|ルイス・フロイス,マルコ・ポーロ,コロンブス|イエズス会の宣教師\n","",{"era":[7,8]});
+// 社会 中1 ミニレッスン（オリジナルの要約）
+lesson('globe',{p:['六大陸（いちばん大きいのはユーラシア）と三大洋（いちばん大きいのは太平洋）','緯度：赤道が0度、南北に90度まで。経度：ロンドンを通る本初子午線が0度、東西に180度まで','日本の端：北 択捉島、南 沖ノ鳥島、東 南鳥島、西 与那国島。排他的経済水域は海岸から200海里'],
+ q:'日本の標準時子午線は？',a:'<b>東経135度</b>（兵庫県明石市を通る）'});
+lesson('jisa',{p:['地球は24時間で360度回る → 経度15度で1時間の時差','時差 ＝ 経度の差 ÷ 15。東経と西経の都市なら、2つの経度をたす','東にある国ほど時刻が進んでいる。日本より西の国は、日本より時刻がおそい'],
+ q:'日本（東経135度）とロンドン（0度）の時差',a:'135 ÷ 15 ＝ <b>9時間</b>（ロンドンのほうが9時間おそい）',v:vMeridian('ロンドン',0)});
+lesson('climate',{p:['熱帯：1年中暑く雨が多い（熱帯雨林・サバナ）。乾燥帯：雨が少ない（砂漠・ステップ）','温帯：四季がある（日本の大部分）。冷帯：冬が寒く針葉樹林（タイガ）。寒帯：1年中寒い','くらしは気候に合わせる：高床の家（熱帯）、日干しれんが（乾燥帯）、ゲル（モンゴルの遊牧）'],
+ q:'冷帯に広がる針葉樹の森は？',a:'<b>タイガ</b>'});
+lesson('religion',{p:['三大宗教：キリスト教（信者数最多）・イスラム教・仏教','イスラム教：聖典コーラン、1日5回メッカに向かって礼拝、豚肉を食べない、ラマダンに断食','ヒンドゥー教：インドで多い。牛は神聖な動物'],
+ q:'イスラム教を開いた人物は？',a:'<b>ムハンマド</b>'});
+lesson('asia',{p:['季節風（モンスーン）が雨をもたらし稲作がさかん。東南アジアでは二期作も','中国：人口の約9割が漢族。沿岸部に経済特区、内陸部との経済格差が課題','東南アジアの国々は ASEAN で協力。西アジアのペルシャ湾岸は石油（OPEC）'],
+ q:'インドで ICT 産業が集まる都市は？',a:'<b>ベンガルール</b>'});
+lesson('europe',{p:['暖流の北大西洋海流と偏西風で、高緯度のわりに温暖','農業：混合農業（穀物＋家畜）、地中海式農業（夏にオリーブ・ぶどう）、酪農','EU で統合。多くの国で共通通貨ユーロ。課題は加盟国間の経済格差'],
+ q:'EU最大の農業国で小麦の輸出が多い国は？',a:'<b>フランス</b>'});
+lesson('world',{p:['アフリカ：植民地時代の名残で直線の国境、特定の産物に頼るモノカルチャー経済（カカオなど）','アメリカ：適地適作、北緯37度以南のサンベルト、シリコンバレー、ヒスパニック','南アメリカ：ブラジルはポルトガル語、ほかはスペイン語が多い。オセアニア：先住民アボリジニ（豪）・マオリ（NZ）'],
+ q:'特定の産物の輸出に頼る経済を何という？',a:'<b>モノカルチャー経済</b>'});
+lesson('ancient',{p:['四大文明：エジプト（ナイル川・象形文字）、メソポタミア（くさび形文字）、インダス、中国（甲骨文字）','縄文：たて穴住居・土偶・貝塚。弥生：稲作・高床倉庫・卑弥呼の邪馬台国','古墳時代：前方後円墳とはにわ。大和政権の王は大王。渡来人が技術を伝えた'],
+ q:'弥生時代、米をたくわえた建物は？',a:'<b>高床倉庫</b>',v:vEra(0,2)});
+lesson('nara',{p:['聖徳太子：冠位十二階・十七条の憲法・遣隋使・法隆寺','645年 大化の改新（公地・公民）→ 701年 大宝律令 → 710年 平城京','税：租（稲）・調（特産物）・庸（布）。743年 墾田永年私財法。聖武天皇が東大寺の大仏'],
+ q:'710年に奈良につくられた都は？',a:'<b>平城京</b>',v:vEra(3,4)});
+lesson('heian',{p:['794年 桓武天皇が平安京へ。坂上田村麻呂が東北へ','藤原氏の摂関政治（道長・頼通の全盛期）。最澄（天台宗）・空海（真言宗）','遣唐使の停止のあと国風文化：かな文字、源氏物語（紫式部）、枕草子（清少納言）。後半は院政と平清盛'],
+ q:'源氏物語を書いたのは？',a:'<b>紫式部</b>',v:vEra(5,5)});
+lesson('kamakura',{p:['源頼朝が鎌倉幕府。将軍と御家人は御恩と奉公の関係。守護（国ごと）・地頭（荘園ごと）','執権の北条氏が実権。1221年 承久の乱、1232年 御成敗式目','元寇（文永の役・弘安の役）のあと御家人が困窮。鎌倉仏教：法然・親鸞・日蓮・道元など'],
+ q:'元寇のときの執権は？',a:'<b>北条時宗</b>',v:vEra(6,6)});
+lesson('muromachi',{p:['後醍醐天皇の建武の新政 → 足利尊氏が室町幕府。足利義満が南北朝を統一、勘合貿易、金閣','1467年 応仁の乱 → 下剋上の戦国時代。戦国大名は分国法','文化：銀閣（足利義政）、書院造、水墨画（雪舟）、能（観阿弥・世阿弥）。1543年 鉄砲、1549年 キリスト教（ザビエル）'],
+ q:'金閣を建てたのは？',a:'<b>足利義満</b>',v:vEra(7,8)});
+
 const CONFIG={"storageKey":"o1quest-v1","titles":["見習い旅人","地図ルーキー","時差ハンター","気候の探検家","大陸の旅人","古代の語り部","律令の役人","歴史の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
 const W=[{"id":"geo","name":"世界のすがた","sub":"緯度経度と時差をあやつれ","col":"#7aa2ff","sk":["globe","jisa"]},{"id":"life","name":"世界のくらし","sub":"気候と宗教のちがいを見ぬけ","col":"#3fd4b4","sk":["climate","religion"]},{"id":"reg","name":"世界の諸地域","sub":"6つの州を旅せよ","col":"#ffd23f","sk":["asia","europe","world"]},{"id":"his","name":"歴史 古代〜平安","sub":"人物とできごとをつなげ","col":"#ff8a5c","sk":["ancient","nara","heian"]},{"id":"his2","name":"歴史 鎌倉〜室町","sub":"武士の時代を駆けぬけろ","col":"#c98bff","sk":["kamakura","muromachi"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
@@ -498,7 +538,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
-for(const k of['cards','traps','log','boss','guard','daily'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
+for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
 
 // ---------- カードと間隔反復 ----------
@@ -576,7 +616,7 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
  $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><button data-sk="${sk}">特訓</button></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -616,7 +656,7 @@ function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)
 let run=null,timer=null;
 function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
- run={mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
@@ -635,6 +675,7 @@ function next(){if(run.done)return;let c;
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
+ if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -650,12 +691,12 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(first)srs(c.k,ok,fast);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
-  react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  run.wr[c.sk]=0;react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'?300:750);return}
- react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
@@ -663,7 +704,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
  $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
- $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
@@ -702,6 +743,14 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
  <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
+// ---------- ミニレッスン ----------
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+let lctx=null;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+ $('#lB').innerHTML=`<ul class="lpts">${L.p.map(x=>`<li>${x}</li>`).join('')}</ul>${L.v||''}<div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
@@ -726,6 +775,8 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
 // ---------- 操作 ----------
 document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
+ if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
@@ -735,14 +786,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
-document.addEventListener('keydown',e=>{if($('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
  if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}

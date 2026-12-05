@@ -31,3 +31,6 @@ function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=
   o.card=id+'#'+hash(q);if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
+//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
+const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};

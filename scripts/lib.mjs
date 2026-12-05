@@ -24,6 +24,7 @@ export function subjectScript(course, subject) {
   const base = `content/${course}/${subject}`;
   const cfg = subjectConfig(course, subject);
   const gen = existsSync(join(ROOT, base, 'generators.js')) ? read(`${base}/generators.js`) : '';
+  const les = existsSync(join(ROOT, base, 'lessons.js')) ? read(`${base}/lessons.js`) : '';
   const banks = (cfg.banks || []).map(b => {
     const opt = b.era ? { era: b.era } : {};
     return `bank(${JSON.stringify(b.id)},${JSON.stringify(b.name)},${JSON.stringify(read(`${base}/banks/${b.id}.txt`))},${JSON.stringify(b.lead || '')},${JSON.stringify(opt)});`;
@@ -34,6 +35,7 @@ export function subjectScript(course, subject) {
     read('src/engine/monsters.js'),
     gen,
     banks,
+    les,
     `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech })};`,
     `const W=${JSON.stringify(cfg.worlds)};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',

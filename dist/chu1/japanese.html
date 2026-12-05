@@ -204,6 +204,15 @@ sup{font-size:.6em}
 .vtest{font-size:20px;font-weight:900;text-align:center;margin:16px 0}
 @media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:12px}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- ミニレッスン ---------- */
+.lesson{position:fixed;inset:0;z-index:35;background:#0c1328b3;overflow:auto;padding:16px;display:grid;align-items:end}
+.lbox{max-width:560px;width:100%;margin:0 auto;background:var(--card);border-radius:26px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .25s ease-out}
+.ltag{margin:0;font-size:13px;font-weight:900;color:var(--yama-d)}.lbox h2{font-size:24px;margin:2px 0 10px}
+.lpts{margin:0;padding:0;list-style:none;display:grid;gap:8px}.lpts li{background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.6}
+.lex{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:12px}.lexq{margin:0 0 10px;font-weight:700}.lexq b{display:inline-block;background:var(--ai);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:13px}
+.lreveal{width:100%}.lexa{font-weight:700;line-height:1.7}
+.lbtns{display:grid;gap:10px;margin-top:16px}
+.sbtns{display:flex;gap:8px}.skill .learn{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -274,6 +283,8 @@ sup{font-size:.6em}
 <button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
 </nav>
 
+<div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
+
 <div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
 
 <script>
@@ -311,6 +322,9 @@ function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=
   o.card=id+'#'+hash(q);if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
+//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
+const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -468,6 +482,28 @@ bank("kanyo","慣用句・ことわざ・四字熟語","「猫の手も借りた
 bank("hyogen","表現技法と詩歌","「まるで雪のような白い肌」に使われている表現技法は？|直喩（明喩）|隠喩（暗喩）,擬人法,倒置法|「ような」「みたいな」でたとえる\n「君は太陽だ」に使われている表現技法は？|隠喩（暗喩）|直喩（明喩）,擬人法,体言止め|「ような」を使わずにたとえる\n「花がほほえんでいる」に使われている表現技法は？|擬人法|直喩,倒置法,対句|人でないものを人のように表す\n「見上げた空の青さ。」のように名詞で文を終える表現技法は？|体言止め|倒置法,擬人法,反復|余韻を残す効果がある\n「行こう、遠くの町へ。」に使われている表現技法は？|倒置法|体言止め,対句,直喩|ふつうの語順「遠くの町へ行こう」を入れかえている\n「青い空、白い雲」のように、同じ組み立ての言葉を並べる表現技法は？|対句|反復,倒置法,体言止め|リズムが生まれる\n「ザーザー」「ワンワン」のように音や声を表す言葉は？|擬音語（擬声語）|擬態語,枕詞,季語|「にこにこ」のようにようすを表すのは擬態語\n「にこにこ」「きらきら」のようにようすを表す言葉は？|擬態語|擬音語,季語,切れ字|実際の音ではないようすを表す\n現代の言葉で書かれ、音数に決まりのない詩は？|口語自由詩|文語定型詩,口語定型詩,文語自由詩|中学で習う詩の多くはこれ\n俳句の音数は？|五・七・五|五・七・五・七・七,七・七・七,五・五・五|季語を入れるのがきまり\n短歌の音数は？|五・七・五・七・七|五・七・五,七・五・七,五・七・七|三十一音\n俳句で、句の切れ目を示し感動を表す「や」「かな」「けり」を何という？|切れ字|季語,枕詞,体言止め|「古池や」の「や」\n俳句の季語「菜の花」の季節は？|春|夏,秋,冬\n俳句の季語「天の川」の季節は？|秋|夏,冬,春|七夕は旧暦で秋なので秋の季語\n俳句の季語「五月雨」の季節は？|夏|春,秋,冬|旧暦の五月の雨＝梅雨\n俳句の季語「小春日和」の季節は？|冬|春,秋,夏|初冬のおだやかで春のような日\n","",{});
 bank("kanbun","漢文の基礎","漢字だけで書かれた、返り点や送り仮名のない中国の文を何という？|白文|訓読文,書き下し文,現代語訳|もとの中国語の文\n白文に返り点や送り仮名をつけた文を何という？|訓読文|白文,書き下し文,漢詩|日本語として読めるようにしたもの\n訓読文を、漢字かなまじりの日本語の文に書き直したものを何という？|書き下し文|白文,訓読文,現代語訳|送り仮名はひらがなで書く\nすぐ下の一字から、上の一字に返って読むことを示す記号は？|レ点|一・二点,上・下点,句読点|「読レ書」→ 書を読む\n二字以上はなれた上の字に返って読むことを示す記号は？|一・二点|レ点,上・下点,傍点|一のついた字を読んでから二のついた字へ\n「読レ書」の書き下し文は？|書を読む|読む書,読書す,書読む|レ点で「書」を先に読む\n「登レ山」の書き下し文は？|山に登る|登る山,山登る,登山す|レ点で「山」を先に読む\n「学而時習之」で始まる、孔子と弟子の言葉をまとめた書物は？|論語|韓非子,史記,孟子|「子曰く、学びて時に之を習ふ」\n「己の欲せざる所は人に施すこと勿かれ」の意味は？|自分がされたくないことは人にしてはいけない|自分がほしい物は人にあげるべきだ,人のほしがる物を自分もほしがるな,自分の欲しい物は人から借りよ|『論語』の言葉\n漢詩で、4つの句からなる詩を何という？|絶句|律詩,古詩,短歌|8つの句からなるのは律詩\n1句が7字で、4句からなる漢詩の形式は？|七言絶句|五言絶句,七言律詩,五言律詩|1句5字なら五言\n「春眠暁を覚えず」で始まる漢詩「春暁」の作者は？|孟浩然|李白,杜甫,孔子|春の朝のねむけをよんだ五言絶句\n","",{});
 bank("koji","故事成語","「矛盾」の意味は？|つじつまが合わないこと|強い武器のこと,二つのものを比べること,最後までやりとげること|どんな盾もつく矛と、どんな矛も防ぐ盾を売った男の話（韓非子）\n「蛇足」の意味は？|よけいなつけ足し|ヘビの足のように速いこと,大事なしめくくり,だれも知らない秘密|蛇の絵に足をかいて酒を飲みそこねた話\n「五十歩百歩」の意味は？|少しのちがいはあっても、本質は同じであること|大きなちがいがあること,ゆっくり確実に進むこと,あと少しで目標に届くこと|戦場で五十歩逃げた者が百歩逃げた者を笑った話\n「推敲」の意味は？|文章や詩を何度も練り直すこと|人に意見をおしつけること,文章を声に出して読むこと,すぐに結論を出すこと|「推す」か「敲く」かで迷った詩人の話\n「漁夫の利」の意味は？|両者が争っている間に、第三者が利益を横取りすること|漁師がもうけること,努力が実ること,二人が協力して得をすること|シギとハマグリが争う間に漁師が両方つかまえた話\n「杞憂」の意味は？|心配しなくてよいことを心配すること（取り越し苦労）|大切なことを忘れること,人の心配をすること,心配が現実になること|天が落ちてこないかと心配した杞の国の人の話\n「塞翁が馬」の意味は？|人生の幸・不幸は予測できない|馬はかしこい動物である,よいことは長く続く,努力すれば必ず報われる|逃げた馬が名馬を連れて帰ってきた話\n「背水の陣」の意味は？|失敗すればあとがない状況で全力をつくすこと|水辺でのんびり休むこと,にげ道を先に用意すること,後ろから攻撃すること|川を背にして陣をしき、兵士を必死に戦わせた話\n「守株」の意味は？|古い習慣にこだわって進歩がないこと|切り株を大切に守ること,自分の財産を守ること,一つの仕事をやりとげること|ウサギが切り株にぶつかるのを待ち続けた農民の話\n「温故知新」の意味は？|古いことを学んで、新しい知識や考えを得ること|古い物を大切に使い続けること,新しい物だけを求めること,昔の友だちと再会すること|『論語』の言葉\n","",{});
+// 国語 中1 ミニレッスン（オリジナルの要約）
+lesson('yomi',{p:['送りがなを手がかりにする：「穏やか」→ おだやか、「携える」→ たずさえる','熟語は音読みが多い。1字ずつの読みを組み合わせる（克 こく＋服 ふく）','よくある読みまちがい：雰囲気は「ふんいき」（ふいんきではない）'],
+ q:'「趣」の読み',a:'<b>おもむき</b>（味わい・おもしろみ）'});
+lesson('kaki',{p:['同じ読みの漢字は、意味で選ぶ（対照・対象・対称）','熟語の意味を考える：「機械をソウサ」→ 手で動かす → 操作','部首をヒントにする：清潔（さんずい＝水できれい）'],
+ q:'「二人はタイショウ的な性格だ」',a:'ちがいがはっきりしている → <b>対照</b>'});
+lesson('bunsetsu',{p:['文節：「ネ」を入れて自然に区切れるところ（私はネ／本をネ／読むネ）','単語：文節をさらに細かく、意味をもつ最小の単位に分ける（本／を）','文の成分：主語・述語・修飾語・接続語・独立語。「〜て いる」は補助の関係'],
+ q:'「本を読んでいる」の文節の数',a:'本を／読んで／いる → <b>3</b>'});
+lesson('hinshi',{p:['自立語で活用する：動詞（ウ段で終わる）・形容詞（い）・形容動詞（だ・です）','自立語で活用しない：名詞・副詞・連体詞（この・大きな）・接続詞・感動詞','付属語：活用する → 助動詞（た・ない）、活用しない → 助詞（が・を）'],
+ q:'「大きな」の品詞',a:'活用せず名詞だけをくわしくする → <b>連体詞</b>（「大きい」は形容詞）'});
+lesson('kana',{p:['語頭以外のハ行 → ワ行：いふ → いう、かはづ → かわず','ゐ → い、ゑ → え、を → お、ぢ → じ、づ → ず','au → ô：やう → よう、まう → もう。iu → yû：うつくしう → うつくしゅう'],
+ q:'「けふ」を現代仮名遣いに',a:'ふ → う で「けう」、eu → よう の音 → <b>きょう</b>'});
+lesson('kobun',{p:['『竹取物語』は日本最古の物語（平安時代）。「今は昔、竹取の翁といふものありけり」','古語：いと＝とても、をかし＝趣がある、うつくし＝かわいらしい、あやし＝不思議だ','係り結び：ぞ・なむ・や・か → 文末が連体形、こそ → 已然形'],
+ q:'古語「うつくし」の意味',a:'<b>かわいらしい</b>（今の「美しい」とはちがう）'});
+lesson('kanyo',{p:['慣用句：2語以上が結びついて特別な意味（顔が広い＝知り合いが多い）','ことわざ：生活の知恵（急がば回れ、猿も木から落ちる）','四字熟語：一石二鳥・十人十色・異口同音など。似た意味どうしをセットで覚える'],
+ q:'「猿も木から落ちる」と似た意味のことわざ',a:'名人も失敗する → <b>弘法にも筆の誤り</b>'});
+lesson('hyogen',{p:['比喩：「ような」を使う直喩、使わない隠喩、人にたとえる擬人法','倒置法（語順を逆に）、体言止め（名詞で終わる）、対句（同じ組み立てを並べる）、反復','俳句は五・七・五で季語と切れ字。短歌は五・七・五・七・七'],
+ q:'「星がささやく」の表現技法',a:'星を人のように表す → <b>擬人法</b>'});
+lesson('kanbun',{p:['白文（漢字だけ）→ 訓読文（返り点・送り仮名つき）→ 書き下し文（漢字かなまじり）','レ点：すぐ下の1字から上へ返る。一・二点：2字以上はなれて上へ返る','書き下し文では、送り仮名や助詞・助動詞はひらがなで書く'],
+ q:'「読レ書」の書き下し文',a:'レ点で「書」を先に → <b>書を読む</b>'});
+lesson('koji',{p:['故事成語は中国の昔の話から生まれた言葉。話の中身と意味をセットで覚える','矛盾（つじつまが合わない）・蛇足（よけいなもの）・五十歩百歩（大差ない）','推敲（文章を練り直す）・漁夫の利（第三者が得をする）・杞憂（取り越し苦労）'],
+ q:'「蛇足」の意味',a:'蛇の絵に足を描いて負けた話 → <b>よけいなつけ足し</b>'});
+
 const CONFIG={"storageKey":"j1quest-v1","titles":["見習い書生","漢字ルーキー","文節ハンター","品詞の剣士","古語の語り部","ことわざ名人","表現の魔術師","国語の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
 const W=[{"id":"kj","name":"漢字","sub":"読みと書きの罠を見ぬけ","col":"#ff8a5c","sk":["yomi","kaki"]},{"id":"gr","name":"文法","sub":"文節・品詞を切りさばけ","col":"#7aa2ff","sk":["bunsetsu","hinshi"]},{"id":"ko","name":"古典","sub":"いにしえの言葉を読みとけ","col":"#c98bff","sk":["kana","kobun"]},{"id":"go","name":"語句と表現","sub":"ことわざと技法を使いこなせ","col":"#3fd4b4","sk":["kanyo","hyogen"]},{"id":"kb","name":"漢文","sub":"返り点で古代中国へ","col":"#ffd23f","sk":["kanbun","koji"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
@@ -489,7 +525,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
-for(const k of['cards','traps','log','boss','guard','daily'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
+for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
 
 // ---------- カードと間隔反復 ----------
@@ -567,7 +603,7 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
  $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><button data-sk="${sk}">特訓</button></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -607,7 +643,7 @@ function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)
 let run=null,timer=null;
 function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
- run={mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
@@ -626,6 +662,7 @@ function next(){if(run.done)return;let c;
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
+ if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -641,12 +678,12 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(first)srs(c.k,ok,fast);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
-  react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  run.wr[c.sk]=0;react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'?300:750);return}
- react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
@@ -654,7 +691,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
  $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
- $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
@@ -693,6 +730,14 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
  <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
+// ---------- ミニレッスン ----------
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+let lctx=null;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+ $('#lB').innerHTML=`<ul class="lpts">${L.p.map(x=>`<li>${x}</li>`).join('')}</ul>${L.v||''}<div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
@@ -717,6 +762,8 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
 // ---------- 操作 ----------
 document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
+ if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
@@ -726,14 +773,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
-document.addEventListener('keydown',e=>{if($('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
  if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}

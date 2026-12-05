@@ -204,6 +204,15 @@ sup{font-size:.6em}
 .vtest{font-size:20px;font-weight:900;text-align:center;margin:16px 0}
 @media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:12px}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- ミニレッスン ---------- */
+.lesson{position:fixed;inset:0;z-index:35;background:#0c1328b3;overflow:auto;padding:16px;display:grid;align-items:end}
+.lbox{max-width:560px;width:100%;margin:0 auto;background:var(--card);border-radius:26px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .25s ease-out}
+.ltag{margin:0;font-size:13px;font-weight:900;color:var(--yama-d)}.lbox h2{font-size:24px;margin:2px 0 10px}
+.lpts{margin:0;padding:0;list-style:none;display:grid;gap:8px}.lpts li{background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.6}
+.lex{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:12px}.lexq{margin:0 0 10px;font-weight:700}.lexq b{display:inline-block;background:var(--ai);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:13px}
+.lreveal{width:100%}.lexa{font-weight:700;line-height:1.7}
+.lbtns{display:grid;gap:10px;margin-top:16px}
+.sbtns{display:flex;gap:8px}.skill .learn{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -274,6 +283,8 @@ sup{font-size:.6em}
 <button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
 </nav>
 
+<div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
+
 <div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
 
 <script>
@@ -311,6 +322,9 @@ function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=
   o.card=id+'#'+hash(q);if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
+//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
+const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -483,6 +497,40 @@ bank("force","力のはたらき","力の大きさの単位は？|ニュート�
 bank("volcano","火山と火成岩","ねばりけが強いマグマでできた火山の形は？|ドーム状（おわんをふせた形）|傾斜がゆるやかな形,円すい形,平らな形|昭和新山・雲仙普賢岳など\nねばりけが弱いマグマの噴火のようすは？|比較的おだやかに溶岩を流し出す|激しく爆発的に噴火する,まったく噴火しない,火山灰だけを出す|ハワイのマウナロアなど\nねばりけが強いマグマからできた溶岩や火山灰の色は？|白っぽい|黒っぽい,赤い,緑色|無色鉱物が多い\nマグマが地表や地表付近で急に冷えてできた岩石は？|火山岩|深成岩,堆積岩,化石|安山岩・玄武岩・流紋岩\nマグマが地下深くでゆっくり冷えてできた岩石は？|深成岩|火山岩,堆積岩,凝灰岩|花こう岩・閃緑岩・斑れい岩\n大きな鉱物（斑晶）と、そのまわりの細かい粒（石基）でできたつくりは？|斑状組織|等粒状組織,しま模様,層状組織|火山岩のつくり\n同じくらいの大きさの鉱物がすき間なく組み合わさったつくりは？|等粒状組織|斑状組織,層状組織,石基|深成岩のつくり。ゆっくり冷えて結晶が大きく育った\n白っぽい深成岩は？|花こう岩|玄武岩,安山岩,斑れい岩|石英や長石を多くふくむ\n黒っぽい火山岩は？|玄武岩|花こう岩,流紋岩,閃緑岩|有色鉱物を多くふくむ\n次のうち、無色鉱物はどれ？|石英|黒雲母,かんらん石,輝石|無色鉱物は石英と長石\n雲仙普賢岳のマグマのねばりけは？|強い|弱い,ふつう,ねばりけはない|ドーム状の火山・溶岩ドーム\n","",{});
 bank("quake","地震","地震が発生した地下の場所を何という？|震源|震央,断層,震度|震源の真上の地表の点が震央\n震源の真上の地表の点を何という？|震央|震源,断層,プレート|「央」＝地表の中心\n地震のはじめの小さなゆれを何という？|初期微動|主要動,余震,液状化|P波がとどいて起こる\n初期微動のあとにくる大きなゆれを何という？|主要動|初期微動,前震,津波|S波がとどいて起こる\n震源からの距離が大きいほど、初期微動継続時間はどうなる？|長くなる|短くなる,変わらない,なくなる|P波とS波のとどく時間の差が開く\n地震そのものの規模（エネルギーの大きさ）を表すのは？|マグニチュード|震度,初期微動継続時間,震源の深さ|1大きいとエネルギーは約32倍\n観測地点でのゆれの大きさを表すのは？|震度|マグニチュード,振動数,振幅|同じ地震でも場所によってちがう\n日本の震度階級は何段階？|10段階|7段階,8段階,12段階|0・1・2・3・4・5弱・5強・6弱・6強・7\n海洋プレートが大陸プレートの下にしずみこむ境界で起こる大地震は？|海溝型地震|内陸型地震,火山性地震,人工地震|津波をともなうことがある\n地震で大地にできたずれを何という？|断層|しゅう曲,震央,地層|くり返しずれる可能性があるものは活断層\n地震のゆれで、砂の地盤が水をふくんだ泥のようになる現象は？|液状化|風化,侵食,隆起|埋め立て地などで起こりやすい\n","",{});
 bank("strata","地層と化石","流れる水のはたらきで岩石がけずられることを何という？|侵食|運搬,堆積,風化|けずる→運ぶ→積もらせる\n気温の変化や水のはたらきで、岩石がもろくなることを何という？|風化|侵食,堆積,隆起|岩石の表面からぼろぼろになる\n川が海に流れこむとき、河口の近くに堆積しやすいのは？|れき|泥,砂,火山灰|粒が大きく重いものほど早くしずむ\n河口から遠い沖合に堆積しやすいのは？|泥|れき,砂,石灰石|粒が小さいものほど遠くまで運ばれる\n地層が堆積した当時の環境を知る手がかりになる化石は？|示相化石|示準化石,生きた化石,地層化石|サンゴ・シジミ・ブナなど\n地層が堆積した時代を知る手がかりになる化石は？|示準化石|示相化石,生きた化石,堆積岩|サンヨウチュウ・アンモナイト・ナウマンゾウなど\nサンゴの化石がふくまれる地層は、当時どんな環境だった？|あたたかくて浅い海|冷たくて深い海,湖や河口,寒い陸地|サンゴは示相化石\nアンモナイトが栄えた時代は？|中生代|古生代,新生代,先カンブリア時代|恐竜と同じ時代\nサンヨウチュウが栄えた時代は？|古生代|中生代,新生代,第四紀|フズリナも古生代\nナウマンゾウやビカリアが生きていた時代は？|新生代|古生代,中生代,先カンブリア時代|いちばん新しい時代\nうすい塩酸をかけると二酸化炭素の泡が出る堆積岩は？|石灰岩|チャート,砂岩,凝灰岩|生物の殻などからできた\nとてもかたく、鉄くぎで傷がつかない堆積岩は？|チャート|石灰岩,泥岩,凝灰岩|塩酸をかけても泡が出ない\n火山灰などが堆積して固まった岩石は？|凝灰岩|石灰岩,花こう岩,れき岩|火山の噴火があった証拠\n地層に大きな力がはたらき、波打つように曲がったものは？|しゅう曲|断層,整合,不整合|おし縮める力がはたらいた\n地層の上下の逆転がない場合、下の層ほどどうなる？|古い|新しい,厚い,かたい|下から順に積もっていく\n堆積岩の粒が丸みを帯びているのはなぜ？|流れる水に運ばれる間に角がけずられたから|マグマが冷えてできたから,火山灰がとけたから,生物がけずったから|火成岩の粒は角ばっている\n","",{});
+// 理科 中1 ミニレッスン（オリジナルの要約）
+lesson('plant',{p:['花：めしべの子房 → 果実、子房の中の胚珠 → 種子。花粉はおしべのやくでできる','種子でふえる：胚珠が子房の中＝被子植物、むき出し＝裸子植物（マツ・イチョウ）','被子植物は 単子葉類（子葉1枚・平行脈・ひげ根）と 双子葉類（子葉2枚・網状脈・主根と側根）。胞子でふえるのはシダ植物とコケ植物'],
+ q:'イネは単子葉類？双子葉類？',a:'子葉1枚・葉脈は平行 → <b>単子葉類</b>'});
+lesson('animal',{p:['背骨がある＝セキツイ動物：魚類・両生類・ハ虫類・鳥類・ホニュウ類','体温が一定＝恒温動物（鳥類・ホニュウ類）。子を体内で育てて産む＝胎生（ホニュウ類だけ）','背骨がない：節足動物（昆虫・エビ・カニ）、軟体動物（イカ・タコ・貝）'],
+ q:'カエルは何類？',a:'子はえら、親は肺と皮膚で呼吸 → <b>両生類</b>'});
+lesson('density',{p:['密度 ＝ 質量 ÷ 体積（単位 g/cm³）','質量 ＝ 密度 × 体積、体積 ＝ 質量 ÷ 密度','水の密度は 1 g/cm³。これより小さい物体は水に浮く'],
+ q:'質量 27 g、体積 10 cm³ の物質の密度',a:'27 ÷ 10 ＝ <b>2.7 g/cm³</b>（アルミニウム）'});
+lesson('matter',{p:['炭素をふくみ燃えると二酸化炭素ができる＝有機物（砂糖・デンプン・プラスチック）','金属の共通の性質：電気・熱をよく通す、みがくと光る、たたくと広がる（磁石につくのは一部だけ）','ガスバーナーは「ガス → 空気」の順に調節し、青い炎にする'],
+ q:'食塩は有機物？無機物？',a:'燃えても二酸化炭素ができない → <b>無機物</b>'});
+lesson('gas',{p:['酸素：二酸化マンガン＋過酸化水素水。ものを燃やすはたらき','二酸化炭素：石灰石＋うすい塩酸。石灰水を白くにごらせる。水溶液は酸性','水素：亜鉛＋うすい塩酸。燃えて水になる。アンモニア：水にとけやすく空気より軽い → 上方置換法'],
+ q:'水にとけにくい気体の集め方は？',a:'<b>水上置換法</b>（酸素・水素など）'});
+lesson('conc',{p:['質量パーセント濃度 ＝ 溶質の質量 ÷ 溶液全体の質量 × 100','溶液全体 ＝ 溶質 ＋ 溶媒（水）。水だけで割らないのがポイント','溶質の質量 ＝ 溶液全体 × 濃度 ÷ 100'],
+ q:'食塩 20 g を水 80 g にとかした濃度',a:'全体 20 ＋ 80 ＝ 100 g<br>20 ÷ 100 × 100 ＝ <b>20 %</b>',v:vBeaker(20,80)});
+lesson('solution',{p:['とけている物質＝溶質、とかしている液体＝溶媒、合わせて溶液','溶解度：100 g の水にとける最大の量。温度で変わる → 冷やすと結晶が出る（再結晶）','状態変化（固体・液体・気体）で質量は変わらないが、体積は変わる。水は例外で氷になると体積が増える'],
+ q:'水とエタノールの混合物を加熱。先に多く出てくるのは？',a:'沸点が低いほうが先 → <b>エタノール</b>（蒸留）'});
+lesson('light',{p:['反射：入射角 ＝ 反射角','屈折：空気側の角のほうが大きくなる。水やガラスから空気へ出るとき、角度が大きいと全反射','凸レンズ：焦点の外側 → 上下左右逆の実像、焦点の内側 → 大きな虚像、焦点上 → 像はできない'],
+ q:'凸レンズで、焦点距離の2倍の位置に物体を置くと？',a:'反対側の2倍の位置に、<b>同じ大きさの逆さまの実像</b>'});
+lesson('sound',{p:['音は物体の振動。真空中では伝わらない','振幅が大きい → 大きい音。振動数が多い → 高い音（単位 Hz）','空気中の音の速さは約 340 m/s。光はほぼ一瞬でとどく'],
+ q:'弦を短くすると、音はどうなる？',a:'振動数が多くなる → <b>高くなる</b>'});
+lesson('scalc',{p:['距離 ＝ 音の速さ × 時間','雷：光ってから音が聞こえるまでの時間 × 340 m/s','こだま・反射：音は行って帰ってくる（往復）ので、最後に 2 でわる'],
+ q:'山に向かって叫んだら、4 秒後にこだま。山までの距離は？',a:'340 × 4 ＝ 1360 m は往復<br>1360 ÷ 2 ＝ <b>680 m</b>'});
+lesson('force',{p:['力の単位はニュートン（N）。約100 g の物体にはたらく重力が約 1 N','2力のつりあい：大きさが等しい・向きが反対・一直線上','質量（物体そのものの量）は場所で変わらない。重さ（重力）は月では約 1/6'],
+ q:'机の上の本が机からおし返される力の名前',a:'面に垂直にはたらく → <b>垂直抗力</b>'});
+lesson('hooke',{p:['ばねののびは、加えた力の大きさに比例する（フックの法則）','おもりは「g → N」に直す（100 g → 1 N）','のび ＝（1 N あたりののび）× 力'],
+ q:'1 N で 2 cm のびるばねに 300 g のおもり',a:'300 g → 3 N<br>2 × 3 ＝ <b>6 cm</b>'});
+lesson('volcano',{p:['マグマのねばりけが強い → ドーム状・激しい噴火・白っぽい。弱い → ゆるやかな形・おだやか・黒っぽい','火山岩：地表近くで急に冷えた → 斑状組織（斑晶と石基）','深成岩：地下でゆっくり冷えた → 等粒状組織。白っぽい深成岩は花こう岩'],
+ q:'玄武岩は火山岩？深成岩？色は？',a:'<b>火山岩で、黒っぽい</b>（ねばりけの弱いマグマ）'});
+lesson('quake',{p:['震源：地下の発生場所。震央：その真上の地表','初めの小さなゆれ＝初期微動（P波）、あとの大きなゆれ＝主要動（S波）','震源から遠いほど初期微動継続時間は長い。規模＝マグニチュード、ゆれの大きさ＝震度（10段階）'],
+ q:'地震の規模（エネルギー）を表すのは？',a:'<b>マグニチュード</b>（震度は場所ごとのゆれ）'});
+lesson('pswave',{p:['P波がとどく時間 ＝ 距離 ÷ P波の速さ','S波がとどく時間 ＝ 距離 ÷ S波の速さ','初期微動継続時間 ＝ S波の時間 − P波の時間'],
+ q:'震源から 120 km、P波 6 km/s、S波 4 km/s',a:'P波 120 ÷ 6 ＝ 20 秒、S波 120 ÷ 4 ＝ 30 秒<br>30 − 20 ＝ <b>10 秒</b>',v:vWave(20,30)});
+lesson('strata',{p:['流れる水：けずる（侵食）→ 運ぶ（運搬）→ 積もらせる（堆積）。粒が大きいれきほど河口の近くに積もる','示相化石：当時の環境（サンゴ → あたたかく浅い海）。示準化石：時代（サンヨウチュウ → 古生代、アンモナイト → 中生代）','石灰岩：塩酸で二酸化炭素が出る。チャート：とてもかたい。凝灰岩：火山灰が固まった'],
+ q:'サンゴの化石が見つかった地層は、どんな場所でできた？',a:'<b>あたたかくて浅い海</b>'});
+
 const CONFIG={"storageKey":"s1quest-v1","titles":["見習い研究員","観察ルーキー","分類ハンター","気体の探偵","密度の剣士","光のつかい手","地層の読み手","理科の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
 const W=[{"id":"bio","name":"生物の世界","sub":"植物も動物も分類せよ","col":"#3fd4b4","sk":["plant","animal"]},{"id":"mat","name":"身のまわりの物質","sub":"気体・水溶液・密度の謎","col":"#7aa2ff","sk":["matter","density","gas","conc","solution"]},{"id":"phy","name":"光・音・力","sub":"見えない力を見切れ","col":"#ffd23f","sk":["light","sound","scalc","force","hooke"]},{"id":"ear","name":"大地の変化","sub":"火山・地震・地層を読め","col":"#ff8a5c","sk":["volcano","quake","pswave","strata"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
@@ -504,7 +552,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
-for(const k of['cards','traps','log','boss','guard','daily'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
+for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
 
 // ---------- カードと間隔反復 ----------
@@ -582,7 +630,7 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
  $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><button data-sk="${sk}">特訓</button></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -622,7 +670,7 @@ function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)
 let run=null,timer=null;
 function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
- run={mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
@@ -641,6 +689,7 @@ function next(){if(run.done)return;let c;
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
+ if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -656,12 +705,12 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(first)srs(c.k,ok,fast);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
-  react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  run.wr[c.sk]=0;react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'?300:750);return}
- react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
@@ -669,7 +718,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
  $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
- $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
@@ -708,6 +757,14 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
  <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
+// ---------- ミニレッスン ----------
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+let lctx=null;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+ $('#lB').innerHTML=`<ul class="lpts">${L.p.map(x=>`<li>${x}</li>`).join('')}</ul>${L.v||''}<div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
@@ -732,6 +789,8 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
 // ---------- 操作 ----------
 document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
+ if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
@@ -741,14 +800,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
-document.addEventListener('keydown',e=>{if($('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
  if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}

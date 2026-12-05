@@ -204,6 +204,15 @@ sup{font-size:.6em}
 .vtest{font-size:20px;font-weight:900;text-align:center;margin:16px 0}
 @media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:12px}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- ミニレッスン ---------- */
+.lesson{position:fixed;inset:0;z-index:35;background:#0c1328b3;overflow:auto;padding:16px;display:grid;align-items:end}
+.lbox{max-width:560px;width:100%;margin:0 auto;background:var(--card);border-radius:26px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .25s ease-out}
+.ltag{margin:0;font-size:13px;font-weight:900;color:var(--yama-d)}.lbox h2{font-size:24px;margin:2px 0 10px}
+.lpts{margin:0;padding:0;list-style:none;display:grid;gap:8px}.lpts li{background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.6}
+.lex{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:12px}.lexq{margin:0 0 10px;font-weight:700}.lexq b{display:inline-block;background:var(--ai);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:13px}
+.lreveal{width:100%}.lexa{font-weight:700;line-height:1.7}
+.lbtns{display:grid;gap:10px;margin-top:16px}
+.sbtns{display:flex;gap:8px}.skill .learn{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -274,6 +283,8 @@ sup{font-size:.6em}
 <button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
 </nav>
 
+<div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
+
 <div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
 
 <script>
@@ -311,6 +322,9 @@ function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=
   o.card=id+'#'+hash(q);if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
+// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
+//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
+const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -575,6 +589,52 @@ def('data','代表値と度数',()=>{const t=R(0,3);
 
 bank("gterm","図形の性質","線分ABの垂直二等分線上の点は、どんな性質をもつ？|2点A、Bから等しい距離にある|線分ABと平行になる,点Aだけに近い,線分ABの長さの半分の位置にしかない|この性質を使って作図する\n角の二等分線上の点は、どんな性質をもつ？|角の2辺から等しい距離にある|角の頂点から等しい距離にある,どちらかの辺上にある,角の大きさが2倍になる\n円の接線は、接点を通る半径とどう交わる？|垂直に交わる|平行になる,45°で交わる,交わらない|接線⊥半径\n図形を一定の方向に一定の距離だけずらす移動は？|平行移動|回転移動,対称移動,拡大|形も向きも変わらない\n1つの直線を折り目として、図形を折り返す移動は？|対称移動|平行移動,回転移動,点対称移動|折り目の直線を対称の軸という\n180°の回転移動を特に何という？|点対称移動|対称移動,平行移動,線対称移動|回転の中心を対称の中心という\n空間で、平行でなく、交わりもしない2直線の位置関係は？|ねじれの位置|平行,垂直,一致|同じ平面上にない\n正多面体は何種類ある？|5種類|4種類,6種類,無数にある|正四面体・正六面体・正八面体・正十二面体・正二十面体\n正十二面体の面の形は？|正五角形|正三角形,正方形,正六角形|正四・正八・正二十面体の面は正三角形\n正六面体の別の名前は？|立方体|直方体,三角柱,正四角錐|面はすべて正方形\n立体を真正面から見た図を何という？|立面図|平面図,展開図,見取図|真上から見た図が平面図\n立面図が三角形、平面図が円になる立体は？|円錐|円柱,球,三角錐|円柱なら立面図は長方形\n長方形を、1辺を軸として1回転させてできる立体は？|円柱|円錐,球,三角柱|直角三角形なら円錐、半円なら球\n円周上の2点を結ぶ線分を何という？|弦|弧,接線,半径|円周の一部は弧\n三角錐の辺の数は？|6本|4本,5本,8本|頂点4つ、面4つ\n円錐の展開図で、側面のおうぎ形の弧の長さと等しいのは？|底面の円周|母線の長さ,底面の半径,高さ|組み立てるとぴったり重なる\n","",{});
 bank("dterm","データの用語と確率","データの中で、最も多く出てくる値を何という？|最頻値（モード）|中央値（メジアン）,平均値,範囲（レンジ）|度数分布表では度数が最大の階級の階級値\nデータを大きさの順に並べたとき、中央にくる値を何という？|中央値（メジアン）|最頻値（モード）,平均値,階級値|個数が偶数なら中央の2つの平均\nデータの最大値と最小値の差を何という？|範囲（レンジ）|階級の幅,中央値,相対度数|データの散らばりぐあいを表す\n各階級の度数の、全体に対する割合を何という？|相対度数|累積度数,度数,階級値|度数 ÷ 度数の合計\n相対度数の合計はいくつになる？|1|100,0,度数の合計と同じ|割合の合計だから1\n最小の階級からある階級までの相対度数を合計したものを何という？|累積相対度数|相対度数,累積度数,度数の合計|最後の階級では1になる\n度数分布表を柱状のグラフに表したものを何という？|ヒストグラム|折れ線グラフ,円グラフ,帯グラフ|柱と柱の間をあけない\nそれぞれの階級の真ん中の値を何という？|階級値|階級の幅,中央値,最頻値|10点以上20点未満なら15点\n区切られたそれぞれの区間を何という？|階級|度数,範囲,階級値|区間の幅を階級の幅という\n多数回の実験で、あることがらの起こる相対度数が近づいていく一定の値を何という？|確率|度数,中央値,割合の合計|起こりやすさの程度を表す\nさいころを何千回も投げたとき、1の目が出る相対度数はどの値に近づく？|約0.17（6分の1）|約0.5,約0.1,1|どの目も同じ程度に出やすい\nペットボトルのキャップを何回も投げて、表向きの相対度数を調べるのはなぜ？|形がかたよっていて、起こりやすさを計算だけでは求めにくいから|必ず半分ずつになるから,1回で結果がわかるから,さいころと同じだから|実験の回数が多いほど確率に近づく\n","",{});
+// 数学 中1 ミニレッスン（オリジナルの要約。1スキル30秒で読める量）
+lesson('pn-add',{p:['ひき算は「ひく数の符号を逆にしてたす」に直す。−(−3) は ＋3','同じ符号どうし：絶対値をたして、その符号をつける','ちがう符号どうし：絶対値の大きいほうから小さいほうをひき、大きいほうの符号をつける'],
+ q:'−3 − (−5)',a:'−(−5) を ＋5 に直す → −3 ＋ 5<br>符号がちがうので 5 − 3 ＝ 2、大きいほう（＋5）の符号 → <b>2</b>',v:vLine(-3,5)});
+lesson('pn-mul',{p:['かけ算・わり算は、まず符号を決めてから数を計算する','マイナスの個数が偶数 → ＋、奇数 → −','わり算は「わる数の逆数をかける」と同じ'],
+ q:'(−2) × 3 × (−4)',a:'マイナスは2個（偶数）→ 答えは＋<br>2 × 3 × 4 ＝ 24 → <b>24</b>'});
+lesson('pn-pow',{p:['(−3)² は「−3 を2回かける」→ (−3)×(−3) ＝ 9','−3² は「3² にマイナスがつく」→ −(3×3) ＝ −9','かっこがあるかないかで答えが変わる。ここがいちばんの罠'],
+ q:'−2² ＋ (−2)²',a:'−2² ＝ −4、(−2)² ＝ 4<br>−4 ＋ 4 ＝ <b>0</b>'});
+lesson('pn-ord',{p:['計算の順番：① かっこの中 ② 累乗 ③ かけ算・わり算 ④ たし算・ひき算','かけ算・わり算は、たし算・ひき算より先','同じ強さの計算どうしは左から順に'],
+ q:'5 − 3 × (−2)',a:'かけ算が先：3 × (−2) ＝ −6<br>5 − (−6) ＝ 5 ＋ 6 ＝ <b>11</b>'});
+lesson('ex-sim',{p:['文字の部分が同じ項（同類項）どうしだけ、まとめられる','3x と 5 はまとめられない（文字の項と数の項は別もの）','係数（文字の前の数）を計算して、文字はそのままつける'],
+ q:'4x ＋ 3 − 6x ＋ 2',a:'x の項：4x − 6x ＝ −2x<br>数の項：3 ＋ 2 ＝ 5<br>→ <b>−2x ＋ 5</b>'});
+lesson('ex-dist',{p:['かっこの前の数は、かっこの中の<b>全部の項</b>にかける','前がマイナスなら、中の符号が全部ひっくり返る','−(a − b) ＝ −a ＋ b'],
+ q:'−3(2x − 4)',a:'−3 × 2x ＝ −6x、−3 × (−4) ＝ ＋12<br>→ <b>−6x ＋ 12</b>'});
+lesson('ex-sub',{p:['文字に数を入れることを代入という','負の数を入れるときは、かっこをつけて入れる','x² に x ＝ −3 を入れると (−3)² ＝ 9。−x² なら −9'],
+ q:'x ＝ −2 のとき、3x − 5 の値',a:'3 × (−2) − 5 ＝ −6 − 5 ＝ <b>−11</b>'});
+lesson('ex-word',{p:['ことばの式を作ってから、文字や数を入れる（代金 ＝ 1個の値段 × 個数）','× は省略して数を前に：a × 3 → 3a','わり算は分数で書く：x ÷ 4 → x/4'],
+ q:'1本 a 円のペンを 5 本と、80 円のノートを1冊買った代金',a:'ペン：a × 5 ＝ 5a 円、ノート：80 円<br>→ <b>5a ＋ 80（円）</b>'});
+lesson('eq-basic',{p:['方程式は「両辺が等しい天びん」。両辺に同じことをしても成り立つ','移項：項を反対の辺へ移すと符号が変わる','最後は x の係数で両辺をわる'],
+ q:'3x − 5 ＝ 16',a:'−5 を右へ移項 → 3x ＝ 16 ＋ 5 ＝ 21<br>両辺を 3 でわる → <b>x ＝ 7</b>',v:vBalance('3x − 5','16')});
+lesson('eq-both',{p:['x の項は左へ、数の項は右へ集める','移項した項は符号が変わる','まとめたら x の係数でわる'],
+ q:'5x ＋ 3 ＝ 2x ＋ 12',a:'5x − 2x ＝ 12 − 3<br>3x ＝ 9 → <b>x ＝ 3</b>'});
+lesson('eq-paren',{p:['かっこがあれば、まず分配法則で外す（または両辺をかっこの前の数でわる）','分数があれば、両辺に分母をかけて分母をはらう','あとはふつうの方程式と同じ'],
+ q:'x/3 ＋ 2 ＝ 5',a:'両辺に 3 をかける → x ＋ 6 ＝ 15<br>→ <b>x ＝ 9</b>'});
+lesson('eq-ratio',{p:['a : b ＝ c : d なら、外側どうしの積 ＝ 内側どうしの積（ad ＝ bc）','かけ算の式にしてから x を求める','比は「何倍か」で考えてもよい'],
+ q:'x : 4 ＝ 6 : 8',a:'外側 x × 8、内側 4 × 6<br>8x ＝ 24 → <b>x ＝ 3</b>'});
+lesson('eq-word',{p:['わからない数を x とおく（何を x にしたか必ず書く）','等しい関係を見つけて方程式にする','答えが問題に合うか（人数がマイナスでないか等）を確かめる'],
+ q:'1冊 120 円のノートを何冊かと 200 円のペンを買うと 680 円。ノートは何冊？',a:'ノートを x 冊とする → 120x ＋ 200 ＝ 680<br>120x ＝ 480 → <b>x ＝ 4（冊）</b>'});
+lesson('pr-a',{p:['y が x に比例 → y ＝ ax（a は比例定数）','わかっている x と y を入れて a を求める','a を決めたら、別の x を入れて y を出す'],
+ q:'y は x に比例し、x ＝ 2 のとき y ＝ −6。x ＝ 3 のときの y',a:'−6 ＝ a × 2 → a ＝ −3、式は y ＝ −3x<br>x ＝ 3 → y ＝ <b>−9</b>',v:vCoord({pts:[[2,-6,'(2, −6)'],[3,-9,'(3, −9)']],line:-3})});
+lesson('pr-inv',{p:['y が x に反比例 → y ＝ a/x','反比例では x × y がいつも同じ値（＝ a）','a を求めてから、別の x でわる'],
+ q:'y は x に反比例し、x ＝ 3 のとき y ＝ 4。x ＝ 6 のときの y',a:'a ＝ 3 × 4 ＝ 12、式は y ＝ 12/x<br>x ＝ 6 → y ＝ 12 ÷ 6 ＝ <b>2</b>',v:vCoord({pts:[[3,4,'(3, 4)'],[6,2,'(6, 2)']],inv:12})});
+lesson('pr-quad',{p:['右上が第1象限。そこから反時計回りに 第2（左上）→ 第3（左下）→ 第4（右下）','x軸について対称 → y の符号だけ逆。y軸について対称 → x の符号だけ逆','原点について対称 → x も y も符号が逆'],
+ q:'点 (3, −2) と y軸について対称な点',a:'x の符号だけ逆 → <b>(−3, −2)</b>',v:vCoord({pts:[[3,-2,'(3, −2)'],[-3,-2,'(−3, −2)']]})});
+lesson('pr-graph',{p:['比例のグラフは原点を通る直線。反比例のグラフは双曲線','通る点 (p, q) を式に入れて a を求める','比例：a ＝ q ÷ p、反比例：a ＝ p × q'],
+ q:'反比例のグラフが点 (2, 3) を通る。式は？',a:'a ＝ 2 × 3 ＝ 6 → <b>y ＝ 6/x</b>',v:vCoord({pts:[[2,3,'(2, 3)']],inv:6})});
+lesson('sector',{p:['おうぎ形は円の一部。中心角が360°の何分のいくつかを考える','弧の長さ ＝ 2πr × 中心角/360、面積 ＝ πr² × 中心角/360','円錐の展開図：側面の中心角 ＝ 360° × 底面の半径/母線'],
+ q:'半径 6 cm、中心角 60° のおうぎ形の面積',a:'60/360 ＝ 1/6<br>π × 36 × 1/6 ＝ <b>6π cm²</b>',v:vSector(6,60)});
+lesson('solid',{p:['柱体（角柱・円柱）の体積 ＝ 底面積 × 高さ','錐体（角錐・円錐）の体積 ＝ 1/3 × 底面積 × 高さ（1/3 を忘れない）','球：体積 ＝ 4/3 πr³、表面積 ＝ 4πr²'],
+ q:'底面の半径 3 cm、高さ 4 cm の円錐の体積',a:'1/3 × π × 3² × 4 ＝ <b>12π cm³</b>',v:vSolid('cone','3 cm','4 cm')});
+lesson('gterm',{p:['垂直二等分線上の点は、2点から等しい距離。角の二等分線上の点は、2辺から等しい距離','円の接線は、接点を通る半径と垂直','平行でなく交わらない空間の2直線は「ねじれの位置」'],
+ q:'正多面体は何種類ある？',a:'正四面体・正六面体・正八面体・正十二面体・正二十面体 → <b>5種類</b>'});
+lesson('data',{p:['中央値：小さい順に並べた真ん中の値（個数が偶数なら真ん中2つの平均）','最頻値：いちばん多く出てくる値。範囲：最大値 − 最小値','相対度数 ＝ その階級の度数 ÷ 度数の合計'],
+ q:'3、8、5、9、5 の中央値と最頻値',a:'並べる：3、5、5、8、9<br>中央値 ＝ 真ん中 ＝ <b>5</b>、最頻値 ＝ 2回出る <b>5</b>',v:vDots([3,8,5,9,5],5,'中央値・最頻値 5')});
+lesson('dterm',{p:['度数分布表を柱のグラフにしたものがヒストグラム','累積相対度数：最初の階級からその階級までの相対度数の合計','たくさん実験したときに相対度数が近づく値が「確率」'],
+ q:'さいころを何千回も投げると、1の目が出る相対度数はどのくらいに近づく？',a:'6つの目は同じくらい出やすい → <b>約 1/6（約0.17）</b>'});
+
 const CONFIG={"storageKey":"m1quest-v1","titles":["見習い冒険者","計算ルーキー","符号ハンター","式のつかい手","移項の剣士","方程式ナイト","比例マスター","数学の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
 const W=[{"id":"pn","name":"正負の数","sub":"符号の罠をかわせ","col":"#ff8a5c","sk":["pn-add","pn-mul","pn-pow","pn-ord"]},{"id":"ex","name":"文字の式","sub":"xを自在にあやつれ","col":"#7aa2ff","sk":["ex-sim","ex-dist","ex-sub","ex-word"]},{"id":"eq","name":"一次方程式","sub":"移項で x を追いつめろ","col":"#3fd4b4","sk":["eq-basic","eq-both","eq-paren","eq-ratio","eq-word"]},{"id":"pr","name":"比例・反比例","sub":"グラフの世界を制覇せよ","col":"#c98bff","sk":["pr-a","pr-inv","pr-quad","pr-graph"]},{"id":"fig","name":"平面・空間図形","sub":"πとおうぎ形を制せよ","col":"#ffd23f","sk":["sector","solid","gterm"]},{"id":"dat","name":"データの活用","sub":"数字の山から真実を読め","col":"#ff9ec7","sk":["data","dterm"]}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
@@ -596,7 +656,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D=null;try{D=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
-for(const k of['cards','traps','log','boss','guard','daily'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
+for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
 
 // ---------- カードと間隔反復 ----------
@@ -674,7 +734,7 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
  $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><button data-sk="${sk}">特訓</button></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -714,7 +774,7 @@ function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)
 let run=null,timer=null;
 function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
- run={mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
@@ -733,6 +793,7 @@ function next(){if(run.done)return;let c;
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
+ if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
@@ -748,12 +809,12 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(first)srs(c.k,ok,fast);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
-  react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  run.wr[c.sk]=0;react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'?300:750);return}
- react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
+ run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
  if(mode==='daily'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
@@ -761,7 +822,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
  $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
- $('#sayrow').innerHTML=q.say&&SP.ok?sayBtns():'';$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
+ $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
@@ -800,6 +861,14 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
  <div class="st"><h2>もっと自然な声にするには</h2><p class="note" style="margin:0">iPhone・iPad：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、「拡張」や「プレミアム」の声をダウンロードすると、ここで選べるようになります。<br>Android：設定 → 音声の出力（テキスト読み上げ）で Google の音声データの英語（米国）をダウンロードします。<br>パソコンの Chrome や Edge では、名前に「Google」「Natural」「Online」がつく声がきれいです。</p></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
+// ---------- ミニレッスン ----------
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+let lctx=null;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+ $('#lB').innerHTML=`<ul class="lpts">${L.p.map(x=>`<li>${x}</li>`).join('')}</ul>${L.v||''}<div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
  const L1=lvl(D.xp);let h=`<h2 class="sec">相棒</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
@@ -824,6 +893,8 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
 // ---------- 操作 ----------
 document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
+ if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
@@ -833,14 +904,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const s=run.sel.map(k=>q.words[k]).join(' ');$('#oa').innerHTML=bl(cap(s)+q.ansH.slice(-1));judge(s===q.toks.join(' '),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
-document.addEventListener('keydown',e=>{if($('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
+document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
  if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
