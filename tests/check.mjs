@@ -33,7 +33,7 @@ for (const c of courses()) {
     let count = 0, withInp = 0, withViz = 0, withTrap = 0;
     for (const id of ALL) {
       if (!SK[id]) continue;
-      const rounds = SK[id].items ? SK[id].items.length * 3 : N;
+      const rounds = SK[id].items ? SK[id].items.length * 3 : SK[id].dk ? SK[id].dk.length * 4 : N;
       for (let k = 0; k < rounds; k++) {
         const q = SK[id].g(); count++; if (q.inp) withInp++; if (q.viz || q.evz) withViz++; if (q.traps && q.traps.some(Boolean)) withTrap++;
         const text = JSON.stringify(q);
