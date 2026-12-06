@@ -17,6 +17,7 @@ const WCAT=[
 ['wd-basic','基本の形容詞・動詞','fun=楽しいこと|fast=速く|early=早く|get=手に入れる・着く|wake=目を覚ます'],
 ['wd-x1','生活・食べ物（追加）','cherry=さくらんぼ|watermelon=すいか|corn=とうもろこし|pizza=ピザ|curry=カレー|noodle=めん|butter=バター|cheese=チーズ|salty=塩からい|spicy=からい|pants=ズボン|skirt=スカート|dress=ドレス|jacket=上着|coat=コート|sock=くつ下|glove=手ぶくろ|glasses=めがね|ring=指輪・鳴る|doll=人形|truck=トラック|boat=ボート'],
 ['wd-x2','自然・動物（追加）','rainbow=にじ|grass=草|rock=岩|sand=砂|hill=丘|field=野原・畑|giraffe=キリン|turtle=カメ|frog=カエル|snake=ヘビ|butterfly=チョウ|bee=ハチ|ant=アリ|autumn=秋'],
-
+['wd-y1','家族・人・呼び方','kid=子ども|gentleman=紳士|lady=女性・婦人|Mr.=〜さん（男性）|Ms.=〜さん（女性）|everybody=みんな|something=何か|anything=何か・何でも|nothing=何も〜ない|everything=すべてのもの|myself=私自身|yourself=あなた自身'],
+['wd-y2','時・回数・順番','noon=正午|midnight=真夜中|tonight=今夜|then=そのとき|next=次の|last=最後の・この前の|late=遅い・遅れて|weekday=平日'],
 ];
 const WORDS=WCAT.flatMap(([id,name,txt])=>txt.split('|').map(p=>{const[e,j]=p.split('=');return{e:e.replace(/\\'/g,"'"),j,c:id}}));
