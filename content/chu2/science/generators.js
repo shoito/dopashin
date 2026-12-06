@@ -85,3 +85,13 @@ BVIZ.denryu=(q,a)=>{const s=q+a;if(/直列/.test(s))return sCircuit('series',{R1
 BVIZ.jiki=(q,a)=>{const s=q+a;if(/右ねじ|導線を流れる/.test(s))return sField('wire',-1);if(/コイル/.test(s))return sField('coil');return null};
 BVIZ.kisho=(q,a)=>{const s=q+a;if(/快晴|天気を表す記号/.test(s))return vSteps(WSYM.map(x=>({s:sWsym(x),c:x})));if(/飽和水蒸気量|露点/.test(s))return sSat(20,9.4,{dew:true});if(/圧力|Pa/.test(s))return sPress(10,5,20,'上');return null};
 BVIZ.tenki=(q,a)=>{const s=q+a;if(/寒冷前線/.test(s))return sFrontX('寒冷前線');if(/温暖前線/.test(s))return sFrontX('温暖前線');if(/梅雨前線|停滞/.test(s))return sFront('停滞前線');return null};
+
+// 図で解説（追加）
+{const r2=(fn)=>(q,a,e)=>{const r=fn(q+a,a);return r?vSteps([{s:r,c:e||''}]):null};
+BVIZ.shinkei=r2((s,a)=>/意識して|意識した/.test(s)&&!/関係なく/.test(s)?sNerve('意識'):/反射|関係なく/.test(s)||/脊髄|せきずい/.test(a)?sNerve('反射'):/筋肉|関節|けん|骨/.test(s)?sArm():/感覚神経|運動神経|中枢|末しょう|信号|脳/.test(s)?sNerve('意識'):/網膜|虹彩|レンズ|水晶体|目で|目に/.test(s)?sEye(['網膜','虹彩','レンズ','視神経'].find(k=>s.includes(k))||''):/鼓膜|耳|うずまき/.test(s)?sEar(['鼓膜','耳小骨','うずまき管','聴神経'].find(k=>s.includes(k))||''):/感覚器官/.test(s)?sNerve('意識'):null);
+const g0=BVIZ.genshi;BVIZ.genshi=(q,a,e,w)=>g0(q,a,e,w)||r2((s,a)=>/単体|化合物|混合物|純粋/.test(s)?sMatter(['単体','化合物','混合物'].find(k=>a.includes(k))||(/マグネシウム/.test(a)?'単体':'')):/化学反応式|矢印/.test(s)?sRx([[2,'H2'],[1,'O2']],[[2,'H2O']],true):/分子/.test(s)?sRx([[2,'H2']],[[2,'H2']]):null)(q,a,e);
+const d0=BVIZ.denryu;BVIZ.denryu=(q,a,e,w)=>d0(q,a,e,w)||r2((s)=>/真空放電|陰極線|電子線|電子/.test(s)?sTube():null)(q,a,e);
+const j0=BVIZ.jiki;BVIZ.jiki=(q,a,e,w)=>j0(q,a,e,w)||r2((s)=>/交流|直流|周波数|点滅/.test(s)?sACDC():/誘導|発電機/.test(s)?sInduct(/速く|大きく/.test(s)):/磁界|磁力線/.test(s)?sField('coil'):null)(q,a,e);
+const k0=BVIZ.kisho;BVIZ.kisho=(q,a,e,w)=>k0(q,a,e,w)||r2((s)=>/高気圧|低気圧|時計回り/.test(s)?sHL():null)(q,a,e);
+const t0=BVIZ.tenki;BVIZ.tenki=(q,a,e,w)=>t0(q,a,e,w)||r2((s,a)=>/気団|太平洋高気圧/.test(s)?sKidan(/シベリア/.test(s)?'シベリア':/小笠原|太平洋高気圧|夏/.test(s)?'小笠原':/オホーツク/.test(s)?'オホーツク':''):/季節風|日本海側|西高東低/.test(s)?sMonsoon():/海風|陸風/.test(s)?sBreeze(/海風/.test(a)):null)(q,a,e);
+const c0=BVIZ.saibou;BVIZ.saibou=(q,a,e,w)=>c0(q,a,e,w)||r2((s,a)=>/維管束|道管|師管/.test(s)?sVasc(/単子葉/.test(s)?'単子葉':'双子葉'):/光合成|呼吸|酸素|二酸化炭素|夜|昼/.test(s)?sPhoto(/夜/.test(s)?'夜':'昼'):/組織|器官|個体/.test(s)?sLevel(['組織','器官','個体'].find(k=>a.includes(k))||''):null)(q,a,e);}

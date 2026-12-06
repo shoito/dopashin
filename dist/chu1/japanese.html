@@ -392,14 +392,16 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
 function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
 // ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
-const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+// レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
+const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -751,6 +753,7 @@ lesson('dokkai',{p:['指示語（これ・それ・この〜）は、ふつう�
 lesson('setsuzoku',{p:['順接（だから・そのため）／逆接（しかし・ところが）','並立・累加（また・さらに）／説明・補足（なぜなら・ただし）','言いかえ・例示（つまり・たとえば）／転換（ところで・さて）／選択（または）'],q:'「練習した。（　）、負けた。」',a:'予想と反対 → <b>しかし</b>',v:jConj('しかし')});
 BVIZ.setsuzoku=(q,a)=>jConj(a);
 lesson('joho1',{p:['比較・分類、原因と結果で情報を整理','引用は原文のまま「」でくくり、出典を示す','共通語と方言を場面で使い分ける／話し合いは司会・記録の役割'],q:'「雨が降ったので中止」の「雨が降った」',a:'<b>原因</b>'});
+{const sv=(id,v)=>{if(SK[id]&&SK[id].lesson)SK[id].lesson.v=v};sv('joho1',vSteps([{s:jInfo('因果'),c:'原因と結果'},{s:jInfo('比較'),c:'比較'},{s:jInfo('引用'),c:'引用'}]));}
 
 const CONFIG={"storageKey":"j1quest-v1","titles":["見習い書生","漢字ルーキー","文節ハンター","品詞の剣士","古語の語り部","ことわざ名人","表現の魔術師","国語の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
 const W=[{"id":"kj","name":"漢字","sub":"読み書き・筆順","col":"#ff8a5c","sk":["yomi","kaki"],"why":{"t":"読める・書けるは信頼につながる","s":"漢字が読めると、ニュースや説明書、ゲームのストーリーを自分の力で読める。手紙や書類で正しく書けると、相手に信頼される。","u":["本やマンガを読む","ニュースや説明書","手紙やメッセージ","入試や資格試験"]}},{"id":"gr","name":"文法の窓","sub":"言葉の単位・文の成分・単語の分類","col":"#7aa2ff","sk":["bunsetsu","hinshi"],"why":{"t":"伝わる文を組み立てる","s":"主語と述語がねじれない文は、LINEやメッセージでも誤解されにくい。文の組み立てがわかると、英語の文法も理解しやすくなる。","u":["LINEやメッセージ","作文やレポート","英語の勉強","スピーチ"]}},{"id":"jh","name":"情報と話し合い","sub":"比較・分類・引用・方言","col":"#ff6fa8","sk":["joho1"],"why":{"t":"フェイクニュースにだまされない","s":"事実と意見を分ける、出典を確かめる、意見を比べる…これはネットの情報を見きわめる力そのもの。話し合いで意見をまとめる力にもなる。","u":["ネットの情報を見きわめる","班やクラスの話し合い","調べ学習のレポート","部活のミーティング"]}},{"id":"dk","name":"読む","sub":"説明文・接続語","col":"#ff6fa8","sk":["dokkai","setsuzoku"],"why":{"t":"筆者の言いたいことをつかむ","s":"説明文の要点をつかむ力は、説明書・ニュース・ほかの教科の教科書を読むときにも使う。読むのが速く正確になると、全部の勉強が楽になる。","u":["教科書を読む","ニュースや記事","ゲームの攻略情報","入試の文章題"]}},{"id":"go","name":"言葉と表現","sub":"慣用句・詩・表現技法","col":"#3fd4b4","sk":["kanyo","hyogen"],"why":{"t":"気持ちをぴったりの言葉で","s":"慣用句や比喩を知っていると、気持ちや場面を短く豊かに表せる。歌詞やマンガのセリフの味わいもわかるようになる。","u":["作文やスピーチ","歌詞やマンガのセリフ","友達との会話","小説や詩を楽しむ"]}},{"id":"ko","name":"古典","sub":"竹取物語・伊曽保物語・仮名遣い","col":"#c98bff","sk":["kana","kobun"],"why":{"t":"昔の人も同じことで笑って泣いた","s":"竹取物語はSFのルーツとも言われる。古典を読むと、千年前の人の考え方が今と意外に似ていることに気づく。","u":["アニメや映画の元ネタ","日本の文化を知る","旅行（京都・奈良）","物語を作る"]}},{"id":"kb","name":"漢文","sub":"故事成語・返り点","col":"#ffd23f","sk":["kanbun","koji","kaeri"],"why":{"t":"故事成語は今も会話で使う","s":"「矛盾」「蛇足」「漁夫の利」は今もニュースや会話に出てくる。漢文は中国と日本のつながりを知る入り口。","u":["会話やニュースの言葉","中国の歴史や三国志","ことわざや名言","高校の古典"]}}];

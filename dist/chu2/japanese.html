@@ -392,14 +392,16 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
 function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
 // ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
-const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+// レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
+const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -762,6 +764,7 @@ lesson('kogo',{p:['「をかし」＝趣がある、「あはれ」＝しみじ�
 lesson('koten',{p:['枕草子（清少納言）・徒然草（兼好法師）・方丈記（鴨長明）＝三大随筆','平家物語：琵琶法師が語った軍記物語。諸行無常','漢詩：絶句（4句・起承転結）、律詩（8句・対句）、押韻'],q:'「祇園精舎の鐘の声」',a:'<b>平家物語</b>の冒頭'});
 lesson('dokkai2',{p:['接続語は前後の関係（順接・逆接・対比・まとめ）で選ぶ','指示語・理由は、答えの根拠になる文を本文から探す','要旨は「つまり」「このように」「〜なければならない」の文に出やすい'],q:'「しかし」のあとに来るのは？',a:'前と<b>反対・予想とちがう</b>内容（逆接）'});
 lesson('joho2',{p:['意見と根拠：根拠は事実か、意見とつながっているか','具体（例）と抽象（まとめ）を行き来する','話し言葉と書き言葉の特徴／リンクマップで意見を整理'],q:'りんご・みかん・ぶどうをまとめると',a:'<b>果物</b>（抽象）'});
+{const sv=(id,v)=>{if(SK[id]&&SK[id].lesson)SK[id].lesson.v=v};sv('joho2',vSteps([{s:jInfo('根拠'),c:'意見と根拠'},{s:jInfo('具体'),c:'具体と抽象'},{s:jInfo('信頼'),c:'情報の信頼性'}]));}
 
 const CONFIG={"storageKey":"j2quest-v1","titles":["中2の書き手","漢字ルーキー","活用ハンター","助動詞の目利き","敬語ナイト","熟語マスター","古典の旅人","国語の勇者","伝説の中2"],"dailyGoal":15,"speech":false};
 const W=[{"id":"kj","name":"漢字の道場","sub":"同訓異字・同音異義語も","col":"#ff8a5c","sk":["yomi","kaki"],"why":{"t":"読める・書けるは信頼につながる","s":"同音異義語や同訓異字を使い分けられると、メッセージや書類で誤解されない。","u":["メッセージや手紙","書類を書く","本やニュース","入試"]}},{"id":"jg","name":"言葉","sub":"熟語の構成・類義語・対義語","col":"#c58bff","sk":["kosei","jukugo"],"why":{"t":"語彙が増えると考えも深まる","s":"類義語・対義語・熟語を知っていると、気持ちや考えをぴったり表せる。言葉の数は考える力そのもの。","u":["作文やスピーチ","気持ちを伝える","本を読む","入試"]}},{"id":"kg","name":"敬語","sub":"尊敬語・謙譲語・丁寧語","col":"#ffd23f","sk":["keigoz","keigo"],"why":{"t":"目上の人と話す・面接","s":"敬語は、先生・お店・職場など、大人の世界で必ず使う。高校入試の面接や職場体験ですぐに役立つ。","u":["面接","職場体験やアルバイト","電話や手紙","先生と話す"]}},{"id":"kt","name":"活用のある自立語","sub":"動詞・形容詞・形容動詞","col":"#7aa2ff","sk":["katsu","katsukei","yogen"],"why":{"t":"正しく伝わる日本語","s":"動詞・形容詞の活用がわかると、文の形がくずれない。外国人に日本語を説明するときにも使える。","u":["作文","外国人に日本語を教える","古典の勉強","英語との比較"]}},{"id":"fz","name":"助詞・助動詞","sub":"付属語の働き","col":"#3fd4b4","sk":["fuzoku"],"why":{"t":"小さな言葉で意味が変わる","s":"「は」と「が」、「られる」の意味のちがいで、文の意味が大きく変わる。誤解のない文章を書く力になる。","u":["メッセージの書き方","作文","説明文を正確に読む","入試の文法問題"]}},{"id":"jh","name":"情報と話し合い","sub":"意見と根拠・具体と抽象","col":"#ff6fa8","sk":["joho2"],"why":{"t":"意見と根拠で話す","s":"根拠のある意見は説得力がある。具体と抽象を行き来できると、わかりやすい説明ができる。","u":["話し合いや会議","プレゼン","作文やレポート","ネットの情報を見きわめる"]}},{"id":"kb","name":"古典","sub":"枕草子・徒然草・平家物語・漢詩","col":"#ff6fa8","sk":["kogo","koten"],"why":{"t":"千年前のエッセイと物語","s":"枕草子は今のエッセイやSNSの投稿に近い。平家物語の「諸行無常」は、アニメや歌にも引用されている。","u":["アニメや歌の元ネタ","日本文化","旅行（京都）","高校の古典"]}},{"id":"dk","name":"読解","sub":"根拠の文を見つけろ","col":"#9be0bf","sk":["dokkai2"],"why":{"t":"筆者の主張と根拠をつかむ","s":"根拠の文を見つける力は、ニュースや広告の言い分を見きわめる力にもなる。","u":["ニュースや広告を読む","教科書を読む","話し合い","入試"]}}];

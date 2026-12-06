@@ -392,14 +392,16 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
 function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
 // ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
-const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+// レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
+const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -838,6 +840,13 @@ lesson('kawase',{p:['1ドル＝100円 → 120円：円安（円の価値が下�
 lesson('zaisei',{p:['直接税（所得税・法人税）と間接税（消費税）','所得税は累進課税、消費税は逆進性','社会保障：社会保険・公的扶助・社会福祉・公衆衛生'],q:'不景気のときの財政政策',a:'<b>公共事業をふやし減税する</b>'});
 lesson('zeiz',{p:['国税と地方税','直接税：納める人 ＝ 負担する人','間接税：納める人 ≠ 負担する人'],q:'消費税',a:'<b>国税・間接税</b>（地方消費税もある）',v:vSteps([{s:taxTab('消費税'),c:'税の分類'}])});
 lesson('kokusai',{p:['領域：領土・領海（12海里）・領空。排他的経済水域は200海里','国連：安全保障理事会（常任理事国5か国・拒否権）・PKO','地球の課題：SDGs・パリ協定・南北問題・地域統合（EU・ASEAN）'],q:'世界遺産を登録する機関',a:'<b>UNESCO</b>'});
+// 図つきレッスン（追加）
+{const sv=(id,v)=>{if(SK[id]&&SK[id].lesson)SK[id].lesson.v=v};
+sv('gendai',vSteps([{s:c3Pop('つぼ型'),c:'少子高齢化'},{s:c3Kosei(''),c:'効率と公正'}]));
+sv('seiji',vSteps([{s:c3Senkyo('小'),c:'小選挙区制'},{s:c3Senkyo('比'),c:'比例代表制'},{s:c3Kakusa(),c:'一票の格差'}]));
+sv('chiho',vSteps([{s:c3Chiho(''),c:'二元代表制'},{s:c3Choku(-1),c:'直接請求権'},{s:c3Chizai(''),c:'地方財政'}]));
+sv('kokusai',vSteps([{s:c3UN('安全保障理事会'),c:'国際連合'}]));
+sv('zaisei',vSteps([{s:c3Shaho(''),c:'社会保障の4つの柱'}]));}
 
 const CONFIG={"storageKey":"so3quest-v1","titles":["中3の市民","歴史ナビゲーター","憲法の守り手","三権の目利き","選挙プランナー","経済アナリスト","国際派","社会の勇者","受験の覇者"],"dailyGoal":15,"speech":false};
 const W=[{"id":"rk","name":"昭和から現代へ","sub":"戦争・復興・成長","col":"#ff8a5c","sk":["showa","sengo","hord3"],"why":{"t":"今の世界のなりたちと平和","s":"戦争と戦後の歩みを知ると、今の国際関係や平和の大切さ、ニュースの背景がわかる。","u":["ニュースを理解する","平和について考える","家族の歴史を聞く","映画や小説"]}},{"id":"kp","name":"憲法と人権","sub":"三つの基本原則","col":"#7aa2ff","sk":["gendai","kenpo"],"why":{"t":"自分を守るルールを知る","s":"憲法と人権を知ると、いじめや差別、プライバシーの問題を「権利」として考えられる。18歳で選挙権を持つ準備。","u":["自分の権利を守る","いじめや差別を考える","SNSのプライバシー","選挙に行く"]}},{"id":"sj","name":"政治のしくみ","sub":"選挙・三権分立・地方自治","col":"#3fd4b4","sk":["seiji","dhondt","kokkai","sankenz","hourituz","chiho"],"why":{"t":"選挙・法律・裁判","s":"18歳になると選挙で投票できる。国会・内閣・裁判所のしくみを知ると、ニュースの政治の話がわかり、自分の一票の意味が見える。","u":["選挙で投票する","ニュースを理解する","裁判員制度","まちのルールづくり"]}},{"id":"kz","name":"経済","sub":"市場・金融・財政","col":"#ffd23f","sk":["keizai","jukyuz","kawase","zaisei","zeiz"],"why":{"t":"お金・物価・仕事","s":"需要と供給、税金、円高・円安がわかると、物の値段が変わる理由や、アルバイトの給料、将来のお金のことが考えられる。","u":["お金の管理","物の値段の変化","将来の仕事","税金やお小遣い"]}},{"id":"ks","name":"国際社会","sub":"国連・SDGs・地球環境","col":"#c58bff","sk":["kokusai"],"why":{"t":"世界の課題と自分","s":"国連やSDGs、環境問題、難民の問題は、世界中の人と協力して解決する課題。将来、海外で働く人も増えている。","u":["SDGsや環境問題","海外で働く・学ぶ","ニュースを理解する","ボランティア"]}}];
