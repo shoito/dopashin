@@ -58,6 +58,7 @@ export function subjectScript(course, subject) {
     banks,
     les,
     modsAfter,
+    existsSync(join(ROOT, `content/shorts/${subject}.js`)) ? read(`content/shorts/${subject}.js`) : '',
     `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name, course) })};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
@@ -67,7 +68,7 @@ export function subjectScript(course, subject) {
 export function buildSubject(course, subject) {
   const c = courses().find(x => x.id === course);
   const cfg = subjectConfig(course, subject);
-  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js');
+  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js'));
   const vars = {
     SUBJECT: cfg.name, COURSE: c.name, COURSE_SHORT: c.short, TAGLINE: cfg.tagline,
     BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css'), SCRIPT: script,
@@ -147,5 +148,5 @@ function natureOf(subject, name, course) {
   const own = { sho6: 's6', chu1: 'c1', chu2: 'c2', chu3: 'c3' }[COURSE_NOW] || null;
   const local = g => { const [gr, s] = g.split(':'); return gr === own ? s : gr + '-' + s; };
   const pits = (json('content/pitfalls.json')[subject] || []).map(p => ({ ...p, skills: p.skills.map(local) }));
-  return { subj: subject, subjName: name, nature: all[subject], natAll, pits };
+  return { subj: subject, subjName: name, nature: all[subject], natAll, pits, grade: own };
 }

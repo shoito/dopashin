@@ -430,6 +430,44 @@ p.back{color:#9a5a00;font-weight:800}
 .roundpop{white-space:nowrap;min-width:230px}
 .pit.warn.one summary{white-space:nowrap;overflow:hidden}
 .pit.warn.one summary s{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* ショート */
+.tile.short{background:linear-gradient(135deg,#1c2b57,#3b2a6b);color:#fff;box-shadow:0 3px 0 #0f1a36}.tile.short span{color:#c9d3ff}
+.shl{display:grid;gap:8px;margin-top:8px}
+.shrow{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--line);width:100%}
+.shrow .shic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#1c2b57;color:#fff}
+.shrow.done .shic{background:var(--take)}
+.shrow b{display:block;font-size:15px}.shrow small{font-size:12px;color:var(--mut);font-weight:700}
+.shorts{position:fixed;inset:0;z-index:70;background:#070d1f;display:flex;justify-content:center}
+.shin{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;background:#101a33;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}
+.shbar{display:flex;gap:4px}.shbar i{flex:1;height:4px;border-radius:2px;background:#ffffff33;overflow:hidden}.shbar i b{display:block;height:100%;width:0;background:#fff}
+.shbar i.done b{width:100%}.shbar i.on b{width:100%;animation:shfill 3s linear}.shbar i.q b{background:#ffd23f}
+.shorts.paused .shbar i.on b{animation-play-state:paused}
+@keyframes shfill{from{width:0}to{width:100%}}
+.shtop{display:flex;align-items:center;gap:8px;margin:10px 0 4px}.shtop b{flex:1;font-size:16px}
+.shx{background:#ffffff1a;color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px}
+.shstage{display:block;width:100%;background:none;padding:0;border:0;flex:1;min-height:0;cursor:pointer}
+.shv{width:100%;height:100%;max-height:52vh;display:block}
+.shv .ap{opacity:0;animation:shin .45s ease-out forwards;animation-delay:var(--d,0s)}
+@keyframes shin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.shv text,.shv rect,.shv line,.shv circle,.shv path{transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){.shv .ap{animation:none;opacity:1}.shbar i.on b{animation:none}}
+.shcap{min-height:96px;font-size:19px;font-weight:800;line-height:1.55;text-align:center;padding:8px 4px}
+.shcap .shen{display:block;margin-top:6px;color:#ffd23f;font-size:20px}
+.shcap .w.on{background:#ffd23f;color:#101a33;border-radius:4px}
+.shnav{display:flex;justify-content:center;gap:18px;margin-top:6px}
+.shnav button{width:56px;height:56px;border-radius:50%;background:#ffffff1a;color:#fff;font-size:20px}
+.shorts.paused .shstage::after{content:"⏸ タップで再生";position:absolute}
+.shq{padding:6px 0}
+.shql{font-size:20px;font-weight:900;color:#ffd23f;margin:8px 0}
+.shqq{background:var(--card);color:var(--ink,#1f2a44);border-radius:18px;padding:14px}
+.shq .choices button:not(.right):not(.wrong){color:var(--ink,#1f2a44)}
+.shres{margin-top:14px;background:#ffffff12;border-radius:16px;padding:10px 14px}.shres b{font-size:20px}.shres.good b{color:#3fd4b4}.shres.ng b{color:#ff9e80}
+.shres .ok{color:#3fd4b4;font-weight:900}
+.shres .steps,.shres svg{background:#fff;border-radius:12px}
+.shend{display:grid;gap:10px;margin-top:16px}.shend .go small{display:block;font-size:12px;opacity:.8}
+.shend .ghost{color:#fff;border-color:#ffffff55}
+body.noscroll{overflow:hidden}
+.shstage{box-shadow:none!important;border-radius:0}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -512,6 +550,14 @@ p.back{color:#9a5a00;font-weight:800}
 <button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
 </nav>
 
+<div id="shortS" class="shorts" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shin">
+<div id="shBar" class="shbar"></div>
+<div class="shtop"><b id="shT"></b><button id="shX" class="shx" aria-label="とじる">✕</button></div>
+<button id="shStage" class="shstage" aria-label="一時停止／再生"></button>
+<div id="shCap" class="shcap"></div>
+<div id="shNav" class="shnav"><button id="shPrev" aria-label="前の場面">◀</button><button id="shPause" aria-label="一時停止">⏸</button><button id="shNext" aria-label="次の場面">▶</button></div>
+<div id="shQ" class="shq" hidden></div>
+</div></div>
 <div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
 
 <div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
@@ -1024,7 +1070,8 @@ sv('kokusai',vSteps([{s:c3UN('安全保障理事会'),c:'国際連合'}]));
 sv('zaisei',vSteps([{s:c3Shaho(''),c:'社会保障の4つの柱'}]));}
 
 
-const CONFIG={"storageKey":"so3quest-v1","titles":["中3の市民","歴史ナビゲーター","憲法の守り手","三権の目利き","選挙プランナー","経済アナリスト","国際派","社会の勇者","受験の覇者"],"dailyGoal":15,"speech":false,"exam":false,"pre":{},"diag":[],"subj":"social","subjName":"社会","nature":{"type":"単元ごと型＋つながり","one":"単元ごとにやり直しやすく、覚えたことがつながるほど強くなる教科","stack":2,"memo":5,"feat":["地理（どこで）・歴史（いつ・なぜ）・公民（今の社会のしくみ）の3つ。単元ごとにわかれていて、どこからでもやり直せる","覚える用語が多い。でも、地理・歴史・公民はつながっている","地図・グラフ・年表などの資料を読む力も問われる"],"care":["用語だけ覚えても、流れ（原因 → できごと → 結果）がわからないと、並べかえや記述が解けない","年代と場所はセットで覚える","資料の問題は、数字が「どう変わったか」を読む"],"tips":["できごとを年表と地図の上に置いて覚える","「なぜ起きた？」「その結果どうなった？」でつなぐ","苦手でも、今の単元からいつでも追いつける"]},"natAll":[{"k":"math","name":"数学","type":"積み上げ型","stack":5,"memo":2},{"k":"english","name":"英語","type":"積み上げ型＋ことばの量","stack":4,"memo":5},{"k":"science","name":"理科","type":"4分野型","stack":3,"memo":3},{"k":"social","name":"社会","type":"単元ごと型＋つながり","stack":2,"memo":5},{"k":"japanese","name":"国語","type":"全教科の土台型","stack":3,"memo":3}],"pits":[]};
+
+const CONFIG={"storageKey":"so3quest-v1","titles":["中3の市民","歴史ナビゲーター","憲法の守り手","三権の目利き","選挙プランナー","経済アナリスト","国際派","社会の勇者","受験の覇者"],"dailyGoal":15,"speech":false,"exam":false,"pre":{},"diag":[],"subj":"social","subjName":"社会","nature":{"type":"単元ごと型＋つながり","one":"単元ごとにやり直しやすく、覚えたことがつながるほど強くなる教科","stack":2,"memo":5,"feat":["地理（どこで）・歴史（いつ・なぜ）・公民（今の社会のしくみ）の3つ。単元ごとにわかれていて、どこからでもやり直せる","覚える用語が多い。でも、地理・歴史・公民はつながっている","地図・グラフ・年表などの資料を読む力も問われる"],"care":["用語だけ覚えても、流れ（原因 → できごと → 結果）がわからないと、並べかえや記述が解けない","年代と場所はセットで覚える","資料の問題は、数字が「どう変わったか」を読む"],"tips":["できごとを年表と地図の上に置いて覚える","「なぜ起きた？」「その結果どうなった？」でつなぐ","苦手でも、今の単元からいつでも追いつける"]},"natAll":[{"k":"math","name":"数学","type":"積み上げ型","stack":5,"memo":2},{"k":"english","name":"英語","type":"積み上げ型＋ことばの量","stack":4,"memo":5},{"k":"science","name":"理科","type":"4分野型","stack":3,"memo":3},{"k":"social","name":"社会","type":"単元ごと型＋つながり","stack":2,"memo":5},{"k":"japanese","name":"国語","type":"全教科の土台型","stack":3,"memo":3}],"pits":[],"grade":"c3"};
 const W=[{"id":"rk","name":"昭和から現代へ","sub":"戦争・復興・成長","col":"#ff8a5c","sk":["showa","sengo","hord3"],"why":{"t":"今の世界のなりたちと平和","s":"戦争と戦後の歩みを知ると、今の国際関係や平和の大切さ、ニュースの背景がわかる。","u":["ニュースを理解する","平和について考える","家族の歴史を聞く","映画や小説"]}},{"id":"kp","name":"憲法と人権","sub":"三つの基本原則","col":"#7aa2ff","sk":["gendai","kenpo"],"why":{"t":"自分を守るルールを知る","s":"憲法と人権を知ると、いじめや差別、プライバシーの問題を「権利」として考えられる。18歳で選挙権を持つ準備。","u":["自分の権利を守る","いじめや差別を考える","SNSのプライバシー","選挙に行く"]}},{"id":"sj","name":"政治のしくみ","sub":"選挙・三権分立・地方自治","col":"#3fd4b4","sk":["seiji","dhondt","kokkai","sankenz","hourituz","chiho"],"why":{"t":"選挙・法律・裁判","s":"18歳になると選挙で投票できる。国会・内閣・裁判所のしくみを知ると、ニュースの政治の話がわかり、自分の一票の意味が見える。","u":["選挙で投票する","ニュースを理解する","裁判員制度","まちのルールづくり"]}},{"id":"kz","name":"経済","sub":"市場・金融・財政","col":"#ffd23f","sk":["keizai","jukyuz","kawase","zaisei","zeiz"],"why":{"t":"お金・物価・仕事","s":"需要と供給、税金、円高・円安がわかると、物の値段が変わる理由や、アルバイトの給料、将来のお金のことが考えられる。","u":["お金の管理","物の値段の変化","将来の仕事","税金やお小遣い"]}},{"id":"ks","name":"国際社会","sub":"国連・SDGs・地球環境","col":"#c58bff","sk":["kokusai"],"why":{"t":"世界の課題と自分","s":"国連やSDGs、環境問題、難民の問題は、世界中の人と協力して解決する課題。将来、海外で働く人も増えている。","u":["SDGsや環境問題","海外で働く・学ぶ","ニュースを理解する","ボランティア"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
@@ -1451,6 +1498,62 @@ function showPit(id){const p=PITS.find(x=>x.id===id);if(!p)return;const ch=sh(p.
 function pitAnswer(id,i,b){const p=PITS.find(x=>x.id===id),ok=i===0,s=pitSt(id);document.querySelectorAll('[data-pq]').forEach(x=>{x.disabled=true;if(x.dataset.pq===id+':0')x.classList.add('right')});if(!ok)b.classList.add('wrong');
  if(ok&&!s.f){s.f=TODAY();D.xp+=20;banner('🔍 見破った！ +20XP')}save();
  $('#pitR').innerHTML=`<p class="pitres ${ok?'good':'ng'}">${ok?'見破った！':'おしい！ まちがいは「'+esc(p.quiz.ch[0])+'」'}</p><p class="pitfix">正しくは：<b>${esc(p.quiz.fix)}</b></p><p class="pitwhy"><b>なぜハマる？</b> ${esc(p.why)}</p><p class="pitok">✓ ${esc(p.check)}</p><p class="note">根拠：${esc(p.src)}</p>${ok?'':`<button class="sayb" data-pit="${id}">もう一度チャレンジ</button>`}`}
+// ---------- ショート（30〜60秒の縦型アニメーション＋最後に1問） ----------
+// データは content/shorts/<教科>.js の SHORTS（scenes() は場面の配列：{v:SVG, t:字幕と日本語の読み上げ, en:英語の読み上げ}）
+// 見るだけで終わらせないため、最後にそのスキルの本物の問題を1問出し、答えは間隔反復（記憶カード）に入れる。1日5本まで
+const SHMAX=5,SHC={bg:'#101a33',w:'#ffffff',y:'#ffd23f',r:'#ff6b81',g:'#3fd4b4',b:'#7aa2ff',m:'#9fb0d6',o:'#ff9e5c'};
+const shSvg=inner=>`<svg class="shv" viewBox="0 0 360 400" role="img">${inner}</svg>`;
+const shT=(x,y,t,o={})=>`<text class="ap" x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||28}" font-weight="${o.w||900}" fill="${SHC[o.c||'w']||o.c}" style="--d:${o.d||0}s">${t}</text>`;
+const shR=(x,y,w,h,c,o={})=>`<rect class="ap" x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx??12}" fill="${SHC[c]||c}" fill-opacity="${o.op??1}" stroke="${o.st?SHC[o.st]||o.st:'none'}" stroke-width="${o.sw||3}" style="--d:${o.d||0}s"/>`;
+const shL=(x1,y1,x2,y2,c,o={})=>`<line class="ap" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${SHC[c]||c}" stroke-width="${o.sw||4}" stroke-linecap="round" style="--d:${o.d||0}s"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+// 大きな文字を縦にならべる。行は文字列か [文字, 色, 大きさ]。色 ng は ✗＋取り消し線、ok は ✓
+function shB(lines,o={}){const L=lines.map(l=>Array.isArray(l)?l:[l]),gap=o.gap||66,y0=(o.y??200)-(L.length-1)*gap/2;
+ return shSvg(L.map(([t,c,s],i)=>{const y=y0+i*gap,d=(o.d||0)+i*(o.step??.55),fs=s||(o.s||34);
+  if(c==='ng'){const w=[...('✗ '+t)].reduce((a,ch)=>a+(ch.charCodeAt(0)<256?.56:1),0)*fs;return shT(180,y,'✗ '+t,{c:'r',s:fs,d})+shL(Math.max(8,180-w/2+fs*.9),y-fs*.32,Math.min(352,180+w/2),y-fs*.32,'r',{d:d+.35,sw:4})}
+  if(c==='ok')return shT(180,y,'✓ '+t,{c:'g',s:fs,d});return shT(180,y,t,{c:c||'w',s:fs,d})}).join(''))}
+// 数直線（-n〜n）と矢印
+function shNum(from,to,o={}){const X=v=>180+v*28,ar=`<path class="ap" d="M${X(from)} 210 Q${(X(from)+X(to))/2} ${150} ${X(to)} 205" fill="none" stroke="${SHC[o.c||'y']}" stroke-width="5" style="--d:${o.d??.6}s"/>`;
+ let h=shL(20,230,340,230,'m',{sw:3});for(let v=-5;v<=5;v++)h+=shL(X(v),222,X(v),238,'m',{sw:2})+shT(X(v),262,v<0?'−'+(-v):String(v),{s:14,c:'m',w:700});
+ return h+`<circle class="ap" cx="${X(from)}" cy="230" r="9" fill="${SHC.w}" style="--d:.3s"/>`+ar+`<circle class="ap" cx="${X(to)}" cy="230" r="10" fill="${SHC[o.c||'y']}" style="--d:${(o.d??.6)+.5}s"/>`}
+// 天びん（左右に文字）
+const shScale=(l,r,o={})=>shL(180,120,180,330,'m',{sw:6})+shL(70,150,290,150,'w',{sw:6,d:.2})+shR(40,160,120,60,'b',{op:.85,d:.4})+shR(200,160,120,60,'o',{op:.85,d:.4})+shT(100,200,l,{s:o.s||26,d:.6})+shT(260,200,r,{s:o.s||26,d:.6})+shR(140,330,80,14,'m',{rx:6})
+const SHORTS_ON=typeof SHORTS!=='undefined'?SHORTS:[];
+const shLocal=g=>{const[gr,s]=g.split(':');return gr===CONFIG.grade?s:gr+'-'+s};
+const SHLIST=SHORTS_ON.map(x=>({...x,sk:x.skills.map(shLocal).find(k=>SK[k]&&CARDS.some(c=>c.sk===k))})).filter(x=>x.sk);
+D.shorts=D.shorts||{};
+const shToday=()=>{const t=TODAY();return D.shd&&D.shd.d===t?D.shd.n:0};
+const shs={cur:null,i:0,tok:0,paused:false};
+function shJaVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));return v.find(x=>/natural|neural|premium|enhanced|online|google|kyoko|o-ren|nanami/i.test(x.name))||v[0]||null}catch(e){return null}}
+function speakJa(t){return new Promise(res=>{if(!t||!SP.ok||!D.snd)return res();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t).replace(/[✓✗]/g,''));const v=shJaVoice();if(v)u.voice=v;u.lang='ja-JP';u.rate=1.05;let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,4000+plain(t).length*220);speechSynthesis.speak(u)}catch(e){res()}})}
+const shWait=ms=>new Promise(r=>setTimeout(r,ms));
+function shList(){const n=shToday(),order=SHLIST.slice().sort((a,b)=>(D.shorts[a.id]?1:0)-(D.shorts[b.id]?1:0)||(D.gap[a.sk]?0:1)-(D.gap[b.sk]?0:1));
+ return`<p class="note">1本30〜60秒。最後に1問答えると、ふだんの復習にも入るよ。今日は <b>${n} / ${SHMAX}</b> 本。${n>=SHMAX?'<br>今日はここまで！ また明日。':''}</p><div class="shl">${order.map(x=>`<button class="shrow${D.shorts[x.id]?' done':''}" data-short="${x.id}"${n>=SHMAX?' disabled':''}><span class="shic">${D.shorts[x.id]?'✓':'▶'}</span><span><b>${esc(x.title)}</b><small>${esc(x.hook)}</small></span></button>`).join('')}</div>`}
+function shOpen(id){if(shToday()>=SHMAX){banner('今日のショートはここまで！ また明日');return}const x=SHLIST.find(s=>s.id===id);if(!x)return;$('#lesson').hidden=true;unlockSpeech();
+ shs.cur={...x,sc:x.scenes()};shs.paused=false;$('#shT').textContent=x.title;$('#shQ').hidden=true;$('#shQ').innerHTML='';$('#shStage').hidden=false;$('#shCap').hidden=false;$('#shNav').hidden=false;
+ $('#shBar').innerHTML=shs.cur.sc.map(()=>'<i><b></b></i>').join('')+'<i class="q"><b></b></i>';$('#shortS').hidden=false;document.body.classList.add('noscroll');shScene(0)}
+function shClose(){shs.tok++;try{speechSynthesis.cancel()}catch(e){}$('#shortS').hidden=true;document.body.classList.remove('noscroll');home()}
+async function shScene(i){const S=shs.cur;if(!S)return;const tok=++shs.tok;shs.i=i;const sc=S.sc[i],min=Math.max(2600,plain(sc.t).length*130)+(sc.en?1600:0);
+ $('#shStage').innerHTML=sc.v;$('#shCap').innerHTML=`${sc.t}${sc.en?`<span class="shen" lang="en">${kara(sc.en)}</span>`:''}`;
+ [...$('#shBar').children].forEach((b,j)=>{b.className=(j<i?'done':j===i?'on':'')+(j===S.sc.length?' q':'');b.firstChild.style.animationDuration=j===i?(min+(D.snd&&SP.ok?1500:0))+'ms':''});
+ $('#shPause').textContent=shs.paused?'▶':'⏸';if(shs.paused)return;
+ if(D.snd&&SP.ok){await speakJa(sc.t);if(tok!==shs.tok)return;if(sc.en){await shWait(250);await speak(sc.en,{force:true,el:$('#shCap .shen')});if(tok!==shs.tok)return}await shWait(600)}
+ else await shWait(min);
+ if(tok!==shs.tok||shs.paused)return;i+1<S.sc.length?shScene(i+1):shQuiz()}
+function shPause(){if(!shs.cur)return;shs.paused=!shs.paused;shs.tok++;try{speechSynthesis.cancel()}catch(e){}$('#shPause').textContent=shs.paused?'▶':'⏸';$('#shortS').classList.toggle('paused',shs.paused);if(!shs.paused)shScene(shs.i)}
+function shSkip(d){if(!shs.cur)return;const j=shs.i+d;try{speechSynthesis.cancel()}catch(e){}shs.paused=false;$('#shortS').classList.remove('paused');if(j<0)return shScene(0);j<shs.cur.sc.length?shScene(j):shQuiz()}
+// 最後の1問：そのスキルの本物の問題（選択式）。答えは記憶カードに入る
+function shQuiz(){const S=shs.cur;shs.tok++;let c,q;for(let k=0;k<12;k++){c=pick(cardsOf(S.sk));q=genQ(c);if(q.ch&&q.ch.length>=2&&q.type!=='order'&&q.type!=='write'&&q.type!=='speak')break;q=null}
+ [...$('#shBar').children].forEach((b,j)=>b.className=j<S.sc.length?'done':'on q');
+ D.shd={d:TODAY(),n:shToday()+1};const st=D.shorts[S.id]||(D.shorts[S.id]={});st.v=TODAY();save();
+ $('#shStage').hidden=true;$('#shCap').hidden=true;$('#shNav').hidden=true;$('#shQ').hidden=false;
+ if(!q){$('#shQ').innerHTML=shEnd(null);return}shs.q=q;shs.c=c;
+ $('#shQ').innerHTML=`<p class="shql">さっそく1問！</p><div class="shqq">${q.q}${q.viz||''}</div><div class="choices${q.ch.some(x=>plain(x).length>14)?' one':''}">${q.ch.map((x,i)=>`<button data-sha="${i}"><span class="k">${i+1}</span>${x}</button>`).join('')}</div>`}
+function shAnswer(i,b){const q=shs.q,c=shs.c;if(!q||q.done)return;q.done=1;const ok=i===q.ok;srs(c.k,ok,false);const s=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});s.n++;if(ok)s.c++;D.total++;const st=D.shorts[shs.cur.id];st.ok=ok?1:0;
+ document.querySelectorAll('[data-sha]').forEach((x,j)=>{x.disabled=true;if(j===q.ok)x.classList.add('right')});if(!ok)b.classList.add('wrong');if(ok){D.xp+=10;tone(880,.15)}else tone(150,.3,'sawtooth',.07);save();
+ $('#shQ').insertAdjacentHTML('beforeend',`<div class="shres ${ok?'good':'ng'}"><b>${ok?'正解！ +10XP':'おしい！'}</b>${ok?'':`<p>正解は <span class="ok">${q.ansH}</span></p>${q.evz||''}<p class="fbx">${q.exp}</p>`}</div>`+shEnd(ok))}
+function shEnd(ok){const left=SHMAX-shToday(),nx=SHLIST.find(s=>!D.shorts[s.id]&&s.id!==shs.cur.id);
+ return`<div class="shend">${left>0&&nx?`<button class="go" data-short="${nx.id}">次のショート ▶<small>${esc(nx.title)}</small></button>`:`<p class="note">${left<=0?'今日のショートはここまで。続きは今日のクエストで！':'ぜんぶ見たよ！'}</p>`}<button class="ghost" id="shDone">ホームにもどる</button></div>`}
+
 // ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの遊び方」のタイルにしまう ----------
 // 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
 function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
@@ -1461,6 +1564,7 @@ function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
   T('tTest','',`📅 定期テスト`,testOn()?(D.test.d-t===0?'今日！':`あと ${D.test.d-t} 日`):'範囲と日にちを設定'),
   CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
+  SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
   T('mSecret','info','📖 学び方のひみつ','伸びる勉強のしかた')].join('')}
 function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='ほかの遊び方';$('#lT').textContent=title;$('#lB').innerHTML=html.replace(/<h3>[\s\S]*?<\/h3>/,'');$('#lClose').hidden=false;$('#lClose').textContent='閉じる';$('#lGo').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0}
@@ -1531,6 +1635,8 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.det){if(run&&!run.done&&!run.det[run.card.sk]){detour(run.card.sk,b.dataset.det);b.outerHTML='<p class="note back">🧱 土台を3問はさんだよ。「次へ」で始まる</p>'}return}
  if(b.dataset.hint)return useHint();
  if(b.dataset.pit)return showPit(b.dataset.pit);
+ if(b.dataset.short)return shOpen(b.dataset.short);
+ if(b.dataset.sha!==undefined)return shAnswer(+b.dataset.sha,b);
  if(b.dataset.pq){const[id,i]=b.dataset.pq.split(':');return pitAnswer(id,+i,b)}
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
@@ -1545,7 +1651,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'苦手教科モードをオンにしました':'苦手教科モードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ 苦手教科モードをオンにしました</p>';break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'苦手教科モードをオンにしました':'苦手教科モードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ 苦手教科モードをオンにしました</p>';break;
  case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
  case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでね');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
  case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
@@ -1572,7 +1678,7 @@ function stepInit(root){(root.querySelectorAll?root.querySelectorAll('.steps:not
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList&&n.classList.contains('steps'))stepInit(n.parentNode);else stepInit(n)}}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.sre');if(!b)return;const el=b.closest('.steps');el._m=1;clearInterval(el._t);stepGo(el,b.classList.contains('sre')?0:el._i+(b.classList.contains('snext')?1:-1));e.stopPropagation()},true);
 // 自動テスト用の窓口（ゲームの動作には影響しない）
-globalThis.__dopa={get run(){return run},get D(){return D},CARDS,start:(m,a)=>start(m,a)};
+globalThis.__dopa={get run(){return run},get D(){return D},get shs(){return shs},get SHLIST(){return SHLIST},shScene:i=>shScene(i),CARDS,start:(m,a)=>start(m,a)};
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
 home();
 
