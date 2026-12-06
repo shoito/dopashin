@@ -287,6 +287,14 @@ span.a-pop{display:inline-block}
 .urow .uopt{flex:none;text-align:center}
 
 .kp .ihelp{grid-column:span 2;min-height:44px;font-size:15px}.ihint{grid-column:span 2;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:var(--beni)}
+.wbox{margin-top:16px;padding:10px 12px;border-radius:18px;box-shadow:inset 0 0 0 3px var(--line)}.wbox:focus-within{box-shadow:inset 0 0 0 3px #5b8cff}
+.wbox textarea{width:100%;min-height:150px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;line-height:1.7;resize:vertical}.wbox textarea:focus{outline:none}
+.wbox.right{box-shadow:inset 0 0 0 3px var(--take)}.wbox.wrong{box-shadow:inset 0 0 0 3px var(--beni)}
+.wmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;opacity:.85}.wmeta .bad{color:var(--beni)}.wmeta .good{color:var(--take)}
+#wsub{margin-top:12px}#wres{margin-top:14px;display:grid;gap:10px}#wres .card{padding:14px 16px}.wl{font-size:12px;font-weight:900;opacity:.7;margin:0 0 6px}.wm{font-size:16px;line-height:1.8;margin:0;font-weight:700}
+.wchk{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:800}.wchk .hit{color:var(--take)}.wchk .miss{color:#b7791f}
+.wself{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.wself button{min-height:52px;font-size:16px}
+.wmeta{flex-wrap:wrap}#wcnt{white-space:nowrap;margin-left:auto}.wself button{white-space:nowrap;font-size:15px;padding:0 6px}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -324,6 +332,7 @@ span.a-pop{display:inline-block}
 <div id="ch" class="choices"></div>
 <div id="ord" hidden><div id="oa" class="oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
 <div id="inp" hidden><div class="ibox"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="答え"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="wr" hidden><div class="wbox card"><textarea id="wtx" rows="6" spellcheck="false" aria-label="答えを書く"></textarea><div class="wmeta"><span id="wtip"></span><span id="wcnt"></span></div></div><button id="wsub" class="go">答え合わせ</button><div id="wres" hidden></div></div>
 <div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
 <div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">わかった！次へ</button></div>
 </div></section>
@@ -413,6 +422,11 @@ function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.m
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
 // レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
 const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+// 書き方の型の図（上から順に組み立てる）
+const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect x="10" y="${10+i*52}" width="300" height="42" rx="12" fill="${['#ffd23f','#7aa2ff','#3fd4b4','#ff8a5c','#c58bff'][i%5]}" fill-opacity=".4"/>`+vT(24,36+i*52,(i+1)+'',`font-size="16" font-weight="900" fill="currentColor"`)+vT(46,30+i*52,h,`font-size="13" font-weight="900" fill="currentColor"`)+vT(46,46+i*52,d,`font-size="10" font-weight="700" fill="currentColor"`)).join(''),title);
+// 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
+// items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
+function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
@@ -1591,12 +1605,30 @@ sv('shizen',vSteps([{s:u3Cycle(''),c:'炭素の循環'},{s:u3Pyr(''),c:'数量�
 }__pre("c3");
 // 高校受験 理科：実験・考察
 BVIZ.jjikken=(q,a,e)=>vSteps([{s:`<div style="font-size:clamp(20px,5.5vw,28px);font-weight:900;text-align:center">${a}</div><p class="jline">${e||''}</p>`,c:/対照|条件/.test(q)?'変える条件は1つだけ':/気体|石灰水|線香|マッチ/.test(q)?'気体の確かめ方':/BTB|フェノール|塩化コバルト/.test(q)?'指示薬・検出薬':'実験の基本操作'}]);
+// 入試の記述（理由・説明を書く・自己採点）
+wdeck('wkiju','記述問題（理由を説明する）',[
+ {q:'試験管で固体を加熱する実験で、ガスバーナーの火を消す前にガラス管を水から出すのはなぜか。',model:'水が加熱した試験管に逆流して、試験管が割れるのを防ぐため。',keys:[['水が逆流する',['逆流','流れこ','もどる']],['試験管が割れる',['割れ']]],max:50,tip:'「〜ため。」で終える'},
+ {q:'炭酸水素ナトリウムを加熱するとき、試験管の口を少し下げるのはなぜか。',model:'発生した水が加熱部分に流れて、試験管が割れるのを防ぐため。',keys:[['できた水が流れる',['水']],['加熱部分へ',['加熱']],['割れるのを防ぐ',['割れ']]],max:50},
+ {q:'光合成にデンプンができることを調べる実験で、ふ入りの葉の一部をアルミニウムはくでおおうのはなぜか。',model:'光が当たらない部分をつくり、光合成に光が必要かどうかを調べる（比べる）ため。',keys:[['光が当たらない部分',['光','当たらない']],['比べる・対照',['比べ','くらべ','必要']]],max:50,exp:'条件を1つだけ変えて比べる実験＝対照実験'},
+ {q:'対照実験とはどのような実験か。',model:'調べたい条件以外の条件をすべて同じにして、結果を比べる実験。',keys:[['1つの条件だけ変える',['以外','1つ','ひとつ']],['ほかは同じ',['同じ']],['比べる',['比べ','くらべ']]],max:50},
+ {q:'金星が真夜中に見えない理由を書きなさい。',model:'金星は地球より内側を公転しているので、地球から見て太陽と反対の方向（真夜中の空）にくることがないから。',keys:[['地球より内側を公転',['内側']],['太陽の方向・反対側にこない',['太陽','反対']]],max:60},
+ {q:'寒冷前線が通過したあと、気温はどうなるか。理由とあわせて書きなさい。',model:'気温が急に下がる。前線の後ろ側に冷たい空気（寒気）が入ってくるから。',keys:[['気温が下がる',['下が']],['寒気が入る',['寒気','冷たい空気']]],max:50},
+ {q:'夏は冬より気温が高くなる。その理由を2つ書きなさい。',model:'太陽の南中高度が高く、地面が受ける光の量が多いから。また、昼の長さが長く、太陽が当たる時間が長いから。',keys:[['南中高度が高い',['南中高度','高度']],['昼が長い',['昼','時間']]],max:70},
+ {q:'雲ができるしくみを、「膨張」「露点」という言葉を使って説明しなさい。',model:'空気が上昇すると、まわりの気圧が低いため膨張して温度が下がり、露点に達して水蒸気が水滴になる。',keys:[['上昇する',['上昇']],['膨張して温度が下がる',['膨張']],['露点に達して水滴になる',['露点']]],max:70},
+ {q:'酸化銅と炭素の粉を加熱すると、石灰水が白くにごった。何が起きたのか説明しなさい。',model:'炭素が酸化銅から酸素をうばって二酸化炭素ができ、酸化銅は銅に還元された。',keys:[['酸素をうばう',['酸素']],['二酸化炭素ができた',['二酸化炭素']],['還元（銅になった）',['還元','銅']]],max:60},
+ {q:'電熱線に流れる電流を大きくするには、電熱線をどう変えればよいか。理由も書きなさい。',model:'抵抗の小さい電熱線にかえる。電圧が同じとき、抵抗が小さいほど電流は大きくなるから（オームの法則）。',keys:[['抵抗を小さく',['小さ']],['オームの法則・電圧が同じ',['オーム','電圧']]],max:60},
+ {q:'ヒトの小腸の内側にたくさんのひだと柔毛があることは、どのような点で都合がよいか。',model:'表面積が大きくなり、栄養分を効率よく吸収できる点。',keys:[['表面積が大きい',['表面積']],['吸収しやすい',['吸収']]],max:40},
+ {q:'メダカの数が多い生態系で、肉食の魚が急にふえると、その後どうなると考えられるか。',model:'えさのメダカが減るため、肉食の魚もやがて減り、時間がたつと数量はもとのつり合いにもどる。',keys:[['メダカ（えさ）が減る',['減']],['肉食の魚も減る',['肉食']],['もとにもどる・つり合い',['もど','つり合']]],max:70},
+ {q:'台風が日本付近で進路を北東に変えることが多いのはなぜか。',model:'日本の上空を西から東へふいている偏西風に流されるから。',keys:[['偏西風',['偏西風']],['西から東',['西から東','東へ']]],max:40},
+ {q:'水溶液に電流が流れるかどうかで物質を分けるとき、砂糖水に電流が流れないのはなぜか。',model:'砂糖は非電解質で、水にとけても電離せずイオンができないから。',keys:[['電離しない',['電離']],['イオンがない',['イオン']]],max:50}]);
 
 bank("jjikken","実験・考察の入試問題","調べたい条件だけを変え、それ以外の条件を同じにして行う実験を何という？|対照実験|再現実験,予備実験,演示実験|変える条件は1つだけ\n光合成に光が必要かを調べるとき、2つのふ入りの葉で変える条件は？|光を当てるか当てないか|葉の大きさ,温度と光の両方,水の量と光の両方|ほかの条件はそろえる\nだ液のはたらきを調べる実験で、水だけを入れた試験管を用意する理由は？|だ液のはたらきによる変化であることを確かめるため|デンプンを増やすため,温度を下げるため,ヨウ素液を薄めるため|対照（比べるもの）を用意する\n同じ実験を何回かくり返して平均をとる理由は？|測定のばらつき（誤差）を小さくするため|結果を大きくするため,時間をかけるため,実験器具を慣らすため|信頼性を高める\nグラフで、原点を通る直線になったとき、2つの量の関係は？|比例|反比例,関係がない,2乗に比例|オームの法則、ばねののびなど\nグラフの横軸にとるのはふつうどちら？|変化させた量（原因）|結果として測った量,いちばん大きい量,単位のない量|縦軸は結果\n石灰水が白くにごったことからわかる気体は？|二酸化炭素|酸素,水素,アンモニア|気体の確認方法\n火のついた線香を入れると激しく燃えたことからわかる気体は？|酸素|二酸化炭素,水素,窒素|ものを燃やすはたらき\nマッチの火を近づけると音を立てて燃えたことからわかる気体は？|水素|酸素,二酸化炭素,塩素|燃えて水ができる\n塩化コバルト紙が青から赤（桃色）に変わったことからわかる物質は？|水|二酸化炭素,酸素,塩化ナトリウム|水の検出\nBTB溶液が黄色になったときの水溶液の性質は？|酸性|中性,アルカリ性,わからない|黄（酸）・緑（中）・青（アルカリ）\nフェノールフタレイン溶液が赤色になったときの水溶液の性質は？|アルカリ性|酸性,中性,どれでもない|アルカリ性で赤\nガスバーナーの炎がオレンジ色のとき、どうする？|空気調節ねじを開いて空気を増やし、青い炎にする|ガス調節ねじを閉める,そのまま加熱する,水をかける|空気不足のサイン\n加熱をやめるとき、試験管の水が逆流しないようにする操作は？|ガラス管を水から出してから火を消す|火を消してからガラス管を出す,すぐに試験管を冷やす,水そうに水を足す|逆流を防ぐ\n実験結果から言えることを書くとき、大切なのは？|結果（事実）と考察（考え）を分けて書く|予想と同じことだけ書く,結果を書かずに考えだけ書く,失敗した結果は書かない|事実→考察\n","",{});
 lesson('jjikken',{p:['対照実験：調べたい条件だけ変える','気体の確認：石灰水（CO₂）・線香（O₂）・マッチの音（H₂）','指示薬：BTB 黄・緑・青、フェノールフタレインはアルカリで赤'],q:'石灰水が白くにごった',a:'<b>二酸化炭素</b>'});
 
+lesson('wkiju',{p:['問われていることに合わせて文末を決める（理由→「〜から」、目的→「〜ため」）','実験は「何を防ぐ／何を比べる」かを書く','キーワード（逆流・対照実験・露点など）を入れる'],q:'「なぜか」と聞かれたときの文末',a:'<b>〜から。（〜ため。）</b>',v:wFig([['問いの形を見る','なぜ→から／目的→ため／どうなる→結果'],['キーワードを決める','逆流・還元・露点・偏西風…'],['原因 → 結果の順に','〜なので、〜になる'],['字数内に短く','主語と述語を合わせる']],'理科の記述の組み立て')});
+
 const CONFIG={"storageKey":"sjquest-v1","titles":["受験生ルーキー","基礎固めの達人","総復習ハンター","弱点スレイヤー","過去問ファイター","融合問題マスター","模試の覇者","合格の勇者","志望校の主"],"dailyGoal":15,"speech":false};
-const W=[{"id":"bt","name":"物理","sub":"光・音・力・電流・運動とエネルギー","col":"#ffd23f","sk":["c1-light","c1-sound","c1-scalc","c1-force","c1-hooke","c1-refz","c1-lensz","c2-meter","c2-ohm","c2-watt","c2-denryu","c2-jikaiz","c2-jiki","c3-gosei","c3-fuyoku","c3-sokudo","c3-undo","c3-shigoto","c3-ene"],"why":{"t":"しくみを数字で説明する","s":"物理は電気・力・エネルギーを数式で説明する分野。家電・乗り物・スマホのしくみがわかる。","u":["入試の計算問題","家電や乗り物","エンジニアの仕事","省エネ"]}},{"id":"kg","name":"化学","sub":"物質・化学変化・イオン","col":"#ff8a5c","sk":["c1-matter","c1-density","c1-gas","c1-conc","c1-solution","c1-gasz","c1-heatz","c1-solz","c2-kigo","c2-kshiki","c2-genshi","c2-hshiki","c2-henka","c2-shitsu","c3-atomz","c3-ionz","c3-denri","c3-ion","c3-denchiz","c3-denchi","c3-phz","c3-neutz","c3-chuwa","c3-sanalk"],"why":{"t":"物質の正体を見ぬく","s":"化学は気体・水溶液・イオンなど、目に見えない粒子の世界。料理・薬・電池にも関わる。","u":["入試の化学","料理や洗剤","薬や医療","電池や新素材"]}},{"id":"sb","name":"生物","sub":"生物の分類・からだ・生命の連続性","col":"#3fd4b4","sk":["c1-plant","c1-animal","c1-fzu","c1-vtab","c2-saiboz","c2-saibou","c2-josan","c2-shokaz","c2-karada","c2-junkan","c2-shinkei","c3-mitz","c3-seishoku","c3-iden","c3-iden-g"],"why":{"t":"生命のしくみを知る","s":"からだのしくみや遺伝は、健康、農業、医療につながる。","u":["入試の生物","健康","医療や看護","農業"]}},{"id":"cg","name":"地学","sub":"大地・天気・地球と宇宙","col":"#7aa2ff","sk":["c1-volcano","c1-quake","c1-pswave","c1-strata","c1-volz","c1-seisz","c1-colz","c2-atsu","c2-kisho","c2-tenkiz","c2-shitsudo","c2-zensen","c2-tenki","c3-nisshu","c3-nanchu","c3-tentai","c3-moonz","c3-venusz","c3-uchu"],"why":{"t":"地球と宇宙のしくみ","s":"地震・天気・天体は、防災と宇宙開発に直結。つくばには気象・地質・宇宙の研究機関が集まっている。","u":["入試の地学","防災","天気予報","宇宙開発"]}},{"id":"sz","name":"自然と人間","sub":"環境・エネルギー・科学技術","col":"#c58bff","sk":["c3-shizen"],"why":{"t":"科学で未来をつくる","s":"環境とエネルギーは、これからの社会でいちばん大きな課題の1つ。","u":["環境問題","エネルギー","将来の仕事","ニュース"]}},{"id":"ny","name":"入試実戦","sub":"対照実験・気体の確認・指示薬","col":"#ff3b5c","sk":["jjikken"],"why":{"t":"実験を考える力","s":"入試は「なぜその操作をするのか」を問う。対照実験の考え方は、研究や商品開発でも使う。","u":["入試の実験問題","自由研究","研究の仕事","ものごとを確かめる力"]}}];
+const W=[{"id":"bt","name":"物理","sub":"光・音・力・電流・運動とエネルギー","col":"#ffd23f","sk":["c1-light","c1-sound","c1-scalc","c1-force","c1-hooke","c1-refz","c1-lensz","c2-meter","c2-ohm","c2-watt","c2-denryu","c2-jikaiz","c2-jiki","c3-gosei","c3-fuyoku","c3-sokudo","c3-undo","c3-shigoto","c3-ene"],"why":{"t":"しくみを数字で説明する","s":"物理は電気・力・エネルギーを数式で説明する分野。家電・乗り物・スマホのしくみがわかる。","u":["入試の計算問題","家電や乗り物","エンジニアの仕事","省エネ"]}},{"id":"kg","name":"化学","sub":"物質・化学変化・イオン","col":"#ff8a5c","sk":["c1-matter","c1-density","c1-gas","c1-conc","c1-solution","c1-gasz","c1-heatz","c1-solz","c2-kigo","c2-kshiki","c2-genshi","c2-hshiki","c2-henka","c2-shitsu","c3-atomz","c3-ionz","c3-denri","c3-ion","c3-denchiz","c3-denchi","c3-phz","c3-neutz","c3-chuwa","c3-sanalk"],"why":{"t":"物質の正体を見ぬく","s":"化学は気体・水溶液・イオンなど、目に見えない粒子の世界。料理・薬・電池にも関わる。","u":["入試の化学","料理や洗剤","薬や医療","電池や新素材"]}},{"id":"sb","name":"生物","sub":"生物の分類・からだ・生命の連続性","col":"#3fd4b4","sk":["c1-plant","c1-animal","c1-fzu","c1-vtab","c2-saiboz","c2-saibou","c2-josan","c2-shokaz","c2-karada","c2-junkan","c2-shinkei","c3-mitz","c3-seishoku","c3-iden","c3-iden-g"],"why":{"t":"生命のしくみを知る","s":"からだのしくみや遺伝は、健康、農業、医療につながる。","u":["入試の生物","健康","医療や看護","農業"]}},{"id":"cg","name":"地学","sub":"大地・天気・地球と宇宙","col":"#7aa2ff","sk":["c1-volcano","c1-quake","c1-pswave","c1-strata","c1-volz","c1-seisz","c1-colz","c2-atsu","c2-kisho","c2-tenkiz","c2-shitsudo","c2-zensen","c2-tenki","c3-nisshu","c3-nanchu","c3-tentai","c3-moonz","c3-venusz","c3-uchu"],"why":{"t":"地球と宇宙のしくみ","s":"地震・天気・天体は、防災と宇宙開発に直結。つくばには気象・地質・宇宙の研究機関が集まっている。","u":["入試の地学","防災","天気予報","宇宙開発"]}},{"id":"sz","name":"自然と人間","sub":"環境・エネルギー・科学技術","col":"#c58bff","sk":["c3-shizen"],"why":{"t":"科学で未来をつくる","s":"環境とエネルギーは、これからの社会でいちばん大きな課題の1つ。","u":["環境問題","エネルギー","将来の仕事","ニュース"]}},{"id":"ny","name":"入試実戦","sub":"対照実験・気体の確認・指示薬","col":"#ff3b5c","sk":["jjikken","wkiju"],"why":{"t":"実験を考える力","s":"入試は「なぜその操作をするのか」を問う。対照実験の考え方は、研究や商品開発でも使う。","u":["入試の実験問題","自由研究","研究の仕事","ものごとを確かめる力"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン
@@ -1627,7 +1659,7 @@ const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
 const box=k=>D.cards[k]?D.cards[k].b:0;
 const mastery=sk=>{const cs=cardsOf(sk);return cs.reduce((t,c)=>t+Math.min(box(c.k),5),0)/(cs.length*5)};
 const stars5=sk=>Math.round(mastery(sk)*5);
-const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t)};
+const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t&&!SK[c.sk].write)};
 const dueIn=(sk,t)=>cardsOf(sk).filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t).length;
 // 正解：箱を1つ（すばやく正解なら2つ）進める。ただし同じ日に何度正解しても進むのは1回だけ（間隔をあけた想起だけが記憶を強くするため）
 // 不正解：箱1に戻して翌日に出す
@@ -1637,15 +1669,15 @@ function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
 function buildDaily(){const t=TODAY(),due=dueCards().sort((a,b)=>D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
  const nDue=Math.min(due.length,GOAL-3),nNew=GOAL-nDue,list=due.slice(0,nDue);
- const pools=W.flatMap(w=>w.sk).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
  while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)list.push(p.shift());i++}
  if(list.length<GOAL){const rest=sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k])).sort((a,b)=>box(a.k)-box(b.k));list.push(...rest.slice(0,GOAL-list.length))}
  return interleave(sh(list))}
-function buildWeak(n=10){const seen=CARDS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CARDS;
+function buildWeak(n=10){const CS=CARDS.filter(c=>!SK[c.sk].write),seen=CS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CS;
  return interleave(sh(src).sort((a,b)=>((D.cards[b.k]?.l||0)-box(b.k))-((D.cards[a.k]?.l||0)-box(a.k))).slice(0,n))}
-function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);const t=TODAY();
+function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);if(SK[sk].write){const t=TODAY();const sc=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,3)}const t=TODAY();
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
-function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
+function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
 // ---------- レベル・相棒 ----------
 const TT=CONFIG.titles;
@@ -1749,9 +1781,10 @@ function start(mode,arg){let q=[];
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
- if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen));else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!SK[x.sk].write));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
@@ -1761,6 +1794,16 @@ function next(){if(run.done)return;let c;
  $('#okb').hidden=true;$('#mini').className='minipet';
  if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
+// 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
+const wcount=(q,s)=>q.en?(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length:s.replace(/\s/g,'').length;
+function writeUI(q){const t=$('#wtx');t.value='';t.disabled=false;t.lang=q.en?'en':'ja';t.placeholder=q.en?'Write in English…':'ここに書こう';$('#wsub').hidden=false;$('#wsub').disabled=false;$('#wres').hidden=true;$('#wres').innerHTML='';$('.wbox').className='wbox card';
+ $('#wtip').textContent=q.tip||'';const up=()=>{const n=wcount(q,t.value),u=q.en?'語':'字';$('#wcnt').textContent=(q.min||q.max)?`${n}${u}（${q.min?q.min+'〜':''}${q.max?q.max:''}${u}）`:`${n}${u}`;$('#wcnt').className=(q.min&&n<q.min)||(q.max&&n>q.max)?'bad':'good'};t.oninput=up;up();setTimeout(()=>t.focus(),80)}
+function writeCheck(){const q=run.q,t=$('#wtx'),v=t.value;if(run.lock||!v.trim())return;t.disabled=true;$('#wsub').hidden=true;const n=wcount(q,v),u=q.en?'語':'字';
+ const nv=q.en?v.toLowerCase():kn(v);const rows=q.keys.map(([lab,kws])=>{const hit=kws.some(k=>k==='\n'?/\n\s*\S/.test(v.trim()):nv.includes(q.en?k.toLowerCase():kn(k)));return`<li class="${hit?'hit':'miss'}">${hit?'✓':'？'} ${lab}</li>`}).join('');
+ const lenOk=!((q.min&&n<q.min)||(q.max&&n>q.max));
+ $('#wres').innerHTML=`<div class="card wans"><p class="wl">模範解答</p><p class="wm">${q.model}</p>${q.exp?`<p class="fbx">${q.exp}</p>`:''}</div><div class="card"><p class="wl">チェック（キーワードの目安）</p><ul class="wchk">${rows}<li class="${lenOk?'hit':'miss'}">${lenOk?'✓':'？'} 字数・語数（${n}${u}）</li></ul><p class="note">？ は言いかえて書けていればOK。模範解答とくらべて自分で採点しよう</p></div><div class="wself"><button class="go" data-ws="2">◎ 書けた</button><button class="ghost" data-ws="1">△ おしい</button><button class="ghost" data-ws="0">✕ まだ</button></div>`;
+ $('#wres').hidden=false;if(q.en&&SP.ok)speak(q.model,{el:$('#wres .wm')});setTimeout(()=>$('#wres').scrollIntoView({behavior:'smooth',block:'nearest'}),200)}
+function writeSelf(s){if(run.lock)return;$('#wres .wself').remove();judge(s>=2,$('.wbox'),null)}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
  else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=p.term?false:true;if(p.term)$('#kp').innerHTML=`<button class="ghost ihelp" data-ih="hint">ヒント</button><button class="ghost ihelp" data-ih="mc">選択肢にする</button>`;setTimeout(()=>f.focus(),50)}}
@@ -1791,8 +1834,8 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
- $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ $('#fbH').textContent=q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
+ $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
@@ -1870,6 +1913,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
+ if(b.dataset.ws!==undefined)return writeSelf(+b.dataset.ws);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
@@ -1877,7 +1921,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;

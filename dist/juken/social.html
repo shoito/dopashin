@@ -287,6 +287,14 @@ span.a-pop{display:inline-block}
 .urow .uopt{flex:none;text-align:center}
 
 .kp .ihelp{grid-column:span 2;min-height:44px;font-size:15px}.ihint{grid-column:span 2;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:var(--beni)}
+.wbox{margin-top:16px;padding:10px 12px;border-radius:18px;box-shadow:inset 0 0 0 3px var(--line)}.wbox:focus-within{box-shadow:inset 0 0 0 3px #5b8cff}
+.wbox textarea{width:100%;min-height:150px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;line-height:1.7;resize:vertical}.wbox textarea:focus{outline:none}
+.wbox.right{box-shadow:inset 0 0 0 3px var(--take)}.wbox.wrong{box-shadow:inset 0 0 0 3px var(--beni)}
+.wmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;opacity:.85}.wmeta .bad{color:var(--beni)}.wmeta .good{color:var(--take)}
+#wsub{margin-top:12px}#wres{margin-top:14px;display:grid;gap:10px}#wres .card{padding:14px 16px}.wl{font-size:12px;font-weight:900;opacity:.7;margin:0 0 6px}.wm{font-size:16px;line-height:1.8;margin:0;font-weight:700}
+.wchk{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:800}.wchk .hit{color:var(--take)}.wchk .miss{color:#b7791f}
+.wself{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.wself button{min-height:52px;font-size:16px}
+.wmeta{flex-wrap:wrap}#wcnt{white-space:nowrap;margin-left:auto}.wself button{white-space:nowrap;font-size:15px;padding:0 6px}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -324,6 +332,7 @@ span.a-pop{display:inline-block}
 <div id="ch" class="choices"></div>
 <div id="ord" hidden><div id="oa" class="oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
 <div id="inp" hidden><div class="ibox"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="答え"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="wr" hidden><div class="wbox card"><textarea id="wtx" rows="6" spellcheck="false" aria-label="答えを書く"></textarea><div class="wmeta"><span id="wtip"></span><span id="wcnt"></span></div></div><button id="wsub" class="go">答え合わせ</button><div id="wres" hidden></div></div>
 <div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
 <div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">わかった！次へ</button></div>
 </div></section>
@@ -413,6 +422,11 @@ function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.m
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
 // レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
 const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+// 書き方の型の図（上から順に組み立てる）
+const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect x="10" y="${10+i*52}" width="300" height="42" rx="12" fill="${['#ffd23f','#7aa2ff','#3fd4b4','#ff8a5c','#c58bff'][i%5]}" fill-opacity=".4"/>`+vT(24,36+i*52,(i+1)+'',`font-size="16" font-weight="900" fill="currentColor"`)+vT(46,30+i*52,h,`font-size="13" font-weight="900" fill="currentColor"`)+vT(46,46+i*52,d,`font-size="10" font-weight="700" fill="currentColor"`)).join(''),title);
+// 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
+// items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
+function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
@@ -1121,12 +1135,30 @@ sv('zaisei',vSteps([{s:c3Shaho(''),c:'社会保障の4つの柱'}]));}
 }__pre("c3");
 // 高校受験 社会：資料・融合
 BVIZ.jshiryo=(q,a,e)=>vSteps([{s:`<div style="font-size:clamp(20px,5.5vw,28px);font-weight:900;text-align:center">${a}</div><p class="jline">${e||''}</p>`,c:/古い順/.test(q)?'年代を書き出してから並べる':/資料|割合|ピラミッド|雨温図/.test(q)?'資料はタイトル・単位から':'地理・歴史・公民をつなげて考える'}]);
+// 入試の記述（資料・理由を説明する・自己採点）
+wdeck('wkiju','記述問題（理由・しくみを説明する）',[
+ {q:'国連の安全保障理事会で、賛成が多数だったのに重要な決議案が採択されないことがある。その理由を書きなさい。',model:'常任理事国は拒否権をもち、常任理事国のうち1か国でも反対すると決議できないから。',keys:[['常任理事国',['常任理事国']],['拒否権',['拒否権']],['1か国でも反対',['1か国','一か国','反対']]],max:60,exp:'茨城県の記述問題のイメージでも出された内容'},
+ {q:'高知平野や宮崎平野で促成栽培が行われる理由と、その利点を書きなさい。',model:'冬でも温暖な気候を生かして野菜を早く育て、ほかの産地の出荷が少ない時期に出荷することで高く売れるから。',keys:[['温暖な気候',['温暖','あたたか']],['出荷時期をずらす',['時期','早く']],['高く売れる',['高く','価格']]],max:70},
+ {q:'冬に日本海側で雪が多くなる理由を、「季節風」「日本海」という言葉を使って書きなさい。',model:'北西の季節風が日本海の上で水蒸気をふくみ、山地にぶつかって雪を降らせるから。',keys:[['季節風',['季節風']],['日本海で水蒸気',['日本海','水蒸気']],['山地にぶつかる',['山']]],max:60},
+ {q:'江戸幕府が参勤交代を定めた目的と、大名にあたえた影響を書きなさい。',model:'大名に1年おきに江戸と領地を往復させて幕府への忠誠を示させた。その結果、大名は多くの費用を使い、財政が苦しくなった。',keys:[['1年おきに江戸と領地',['江戸','1年','一年']],['大名の統制',['統制','忠誠','従わせ']],['費用・財政負担',['費用','財政','負担']]],max:80},
+ {q:'明治政府が地租改正を行った目的を書きなさい。',model:'土地の価格（地価）の3％を地租として現金で納めさせ、国の収入（税収）を安定させるため。',keys:[['地価の3％',['地価','3％','3%']],['現金で納める',['現金']],['税収を安定',['安定','収入']]],max:60},
+ {q:'「一票の格差」が問題とされるのはなぜか。憲法の原則と関連づけて書きなさい。',model:'選挙区によって議員1人あたりの有権者数が大きくちがい、一票の価値が不平等になるため、法の下の平等に反するおそれがあるから。',keys:[['有権者数のちがい',['有権者']],['一票の価値が不平等',['価値','重み','不平等']],['法の下の平等',['平等']]],max:80},
+ {q:'所得税に累進課税が取り入れられている目的を書きなさい。',model:'所得の多い人ほど高い税率をかけることで、所得の格差を小さくするため。',keys:[['所得が多いほど税率が高い',['税率','多い']],['格差を小さくする',['格差']]],max:50},
+ {q:'不景気のとき、政府はどのような財政政策を行うか。理由とあわせて書きなさい。',model:'公共事業をふやしたり減税したりして、企業や家計がお金を使いやすくし、景気を回復させる。',keys:[['公共事業をふやす',['公共事業']],['減税',['減税']],['景気の回復',['景気']]],max:60},
+ {q:'鎖国のもとでも、オランダが長崎で貿易を許された理由を書きなさい。',model:'オランダはキリスト教を布教しなかったから。',keys:[['キリスト教',['キリスト教']],['布教しない',['布教']]],max:40},
+ {q:'三角州が水田や都市として利用されやすい理由を書きなさい。',model:'川が運んだ土砂でできた平らな土地で、水が得やすいから。',keys:[['平らな土地',['平ら']],['水が得やすい',['水']]],max:40},
+ {q:'日本の工業地帯・工業地域が太平洋側の臨海部に多い理由を書きなさい。',model:'原料や燃料の輸入、製品の輸出に船を使うのに便利だから。',keys:[['輸入・輸出',['輸入','輸出']],['船・港',['船','港']]],max:50},
+ {q:'日本の食料自給率が低いことの問題点を書きなさい。',model:'多くの食料を輸入にたよっているため、輸入相手国の不作や紛争などで食料が手に入りにくくなるおそれがある。',keys:[['輸入にたよる',['輸入']],['手に入らなくなるおそれ',['不作','紛争','おそれ','入らな']]],max:70},
+ {q:'日本国憲法で、国会が国権の最高機関とされている理由を書きなさい。',model:'国会は主権者である国民が選挙で選んだ代表者で構成されているから。',keys:[['国民が選挙で選ぶ',['選挙','選ん']],['主権者・代表者',['主権','代表']]],max:50},
+ {q:'地方公共団体の財源のうち、地方交付税交付金が配られる目的を書きなさい。',model:'地方公共団体の間の財政の格差をおさえるため。',keys:[['財政の格差',['格差']],['おさえる・小さく',['おさえ','小さ','調整']]],max:40}]);
 
 bank("jshiryo","資料・並べかえ・融合問題","資料の読み取り問題で、まず確認すべきことは？|資料のタイトル・単位・年代|一番大きい数字だけ,色の好み,資料の作者の名前だけ|何を表した資料かを確かめる\n「割合が増えた」と「量が増えた」の違いについて正しいものは？|割合が増えても量が減ることがある|割合と量は必ず同じ動きをする,量が増えると割合は必ず増える,割合は量の別の言い方|全体の量が変われば一致しない\n地理・歴史・公民の融合：日本の工業地域が太平洋ベルトに集中している理由として正しいものは？|原料の輸入や製品の輸出に便利な臨海部が多いから|雪が多いから,山地が多いから,農業がさかんだから|輸送の便\n次のできごとを古い順に並べたとき、3番目は？（大化の改新・鎌倉幕府の成立・平安京遷都・墾田永年私財法）|平安京遷都|大化の改新,鎌倉幕府の成立,墾田永年私財法|645→743→794→1185頃\n次のできごとを古い順に並べたとき、2番目は？（明治維新・ペリー来航・日清戦争・大日本帝国憲法発布）|明治維新|ペリー来航,日清戦争,大日本帝国憲法発布|1853→1868→1889→1894\n次のできごとを古い順に並べたとき、最後は？（日本国憲法施行・サンフランシスコ平和条約・沖縄返還・国際連合加盟）|沖縄返還|日本国憲法施行,サンフランシスコ平和条約,国際連合加盟|1947→1951→1956→1972\n雨温図で、冬に降水量が多い日本の都市の気候は？|日本海側の気候|太平洋側の気候,瀬戸内の気候,内陸の気候|北西の季節風が雪を降らせる\n人口ピラミッドが「つぼ型」の国の特徴は？|少子高齢化が進んでいる|子どもが非常に多い,人口が急増している,平均寿命が短い|日本はつぼ型\n円高になると、日本の輸出企業にとってどうなる？|不利になる（海外での価格が上がる）|有利になる,影響はない,輸入が減る|円高は輸入に有利\n衆議院の優越が認められていないものは？|憲法改正の発議|予算の議決,条約の承認,内閣総理大臣の指名|憲法改正の発議は両院対等（各議院の総議員の3分の2以上）\n地方公共団体の住民が条例の制定を請求するのに必要な署名は？|有権者の50分の1以上|有権者の3分の1以上,有権者の過半数,有権者の100分の1以上|直接請求権\n需要が供給を上回ると、価格はふつうどうなる？|上がる|下がる,変わらない,0になる|品不足 → 値上がり\n地図の縮尺が2万5千分の1のとき、地図上の4cmは実際には何m？|1000 m|100 m,250 m,4000 m|4 × 25000 ＝ 100000 cm ＝ 1000 m\n世界地図で、緯度0度の線を何という？|赤道|本初子午線,日付変更線,北回帰線|経度0度は本初子午線\n","",{});
 lesson('jshiryo',{p:['資料はタイトル・単位・年代を最初に確認','並べかえは年代を書き出してから','割合と量のちがいに注意'],q:'円高は輸出企業に？',a:'<b>不利</b>（海外での値段が上がる）'});
 
+lesson('wkiju',{p:['資料のどこから何が言えるかを書く','「〜だから」「〜ため」で理由を結ぶ','用語（拒否権・季節風・累進課税など）を正しく使う'],q:'安保理で決議できない理由のキーワード',a:'<b>常任理事国の拒否権</b>',v:wFig([['問いを確認','理由？目的？影響？'],['資料から読み取る','数字・変化・ちがい'],['用語を入れる','教科書の言葉で'],['結論で答える','〜から。／〜ため。']],'社会の記述の組み立て')});
+
 const CONFIG={"storageKey":"ojquest-v1","titles":["受験生ルーキー","基礎固めの達人","総復習ハンター","弱点スレイヤー","過去問ファイター","融合問題マスター","模試の覇者","合格の勇者","志望校の主"],"dailyGoal":15,"speech":false};
-const W=[{"id":"sk","name":"地理① 世界","sub":"世界のすがた・くらし・諸地域","col":"#3fd4b4","sk":["c1-globe","c1-jisa","c1-mapz","c1-japz","c1-climate","c1-religion","c1-uon","c1-asia","c1-europe","c1-world","c1-africa","c1-namerica","c1-samerica","c1-oceania"],"why":{"t":"世界とつながる","s":"世界の地理は、ニュース・旅行・海外の仕事の土台。","u":["入試の地理","ニュース","旅行","海外の仕事"]}},{"id":"nh","name":"地理② 日本","sub":"地図・日本の特色・諸地域","col":"#7aa2ff","sk":["c2-kigoz","c2-shuku","c2-chiiki","c2-chihoz","c2-kenz","c2-kench","c2-kikoz","c2-nihon","c2-kyushu","c2-chushi","c2-kinki","c2-chubu","c2-kanto","c2-tohoku","c2-hokkaido"],"why":{"t":"日本と自分の地域","s":"日本の地理は、茨城をふくめた各地の産業や防災を考える土台。","u":["入試の地理","自分の地域を知る","防災","旅行"]}},{"id":"r1","name":"歴史① 古代〜室町","sub":"中1〜中3","col":"#ff8a5c","sk":["c1-ancient","c1-nara","c1-heian","c1-kamakura","c1-muromachi","c1-azuchi","c1-hord"],"why":{"t":"日本の文化の源","s":"古代〜室町は、日本の文化や仏教、武士の始まり。入試では並べかえ問題がよく出る。","u":["入試の歴史","日本文化","旅行","歴史ドラマ"]}},{"id":"r2","name":"歴史② 江戸〜大正","sub":"中1〜中3","col":"#ffd23f","sk":["c2-edo1","c2-edo2","c2-kaikaku","c2-kindai","c2-kaikoku","c2-portz","c2-meiji","c2-nichiro","c2-senso","c2-taisho","c2-hord2"],"why":{"t":"近代日本ができるまで","s":"江戸から大正は、今の日本のしくみができた時代。原因と結果をつなげて覚えよう。","u":["入試の歴史","今の社会のしくみ","茨城の歴史","歴史ドラマ"]}},{"id":"r3","name":"歴史③ 昭和〜現代","sub":"中1〜中3","col":"#c58bff","sk":["c3-showa","c3-sengo","c3-hord3"],"why":{"t":"今の世界を理解する","s":"昭和以降の歴史は、今のニュースや国際関係を理解するために欠かせない。","u":["入試の歴史","ニュース","平和を考える","家族の歴史"]}},{"id":"km","name":"公民① 憲法と政治","sub":"人権・国会・内閣・裁判所・地方自治","col":"#ff6fa8","sk":["c3-gendai","c3-kenpo","c3-seiji","c3-dhondt","c3-kokkai","c3-sankenz","c3-hourituz","c3-chiho"],"why":{"t":"社会のルールと自分","s":"憲法・人権・政治は、18歳で選挙権を持つ自分に直接関わる。","u":["入試の公民","選挙","自分の権利","ニュース"]}},{"id":"kk","name":"公民② 経済と国際","sub":"市場・財政・国際社会","col":"#6fd08c","sk":["c3-keizai","c3-jukyuz","c3-kawase","c3-zaisei","c3-zeiz","c3-kokusai"],"why":{"t":"お金と世界","s":"経済と国際社会は、物価・仕事・SDGsなど、これからの人生に直結するテーマ。","u":["入試の公民","お金の管理","将来の仕事","SDGs"]}},{"id":"ny","name":"入試実戦","sub":"資料の読み取り・年代の並べかえ","col":"#ff3b5c","sk":["jshiryo"],"why":{"t":"資料を読む力","s":"入試は資料やグラフから答えを導く問題が多い。資料を読む力は、ニュースや仕事のデータを読む力そのもの。","u":["入試の資料問題","ニュースのグラフ","レポート","仕事のデータ"]}}];
+const W=[{"id":"sk","name":"地理① 世界","sub":"世界のすがた・くらし・諸地域","col":"#3fd4b4","sk":["c1-globe","c1-jisa","c1-mapz","c1-japz","c1-climate","c1-religion","c1-uon","c1-asia","c1-europe","c1-world","c1-africa","c1-namerica","c1-samerica","c1-oceania"],"why":{"t":"世界とつながる","s":"世界の地理は、ニュース・旅行・海外の仕事の土台。","u":["入試の地理","ニュース","旅行","海外の仕事"]}},{"id":"nh","name":"地理② 日本","sub":"地図・日本の特色・諸地域","col":"#7aa2ff","sk":["c2-kigoz","c2-shuku","c2-chiiki","c2-chihoz","c2-kenz","c2-kench","c2-kikoz","c2-nihon","c2-kyushu","c2-chushi","c2-kinki","c2-chubu","c2-kanto","c2-tohoku","c2-hokkaido"],"why":{"t":"日本と自分の地域","s":"日本の地理は、茨城をふくめた各地の産業や防災を考える土台。","u":["入試の地理","自分の地域を知る","防災","旅行"]}},{"id":"r1","name":"歴史① 古代〜室町","sub":"中1〜中3","col":"#ff8a5c","sk":["c1-ancient","c1-nara","c1-heian","c1-kamakura","c1-muromachi","c1-azuchi","c1-hord"],"why":{"t":"日本の文化の源","s":"古代〜室町は、日本の文化や仏教、武士の始まり。入試では並べかえ問題がよく出る。","u":["入試の歴史","日本文化","旅行","歴史ドラマ"]}},{"id":"r2","name":"歴史② 江戸〜大正","sub":"中1〜中3","col":"#ffd23f","sk":["c2-edo1","c2-edo2","c2-kaikaku","c2-kindai","c2-kaikoku","c2-portz","c2-meiji","c2-nichiro","c2-senso","c2-taisho","c2-hord2"],"why":{"t":"近代日本ができるまで","s":"江戸から大正は、今の日本のしくみができた時代。原因と結果をつなげて覚えよう。","u":["入試の歴史","今の社会のしくみ","茨城の歴史","歴史ドラマ"]}},{"id":"r3","name":"歴史③ 昭和〜現代","sub":"中1〜中3","col":"#c58bff","sk":["c3-showa","c3-sengo","c3-hord3"],"why":{"t":"今の世界を理解する","s":"昭和以降の歴史は、今のニュースや国際関係を理解するために欠かせない。","u":["入試の歴史","ニュース","平和を考える","家族の歴史"]}},{"id":"km","name":"公民① 憲法と政治","sub":"人権・国会・内閣・裁判所・地方自治","col":"#ff6fa8","sk":["c3-gendai","c3-kenpo","c3-seiji","c3-dhondt","c3-kokkai","c3-sankenz","c3-hourituz","c3-chiho"],"why":{"t":"社会のルールと自分","s":"憲法・人権・政治は、18歳で選挙権を持つ自分に直接関わる。","u":["入試の公民","選挙","自分の権利","ニュース"]}},{"id":"kk","name":"公民② 経済と国際","sub":"市場・財政・国際社会","col":"#6fd08c","sk":["c3-keizai","c3-jukyuz","c3-kawase","c3-zaisei","c3-zeiz","c3-kokusai"],"why":{"t":"お金と世界","s":"経済と国際社会は、物価・仕事・SDGsなど、これからの人生に直結するテーマ。","u":["入試の公民","お金の管理","将来の仕事","SDGs"]}},{"id":"ny","name":"入試実戦","sub":"資料の読み取り・年代の並べかえ","col":"#ff3b5c","sk":["jshiryo","wkiju"],"why":{"t":"資料を読む力","s":"入試は資料やグラフから答えを導く問題が多い。資料を読む力は、ニュースや仕事のデータを読む力そのもの。","u":["入試の資料問題","ニュースのグラフ","レポート","仕事のデータ"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン
@@ -1157,7 +1189,7 @@ const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
 const box=k=>D.cards[k]?D.cards[k].b:0;
 const mastery=sk=>{const cs=cardsOf(sk);return cs.reduce((t,c)=>t+Math.min(box(c.k),5),0)/(cs.length*5)};
 const stars5=sk=>Math.round(mastery(sk)*5);
-const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t)};
+const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t&&!SK[c.sk].write)};
 const dueIn=(sk,t)=>cardsOf(sk).filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t).length;
 // 正解：箱を1つ（すばやく正解なら2つ）進める。ただし同じ日に何度正解しても進むのは1回だけ（間隔をあけた想起だけが記憶を強くするため）
 // 不正解：箱1に戻して翌日に出す
@@ -1167,15 +1199,15 @@ function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
 function buildDaily(){const t=TODAY(),due=dueCards().sort((a,b)=>D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
  const nDue=Math.min(due.length,GOAL-3),nNew=GOAL-nDue,list=due.slice(0,nDue);
- const pools=W.flatMap(w=>w.sk).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
  while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)list.push(p.shift());i++}
  if(list.length<GOAL){const rest=sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k])).sort((a,b)=>box(a.k)-box(b.k));list.push(...rest.slice(0,GOAL-list.length))}
  return interleave(sh(list))}
-function buildWeak(n=10){const seen=CARDS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CARDS;
+function buildWeak(n=10){const CS=CARDS.filter(c=>!SK[c.sk].write),seen=CS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CS;
  return interleave(sh(src).sort((a,b)=>((D.cards[b.k]?.l||0)-box(b.k))-((D.cards[a.k]?.l||0)-box(a.k))).slice(0,n))}
-function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);const t=TODAY();
+function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);if(SK[sk].write){const t=TODAY();const sc=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,3)}const t=TODAY();
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
-function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
+function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
 // ---------- レベル・相棒 ----------
 const TT=CONFIG.titles;
@@ -1279,9 +1311,10 @@ function start(mode,arg){let q=[];
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
- if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen));else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!SK[x.sk].write));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
@@ -1291,6 +1324,16 @@ function next(){if(run.done)return;let c;
  $('#okb').hidden=true;$('#mini').className='minipet';
  if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
+// 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
+const wcount=(q,s)=>q.en?(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length:s.replace(/\s/g,'').length;
+function writeUI(q){const t=$('#wtx');t.value='';t.disabled=false;t.lang=q.en?'en':'ja';t.placeholder=q.en?'Write in English…':'ここに書こう';$('#wsub').hidden=false;$('#wsub').disabled=false;$('#wres').hidden=true;$('#wres').innerHTML='';$('.wbox').className='wbox card';
+ $('#wtip').textContent=q.tip||'';const up=()=>{const n=wcount(q,t.value),u=q.en?'語':'字';$('#wcnt').textContent=(q.min||q.max)?`${n}${u}（${q.min?q.min+'〜':''}${q.max?q.max:''}${u}）`:`${n}${u}`;$('#wcnt').className=(q.min&&n<q.min)||(q.max&&n>q.max)?'bad':'good'};t.oninput=up;up();setTimeout(()=>t.focus(),80)}
+function writeCheck(){const q=run.q,t=$('#wtx'),v=t.value;if(run.lock||!v.trim())return;t.disabled=true;$('#wsub').hidden=true;const n=wcount(q,v),u=q.en?'語':'字';
+ const nv=q.en?v.toLowerCase():kn(v);const rows=q.keys.map(([lab,kws])=>{const hit=kws.some(k=>k==='\n'?/\n\s*\S/.test(v.trim()):nv.includes(q.en?k.toLowerCase():kn(k)));return`<li class="${hit?'hit':'miss'}">${hit?'✓':'？'} ${lab}</li>`}).join('');
+ const lenOk=!((q.min&&n<q.min)||(q.max&&n>q.max));
+ $('#wres').innerHTML=`<div class="card wans"><p class="wl">模範解答</p><p class="wm">${q.model}</p>${q.exp?`<p class="fbx">${q.exp}</p>`:''}</div><div class="card"><p class="wl">チェック（キーワードの目安）</p><ul class="wchk">${rows}<li class="${lenOk?'hit':'miss'}">${lenOk?'✓':'？'} 字数・語数（${n}${u}）</li></ul><p class="note">？ は言いかえて書けていればOK。模範解答とくらべて自分で採点しよう</p></div><div class="wself"><button class="go" data-ws="2">◎ 書けた</button><button class="ghost" data-ws="1">△ おしい</button><button class="ghost" data-ws="0">✕ まだ</button></div>`;
+ $('#wres').hidden=false;if(q.en&&SP.ok)speak(q.model,{el:$('#wres .wm')});setTimeout(()=>$('#wres').scrollIntoView({behavior:'smooth',block:'nearest'}),200)}
+function writeSelf(s){if(run.lock)return;$('#wres .wself').remove();judge(s>=2,$('.wbox'),null)}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
  else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=p.term?false:true;if(p.term)$('#kp').innerHTML=`<button class="ghost ihelp" data-ih="hint">ヒント</button><button class="ghost ihelp" data-ih="mc">選択肢にする</button>`;setTimeout(()=>f.focus(),50)}}
@@ -1321,8 +1364,8 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
- $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ $('#fbH').textContent=q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
+ $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
@@ -1400,6 +1443,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
+ if(b.dataset.ws!==undefined)return writeSelf(+b.dataset.ws);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
@@ -1407,7 +1451,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
