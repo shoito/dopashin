@@ -108,6 +108,7 @@
     "c2-svoo",
     "c2-irr",
     "c2-conj",
+    "c2-conj2",
     "c2-toinf",
     "c2-touse",
     "c2-modal",
@@ -131,10 +132,12 @@
     "c3-svoo3",
     "c3-genkei",
     "c3-kansetsu",
+    "c3-futei3",
     "c3-bunshi",
     "c3-kankei",
     "c3-join",
-    "c3-katei"
+    "c3-katei",
+    "c3-katei3b"
    ]
   },
   {

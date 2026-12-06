@@ -31,6 +31,10 @@
     {
       "id": "qto2",
       "name": "疑問詞＋to・be＋形容詞＋that"
+    },
+    {
+      "id": "conj2",
+      "name": "接続詞（when・if・because・that・so・but）"
     }
   ],
   "worlds": [
@@ -52,7 +56,8 @@
       "sub": "接続詞 when・if・because・that",
       "col": "#7aa2ff",
       "sk": [
-        "conj"
+        "conj",
+        "conj2"
       ]
     },
     {

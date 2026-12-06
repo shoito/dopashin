@@ -20,3 +20,4 @@ lesson('slisten',{p:['主語と動詞の形（will・was・must など）に注�
 lesson('talk2',{p:['許可：May I 〜? 依頼：Could you 〜?','道：Could you tell me how to get to 〜? — Take 〜. Change trains at 〜.','お礼：Thank you for 〜ing. — My pleasure.'],q:'写真をとってもよろしいですか',a:'<b>May I take a picture?</b>'});
 lesson('qto2',{p:['how to 〜：〜のしかた','what / where / when / which to 〜','I\'m glad that 〜 / I\'m sure that 〜'],q:'この機械の使い方',a:'<b>how to use</b> this machine'});
 lesson('read2',{p:['問いの疑問詞に注目（Why → because、How long → for 〜）','However / But のあとが筆者の言いたいこと','受け身・不定詞・比較など習った文法が手がかり'],q:'Why do visitors come?',a:'<b>To see real rockets.</b>'});
+lesson('conj2',{p:['when（〜するとき）・if（もし〜なら）・because（なぜなら）','that（〜ということ）：think that / know that / hope that','if や when の中では、未来のことも現在形'],q:'もし明日雨なら',a:'<b>If it rains</b> tomorrow, …'});

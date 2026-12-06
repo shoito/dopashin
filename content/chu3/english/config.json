@@ -32,6 +32,14 @@
     {
       "id": "svoo3",
       "name": "SVOC・SVOO（that / what）"
+    },
+    {
+      "id": "futei3",
+      "name": "不定詞の文・間接疑問"
+    },
+    {
+      "id": "katei3b",
+      "name": "仮定法（I wish・If 〜 were）"
     }
   ],
   "worlds": [
@@ -55,7 +63,8 @@
       "col": "#3fd4b4",
       "sk": [
         "genkei",
-        "kansetsu"
+        "kansetsu",
+        "futei3"
       ]
     },
     {
@@ -75,7 +84,8 @@
       "sub": "仮定法",
       "col": "#c58bff",
       "sk": [
-        "katei"
+        "katei",
+        "katei3b"
       ]
     },
     {

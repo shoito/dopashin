@@ -52,3 +52,5 @@ def('slisten','英文の聞き取り',()=>{const k=pick(ESK)[0],it=pick(ESD[k]);
 BVIZ.talk2=eBankViz('場面ごとのていねいな言い方');
 BVIZ.qto2=eBankViz('疑問詞 ＋ to ＋ 原形 / be ＋ 形容詞 ＋ that 〜');
 readDeck('read2','長文を読む',EPSG2);
+
+BVIZ.conj2=eBankViz('接続詞：when（とき）・if（もし）・because（なぜなら）・that（〜ということ）');
