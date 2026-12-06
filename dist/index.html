@@ -45,7 +45,7 @@ a{color:inherit}
 .room:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
 .room .av{width:64px;height:64px;border-radius:16px;background:var(--c);display:grid;place-items:center;overflow:hidden}
 .room .av .mon{width:62px;height:62px}
-.room b{display:block;font-size:19px;font-weight:900;line-height:1.3}.room small{display:block;color:var(--mut);font-size:12px;font-weight:700;line-height:1.4}
+.room b{display:block;font-size:19px;font-weight:900;line-height:1.3}.room small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:12px;font-weight:700;line-height:1.4}
 .st{font-size:13px;font-weight:900;border-radius:99px;padding:6px 12px;white-space:nowrap}
 .st.due{background:var(--beni);color:#fff}.st.done{background:var(--take);color:#fff}.st.new{background:var(--soft)}
 .room.next{background:#fff6dc;box-shadow:0 3px 0 var(--yama-d)}
@@ -237,7 +237,7 @@ function render(){const subs=all.filter(s=>s.course===cur);
  const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
  document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
   const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
-  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av">${monster(s.key+'-pet',{stage:st?stageOf(L):0,rarity:L>=15?'SR':L>=10?'R':'N'})}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline)}</small></span>${chip}</a>`}).join('');
+  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av">${monster(s.key+'-pet',{stage:st?stageOf(L):0,rarity:L>=15?'SR':L>=10?'R':'N'})}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
  document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
 const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('dopa-course',id)}catch(e){}render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});
