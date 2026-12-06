@@ -23,3 +23,5 @@ BVIZ.kanyo=(q,a)=>{const m=/「(.+?)」/.exec(q);return m?vSteps([{s:jBig(m[1])+
 BVIZ.bunpo3=(q,a)=>{const m=/「(.+?)」の「(.+?)」/.exec(q);if(m)return vSteps([{s:jBig(m[1].replace(m[2],`<span class="sp-add">${m[2]}</span>`)),c:`→ ${a}`}]);if(/品詞|連体詞|副詞/.test(q+a)&&typeof jHinshi==='function')return jHinshi(a);return null};
 // ===== 言葉と情報（和語・漢語・外来語、言葉の変化、情報の信頼性、合意形成、送り仮名） =====
 BVIZ.gengo3=(q,a,e)=>vSteps([{s:jBig(a.slice(0,20))+`<p class="jline">${(e||'').slice(0,60)}</p>`,c:/和語|漢語|外来語/.test(q+a)?'和語（訓）・漢語（音）・外来語（カタカナ）':/送り仮名/.test(q)?'送り仮名のきまり':/信頼|出典|根拠/.test(q+a)?'情報の信頼性を確かめる':/話し合い|合意/.test(q)?'合意形成':'言葉の使い方'}]);
+
+{const o3=BVIZ.gengo3;BVIZ.gengo3=(q,a,e,w)=>{const s=q+a,m=q.match(/「(.+?)」「(.+?)」「(.+?)」/);if(/和語|漢語|外来語/.test(s)){let ex=null;if(m){const xs=[m[1],m[2],m[3]];const kat=xs.find(x=>/^[ァ-ヶー]+$/.test(x)),kan=xs.find(x=>/^[一-龥]+$/.test(x)),wa=xs.find(x=>x!==kat&&x!==kan);if(kat&&kan&&wa)ex=[wa,kan,kat]}return vSteps([{s:jGoshu(ex,['和語','漢語','外来語'].find(k=>q.includes(k+'は'))||''),c:(e||'').replace(/<[^>]+>/g,'')}])}const k=jInfoKind(s);return k?vSteps([{s:jInfo(k),c:(e||'')}]):o3(q,a,e,w)}}

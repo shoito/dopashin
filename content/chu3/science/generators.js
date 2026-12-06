@@ -59,3 +59,12 @@ BVIZ.ene=(q,a)=>{const s=q+a;if(/滑車/.test(s))return u3Pulley(/動滑車/.tes
 BVIZ.tentai=(q,a)=>{const s=q+a;if(/北極星|北の空/.test(s))return u3Sky('北',3,true);if(/夏至|冬至|春分|季節|地軸/.test(s))return u3Orbit(['夏至','冬至','春分','秋分'].find(k=>s.includes(k))||'');if(/南中高度/.test(s))return u3Alt(35,'夏至');return null};
 BVIZ.uchu=(q,a)=>{const s=q+a;if(/月/.test(s)&&/満月|新月|上弦|下弦|日食|月食/.test(s))return u3Moon(/満月|月食/.test(s)?4:/上弦/.test(s)?2:/下弦/.test(s)?6:0);if(/金星|明星/.test(s))return u3Venus(/明け/.test(s)?3:1);return null};
 BVIZ.shizen=(q,a)=>{const s=q+a;if(/食物連鎖|生産者|消費者|ピラミッド/.test(s))return u3Pyr(/生産者/.test(a)?'植物':/草食/.test(a)?'草食':/肉食/.test(a)?'肉食':'');return null};
+
+// 図で解説（追加）
+const c3r=(fn)=>(q,a,e)=>{const r=fn(q+a,a);return r?vSteps([{s:r,c:e||''}]):null};
+{const oE=BVIZ.ene,oU=BVIZ.uchu,oT=BVIZ.tentai,oS=BVIZ.shizen,oI=BVIZ.iden;
+BVIZ.ene=(q,a,e,w)=>(/定滑車|動滑車/.test(q+a)?oE(q,a,e,w):null)||c3r((s,a)=>/ふりこ|振り子|力学的|ジェットコースター|位置エネルギー|運動エネルギー/.test(s)?u3Pend(/力学的/.test(s)?'力学':/運動エネルギー/.test(a)?'運動':''):/伝導|対流|放射/.test(s)?u3Heat(['伝導','対流','放射'].find(k=>a.includes(k))||''):/変換効率|割合/.test(s)?u3Conv(['化学','熱','運動','電気'],40):/保存|変換|発電/.test(s)?u3Conv(['電気','光','熱']):/摩擦/.test(s)?u3Conv(['運動','熱']):/水平に歩|仕事は？/.test(s)?u3Work('0'):/仕事率/.test(s)?u3Work('率'):/仕事の原理|道具/.test(s)?u3Pulley('動滑車',20,1):/仕事/.test(s)?u3Work():null)(q,a,e);
+BVIZ.uchu=(q,a,e,w)=>oU(q,a,e,w)||c3r((s,a)=>/日食|月食/.test(s)?u3Eclipse(/日食/.test(a)?'日食':'月食'):/惑星|木星|土星|地球型|木星型/.test(s)?u3Solar(/地球型|土星/.test(s)?'地球型':PLAN.find(p=>a.includes(p[0]))?.[0]||''):/月/.test(s)?u3Moon(0):null)(q,a,e);
+BVIZ.tentai=(q,a,e,w)=>oT(q,a,e,w)||c3r((s)=>/日周運動|南の空|南中|天球|東から/.test(s)?u3Sky('南',3,true):/公転|黄道|星座|季節/.test(s)?u3Orbit(''):/自転/.test(s)?u3Sky('南',3,true):null)(q,a,e);
+BVIZ.shizen=(q,a,e,w)=>oS(q,a,e,w)||c3r((s,a)=>/分解者|有機物を無機物|循環|呼吸|光合成/.test(s)?u3Cycle(/分解/.test(s)?'分解者':/生産者/.test(a)?'生産者':/消費者/.test(a)?'消費者':''):/温暖化|温室効果|二酸化炭素/.test(s)?u3Ghg():/発電|化石燃料|再生可能|バイオ|水素|燃料電池/.test(s)?u3Conv(/燃料電池/.test(s)?['化学','電気']:/太陽光/.test(s)?['光','電気']:['化学','熱','運動','電気']):/食物網|数量|多い/.test(s)?u3Pyr(/生産者/.test(a)?'植物':''):null)(q,a,e);
+BVIZ.iden=(q,a,e,w)=>{const s=q+a;if(/aa をかけ|Aa と aa|1：1/.test(s))return u3Punnett('Aa','aa');if(/AA と aa/.test(s))return u3Punnett('AA','aa');return oI(q,a,e,w)||c3r((s,a)=>/DNA|遺伝子/.test(s)?u3DNA():/相同|前あし|痕跡|後ろあし/.test(s)?u3Homo():/進化|始祖鳥|魚類|両生類/.test(s)?u3Evo(/始祖鳥/.test(s)?'鳥類':''):/純系|顕性|潜性|分離|メンデル|遺伝/.test(s)?u3Punnett('Aa','Aa'):null)(q,a,e)}}
