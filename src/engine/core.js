@@ -52,4 +52,8 @@ const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect 
 // 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
 // items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
 function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
+// スピーキング：指定ワールドの英語の問題から文を借りて「言ってみよう」にする（音声認識が使える端末だけ表示）
+function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で言ってみよう'),target:t,ansH:t,say:t,ch:[],ok:-1,traps:[],exp:'赤い単語は、お手本を聞いてからまねしよう'});
+ def(id,name,()=>{let pool=W.filter(w=>worldIds.includes(w.id)).flatMap(w=>w.sk);if(!pool.length)pool=W.flatMap(w=>w.sk);pool=pool.filter(s=>SK[s]&&!SK[s].speak&&!SK[s].listen&&!SK[s].write);
+  for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};

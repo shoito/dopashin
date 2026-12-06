@@ -97,7 +97,7 @@ footer a{font-weight:700}
 <li>問題と解説はオリジナルです。学校の進度に合わない単元があれば、飛ばして大丈夫です。</li>
 </ul></div></section>
 </main>
-<footer class="wrap">ドパシン｜<a href="https://github.com/shoito/dopashin">GitHub</a></footer>
+<footer class="wrap">ドパシン｜<a href="https://github.com/shoito/dopashin">GitHub</a><br><small>キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</small></footer>
 
 <script>
 {
@@ -155,6 +155,10 @@ const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect 
 // 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
 // items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
 function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
+// スピーキング：指定ワールドの英語の問題から文を借りて「言ってみよう」にする（音声認識が使える端末だけ表示）
+function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で言ってみよう'),target:t,ansH:t,say:t,ch:[],ok:-1,traps:[],exp:'赤い単語は、お手本を聞いてからまねしよう'});
+ def(id,name,()=>{let pool=W.filter(w=>worldIds.includes(w.id)).flatMap(w=>w.sk);if(!pool.length)pool=W.flatMap(w=>w.sk);pool=pool.filter(s=>SK[s]&&!SK[s].speak&&!SK[s].listen&&!SK[s].write);
+  for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 // SVG で自動生成するキャラクター。同じ種（seed）からは必ず同じキャラができる。
 // デザイン：しずく形のやわらかい体、落ち着いた和の色、白く光る点の目（口はなし）、小さな手足、旅と勉強の小物

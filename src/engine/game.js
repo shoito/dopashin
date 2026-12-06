@@ -20,6 +20,9 @@ const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
 
 // ---------- カードと間隔反復 ----------
 const INT=[0,1,2,4,7,14,30,60,120];// 箱（b）ごとの次の出題までの日数
+// 音声認識（使えない端末ではスピーキングのスキルを出さない）
+const SR=typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
+if(!SR)for(const w of W)w.sk=w.sk.filter(sk=>!SK[sk]||!SK[sk].speak);
 const CARDS=[],CARD={};
 for(const w of W)for(const sk of w.sk){const S=SK[sk];(S.keys||[sk]).forEach((k,i)=>{const c={k,sk,w:w.id,i:S.keys?i:-1};CARDS.push(c);CARD[k]=c})}
 const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
@@ -127,7 +130,7 @@ function speak(t,o={}){return new Promise(res=>{if(!t||!SP.ok||(!D.snd&&!o.force
   u.onboundary=e=>{if(ws.length&&(!e.name||e.name==='word'))mark(e.charIndex)};
   let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);ws.forEach(w=>w.classList.remove('on'));res()};
   u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+t.length*110/u.rate);SP.unlocked=true;speechSynthesis.speak(u)}catch(e){res()}})}
-const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button></span>`;
+const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button>${SR&&k===''?'<button class="sayb" data-mic="1">🎤 まねする</button>':''}</span><span class="micout"></span>`;
 const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
 let modals=[];function modal(html,btn){modals.push([html,btn]);if(modals.length===1)nextModal()}
@@ -151,6 +154,7 @@ function next(){if(run.done)return;let c;
  if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!SK[x.sk].write));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ const isS=q.type==='speak';$('#spk').hidden=!isS;if(isS){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#wr').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent='スピーキング';speakUI(q);progress();hud();return}
  const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
@@ -163,6 +167,25 @@ function next(){if(run.done)return;let c;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
 const wcount=(q,s)=>q.en?(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length:s.replace(/\s/g,'').length;
+// スピーキング：聞きとった英語とお手本を単語ごとにくらべる
+const SEXP={"i'm":'i am',"you're":'you are',"he's":'he is',"she's":'she is',"it's":'it is',"we're":'we are',"they're":'they are',"don't":'do not',"doesn't":'does not',"didn't":'did not',"can't":'can not',cannot:'can not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"weren't":'were not',"won't":'will not',"i'll":'i will',"let's":'let us',"that's":'that is',"what's":'what is',"i've":'i have',"haven't":'have not',"hasn't":'has not'};
+const SNUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const stoks=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean).flatMap(w=>(SEXP[w]||(/^\d+$/.test(w)&&+w<=20?SNUMW[+w]:w)).split(' ')).map(w=>w.replace(/^'+|'+$/g,''));
+function smatch(target,heard){const T=stoks(target),H=stoks(heard),L=Array.from({length:T.length+1},()=>Array(H.length+1).fill(0));
+ for(let i=T.length-1;i>=0;i--)for(let j=H.length-1;j>=0;j--)L[i][j]=T[i]===H[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ok=Array(T.length).fill(false);let i=0,j=0;while(i<T.length&&j<H.length){if(T[i]===H[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{T,ok,score:T.length?ok.filter(Boolean).length/T.length:0}}
+function listenOnce(){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};try{try{speechSynthesis.cancel()}catch(e){}const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=4;
+ r.onresult=e=>fin({alts:[...e.results[0]].map(a=>a.transcript)});r.onerror=e=>fin({err:e.error});r.onend=()=>fin({alts:[]});r.start();setTimeout(()=>{try{r.stop()}catch(e){}},9000)}catch(e){fin({err:'start'})}})}
+function smarkHtml(m,target){const o=String(target||'').split(/\s+/).filter(Boolean),W2=o.length===m.T.length?o:m.T;return W2.map((w,i)=>`<span class="${m.ok[i]?'sOk':'sNg'}">${esc(w)}</span>`).join(' ')}
+async function speakTry(target,outEl,btn){if(btn.dataset.busy)return null;btn.dataset.busy=1;const lab=btn.innerHTML;btn.innerHTML='🎙️ 聞いています…';btn.classList.add('rec');const r=await listenOnce();btn.innerHTML=lab;btn.classList.remove('rec');delete btn.dataset.busy;
+ if(r.err){outEl.innerHTML=`<p class="note">${/not-allowed|service-not-allowed/.test(r.err)?'マイクが使えません。ブラウザでマイクを許可するか、GitHub Pages 版で開いてください。':r.err==='no-speech'?'声が聞こえなかったよ。もう一度！':'うまく聞きとれませんでした（'+esc(r.err)+'）'}</p>`;return null}
+ if(!r.alts.length){outEl.innerHTML='<p class="note">声が聞こえなかったよ。もう一度！</p>';return null}
+ const best=r.alts.map(a=>smatch(target,a)).sort((a,b)=>b.score-a.score)[0],pc=Math.round(best.score*100);
+ outEl.innerHTML=`<div class="sres"><b class="${pc>=80?'good':'bad'}">${pc}%</b> <span class="sw">${smarkHtml(best,target)}</span><p class="note">聞きとった英語：${esc(r.alts[0])}</p></div>`;return best}
+function speakUI(q){run.sTry=0;$('#spT').innerHTML=kara(q.target);$('#spR').innerHTML='<p class="note">🔊 で聞いてから、🎤 をおして英語で言おう（80%以上で合格）</p>';$('#spM').disabled=false;$('#spSkip').disabled=false;$('#spT').className='card spT'}
+async function speakGo(){const q=run.q;if(run.lock)return;const m=await speakTry(q.target,$('#spR'),$('#spM'));if(!m)return;run.sTry++;
+ if(m.score>=.8){$('#spM').disabled=true;$('#spSkip').disabled=true;setTimeout(()=>judge(true,$('#spT'),null),700)}else if(run.sTry>=3){$('#spM').disabled=true;$('#spSkip').disabled=true;setTimeout(()=>judge(false,$('#spT'),null),900)}else $('#spR').insertAdjacentHTML('beforeend','<p class="note">赤い単語に気をつけて、もう一度！</p>')}
 function writeUI(q){const t=$('#wtx');t.value='';t.disabled=false;t.lang=q.en?'en':'ja';t.placeholder=q.en?'Write in English…':'ここに書こう';$('#wsub').hidden=false;$('#wsub').disabled=false;$('#wres').hidden=true;$('#wres').innerHTML='';$('.wbox').className='wbox card';
  $('#wtip').textContent=q.tip||'';const up=()=>{const n=wcount(q,t.value),u=q.en?'語':'字';$('#wcnt').textContent=(q.min||q.max)?`${n}${u}（${q.min?q.min+'〜':''}${q.max?q.max:''}${u}）`:`${n}${u}`;$('#wcnt').className=(q.min&&n<q.min)||(q.max&&n>q.max)?'bad':'good'};t.oninput=up;up();setTimeout(()=>t.focus(),80)}
 function writeCheck(){const q=run.q,t=$('#wtx'),v=t.value;if(run.lock||!v.trim())return;t.disabled=true;$('#wsub').hidden=true;const n=wcount(q,v),u=q.en?'語':'字';
@@ -201,7 +224,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- $('#fbH').textContent=q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
+ $('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
@@ -281,6 +304,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
  if(b.dataset.ws!==undefined)return writeSelf(+b.dataset.ws);
+ if(b.dataset.mic){const q=run&&run.q;if(q&&q.say){const o=b.closest('#sayrow,.sheet-in')?.querySelector('.micout')||b.parentNode;speakTry(q.say,o,b)}return}
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
@@ -288,7 +312,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;

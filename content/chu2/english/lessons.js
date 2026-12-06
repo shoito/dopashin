@@ -21,3 +21,5 @@ lesson('talk2',{p:['許可：May I 〜? 依頼：Could you 〜?','道：Could yo
 lesson('qto2',{p:['how to 〜：〜のしかた','what / where / when / which to 〜','I\'m glad that 〜 / I\'m sure that 〜'],q:'この機械の使い方',a:'<b>how to use</b> this machine'});
 lesson('read2',{p:['問いの疑問詞に注目（Why → because、How long → for 〜）','However / But のあとが筆者の言いたいこと','受け身・不定詞・比較など習った文法が手がかり'],q:'Why do visitors come?',a:'<b>To see real rockets.</b>'});
 lesson('conj2',{p:['when（〜するとき）・if（もし〜なら）・because（なぜなら）','that（〜ということ）：think that / know that / hope that','if や when の中では、未来のことも現在形'],q:'もし明日雨なら',a:'<b>If it rains</b> tomorrow, …'});
+
+lesson('speak2',{p:['🔊 お手本を聞いてから、🎤 をおして英語で言う','聞きとれた単語は緑、ちがった単語は赤で表示','80%以上で合格。赤い単語だけもう一度まねしよう'],q:'英語を言うときのコツ',a:'<b>まず聞いて、まねして、大きな声で</b>',v:wFig([['お手本を聞く','🔊 ゆっくりでもOK'],['まねして言う','🎤 をおしてはっきり'],['赤い単語を確認','聞きまちがえやすい音に注意'],['もう一度','3回までチャレンジ']],'スピーキングの手順')});

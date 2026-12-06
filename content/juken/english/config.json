@@ -154,11 +154,14 @@
     "c2-read2",
     "c2-there",
     "c2-pprog",
+    "c2-speak2",
     "c3-talk3",
     "c3-read3",
     "c3-slisten3",
+    "c3-speak3",
     "c1-listen",
-    "c1-ldict"
+    "c1-ldict",
+    "c1-speak1"
    ]
   },
   {
