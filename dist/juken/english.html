@@ -287,6 +287,14 @@ span.a-pop{display:inline-block}
 .urow .uopt{flex:none;text-align:center}
 
 .kp .ihelp{grid-column:span 2;min-height:44px;font-size:15px}.ihint{grid-column:span 2;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:var(--beni)}
+.wbox{margin-top:16px;padding:10px 12px;border-radius:18px;box-shadow:inset 0 0 0 3px var(--line)}.wbox:focus-within{box-shadow:inset 0 0 0 3px #5b8cff}
+.wbox textarea{width:100%;min-height:150px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;line-height:1.7;resize:vertical}.wbox textarea:focus{outline:none}
+.wbox.right{box-shadow:inset 0 0 0 3px var(--take)}.wbox.wrong{box-shadow:inset 0 0 0 3px var(--beni)}
+.wmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;opacity:.85}.wmeta .bad{color:var(--beni)}.wmeta .good{color:var(--take)}
+#wsub{margin-top:12px}#wres{margin-top:14px;display:grid;gap:10px}#wres .card{padding:14px 16px}.wl{font-size:12px;font-weight:900;opacity:.7;margin:0 0 6px}.wm{font-size:16px;line-height:1.8;margin:0;font-weight:700}
+.wchk{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:800}.wchk .hit{color:var(--take)}.wchk .miss{color:#b7791f}
+.wself{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.wself button{min-height:52px;font-size:16px}
+.wmeta{flex-wrap:wrap}#wcnt{white-space:nowrap;margin-left:auto}.wself button{white-space:nowrap;font-size:15px;padding:0 6px}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -324,6 +332,7 @@ span.a-pop{display:inline-block}
 <div id="ch" class="choices"></div>
 <div id="ord" hidden><div id="oa" class="oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
 <div id="inp" hidden><div class="ibox"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="答え"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="wr" hidden><div class="wbox card"><textarea id="wtx" rows="6" spellcheck="false" aria-label="答えを書く"></textarea><div class="wmeta"><span id="wtip"></span><span id="wcnt"></span></div></div><button id="wsub" class="go">答え合わせ</button><div id="wres" hidden></div></div>
 <div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
 <div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">わかった！次へ</button></div>
 </div></section>
@@ -413,6 +422,11 @@ function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.m
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
 // レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
 const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+// 書き方の型の図（上から順に組み立てる）
+const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect x="10" y="${10+i*52}" width="300" height="42" rx="12" fill="${['#ffd23f','#7aa2ff','#3fd4b4','#ff8a5c','#c58bff'][i%5]}" fill-opacity=".4"/>`+vT(24,36+i*52,(i+1)+'',`font-size="16" font-weight="900" fill="currentColor"`)+vT(46,30+i*52,h,`font-size="13" font-weight="900" fill="currentColor"`)+vT(46,46+i*52,d,`font-size="10" font-weight="700" fill="currentColor"`)).join(''),title);
+// 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
+// items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
+function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
@@ -1437,13 +1451,31 @@ const EPSGJ=[
  qs:[['What is Kenta\'s speech about?','Food waste.','Shopping in Tsukuba.|Cooking at home.|Japanese food culture.','1文目で話題を示している',0],['What did Kenta\'s family start doing?','Writing a shopping list.','Growing vegetables.|Eating out more.|Buying more food.','so that 〜 ＝ 〜するように',3],['Which is Kenta\'s opinion?','Small actions can change the world.','Food waste is not a problem.|Shopping lists are useless.|Japan throws away no food.','I think 〜 が意見',4]]}];
 readDeck('jread','入試の長文',EPSGJ);
 BVIZ.jtaiwa=eBankViz('対話の流れに合う返事を選ぶ');
+// 入試の英作文（条件英作文・和文英訳・自己採点）
+wdeck('weisaku','条件英作文・和文英訳',[
+ {q:'あなたが好きな季節と、その理由を英語で書きなさい。（2文以上・15語以上）',model:'I like summer the best. I can swim in the sea and enjoy fireworks with my friends.',keys:[['季節を書いた',['spring','summer','fall','autumn','winter']],['好きだと言う',['like','favorite']],['理由（because / I can など）',['because','can','so']]],min:15,en:true,tip:'2文以上・15語以上',exp:'1文目で答え（I like 〜）、2文目で理由。because ＋ 主語 ＋ 動詞 でも書ける'},
+ {q:'休日にしたいことを、理由もふくめて英語で書きなさい。（2文以上・15語以上）',model:'I want to go to Mt. Tsukuba with my family. I want to see the beautiful view from the top of the mountain.',keys:[['want to ＋ 動詞',['want to']],['だれと・どこで',['with','to','at','in']],['理由',['because','want to see','so','it is']]],min:15,en:true,tip:'want to ＋ 動詞の原形'},
+ {q:'「中学生は毎日朝食を食べるべきだ」という意見に賛成か反対か、理由を1つ以上つけて英語で書きなさい。（20語以上）',model:'I agree with this idea. Breakfast gives us energy for the morning. If we eat breakfast, we can study hard at school.',keys:[['賛成／反対を言う',['agree','disagree','think']],['理由',['because','gives','if','so']],['具体的な内容',['energy','study','health','healthy','school']]],min:20,en:true,tip:'I agree / I don’t agree で始めると書きやすい'},
+ {q:'あなたの町の好きな場所を、外国から来た友達に英語で紹介しなさい。（3文・20語以上）',model:'I will tell you about Tsukuba Space Center. You can learn a lot about rockets there. I think you will like it.',keys:[['場所の名前',['center','park','museum','station','mountain','mt.','lake','shrine','temple','library']],['そこでできること（can）',['can']],['すすめる一言',['think','should','like','enjoy']]],min:20,en:true,tip:'場所 → できること → すすめる'},
+ {q:'将来の夢を、その理由もふくめて英語で書きなさい。（2文以上・15語以上）',model:'I want to be a doctor in the future. I want to help many sick people.',keys:[['want to be ＋ 職業',['want to be','become']],['理由',['because','help','want to','like']]],min:15,en:true},
+ {q:'あなたが学校生活でいちばん楽しかった行事を英語で書きなさい。（2文以上・15語以上）',model:'The school festival was the most fun event for me. My class worked together to make a play, and many people enjoyed it.',keys:[['行事の名前',['festival','trip','sports day','event','contest','camp']],['過去形で書いた',['was','were','enjoyed','worked','went','had','made']],['どう感じたか・何をしたか',['fun','enjoy','happy','together','made']]],min:15,en:true,tip:'過去のことなので過去形'},
+ {q:'和文英訳：「私は毎朝6時に起きます。」',model:'I get up at six every morning.',keys:[['get up / wake up',['get up','wake up']],['at six',['at six','at 6']],['every morning',['every morning']]],en:true,exp:'時刻は at、「毎朝」は every morning（前置詞はいらない）'},
+ {q:'和文英訳：「この本は私の兄によって書かれました。」',model:'This book was written by my brother.',keys:[['受け身 was ＋ 過去分詞',['was written']],['by ＋ 人',['by my brother']]],en:true,exp:'受け身：be動詞 ＋ 過去分詞 ＋ by 〜'},
+ {q:'和文英訳：「私は2年間ずっと英語を勉強しています。」',model:'I have been studying English for two years.',keys:[['現在完了（have ＋ 過去分詞／have been 〜ing）',['have studied','have been studying']],['for two years',['for two years','for 2 years']]],en:true,exp:'継続は have ＋ 過去分詞（have been ＋ 〜ing でもよい）。期間は for'},
+ {q:'和文英訳：「彼女は私たちのクラスでいちばん背が高い。」',model:'She is the tallest in our class.',keys:[['the tallest',['the tallest']],['in our class',['in our class']]],en:true,exp:'最上級：the ＋ 〜est ＋ in（集団・場所）／ of（複数）'},
+ {q:'和文英訳：「あなたは何をすればよいか知っていますか。」',model:'Do you know what to do?',keys:[['Do you know',['do you know']],['what to do',['what to do']]],en:true,exp:'疑問詞 ＋ to ＋ 動詞の原形'},
+ {q:'和文英訳：「もし私が鳥なら、あなたのところへ飛んでいけるのに。」',model:'If I were a bird, I could fly to you.',keys:[['If I were',['if i were']],['could ＋ 原形',['could fly']]],en:true,exp:'仮定法過去：If ＋ 主語 ＋ were（過去形）, 主語 ＋ could / would ＋ 原形'},
+ {q:'和文英訳：「テニスをしている男の子は私の弟です。」',model:'The boy playing tennis is my brother.',keys:[['the boy playing tennis（後ろから説明）',['boy playing tennis','boy who is playing tennis']],['is my brother',['is my brother']]],en:true,exp:'名詞 ＋ 〜ing（〜している…）。who is playing でもよい'},
+ {q:'和文英訳：「これは私が昨日買ったかばんです。」',model:'This is the bag I bought yesterday.',keys:[['the bag ＋ (that) I bought',['bag i bought','bag that i bought','bag which i bought']],['yesterday',['yesterday']]],en:true,exp:'関係代名詞 that / which は省略できる'}]);
 
 bank("jtaiwa","対話文・条件英作文","A: Can I borrow your pen? B: （　）Here you are.|Sure.|No, thank you.,I'm sorry to hear that.,You're welcome.|許可を求められて応じる\nA: I have a bad cold. B: （　）|That's too bad.|That's great.,Me, too. I'm happy.,Here you are.|相手を気づかう\nA: Thank you for your help. B: （　）|You're welcome.|Thank you.,Yes, please.,I don't think so.|お礼への返事\nA: Shall we go to the library? B: （　）|Yes, let's.|Yes, I shall.,No, you shall not.,Here it is.|Shall we 〜? への返事\nA: Would you like some more cake? B: （　）I'm full.|No, thank you.|Yes, please.,Sure, I'd love it.,Yes, I would like it more.|断るとき\nA: How long have you lived in Tsukuba? B: （　）|For five years.|Five years ago.,Last year.,In five years.|How long → For 〜\nA: Have you ever been to Kyoto? B: （　）I went there last year.|Yes, I have.|No, I haven't.,Yes, I did.,No, I didn't.|現在完了の疑問文には have で答える\nA: Which do you like better, cats or dogs? B: （　）|I like dogs better.|Yes, I do.,I like both of them better.,Dogs are bigger.|比較の疑問文\nA: Whose bag is this? B: （　）|It's Ken's.|It's Ken.,It's for Ken.,Yes, it is.|持ち主を答える\nA: What's wrong? B: （　）|I lost my wallet.|I'm fine, thank you.,That's right.,It's sunny.|どうしたの？への答え\nA: How about going shopping tomorrow? B: （　）I have club practice.|Sorry, I can't.|Sounds good!,Of course.,Yes, I'm free.|断る理由が続く\nA: I'm going to visit Canada next month. B: （　）|Have a nice trip!|Welcome back!,Nice to meet you.,Long time no see.|旅に出る人へ\n（条件英作文）「あなたの好きな季節とその理由」を書くとき、最初の文として適切なものは？|My favorite season is spring.|I like spring is my favorite.,Spring favorite my season.,My favorite is season spring.|主張 → 理由（because 〜 / I have two reasons.）\n（条件英作文）理由を書くときのつなぎとして適切なものは？|I have two reasons. First, ...|Because. First is,I think so because of reason,Reason is two|理由は具体的に2つ\n","",{});
 lesson('jtaiwa',{p:['空所の前後の文を必ず読む（理由・断り・お礼など）','疑問文の形で答えの形が決まる（Have you 〜? → Yes, I have.）','英作文：主張 → 理由2つ → まとめ'],q:'A: How long have you lived here? B: （　）',a:'<b>For five years.</b>'});
 lesson('jread',{p:['先に問いを読み、探す情報を決める','However / But のあと、I think のあとが大事','根拠の文を見つけてから選ぶ'],q:'What problem do some people point out?',a:'However のあとの文を探す'});
 
+lesson('weisaku',{p:['1文目で質問にまっすぐ答える（I like 〜 / I agree 〜）','2文目以降で理由・具体例（because 〜 / I can 〜）','知っている単語と文法で書く。むずかしい日本語は言いかえる'],q:'「好きな季節は？」への1文目',a:'<b>I like summer the best.</b>',v:wFig([['答え','I like 〜 / I want to 〜 / I agree'],['理由','because 〜 / It is 〜'],['具体例・つけたし','I can 〜 / For example, 〜'],['見直し','主語と動詞・三単現のs・時制・語数']],'英作文の組み立て')});
+
 const CONFIG={"storageKey":"ejquest-v1","titles":["受験生ルーキー","基礎固めの達人","総復習ハンター","弱点スレイヤー","過去問ファイター","融合問題マスター","模試の覇者","合格の勇者","志望校の主"],"dailyGoal":15,"speech":true};
-const W=[{"id":"g1","name":"文法① 中1","sub":"be動詞〜過去形","col":"#ff8a5c","sk":["c1-be","c1-do","c1-beordo","c1-can","c1-wh","c1-wh2","c1-pl","c1-imp","c1-3s","c1-pron","c1-ing","c1-prog","c1-kantan","c1-want1","c1-pform","c1-did","c1-was","c1-pprog1","c1-there1"],"why":{"t":"中1の文法が全部の土台","s":"be動詞・一般動詞・過去形が使えないと、中2・中3の文法も長文も読めない。最初に固めると一気に伸びる。","u":["入試の文法問題","長文を読む","会話","英作文"]}},{"id":"g2","name":"文法② 中2","sub":"未来・不定詞・比較・受け身","col":"#7aa2ff","sk":["c2-will","c2-tense","c2-svoo","c2-irr","c2-conj","c2-conj2","c2-toinf","c2-touse","c2-modal","c2-ger","c2-qto2","c2-cmpf","c2-comp","c2-passive"],"why":{"t":"表現の幅を広げる","s":"不定詞・比較・受け身で、理由や比較をつけた説得力のある文が書ける。","u":["入試の英作文","スピーチ","長文読解","会話"]}},{"id":"g3","name":"文法③ 中3","sub":"現在完了・関係代名詞・仮定法","col":"#3fd4b4","sk":["c3-perf","c3-puse","c3-pprog","c3-pp3","c3-svoo3","c3-genkei","c3-kansetsu","c3-futei3","c3-bunshi","c3-kankei","c3-join","c3-katei","c3-katei3b"],"why":{"t":"大人の英語へ","s":"現在完了・関係代名詞・仮定法が使えると、高校以降の英語や海外の記事が読める。","u":["入試の長文","高校の英語","海外の記事やニュース","留学"]}},{"id":"kw","name":"会話・長文","sub":"Real Life English・読む","col":"#ffd23f","sk":["c1-talk1","c1-read1","c1-mean","c1-order","c2-talk2","c2-read2","c2-there","c2-pprog","c3-talk3","c3-read3","c3-slisten3","c1-listen","c1-ldict"],"why":{"t":"使える英語","s":"会話文と長文は入試の得点の多くを占める。実際の英語のやりとりにいちばん近い問題。","u":["入試の会話文・長文","旅行や留学","英語の動画","海外の友達"]}},{"id":"t1","name":"単語 中1","sub":"中1〜中3","col":"#c58bff","sk":["c1-wd-num","c1-wd-time","c1-wd-people","c1-wd-school","c1-wd-body","c1-wd-food","c1-wd-animal","c1-wd-town","c1-wd-things","c1-wd-verb1","c1-wd-verb2","c1-wd-func","c1-vlisten","c1-wd-sport","c1-wd-house","c1-wd-basic","c1-wd-x1","c1-wd-x2","c1-wd-y1","c1-wd-y2"],"why":{"t":"単語は読む力のガソリン","s":"知らない単語が減るほど、長文を読む速さが上がる。","u":["入試の長文","英検","会話","英語の動画"]}},{"id":"t2","name":"単語 中2","sub":"中1〜中3","col":"#ff6fa8","sk":["c2-w2-feel","c2-w2-nature","c2-w2-people","c2-w2-place","c2-w2-act","c2-w2-things","c2-w2-func","c2-w2-school","c2-vlisten2","c2-slisten","c2-w2-travel","c2-w2-health","c2-w2-more","c2-w2-x1","c2-w2-x2","c2-w2-x3","c2-w2-x4","c2-w2-x5","c2-w2-y1","c2-w2-y2","c2-w2-y5","c2-w2-a1","c2-w2-a1b","c2-w2-a1c","c2-w2-a2","c2-w2-a2b","c2-w2-a3","c2-w2-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中2の単語は、入試の長文でいちばんよく出る層。","u":["入試の長文","英検","作文","会話"]}},{"id":"t3","name":"単語 中3","sub":"中1〜中3","col":"#6fd08c","sk":["c3-w3-society","c3-w3-mind","c3-w3-verb","c3-w3-adj","c3-w3-env","c3-w3-life","c3-w3-phrase","c3-w3-work","c3-w3-verb2","c3-w3-noun","c3-w3-phrase2","c3-w3-x1","c3-w3-x2","c3-w3-x3","c3-w3-x4","c3-w3-x5","c3-w3-x6","c3-w3-y1","c3-w3-y2","c3-w3-a1","c3-w3-a1b","c3-w3-a2","c3-w3-a2b","c3-w3-a3","c3-w3-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中3の単語は、環境・社会・科学など入試の長文テーマで頻出。","u":["入試の長文","英検","高校の英語","ニュース"]}},{"id":"ny","name":"入試実戦","sub":"対話文・長文・英作文","col":"#ff3b5c","sk":["jtaiwa","jread"],"why":{"t":"入試形式で実戦","s":"対話文・長文・英作文は、入試で配点が大きい。時間内に根拠を探して答える練習。","u":["志望校合格","英検","読む速さを上げる","英作文"]}}];
+const W=[{"id":"g1","name":"文法① 中1","sub":"be動詞〜過去形","col":"#ff8a5c","sk":["c1-be","c1-do","c1-beordo","c1-can","c1-wh","c1-wh2","c1-pl","c1-imp","c1-3s","c1-pron","c1-ing","c1-prog","c1-kantan","c1-want1","c1-pform","c1-did","c1-was","c1-pprog1","c1-there1"],"why":{"t":"中1の文法が全部の土台","s":"be動詞・一般動詞・過去形が使えないと、中2・中3の文法も長文も読めない。最初に固めると一気に伸びる。","u":["入試の文法問題","長文を読む","会話","英作文"]}},{"id":"g2","name":"文法② 中2","sub":"未来・不定詞・比較・受け身","col":"#7aa2ff","sk":["c2-will","c2-tense","c2-svoo","c2-irr","c2-conj","c2-conj2","c2-toinf","c2-touse","c2-modal","c2-ger","c2-qto2","c2-cmpf","c2-comp","c2-passive"],"why":{"t":"表現の幅を広げる","s":"不定詞・比較・受け身で、理由や比較をつけた説得力のある文が書ける。","u":["入試の英作文","スピーチ","長文読解","会話"]}},{"id":"g3","name":"文法③ 中3","sub":"現在完了・関係代名詞・仮定法","col":"#3fd4b4","sk":["c3-perf","c3-puse","c3-pprog","c3-pp3","c3-svoo3","c3-genkei","c3-kansetsu","c3-futei3","c3-bunshi","c3-kankei","c3-join","c3-katei","c3-katei3b"],"why":{"t":"大人の英語へ","s":"現在完了・関係代名詞・仮定法が使えると、高校以降の英語や海外の記事が読める。","u":["入試の長文","高校の英語","海外の記事やニュース","留学"]}},{"id":"kw","name":"会話・長文","sub":"Real Life English・読む","col":"#ffd23f","sk":["c1-talk1","c1-read1","c1-mean","c1-order","c2-talk2","c2-read2","c2-there","c2-pprog","c3-talk3","c3-read3","c3-slisten3","c1-listen","c1-ldict"],"why":{"t":"使える英語","s":"会話文と長文は入試の得点の多くを占める。実際の英語のやりとりにいちばん近い問題。","u":["入試の会話文・長文","旅行や留学","英語の動画","海外の友達"]}},{"id":"t1","name":"単語 中1","sub":"中1〜中3","col":"#c58bff","sk":["c1-wd-num","c1-wd-time","c1-wd-people","c1-wd-school","c1-wd-body","c1-wd-food","c1-wd-animal","c1-wd-town","c1-wd-things","c1-wd-verb1","c1-wd-verb2","c1-wd-func","c1-vlisten","c1-wd-sport","c1-wd-house","c1-wd-basic","c1-wd-x1","c1-wd-x2","c1-wd-y1","c1-wd-y2"],"why":{"t":"単語は読む力のガソリン","s":"知らない単語が減るほど、長文を読む速さが上がる。","u":["入試の長文","英検","会話","英語の動画"]}},{"id":"t2","name":"単語 中2","sub":"中1〜中3","col":"#ff6fa8","sk":["c2-w2-feel","c2-w2-nature","c2-w2-people","c2-w2-place","c2-w2-act","c2-w2-things","c2-w2-func","c2-w2-school","c2-vlisten2","c2-slisten","c2-w2-travel","c2-w2-health","c2-w2-more","c2-w2-x1","c2-w2-x2","c2-w2-x3","c2-w2-x4","c2-w2-x5","c2-w2-y1","c2-w2-y2","c2-w2-y5","c2-w2-a1","c2-w2-a1b","c2-w2-a1c","c2-w2-a2","c2-w2-a2b","c2-w2-a3","c2-w2-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中2の単語は、入試の長文でいちばんよく出る層。","u":["入試の長文","英検","作文","会話"]}},{"id":"t3","name":"単語 中3","sub":"中1〜中3","col":"#6fd08c","sk":["c3-w3-society","c3-w3-mind","c3-w3-verb","c3-w3-adj","c3-w3-env","c3-w3-life","c3-w3-phrase","c3-w3-work","c3-w3-verb2","c3-w3-noun","c3-w3-phrase2","c3-w3-x1","c3-w3-x2","c3-w3-x3","c3-w3-x4","c3-w3-x5","c3-w3-x6","c3-w3-y1","c3-w3-y2","c3-w3-a1","c3-w3-a1b","c3-w3-a2","c3-w3-a2b","c3-w3-a3","c3-w3-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中3の単語は、環境・社会・科学など入試の長文テーマで頻出。","u":["入試の長文","英検","高校の英語","ニュース"]}},{"id":"ny","name":"入試実戦","sub":"対話文・長文・英作文","col":"#ff3b5c","sk":["jtaiwa","jread","weisaku"],"why":{"t":"入試形式で実戦","s":"対話文・長文・英作文は、入試で配点が大きい。時間内に根拠を探して答える練習。","u":["志望校合格","英検","読む速さを上げる","英作文"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン
@@ -1474,7 +1506,7 @@ const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
 const box=k=>D.cards[k]?D.cards[k].b:0;
 const mastery=sk=>{const cs=cardsOf(sk);return cs.reduce((t,c)=>t+Math.min(box(c.k),5),0)/(cs.length*5)};
 const stars5=sk=>Math.round(mastery(sk)*5);
-const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t)};
+const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t&&!SK[c.sk].write)};
 const dueIn=(sk,t)=>cardsOf(sk).filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t).length;
 // 正解：箱を1つ（すばやく正解なら2つ）進める。ただし同じ日に何度正解しても進むのは1回だけ（間隔をあけた想起だけが記憶を強くするため）
 // 不正解：箱1に戻して翌日に出す
@@ -1484,15 +1516,15 @@ function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
 function buildDaily(){const t=TODAY(),due=dueCards().sort((a,b)=>D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
  const nDue=Math.min(due.length,GOAL-3),nNew=GOAL-nDue,list=due.slice(0,nDue);
- const pools=W.flatMap(w=>w.sk).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
  while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)list.push(p.shift());i++}
  if(list.length<GOAL){const rest=sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k])).sort((a,b)=>box(a.k)-box(b.k));list.push(...rest.slice(0,GOAL-list.length))}
  return interleave(sh(list))}
-function buildWeak(n=10){const seen=CARDS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CARDS;
+function buildWeak(n=10){const CS=CARDS.filter(c=>!SK[c.sk].write),seen=CS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CS;
  return interleave(sh(src).sort((a,b)=>((D.cards[b.k]?.l||0)-box(b.k))-((D.cards[a.k]?.l||0)-box(a.k))).slice(0,n))}
-function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);const t=TODAY();
+function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);if(SK[sk].write){const t=TODAY();const sc=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,3)}const t=TODAY();
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
-function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
+function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
 // ---------- レベル・相棒 ----------
 const TT=CONFIG.titles;
@@ -1596,9 +1628,10 @@ function start(mode,arg){let q=[];
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 function progress(){if(run.mode==='ta')return;const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
- if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen));else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!SK[x.sk].write));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
@@ -1608,6 +1641,16 @@ function next(){if(run.done)return;let c;
  $('#okb').hidden=true;$('#mini').className='minipet';
  if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
+// 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
+const wcount=(q,s)=>q.en?(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length:s.replace(/\s/g,'').length;
+function writeUI(q){const t=$('#wtx');t.value='';t.disabled=false;t.lang=q.en?'en':'ja';t.placeholder=q.en?'Write in English…':'ここに書こう';$('#wsub').hidden=false;$('#wsub').disabled=false;$('#wres').hidden=true;$('#wres').innerHTML='';$('.wbox').className='wbox card';
+ $('#wtip').textContent=q.tip||'';const up=()=>{const n=wcount(q,t.value),u=q.en?'語':'字';$('#wcnt').textContent=(q.min||q.max)?`${n}${u}（${q.min?q.min+'〜':''}${q.max?q.max:''}${u}）`:`${n}${u}`;$('#wcnt').className=(q.min&&n<q.min)||(q.max&&n>q.max)?'bad':'good'};t.oninput=up;up();setTimeout(()=>t.focus(),80)}
+function writeCheck(){const q=run.q,t=$('#wtx'),v=t.value;if(run.lock||!v.trim())return;t.disabled=true;$('#wsub').hidden=true;const n=wcount(q,v),u=q.en?'語':'字';
+ const nv=q.en?v.toLowerCase():kn(v);const rows=q.keys.map(([lab,kws])=>{const hit=kws.some(k=>k==='\n'?/\n\s*\S/.test(v.trim()):nv.includes(q.en?k.toLowerCase():kn(k)));return`<li class="${hit?'hit':'miss'}">${hit?'✓':'？'} ${lab}</li>`}).join('');
+ const lenOk=!((q.min&&n<q.min)||(q.max&&n>q.max));
+ $('#wres').innerHTML=`<div class="card wans"><p class="wl">模範解答</p><p class="wm">${q.model}</p>${q.exp?`<p class="fbx">${q.exp}</p>`:''}</div><div class="card"><p class="wl">チェック（キーワードの目安）</p><ul class="wchk">${rows}<li class="${lenOk?'hit':'miss'}">${lenOk?'✓':'？'} 字数・語数（${n}${u}）</li></ul><p class="note">？ は言いかえて書けていればOK。模範解答とくらべて自分で採点しよう</p></div><div class="wself"><button class="go" data-ws="2">◎ 書けた</button><button class="ghost" data-ws="1">△ おしい</button><button class="ghost" data-ws="0">✕ まだ</button></div>`;
+ $('#wres').hidden=false;if(q.en&&SP.ok)speak(q.model,{el:$('#wres .wm')});setTimeout(()=>$('#wres').scrollIntoView({behavior:'smooth',block:'nearest'}),200)}
+function writeSelf(s){if(run.lock)return;$('#wres .wself').remove();judge(s>=2,$('.wbox'),null)}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
  else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=p.term?false:true;if(p.term)$('#kp').innerHTML=`<button class="ghost ihelp" data-ih="hint">ヒント</button><button class="ghost ihelp" data-ih="mc">選択肢にする</button>`;setTimeout(()=>f.focus(),50)}}
@@ -1638,8 +1681,8 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- $('#fbH').textContent=trap?trap+'にかかった！':'罠にかかった！';
- $('#fbE').innerHTML=`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ $('#fbH').textContent=q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
+ $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
@@ -1717,6 +1760,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
+ if(b.dataset.ws!==undefined)return writeSelf(+b.dataset.ws);
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
@@ -1724,7 +1768,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
