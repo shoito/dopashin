@@ -107,6 +107,170 @@
       "sk": [
         "hako"
       ]
+    },
+    {
+      "id": "base",
+      "name": "土台 中1の復習",
+      "sub": "つまずいたら、ここにもどろう",
+      "col": "#9aa7bd",
+      "base": true,
+      "sk": [
+        "c1-pn-add",
+        "c1-pn-mul",
+        "c1-pn-pow",
+        "c1-pn-ord",
+        "c1-ex-sim",
+        "c1-ex-dist",
+        "c1-ex-sub",
+        "c1-eq-basic",
+        "c1-eq-both",
+        "c1-eq-paren",
+        "c1-eq-word",
+        "c1-pr-a",
+        "c1-pr-graph",
+        "c1-data"
+      ]
     }
+  ],
+  "modules": [
+    {
+      "prefix": "c1",
+      "files": [
+        "chu1/math/generators.js"
+      ],
+      "banksFrom": "chu1/math",
+      "lessons": [
+        "chu1/math/lessons.js"
+      ],
+      "after": true
+    }
+  ],
+  "pre": {
+    "c1-pn-mul": [
+      "c1-pn-add"
+    ],
+    "c1-pn-pow": [
+      "c1-pn-mul"
+    ],
+    "c1-pn-ord": [
+      "c1-pn-mul",
+      "c1-pn-pow"
+    ],
+    "c1-ex-sim": [
+      "c1-pn-add"
+    ],
+    "c1-ex-dist": [
+      "c1-ex-sim",
+      "c1-pn-mul"
+    ],
+    "c1-ex-sub": [
+      "c1-pn-ord"
+    ],
+    "c1-eq-basic": [
+      "c1-ex-sim",
+      "c1-pn-mul"
+    ],
+    "c1-eq-both": [
+      "c1-eq-basic"
+    ],
+    "c1-eq-paren": [
+      "c1-eq-both",
+      "c1-ex-dist"
+    ],
+    "c1-eq-word": [
+      "c1-eq-both"
+    ],
+    "c1-pr-a": [
+      "c1-eq-basic"
+    ],
+    "c1-pr-graph": [
+      "c1-pr-a"
+    ],
+    "poly-as": [
+      "c1-ex-sim",
+      "c1-ex-dist"
+    ],
+    "poly-k": [
+      "c1-ex-dist"
+    ],
+    "poly-frac": [
+      "poly-k"
+    ],
+    "mono": [
+      "c1-pn-pow",
+      "c1-pn-mul"
+    ],
+    "atai": [
+      "c1-ex-sub",
+      "mono"
+    ],
+    "henkei": [
+      "c1-eq-basic"
+    ],
+    "ren-ka": [
+      "c1-eq-both",
+      "poly-as"
+    ],
+    "ren-dai": [
+      "ren-ka",
+      "c1-ex-dist"
+    ],
+    "ren-word": [
+      "ren-ka",
+      "c1-eq-word"
+    ],
+    "lf-rate": [
+      "c1-pr-a"
+    ],
+    "lf-shiki": [
+      "lf-rate",
+      "ren-ka"
+    ],
+    "lf-graph": [
+      "lf-shiki",
+      "c1-pr-graph"
+    ],
+    "lf-cross": [
+      "ren-ka",
+      "lf-shiki"
+    ],
+    "lf-use": [
+      "lf-shiki"
+    ],
+    "kaku-tri": [
+      "kaku-heiko"
+    ],
+    "kaku-poly": [
+      "kaku-tri"
+    ],
+    "kaku-boom": [
+      "kaku-tri"
+    ],
+    "nitou": [
+      "kaku-tri"
+    ],
+    "pgram": [
+      "kaku-heiko"
+    ],
+    "prob2": [
+      "prob"
+    ],
+    "hako": [
+      "c1-data"
+    ]
+  },
+  "diag": [
+    "c1-pn-add",
+    "c1-pn-mul",
+    "c1-pn-ord",
+    "c1-ex-sim",
+    "c1-ex-dist",
+    "c1-ex-sub",
+    "c1-eq-basic",
+    "c1-eq-paren",
+    "c1-pr-a",
+    "poly-k",
+    "mono",
+    "ren-ka"
   ]
 }

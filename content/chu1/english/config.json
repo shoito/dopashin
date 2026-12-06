@@ -171,6 +171,24 @@
         "wd-y1",
         "wd-y2"
       ]
+    },
+    {
+      "id": "base",
+      "name": "土台 小6の復習",
+      "sub": "つまずいたら、ここにもどろう",
+      "col": "#9aa7bd",
+      "base": true,
+      "sk": [
+        "s6-abc",
+        "s6-phon",
+        "s6-word",
+        "s6-like",
+        "s6-can6",
+        "s6-want",
+        "s6-where",
+        "s6-when6",
+        "s6-went"
+      ]
     }
   ],
   "speech": true,
@@ -178,5 +196,105 @@
     "chu1/english/words.js",
     "chu1/english/reading.js",
     "chu1/english/dokkai.js"
+  ],
+  "modules": [
+    {
+      "prefix": "s6",
+      "files": [
+        "sho6/english/visuals.js",
+        "sho6/english/generators.js"
+      ],
+      "banksFrom": "sho6/english",
+      "lessons": [
+        "sho6/english/lessons.js"
+      ],
+      "after": true
+    }
+  ],
+  "pre": {
+    "be": [
+      "s6-like"
+    ],
+    "do": [
+      "be",
+      "s6-like"
+    ],
+    "beordo": [
+      "be",
+      "do"
+    ],
+    "can": [
+      "s6-can6",
+      "do"
+    ],
+    "wh": [
+      "be",
+      "do",
+      "s6-where"
+    ],
+    "wh2": [
+      "wh",
+      "s6-when6"
+    ],
+    "pl": [
+      "s6-word"
+    ],
+    "imp": [
+      "do"
+    ],
+    "3s": [
+      "do"
+    ],
+    "pron": [
+      "be"
+    ],
+    "ing": [
+      "s6-phon"
+    ],
+    "prog": [
+      "be",
+      "ing"
+    ],
+    "pform": [
+      "s6-went"
+    ],
+    "did": [
+      "pform",
+      "do"
+    ],
+    "was": [
+      "be"
+    ],
+    "pprog1": [
+      "prog",
+      "was"
+    ],
+    "there1": [
+      "be",
+      "pl"
+    ],
+    "want1": [
+      "s6-want"
+    ],
+    "mean": [
+      "beordo"
+    ],
+    "order": [
+      "beordo"
+    ]
+  },
+  "diag": [
+    "s6-abc",
+    "s6-word",
+    "s6-like",
+    "s6-can6",
+    "s6-went",
+    "be",
+    "do",
+    "beordo",
+    "3s",
+    "pl",
+    "wh",
+    "pron"
   ]
 }

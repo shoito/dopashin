@@ -110,6 +110,152 @@
         "ruiseki",
         "dterm"
       ]
+    },
+    {
+      "id": "base",
+      "name": "土台 小6の復習",
+      "sub": "つまずいたら、ここにもどろう",
+      "col": "#9aa7bd",
+      "base": true,
+      "sk": [
+        "s6-f-mul",
+        "s6-f-div",
+        "s6-f-mix",
+        "s6-yaku",
+        "s6-wari",
+        "s6-hi-x",
+        "s6-spd",
+        "s6-circle",
+        "s6-vol",
+        "s6-moji",
+        "s6-prop6",
+        "s6-avg",
+        "s6-baai"
+      ]
     }
+  ],
+  "modules": [
+    {
+      "prefix": "s6",
+      "files": [
+        "sho6/math/visuals.js",
+        "sho6/math/generators.js"
+      ],
+      "banksFrom": "sho6/math",
+      "lessons": [
+        "sho6/math/lessons.js"
+      ],
+      "after": true
+    }
+  ],
+  "pre": {
+    "soin": [
+      "s6-yaku"
+    ],
+    "pn-add": [
+      "s6-f-mix"
+    ],
+    "pn-mul": [
+      "pn-add",
+      "s6-f-mul",
+      "s6-f-div"
+    ],
+    "pn-pow": [
+      "pn-mul"
+    ],
+    "pn-ord": [
+      "pn-mul",
+      "pn-pow"
+    ],
+    "pn-abs": [
+      "pn-add"
+    ],
+    "ex-sim": [
+      "pn-add",
+      "s6-moji"
+    ],
+    "ex-dist": [
+      "ex-sim",
+      "pn-mul"
+    ],
+    "ex-sub": [
+      "pn-ord",
+      "s6-moji"
+    ],
+    "ex-word": [
+      "s6-moji",
+      "s6-wari",
+      "s6-spd"
+    ],
+    "futo": [
+      "ex-word"
+    ],
+    "eq-basic": [
+      "ex-sim",
+      "pn-mul"
+    ],
+    "eq-both": [
+      "eq-basic"
+    ],
+    "eq-paren": [
+      "eq-both",
+      "ex-dist",
+      "s6-f-mul"
+    ],
+    "eq-ratio": [
+      "eq-basic",
+      "s6-hi-x"
+    ],
+    "eq-word": [
+      "eq-both",
+      "ex-word"
+    ],
+    "pr-a": [
+      "s6-prop6",
+      "eq-basic"
+    ],
+    "pr-inv": [
+      "s6-prop6",
+      "pn-mul"
+    ],
+    "pr-quad": [
+      "pn-abs"
+    ],
+    "pr-graph": [
+      "pr-a",
+      "pr-quad"
+    ],
+    "pr-use": [
+      "pr-a",
+      "pr-inv"
+    ],
+    "sector": [
+      "s6-circle",
+      "s6-f-mul"
+    ],
+    "solid": [
+      "s6-vol"
+    ],
+    "data": [
+      "s6-avg"
+    ],
+    "ruiseki": [
+      "data",
+      "s6-wari"
+    ]
+  },
+  "diag": [
+    "s6-f-mul",
+    "s6-f-div",
+    "s6-wari",
+    "s6-hi-x",
+    "s6-moji",
+    "s6-prop6",
+    "pn-add",
+    "pn-mul",
+    "pn-ord",
+    "ex-dist",
+    "eq-basic",
+    "eq-paren"
   ]
 }

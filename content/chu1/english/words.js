@@ -20,4 +20,4 @@ const WCAT=[
 ['wd-y1','家族・人・呼び方','kid=子ども|gentleman=紳士|lady=女性・婦人|Mr.=〜さん（男性）|Ms.=〜さん（女性）|everybody=みんな|something=何か|anything=何か・何でも|nothing=何も〜ない|everything=すべてのもの|myself=私自身|yourself=あなた自身'],
 ['wd-y2','時・回数・順番','noon=正午|midnight=真夜中|tonight=今夜|then=そのとき|next=次の|last=最後の・この前の|late=遅い・遅れて|weekday=平日'],
 ];
-const WORDS=WCAT.flatMap(([id,name,txt])=>txt.split('|').map(p=>{const[e,j]=p.split('=');return{e:e.replace(/\\'/g,"'"),j,c:id}}));
+const WORDS=WCAT.flatMap(([id,name,txt])=>txt.split('|').map(p=>{const[e,j]=p.split('=');return{e:e.replace(/\\\x27/g,"'"),j,c:id}}));

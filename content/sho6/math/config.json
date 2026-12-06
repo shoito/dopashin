@@ -4,15 +4,108 @@
   "background": "#ffe58f",
   "mathSize": "clamp(28px,8.5vw,40px)",
   "storageKey": "s6math-v1",
-  "include": ["chu1/math/visuals.js"],
-  "titles": ["算数のたまご","分数ルーキー","割合ハンター","比のつかい手","速さの剣士","図形マスター","データ探偵","算数の勇者","中学へ出発！"],
-  "banks": [{"id":"zterm","name":"図形とデータのことば"}],
+  "include": [
+    "chu1/math/visuals.js"
+  ],
+  "titles": [
+    "算数のたまご",
+    "分数ルーキー",
+    "割合ハンター",
+    "比のつかい手",
+    "速さの剣士",
+    "図形マスター",
+    "データ探偵",
+    "算数の勇者",
+    "中学へ出発！"
+  ],
+  "banks": [
+    {
+      "id": "zterm",
+      "name": "図形とデータのことば"
+    }
+  ],
   "worlds": [
-    {"id":"fr","name":"分数の計算","sub":"ひっくり返してかけ算だ","col":"#ff8a5c","sk":["f-mul","f-div","f-mix","yaku"]},
-    {"id":"wr","name":"割合と比","sub":"もとにする量を見ぬけ","col":"#7aa2ff","sk":["wari","hi-simp","hi-x","hi-bun"]},
-    {"id":"sp","name":"速さ","sub":"は・じ・き を使いこなせ","col":"#3fd4b4","sk":["spd","spd-u"]},
-    {"id":"zk","name":"図形","sub":"円・体積・対称・縮図","col":"#ffd23f","sk":["circle","vol","taisho","shuku","zterm"]},
-    {"id":"hk","name":"変化と関係","sub":"文字と比例の世界へ","col":"#c58bff","sk":["moji","prop6"]},
-    {"id":"dt","name":"データと場合の数","sub":"平均・中央値・並べ方","col":"#ff6fa8","sk":["avg","baai"]}
+    {
+      "id": "fr",
+      "name": "分数の計算",
+      "sub": "ひっくり返してかけ算だ",
+      "col": "#ff8a5c",
+      "sk": [
+        "f-mul",
+        "f-div",
+        "f-mix",
+        "yaku"
+      ]
+    },
+    {
+      "id": "wr",
+      "name": "割合と比",
+      "sub": "もとにする量を見ぬけ",
+      "col": "#7aa2ff",
+      "sk": [
+        "wari",
+        "hi-simp",
+        "hi-x",
+        "hi-bun"
+      ]
+    },
+    {
+      "id": "sp",
+      "name": "速さ",
+      "sub": "は・じ・き を使いこなせ",
+      "col": "#3fd4b4",
+      "sk": [
+        "spd",
+        "spd-u"
+      ]
+    },
+    {
+      "id": "zk",
+      "name": "図形",
+      "sub": "円・体積・対称・縮図",
+      "col": "#ffd23f",
+      "sk": [
+        "circle",
+        "vol",
+        "taisho",
+        "shuku",
+        "zterm"
+      ]
+    },
+    {
+      "id": "hk",
+      "name": "変化と関係",
+      "sub": "文字と比例の世界へ",
+      "col": "#c58bff",
+      "sk": [
+        "moji",
+        "prop6"
+      ]
+    },
+    {
+      "id": "dt",
+      "name": "データと場合の数",
+      "sub": "平均・中央値・並べ方",
+      "col": "#ff6fa8",
+      "sk": [
+        "avg",
+        "baai"
+      ]
+    }
+  ],
+  "pre": {},
+  "diag": [
+    "f-mul",
+    "f-div",
+    "f-mix",
+    "yaku",
+    "wari",
+    "hi-simp",
+    "hi-x",
+    "spd",
+    "moji",
+    "prop6",
+    "circle",
+    "avg"
   ]
 }
