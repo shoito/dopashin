@@ -362,6 +362,15 @@ span.a-pop{display:inline-block}
 p.back{color:#9a5a00;font-weight:800}
 .easyl{padding-left:20px;margin:6px 0 12px}
 .easyl li{margin:3px 0}
+/* この教科ってどんな教科？ */
+.ntype{margin:0 0 8px;font-weight:800;line-height:1.6}
+.ntype span{display:inline-block;background:var(--ai);color:#fff;border-radius:10px;padding:2px 10px;margin-right:8px;font-size:14px}
+.nh{margin:16px 0 6px;font-size:16px}
+.nlist{margin:0;padding-left:20px;line-height:1.6;font-weight:600}
+.nlist li{margin:4px 0}
+.nh.care{color:var(--beni-d)}
+.nlist.care li::marker{color:var(--beni)}
+.nh.tip{color:var(--take-d)}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -383,6 +392,7 @@ p.back{color:#9a5a00;font-weight:800}
 <h2 class="sec">ほかの遊び方</h2>
 <div class="modes">
 <button id="mTA" class="mode ta"><b>タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
+<button id="mNature" class="mode secret" hidden><b>🧭 この教科ってどんな教科？</b><span>とくちょうと、気をつけること</span></button>
 <button id="mSecret" class="mode secret"><b>📖 学び方のひみつ</b><span>脳科学でわかった、伸びる勉強のしかた</span></button>
 </div>
 <p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
@@ -830,7 +840,7 @@ lesson('hyogen',{p:['比喩：直喩（ような）・擬人法','倒置法・�
 lesson('kobun',{p:['枕草子（清少納言）：春はあけぼの','竹取物語：今は昔、竹取の翁…','平家物語：祇園精舎の鐘の声…　徒然草：つれづれなるままに'],q:'「春はあけぼの」の作品',a:'<b>枕草子</b>',v:vSteps([{s:jWorks('枕草子'),c:'古典の作品と作者'}])});
 
 
-const CONFIG={"storageKey":"s6jpn-v1","titles":["国語のたまご","漢字ルーキー","熟語ハンター","敬語のつかい手","文の組み立て名人","ことわざマスター","国語の勇者","ことばの達人","中学へ出発！"],"dailyGoal":15,"speech":false,"exam":false,"pre":{},"diag":[]};
+const CONFIG={"storageKey":"s6jpn-v1","titles":["国語のたまご","漢字ルーキー","熟語ハンター","敬語のつかい手","文の組み立て名人","ことわざマスター","国語の勇者","ことばの達人","中学へ出発！"],"dailyGoal":15,"speech":false,"exam":false,"pre":{},"diag":[],"subj":"japanese","subjName":"国語","nature":{"type":"全教科の土台型","one":"読む力・書く力が、ほかの全部の教科を支えている教科","stack":3,"memo":3,"feat":["問題文が正しく読めないと、数学も理科も社会も解けない。国語の力は全教科の土台","漢字・文法・古典は、覚えて積み上げる部分","読解の答えの根拠は、いつも本文の中にある（自分の感想ではない）"],"care":["「なんとなく」で選ばない。本文のどこに書いてあるかを探してから答える","記述は、字数や「使うことば」などの条件を守る","読む力はゆっくり伸びる。そのかわり、一度ついたら落ちにくい"],"tips":["答えの根拠になる文に線を引く","漢字は毎日少しずつ","短い文章でいいので、毎日読む"]},"natAll":[{"k":"math","name":"数学","type":"積み上げ型","stack":5,"memo":2},{"k":"english","name":"英語","type":"積み上げ型＋ことばの量","stack":4,"memo":5},{"k":"science","name":"理科","type":"4分野型","stack":3,"memo":3},{"k":"social","name":"社会","type":"単元ごと型＋つながり","stack":2,"memo":5},{"k":"japanese","name":"国語","type":"全教科の土台型","stack":3,"memo":3}]};
 const W=[{"id":"kj","name":"漢字の森","sub":"6年の漢字をマスター","col":"#ff8a5c","sk":["yomi","kaki","doon","okuri","bushu"],"why":{"t":"読める・書ける","s":"漢字が読めると、本・マンガ・ニュースが自分の力で楽しめる。","u":["本やマンガ","ニュース","手紙やメッセージ","中学の勉強"]}},{"id":"jk","name":"熟語の組み立て","sub":"2字の関係を見ぬけ","col":"#7aa2ff","sk":["jukugo"],"why":{"t":"熟語の組み立てで意味を推理","s":"熟語の組み立てがわかると、初めて見る言葉の意味も推理できる。","u":["言葉の意味を推理","本を読む","作文","中学の国語"]}},{"id":"kg","name":"敬語の城","sub":"尊敬・けんじょう・ていねい","col":"#3fd4b4","sk":["keigo","keigoz"],"why":{"t":"目上の人と話す","s":"敬語は、先生やお店の人、電話などで使う大人の言葉づかい。","u":["先生と話す","電話や手紙","お店で話す","中学の面接"]}},{"id":"bn","name":"文の組み立て","sub":"主語と述語をつかまえろ","col":"#ffd23f","sk":["bunsetsu"],"why":{"t":"伝わる文を組み立てる","s":"主語と述語がはっきりした文は、相手に正しく伝わる。","u":["作文","メッセージ","説明する","英語の勉強"]}},{"id":"kt","name":"ことばの宝箱","sub":"ことわざ・詩・古典","col":"#c58bff","sk":["kanyo","hyogen","kobun"],"why":{"t":"言葉の宝箱","s":"ことわざや詩・俳句は、短い言葉で気持ちや景色を伝える。","u":["作文やスピーチ","俳句を作る","会話","本を読む"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
@@ -1233,6 +1243,28 @@ function secretFigs(){const H='var(--c2,#ff3b5c)';
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方のひみつ';
  $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>ドパシンの「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやボスで、小さな「できた」を積み重ねる（④）</li><li>まちがえても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、くり返し実験で確かめられている学び方です。</p>`;
  $('#lGo').textContent='わかった！';$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
+// ---------- この教科ってどんな教科？（content/subjects.json） ----------
+// 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
+function natFig(k){const H='var(--c2,#ff3b5c)',C=['#ffd23f','#ff8a5c','#7aa2ff','#3fd4b4','#c58bff','#ff6fa8'];
+ const pyr=(labs,gap,x0,w0)=>labs.map((l,i)=>{const w=w0-i*(w0/labs.length*.55),x=x0+(w0-w)/2,y=170-i*27,g=i===gap;return`<rect x="${x}" y="${y}" width="${w}" height="24" rx="5" fill="${g?'none':C[i%6]}" fill-opacity=".75" stroke="${g?H:'none'}" stroke-width="2" stroke-dasharray="${g?'5 3':''}"${i>gap&&gap>=0?` transform="rotate(${i%2?2:-2} ${x+w/2} ${y+12})"`:''}/>`+ST(x+w/2,y+16,g?'？ 抜けると…':l,`font-size="${w<120?9:10}"${g?` fill="${H}"`:''}`)}).join('');
+ if(k==='math')return vS(320,210,pyr(['小学校の計算・分数','正負の数','文字と式','方程式','連立方程式・一次関数','二次方程式'],2,20,280)+ST(160,22,'下が土台。1つ抜けると、上がぐらつく',`fill="${H}"`),'積み上げ型の教科');
+ if(k==='english')return vS(320,210,pyr(['be動詞・一般動詞','三単現・過去形','進行形・未来','不定詞・比較','受け身・現在完了','関係代名詞'],-1,10,200)+`<g>${Array.from({length:18},(_,i)=>`<rect x="${226+(i%3)*28}" y="${176-Math.floor(i/3)*22}" width="24" height="18" rx="4" fill="#3fd4b4" fill-opacity="${.35+(i%4)*.15}"/>`).join('')}</g>`+ST(268,50,'単語 約2000語','font-size="11"')+ST(268,64,'毎日少しずつ','font-size="10" fill="'+H+'"')+ST(110,22,'文法は積み上げ',`fill="${H}"`),'積み上げ型＋ことばの量');
+ if(k==='science'){const b=[['物理','光・音・力・電気','計算・理屈'],['化学','物質・化学変化','計算・実験'],['生物','植物・からだ','観察・用語'],['地学','大地・天気・宇宙','観察・用語']];
+  return vS(320,210,b.map(([n,a,t],i)=>{const x=14+(i%2)*152,y=34+Math.floor(i/2)*70;return`<rect x="${x}" y="${y}" width="140" height="60" rx="12" fill="${C[i+1]}" fill-opacity=".35"/>`+ST(x+70,y+22,n,'font-size="15"')+ST(x+70,y+38,a,'font-size="9"')+ST(x+70,y+52,t,'font-size="9" fill="'+H+'"')}).join('')+`<rect x="14" y="178" width="292" height="24" rx="12" fill="currentColor" fill-opacity=".08"/>`+ST(160,194,'実験・観察 → 結果 → 考察（なぜ？）','font-size="11"')+ST(160,22,'4つの分野で、性格がちがう',`fill="${H}"`),'4分野型の教科')}
+ if(k==='social')return vS(320,210,`<circle cx="112" cy="92" r="58" fill="#3fd4b4" fill-opacity=".35"/><circle cx="208" cy="92" r="58" fill="#ff8a5c" fill-opacity=".35"/><circle cx="160" cy="150" r="58" fill="#7aa2ff" fill-opacity=".35"/>`+ST(92,80,'地理','font-size="15"')+ST(92,96,'どこで？','font-size="10"')+ST(228,80,'歴史','font-size="15"')+ST(228,96,'いつ・なぜ？','font-size="10"')+ST(160,176,'公民','font-size="15"')+ST(160,192,'今のしくみ','font-size="10"')+ST(160,120,'つながる','font-size="11" fill="'+H+'"')+ST(160,22,'単元ごとにやり直せて、つながるほど強い',`fill="${H}"`),'単元ごと型＋つながり');
+ if(k==='japanese')return vS(320,210,['数学','英語','理科','社会'].map((n,i)=>`<rect x="${34+i*66}" y="60" width="54" height="90" rx="8" fill="${C[i+1]}" fill-opacity=".45"/>`+ST(61+i*66,110,n,'font-size="13"')).join('')+`<rect x="20" y="154" width="280" height="36" rx="10" fill="#ffd23f" fill-opacity=".8"/>`+ST(160,177,'国語（読む力・書く力）','font-size="14"')+`<path d="M20 50 L160 30 L300 50 Z" fill="currentColor" fill-opacity=".12"/>`+ST(160,22,'読む力は、ぜんぶの教科の土台',`fill="${H}"`),'全教科の土台型');
+ return''}
+function natCompare(){const A=CONFIG.natAll||[];if(!A.length)return'';const dots=(n,col)=>Array.from({length:5},(_,i)=>`<circle cx="${i*14}" cy="0" r="5" fill="${i<n?col:'currentColor'}" fill-opacity="${i<n?1:.12}"/>`).join('');
+ return vS(320,40+A.length*34,ST(160,22,'積み上げ','font-size="11"')+ST(260,22,'覚える量','font-size="11"')+A.map((a,i)=>{const y=48+i*34,me=a.k===CONFIG.subj;return`${me?`<rect x="4" y="${y-17}" width="312" height="30" rx="10" fill="var(--c,#ffd23f)" fill-opacity=".3"/>`:''}`+vT(14,y-1,a.name,'font-size="14" font-weight="900" fill="currentColor"')+vT(14,y+11,a.type,'font-size="8" font-weight="700" fill="currentColor" opacity=".7"')+`<g transform="translate(132 ${y})">${dots(a.stack,'#ff8a5c')}</g><g transform="translate(232 ${y})">${dots(a.memo,'#7aa2ff')}</g>`}).join(''),'5教科くらべ')}
+function showNature(){const N=CONFIG.nature;if(!N)return;D.natSeen=1;save();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='この教科を知ろう';
+ const nm=CONFIG.subjName||'この教科',li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('#lT').textContent=`🧭 ${nm}ってどんな教科？`;
+ $('#lB').innerHTML=`<p class="ntype"><span>${esc(N.type)}</span>${esc(N.one)}</p>${natFig(CONFIG.subj)}
+ <h3 class="nh">とくちょう</h3><ul class="nlist">${li(N.feat)}</ul>
+ <h3 class="nh care">⚠️ 気をつけること</h3><ul class="nlist care">${li(N.care)}</ul>
+ <h3 class="nh tip">💡 こうするといい</h3><ul class="nlist tip">${li(N.tips)}</ul>
+ <h3 class="nh">5教科くらべ</h3>${natCompare()}<p class="note">●の数は目安。教科によって、勉強のしかたを変えるのがコツ。</p>`;
+ $('#lGo').textContent='わかった！';$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
@@ -1289,7 +1321,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'苦手教科モードをオンにしました':'苦手教科モードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ 苦手教科モードをオンにしました</p>';break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'苦手教科モードをオンにしました':'苦手教科モードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ 苦手教科モードをオンにしました</p>';break;
  case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
  case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでね');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
  case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
@@ -1319,6 +1351,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 globalThis.__dopa={get run(){return run},get D(){return D},CARDS,start:(m,a)=>start(m,a)};
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
 home();
+if(CONFIG.nature){$('#mNature').hidden=false;$('#mNature b').textContent=`🧭 ${CONFIG.subjName}ってどんな教科？`;if(!D.natSeen&&!window.__e2e)setTimeout(showNature,400)}
 
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='bIn'&&e.target.files[0]){const r=new FileReader();r.onload=()=>bakLoad(r.result);r.readAsText(e.target.files[0]);e.target.value=''}});
 
