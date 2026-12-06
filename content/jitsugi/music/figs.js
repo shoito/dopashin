@@ -1,5 +1,5 @@
 // 音楽の図：鍵盤・五線譜・強弱・速度・オーケストラ・箏・くり返し記号
-const TM=(x,y,t,o='')=>vT(x,y,t,`text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" ${o}`);
+const TM=(x,y,t,o='')=>vT(x,y,t,`${o} text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"`);
 const OM=['ド','レ','ミ','ファ','ソ','ラ','シ'],OJ=['ハ','ニ','ホ','ヘ','ト','イ','ロ'],OE=['C','D','E','F','G','A','B'];
 // 鍵盤：白鍵 n（0=ド）を hl に。blk は黒鍵の番号（0=ド♯…）
 function fKey(hl=[],{blk=[],from=0,n=8,lab=true,deg=null}={}){const w=34,h=120,x0=10;let g='';
