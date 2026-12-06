@@ -15,3 +15,5 @@ for(const[id,name]of WCAT3)lesson(id,{p:['日本語 → 英語は、声に出し
 lesson('talk3',{p:['申し出：Shall I 〜? / Would you like me to 〜?','意見：I think (that) 〜. I have two reasons. First, 〜.','グラフ：The graph shows 〜.'],q:'窓を開けましょうか',a:'<b>Shall I open the window?</b>'});
 lesson('svoo3',{p:['SVOC：make ＋ 人 ＋ 形容詞（〜を…にする）','keep / find / call ＋ O ＋ C','SVOO：tell / show ＋ 人 ＋ that / what 〜'],q:'その知らせで幸せになった',a:'The news <b>made me happy</b>.'});
 lesson('read3',{p:['仮定法・関係代名詞・間接疑問など3年の文法が設問のカギ','I think 〜 / 最後の文で主張をつかむ','根拠の文を見つけてから選ぶ'],q:'I wish everyone joined.',a:'みんなが参加<b>してくれたらいいのに</b>（実際はしていない）'});
+lesson('futei3',{p:['It is 〜 (for 人) to …：（人にとって）…することは〜だ','want / tell / ask 人 to …、let / help 人 ＋ 原形','間接疑問：Do you know where he lives?（疑問詞＋主語＋動詞）'],q:'私に部屋をそうじしてほしい',a:'She wants <b>me to clean</b> my room.'});
+lesson('katei3b',{p:['I wish ＋ 過去形：〜ならいいのに（実際はちがう）','If ＋ 主語 ＋ 過去形, 主語 ＋ would / could ＋ 原形','be動詞はふつう were'],q:'もし私が鳥なら',a:'If I <b>were</b> a bird, …'});

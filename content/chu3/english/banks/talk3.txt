@@ -8,3 +8,11 @@
 （意見）「私はその考えに賛成です」|I agree with the idea.|I agree to the idea with.,I'm agree with the idea.,I agree the idea.|agree with 〜 ＝ 〜に賛成
 （反対意見）「〜という点はわかりますが…」|I see your point, but I don't agree.|I see your point and I agree too.,I am seeing your point but disagree to.,I see your point but I am not agree.|..., but 〜 で自分の考えへ
 （スピーチの結び）「ご清聴ありがとうございました」|Thank you for listening.|Thank you for listen.,Thank you to listening.,Thanks for your listen.|Thank you for 〜ing
+（電話）「〜さんをお願いできますか」|May I speak to Ken, please?|May I talk Ken, please?,Can I speak Ken to?,Could I say to Ken?|電話の定番
+（電話）「伝言をお願いできますか」|Can I leave a message?|Can I take a message?,Can I give message?,May I leave message you?|Can I take a message? は受ける側
+（買い物）「見ているだけです」|I'm just looking.|I'm just seeing.,I'm only watching it.,I just look.|
+（賛成）「その考えは良いと思います」|I think that's a good idea.|I think that a good idea.,I'm thinking good idea.,That's good idea I think so.|
+（反対）「私はそうは思いません」|I don't think so.|I think not so.,I don't think it so.,I not think so.|
+（聞き返し）「もう一度言っていただけますか」|Could you say that again?|Could you say again that?,Can you said that again?,Could you again say?|
+（まとめ）「結論として、私たちは〜すべきです」|In conclusion, we should 〜.|In conclusion, we must to 〜.,Finally conclusion we should 〜.,At conclusion we should 〜.|
+（グラフ）「〜の数が増えています」|The number of 〜 is increasing.|The number of 〜 are increasing.,The numbers of 〜 is increase.,A number of 〜 is increasing.|the number of 〜 は単数あつかい
