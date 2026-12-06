@@ -392,14 +392,16 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
 function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
 // ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
-const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+// レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
+const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -905,6 +907,16 @@ def('pr-use','比例と反比例の利用',()=>{const t=R(0,3);
   return V(Q(L(`同じ針金 ${L0} m の重さが ${L0*g} g。この針金 ${w} g の長さは？`),(w/g)+' m',[[(w*g)+' m','かけ算とわり算の取りちがえ'],(w/g/10)+' m',(w/g+L0)+' m'],`長さと重さは比例。1 m あたり ${g} g → ${w} ÷ ${g} ＝ <b>${w/g} m</b>`),{e:vSteps([{s:vCoord({pts:[[L0/10,L0*g/10],[w/g/10,w/10]],line:g}),c:'比例のグラフ：原点を通る直線（目盛りは 10 m・10 g 単位）'}])})}
  if(t===2){const a=pick([12,18,24]);const p=pick([2,3,4,6]);return V(Q(L(`グラフが点 (${p}, ${a/p}) を通る反比例の式は？`),`y ＝ ${a}/x`,[[`y ＝ ${a/p}x`,'比例の式にしてしまった'],`y ＝ ${p}/x`,`y ＝ ${a/p}/x`],`反比例は xy ＝ a。a ＝ ${p} × ${a/p} ＝ ${a} → <b>y ＝ ${a}/x</b>`),{e:vSteps([{s:vCoord({inv:a,pts:[[p,a/p,`(${p}, ${a/p})`]]}),c:'反比例のグラフは双曲線。原点を通らず、軸にも交わらない'}])})}
  const a=pick([6,8,12]);return V(Q(L(`反比例 y ＝ ${a}/x のグラフについて正しいのは？`),'x 座標・y 座標がともに整数の点を通り、なめらかな2つの曲線になる',['原点を通る直線になる','x 軸と交わる','x が増えると y も必ず増える'],'反比例のグラフは<b>双曲線</b>。a＞0 なら、x＞0 の範囲で x が増えると y は減る'),{e:vSteps([{s:vCoord({inv:a}),c:'2つの曲線（双曲線）。軸に近づくが交わらない'}])})});
+// データの活用：用語の図
+function c1Stat(kind){const T=(x,y,t,o='')=>vT(x,y,t,`${o} text-anchor="middle" font-size="11" font-weight="800" fill="currentColor"`),HL='var(--c2,#ff3b5c)';let g='';
+ if(kind==='dot'){const D=[2,3,3,4,4,4,5,6,8],X=v=>30+(v-1)*32;g+=`<line x1="20" y1="120" x2="300" y2="120" stroke="currentColor"/>`;for(let v=1;v<=9;v++)g+=T(X(v),138,v,'font-size="10"');const cnt={};D.forEach(v=>{cnt[v]=(cnt[v]||0)+1;g+=`<circle cx="${X(v)}" cy="${120-cnt[v]*16}" r="6" fill="${v===4?HL:'#7aa2ff'}"/>`});
+  g+=T(X(4),50,'最頻値 4（いちばん多い）',`fill="${HL}"`)+`<path d="M${X(2)} 152 H${X(8)}" stroke="#3fd4b4" stroke-width="3"/>`+T(X(5),168,'範囲 ＝ 8 − 2 ＝ 6','fill="#1f8f73"')+T(160,20,'2,3,3,4,【4】,4,5,6,8 → 中央値は5番目の 4','font-size="10"')+T(160,186,'平均値 ＝ 合計39 ÷ 9 ≒ 4.3','font-size="10"')}
+ else if(kind==='hist'){const F=[2,5,8,4,1];F.forEach((f,i)=>{g+=`<rect x="${40+i*48}" y="${130-f*12}" width="48" height="${f*12}" fill="#7aa2ff" fill-opacity=".55" stroke="currentColor"/>`+T(64+i*48,124-f*12,f,'font-size="10"')+T(40+i*48,146,140+i*5,'font-size="9"')});
+  g+=T(280,146,'165','font-size="9"')+T(160,164,'身長（cm）　1つの区間＝階級（はば5cm）','font-size="9"')+T(112,24,'↓ 度数（人数）','font-size="9"')+`<circle cx="${40+2*48+24}" cy="134" r="3" fill="${HL}"/>`+T(250,40,'150〜155の階級値は 152.5',`fill="${HL}" font-size="10"`)+T(160,184,'相対度数 ＝ その階級の度数 ÷ 度数の合計（合計は1）','font-size="9"')}
+ else{let p='';const pts=[[10,.4],[30,.1],[60,.25],[100,.13],[200,.19],[400,.155],[700,.17],[1000,.165]],X=n=>30+Math.log10(n)/3*260,Y=r=>150-r*300;pts.forEach(([n,r],i)=>p+=(i?'L':'M')+X(n)+' '+Y(r));
+  g+=`<line x1="30" y1="150" x2="300" y2="150" stroke="currentColor"/><line x1="30" y1="10" x2="30" y2="150" stroke="currentColor"/><line x1="30" y1="${Y(1/6)}" x2="300" y2="${Y(1/6)}" stroke="${HL}" stroke-dasharray="5 4"/><path d="${p}" fill="none" stroke="#7aa2ff" stroke-width="2.5"/>`+T(250,Y(1/6)-8,'1/6 ≒ 0.17 に近づく',`fill="${HL}" font-size="10"`)+T(165,170,'投げた回数（多くなるほど →）','font-size="9"')+T(160,190,'多数回の実験の相対度数 ＝ 確率','font-size="10"')}
+ return vS(320,196,g,kind==='dot'?'代表値と範囲':kind==='hist'?'ヒストグラムと階級':'相対度数と確率')}
+BVIZ.dterm=(q,a,e)=>{const s=q+a;const k=/確率|相対度数が近|何千回|何回も/.test(s)?'prob':/階級|度数|ヒストグラム|累積/.test(s)?'hist':'dot';return vSteps([{s:c1Stat(k),c:e||''}])};
 
 bank("gterm","図形の性質","線分ABの垂直二等分線上の点は、どんな性質をもつ？|2点A、Bから等しい距離にある|線分ABと平行になる,点Aだけに近い,線分ABの長さの半分の位置にしかない|この性質を使って作図する\n角の二等分線上の点は、どんな性質をもつ？|角の2辺から等しい距離にある|角の頂点から等しい距離にある,どちらかの辺上にある,角の大きさが2倍になる\n円の接線は、接点を通る半径とどう交わる？|垂直に交わる|平行になる,45°で交わる,交わらない|接線⊥半径\n図形を一定の方向に一定の距離だけずらす移動は？|平行移動|回転移動,対称移動,拡大|形も向きも変わらない\n1つの直線を折り目として、図形を折り返す移動は？|対称移動|平行移動,回転移動,点対称移動|折り目の直線を対称の軸という\n180°の回転移動を特に何という？|点対称移動|対称移動,平行移動,線対称移動|回転の中心を対称の中心という\n空間で、平行でなく、交わりもしない2直線の位置関係は？|ねじれの位置|平行,垂直,一致|同じ平面上にない\n正多面体は何種類ある？|5種類|4種類,6種類,無数にある|正四面体・正六面体・正八面体・正十二面体・正二十面体\n正十二面体の面の形は？|正五角形|正三角形,正方形,正六角形|正四・正八・正二十面体の面は正三角形\n正六面体の別の名前は？|立方体|直方体,三角柱,正四角錐|面はすべて正方形\n立体を真正面から見た図を何という？|立面図|平面図,展開図,見取図|真上から見た図が平面図\n立面図が三角形、平面図が円になる立体は？|円錐|円柱,球,三角錐|円柱なら立面図は長方形\n長方形を、1辺を軸として1回転させてできる立体は？|円柱|円錐,球,三角柱|直角三角形なら円錐、半円なら球\n円周上の2点を結ぶ線分を何という？|弦|弧,接線,半径|円周の一部は弧\n三角錐の辺の数は？|6本|4本,5本,8本|頂点4つ、面4つ\n円錐の展開図で、側面のおうぎ形の弧の長さと等しいのは？|底面の円周|母線の長さ,底面の半径,高さ|組み立てるとぴったり重なる\n","",{});
 bank("dterm","データの用語と確率","データの中で、最も多く出てくる値を何という？|最頻値（モード）|中央値（メジアン）,平均値,範囲（レンジ）|度数分布表では度数が最大の階級の階級値\nデータを大きさの順に並べたとき、中央にくる値を何という？|中央値（メジアン）|最頻値（モード）,平均値,階級値|個数が偶数なら中央の2つの平均\nデータの最大値と最小値の差を何という？|範囲（レンジ）|階級の幅,中央値,相対度数|データの散らばりぐあいを表す\n各階級の度数の、全体に対する割合を何という？|相対度数|累積度数,度数,階級値|度数 ÷ 度数の合計\n相対度数の合計はいくつになる？|1|100,0,度数の合計と同じ|割合の合計だから1\n最小の階級からある階級までの相対度数を合計したものを何という？|累積相対度数|相対度数,累積度数,度数の合計|最後の階級では1になる\n度数分布表を柱状のグラフに表したものを何という？|ヒストグラム|折れ線グラフ,円グラフ,帯グラフ|柱と柱の間をあけない\nそれぞれの階級の真ん中の値を何という？|階級値|階級の幅,中央値,最頻値|10点以上20点未満なら15点\n区切られたそれぞれの区間を何という？|階級|度数,範囲,階級値|区間の幅を階級の幅という\n多数回の実験で、あることがらの起こる相対度数が近づいていく一定の値を何という？|確率|度数,中央値,割合の合計|起こりやすさの程度を表す\nさいころを何千回も投げたとき、1の目が出る相対度数はどの値に近づく？|約0.17（6分の1）|約0.5,約0.1,1|どの目も同じ程度に出やすい\nペットボトルのキャップを何回も投げて、表向きの相対度数を調べるのはなぜ？|形がかたよっていて、起こりやすさを計算だけでは求めにくいから|必ず半分ずつになるから,1回で結果がわかるから,さいころと同じだから|実験の回数が多いほど確率に近づく\n","",{});

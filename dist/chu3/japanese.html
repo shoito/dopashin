@@ -392,14 +392,16 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
 function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
 // ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
-const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+// レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
+const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -741,6 +743,7 @@ lesson('kigo3',{p:['季語の季節は旧暦（今より約1か月早い）','�
 lesson('giho',{p:['直喩（ように）・隠喩（ようにを使わない）・擬人法','倒置・体言止め・反復・対句','擬声語（音）と擬態語（様子）'],q:'「風がささやく」',a:'<b>擬人法</b>'});
 lesson('dokkai3',{p:['接続語は前後の関係で選ぶ','指示語はすぐ前から探す','主張は「〜べきだ」「〜ではないだろうか」「つまり」の文に。物語は行動と情景から心情を読む'],q:'「〜ではないだろうか」',a:'問いの形で<b>筆者の主張</b>を述べる（反語）'});
 lesson('gengo3',{p:['和語（訓）はやわらかく、漢語（音）は改まった感じ、外来語はカタカナ','言葉は時代・世代で変わる。まちがえやすい言葉（役不足など）に注意','情報は発信者・日時・出典を確かめ、複数で比べる'],q:'「やすみ」「休日」「ホリデー」の和語',a:'<b>やすみ</b>'});
+{const sv=(id,v)=>{if(SK[id]&&SK[id].lesson)SK[id].lesson.v=v};sv('gengo3',vSteps([{s:jGoshu(null,''),c:'和語・漢語・外来語'}]));}
 
 const CONFIG={"storageKey":"j3quest-v1","titles":["中3の書き手","漢字ハンター","熟語マスター","文法の目利き","和歌の旅人","俳句の達人","読解の名人","国語の勇者","受験の覇者"],"dailyGoal":15,"speech":false};
 const W=[{"id":"kj","name":"漢字の道場","sub":"読み方の難しい漢字・送り仮名","col":"#ff8a5c","sk":["yomi","kaki"],"why":{"t":"読める・書けるは信頼につながる","s":"中3の漢字は、新聞・説明書・高校の教科書でよく使われる。入試の漢字は確実に点になる。","u":["入試","新聞やニュース","高校の勉強","書類や手紙"]}},{"id":"go","name":"ことばの力","sub":"四字熟語・慣用句・故事成語","col":"#7aa2ff","sk":["yoji","kanyo"],"why":{"t":"短い言葉で深く伝える","s":"四字熟語や慣用句は、短い言葉で場面や気持ちを伝えられる。スピーチや作文の一言に使える。","u":["スピーチや作文","会話","本を読む","入試"]}},{"id":"jh","name":"言葉と情報","sub":"和語・漢語・外来語／信頼性／合意形成","col":"#ff6fa8","sk":["gengo3"],"why":{"t":"情報の信頼性を確かめる","s":"発信者・日時・出典を確かめる力は、SNSやネットのうそを見ぬく力。合意形成は、クラスや社会で意見をまとめる技術。","u":["SNSやネットの情報","話し合い・会議","調べ学習","将来の仕事"]}},{"id":"kb","name":"古典と詩歌","sub":"万葉・古今・新古今・おくのほそ道・論語","col":"#ffd23f","sk":["sakuhin","koten","kigo3","giho"],"why":{"t":"和歌・俳句は短い言葉の芸術","s":"万葉集から令和の元号が生まれた。おくのほそ道を知ると、旅先の句碑や風景がもっと楽しめる。","u":["俳句や短歌を作る","旅行（句碑めぐり）","元号や日本文化","高校の古典"]}},{"id":"bp","name":"文法のまとめ","sub":"品詞と識別","col":"#3fd4b4","sk":["bunpo3"],"why":{"t":"文法は正確に伝えるための道具","s":"品詞や識別がわかると、文の意味を正確に読み取れる。外国語を学ぶときにも、日本語の文法が土台になる。","u":["正確に読む","作文","英語など外国語","入試の文法"]}},{"id":"dk","name":"読解","sub":"論説・物語","col":"#c58bff","sk":["dokkai3"],"why":{"t":"論理と心情を読み取る","s":"論説文で主張と根拠を、物語で心情の変化を読む力は、人の話を正確に理解する力そのもの。","u":["人の話を理解する","ニュースや評論","小説を楽しむ","入試"]}}];

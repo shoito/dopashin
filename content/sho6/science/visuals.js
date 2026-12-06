@@ -48,3 +48,8 @@ BVIZ.teko6=(q,a)=>has7(q+a,'つり合う')?sLever(20,3,30,2,true):sLever(30,2,20
 BVIZ.suiyo=(q,a)=>{const s=q+a;const r=SUI.find(x=>s.includes(x[0]));return sLitmus(r?r[0]:has7(s,'酸性')&&!s.includes('アルカリ')?'酸性':has7(s,'アルカリ')?'アルカリ性':has7(s,'中性')?'中性':'')};
 BVIZ.go5=(q,a)=>{const s=q+a;if(s.includes('ふりこ'))return sPend(50,10);if(has7(s,'川','石'))return sDeposit('');return null};
 BVIZ.plant6=(q,a)=>has7(q+a,'蒸散','気こう','道管')?vSteps([{s:sStates('気体'),c:'葉の気こうから水が水蒸気（気体）になって出ていく ＝ 蒸散'}]):null;
+// 電気の利用：変換の図
+function s6Elec(hl=''){const C=[['光','電球・LED'],['熱','電気ストーブ・アイロン'],['音','スピーカー・ブザー'],['運動','モーター・せんぷう機']];let g=`<rect x="110" y="10" width="100" height="36" rx="18" fill="#ffd23f"/>`+vT(160,33,'電気','text-anchor="middle" font-size="14" font-weight="900" fill="currentColor"');
+ C.forEach(([n,ex],i)=>{const x=40+i*80,on=n===hl;g+=`<path d="M160 46 L${x} 80" stroke="currentColor"/><rect x="${x-36}" y="80" width="72" height="54" rx="10" fill="${on?'var(--c2,#ff3b5c)':'#7aa2ff'}" fill-opacity="${on?.6:.3}"/>`+vT(x,102,n,'text-anchor="middle" font-size="13" font-weight="900" fill="currentColor"')+vT(x,122,ex.split('・')[0],'text-anchor="middle" font-size="9" font-weight="700" fill="currentColor"')});
+ g+=vT(160,156,'つくる：発電機・光電池　ためる：コンデンサー','text-anchor="middle" font-size="10" font-weight="800" fill="currentColor"');return vS(320,164,g,'電気の変換')}
+BVIZ.denki=(q,a,e)=>vSteps([{s:s6Elec(/熱|発熱|ストーブ/.test(q+a)?'熱':/音|スピーカー/.test(q+a)?'音':/運動|モーター/.test(q+a)?'運動':/光|発光|LED|豆電球/.test(q+a)?'光':''),c:e||''}]);

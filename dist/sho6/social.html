@@ -392,14 +392,16 @@ const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(bv){const v=bv(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
 function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
 // ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
 //   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
-const lesson=(id,o)=>{if(SK[id])SK[id].lesson=o};
+// レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
+const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
+const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--c)（教科・ワールドの色）
@@ -751,6 +753,8 @@ const HEV6=[['米づくりが広まる',-300],['卑弥呼が魏に使い',239],[
 deck('hord6','できごとの並べかえ',Array.from({length:12},(_,i)=>['o'+i,()=>{const st=Math.min(i*2,HEV6.length-5),pool=HEV6.slice(Math.max(0,st-2),st+6),ev=sh(pool).slice(0,4).sort((a,b)=>a[1]-b[1]);let w=sh(ev.map(e=>e[0]));while(w.join()===ev.map(e=>e[0]).join())w=sh(w);
  return{type:'order',sep:' → ',ph:'古い順にタップ',q:'<p class="lead">古い順に並べかえよう</p>',words:w,toks:ev.map(e=>e[0]),ansH:ev.map(e=>e[0]).join(' → '),exp:ev.map(e=>`${e[1]<0?'紀元前'+(-e[1])+'年ごろ':e[1]+'年'} ${e[0]}`).join('<br>'),evz:gTimeline(ev.map(e=>[e[0],e[1]]))}}]));
 deck('kogyo','工業地帯（地図）',KOGYO.map(([n,a,b,d])=>[n,()=>{const ks=sh(['ア','イ','ウ','エ']),pick4=sh(KOGYO.filter(k=>k[0]!==n)).slice(0,3).concat([KOGYO.find(k=>k[0]===n)]),mk={};pick4.forEach((k,i)=>mk[k[0]]=ks[i]);return V(Q(L(`地図で${n}はどれ？`),mk[n],pick4.filter(k=>k[0]!==n).map(k=>mk[k[0]]),`${n}：${d}`),{q:gKogyo('',mk),e:gKogyo(n)})}]).concat(KOGYO.slice(0,6).map(([n,a,b,d])=>[n+'d',()=>V(Q(L(`「${d}」にあてはまる工業地帯・地域は？`),n,sh(KOGYO.filter(k=>k[0]!==n)).slice(0,3).map(k=>k[0]),`→ <b>${n}</b>`),{e:gKogyo(n)})])));
+// 産業の図（チップ）
+{const o=BVIZ.sangyo;BVIZ.sangyo=(q,a,e,w)=>{const s=q+a;const c=/米|品種/.test(s)?[['米どころ：東北・北陸','g a-pop'],['品種改良','x'],['寒さに強い米','k']]:/ハウス|促成|すずしい|高原/.test(s)?[['促成栽培：早く出荷','r'],['抑制栽培：おそく出荷','x a-pop'],['ほかの産地が少ない時期をねらう','g']]:/養殖|稚魚|放流/.test(s)?[['養殖業：いけすで育てる','g a-pop'],['栽培漁業：稚魚を放流','x']]:/食料自給率/.test(s)?[['国内生産','g'],['÷ 国内消費','x'],['＝ 食料自給率（日本は約4割）','r a-pop']]:/工業|部品|海ぞい|加工貿易/.test(s)?[['原料を輸入','x'],['→ 製品をつくる','g'],['→ 輸出（加工貿易）','r a-pop'],['中京工業地帯が最大','k']]:/情報|ICT|ビッグデータ/.test(s)?[['大量の情報（ビッグデータ）','x'],['→ 予測・判断に活用','g a-pop']]:null;return c?vSteps([{s:vChips(c),c:e||''}]):(o?o(q,a,e,w):null)}}
 
 bank("kenpo","日本国憲法","日本国憲法の3つの原則にふくまれないものは？|天皇主権|国民主権,基本的人権の尊重,平和主義|大日本帝国憲法は天皇主権だった\n日本国憲法が施行された日（今の憲法記念日）は？|5月3日|11月3日,2月11日,8月15日|1947年5月3日施行\n日本国憲法が公布された日（今の文化の日）は？|11月3日|5月3日,4月29日,12月23日|1946年11月3日公布\n憲法で、天皇はどのような存在とされている？|日本の国や国民のまとまりの象徴|国の元首として政治を行う,国会の代表,軍隊の指揮者|政治については権限を持たない\n天皇が行う、憲法に定められた形式的・儀礼的な行為を何という？|国事行為|政治活動,行政行為,立法行為|内閣の助言と承認が必要\n戦争を放棄し、戦力を持たないことを定めた憲法の条文は？|第9条|第1条,第25条,第96条|平和主義\n国民の三大義務にふくまれないものは？|選挙に行く義務|子どもに教育を受けさせる義務,働く義務,税金を納める義務|選挙で投票するのは権利\n「健康で文化的な最低限度の生活を営む権利」を何という？|生存権|参政権,自由権,請求権|第25条\n選挙で投票したり、立候補したりする権利は？|参政権|生存権,教育を受ける権利,自由権|18才以上で選挙権\n日本の選挙権は何才以上？|18才以上|20才以上,16才以上,25才以上|2016年から18才に\n核兵器を「持たず・つくらず・持ちこませず」という方針は？|非核三原則|三権分立,三大義務,平和三原則|唯一の被爆国としての立場\n憲法を改正するときに必要な、国民による投票は？|国民投票|国民審査,住民投票,総選挙|国会が発議し、国民投票で過半数の賛成\n","",{});
 bank("seiji","国の政治のしくみ","法律をつくる国の機関は？|国会|内閣,裁判所,市役所|立法\n国会は何と何の二院制？|衆議院と参議院|上院と下院,貴族院と衆議院,国会と内閣|慎重に話し合うため\n国会で、予算や法律の議決で優先される院は？|衆議院|参議院,どちらも同じ,天皇|衆議院の優越\n内閣の最高責任者は？|内閣総理大臣|国務大臣,最高裁判所長官,衆議院議長|国会議員の中から国会が指名\n法律にもとづいて実際に政治を行う機関は？|内閣|国会,裁判所,議会|行政\n裁判を行い、争いを解決する機関は？|裁判所|内閣,国会,警察|司法\n国会・内閣・裁判所が権力を分けあい、おさえ合うしくみは？|三権分立|三大義務,地方自治,議院内閣制|権力が集中しないようにする\n国民が裁判に参加し、裁判官といっしょに判決を考える制度は？|裁判員制度|国民審査,陪審制度,住民投票|20才以上（2022年から18才以上）の国民から選ばれる\n最高裁判所の裁判官がふさわしいかを国民が判断する制度は？|国民審査|国民投票,裁判員制度,総選挙|衆議院選挙のときに行う\n国の収入の中心になっているものは？|税金|寄付,借金だけ,宝くじ|消費税・所得税など\n市町村などが地域の政治を行うことを何という？|地方自治|三権分立,国会,裁判|市町村長や議会\n災害が起きたとき、被災地の救助や復旧を行う国の組織にふくまれるのは？|自衛隊|国会,裁判所,国民審査|国や県、市が協力して対応する\n","",{});
