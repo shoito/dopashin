@@ -1,5 +1,5 @@
 // 美術の図：明度・彩度・三原色・遠近法・構図・彫刻刀・版画・年表
-const TA=(x,y,t,o='')=>vT(x,y,t,`text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" ${o}`);
+const TA=(x,y,t,o='')=>vT(x,y,t,`${o} text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"`);
 function fScale(kind,hl=-1){let g='';for(let i=0;i<7;i++){const c=kind==='mei'?`hsl(0,0%,${i*16}%)`:`hsl(350,${i*15}%,50%)`;g+=`<rect x="${14+i*44}" y="30" width="42" height="50" rx="6" fill="${c}" stroke="${i===hl?'var(--c2,#ff3b5c)':'#ccc'}" stroke-width="${i===hl?4:1}"/>`}
  g+=TA(70,100,kind==='mei'?'明度が低い（暗い）':'彩度が低い（くすむ）')+TA(262,100,kind==='mei'?'明度が高い（明るい）':'彩度が高い（あざやか）');return vS(330,110,g,kind==='mei'?'明度':'彩度')}
 function fMix(kind){const add=kind==='add',cs=add?['#ff0000','#00ff00','#0000ff']:['#00ffff','#ff00ff','#ffff00'],ns=add?['赤 R','緑 G','青 B']:['シアン','マゼンタ','イエロー'];

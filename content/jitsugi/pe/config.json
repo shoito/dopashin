@@ -5,7 +5,8 @@
   "mathSize": "clamp(20px,5.8vw,28px)",
   "storageKey": "pejquest-v1",
   "include": [
-    "jitsugi/common.js"
+    "jitsugi/common.js",
+    "jitsugi/pe/figs.js"
   ],
   "titles": [
     "保体ルーキー",
@@ -55,6 +56,7 @@
       "sub": "心と体の発達・生活習慣",
       "col": "#3fd4b4",
       "sk": [
+        "hattatsu",
         "hoken1"
       ]
     },
@@ -65,7 +67,10 @@
       "col": "#ff3b5c",
       "sk": [
         "cpr",
+        "karada",
+        "rice",
         "hoken2",
+        "tabako",
         "seikatsu2"
       ]
     },
@@ -75,7 +80,10 @@
       "sub": "健康と環境・感染症・医薬品",
       "col": "#7aa2ff",
       "sk": [
+        "taion",
+        "kankyozu",
         "kankyo3",
+        "kansen",
         "hoken3"
       ]
     },
@@ -85,6 +93,7 @@
       "sub": "種目のルールと技能",
       "col": "#ffd23f",
       "sk": [
+        "kyugi",
         "undo"
       ]
     },
@@ -94,6 +103,7 @@
       "sub": "する・みる・支える・知る",
       "col": "#c58bff",
       "sk": [
+        "kakawari",
         "riron"
       ]
     }
