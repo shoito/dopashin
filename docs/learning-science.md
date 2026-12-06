@@ -35,6 +35,7 @@
 |---|---|---|
 | 30秒レッスン（要点3つ＋図＋例題）。新しいスキルの最初と、2回続けて間違えたときに出す | 例題（解き方の手本）から学ぶ・初心者には説明を先に | Sweller & Cooper（1985）、Atkinson ら（2000） |
 | 例題の解き方は「まず考えてから」タップで表示 | 自分で答えを作ろうとしてから正解を見る | Kornell, Hays & Bjork（2009） |
+| ショート（30〜60秒の縦型アニメーション＋字幕・読み上げ、最後に本物の1問、1日5本まで） | 短い動画＋埋めこみの小テスト | Guo ら（2014）、Szpunar ら（2013）、Mayer（2009） |
 | 数直線・座標・天びん・年表などの図解、コマ送りの解説 | 言葉と図の二重符号化 | Mayer（2009） |
 | つまずき診断・土台ワールド・自動さかのぼり | 前提知識を先に固める（完全習得学習） | Bloom（1968）、Kulik ら（1990）、Dochy ら（1999） |
 | 苦手教科モード：お手本 → とちゅうまでのヒント → 自力 | 例題効果とフェーディング、熟達化の逆転効果 | Renkl & Atkinson（2003）、Kalyuga ら（2003） |
@@ -92,6 +93,12 @@
 約4問に1問、答える前に「自信ある／ない」を選びます。自信があったのに間違えた問題は、訂正すると特に記憶に残りやすい（ハイパーコレクション効果）ので、翌日にもう一度出します。
 記録画面に「自信あり／なし別の正答率」を出し、自分の実力を見積もる力（メタ認知）を育てます。
 
+### ショート（数学・英語）
+縦にスワイプして見る短い動画に慣れた世代向けに、30〜60秒のアニメーションを数学10本・英語10本用意しています（`content/shorts/`）。場面ごとに図が動き、字幕を端末の読み上げで話します（英語の例文は英語の声で、単語ごとに光る）。
+- 講義動画は6分を超えると最後まで見る割合が下がり、短いほど見続けられます（Guo ら, 2014）。図と言葉を一緒に、要点だけにしぼっています（Mayer, 2009）。
+- 見るだけだと「わかった気」になりやすいので、最後にそのスキルの本物の問題を1問出し、答えは記憶カード（間隔反復）に入れます。途中や最後に小テストをはさむと、ぼんやり眺めることが減り、記憶にも残りやすくなります（Szpunar ら, 2013）。
+- ずっと見続ける作りにしないよう、1日5本までにしています。テーマは、ハマりポイントと同じ「つまずきやすい大事なところ」です。
+
 ### ハマりポイント（数学・英語）
 中学生がよくハマるところを、数学19・英語16項目にまとめています（`content/pitfalls.json`）。項目は、全国学力・学習状況調査の解答類型の分析（例：多項式の項を全部プラスと見る誤り、She live 〜 と書く誤り）、県の学力調査、文字式・方程式のつまずきの研究、そしてよく知られた典型的な誤りから選びました。
 
@@ -139,6 +146,7 @@
 - **宝箱**は1日1回、今日のクエストをクリアしたときだけです。「もう1回ひくために延々と続ける」形にはしていません。
 - **つまずき診断**は1スキル1問なので、まぐれ当たりや、うっかりミスもありえます。目安として使い、直している土台は練習の結果で自動的に更新します。
 - **ハマりポイント**の多くは「代表的な誤り」として広く知られたもので、項目ごとの全国的な誤答率まではわかっていません。根拠は各項目の src に書いています。誤答例を使う学習は、正しい例と組み合わせ、自分で誤りを説明させたときに効果が出やすいとされています。
+- **ショート**の読み上げは端末の音声に頼るため、声の自然さは端末によってちがいます。音を出せない場所では、字幕だけで進みます。
 - **スピーキング**は端末の音声認識に頼るため、発音の細かい評価はできません。「通じるか」の目安です。
 
 ## 参考文献
@@ -158,6 +166,7 @@
 - Durkin, K., & Rittle-Johnson, B. (2012). The effectiveness of using incorrect examples to support learning about decimal magnitude. *Learning and Instruction*, 22(3), 206–214.
 - Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. *Advances in Experimental Social Psychology*, 38, 69–119.
 - Große, C. S., & Renkl, A. (2007). Finding and fixing errors in worked examples: Can this foster learning outcomes? *Learning and Instruction*, 17(6), 612–634.
+- Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement: An empirical study of MOOC videos. *Proceedings of the First ACM Conference on Learning @ Scale*, 41–50.
 - Hattie, J. (2009). *Visible learning*. Routledge.
 - Hulleman, C. S., & Harackiewicz, J. M. (2009). Promoting interest and performance in high school science classes. *Science*, 326(5958), 1410–1412.
 - Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
@@ -175,6 +184,7 @@
 - Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. *American Educator*, 36(1), 12–19.
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32(1), 77–112.
 - Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. *Psychological Science*, 29(4), 549–571.
+- Szpunar, K. K., Khan, N. Y., & Schacter, D. L. (2013). Interpolated memory tests reduce mind wandering and improve learning of online lectures. *Proceedings of the National Academy of Sciences*, 110(16), 6313–6317.
 - Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1), 59–89.
 - Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The Eighty Five Percent Rule for optimal learning. *Nature Communications*, 10, 4646.
 - Yeager, D. S., et al. (2019). A national experiment reveals where a growth mindset improves achievement. *Nature*, 573, 364–369.
