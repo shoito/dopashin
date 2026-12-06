@@ -401,3 +401,24 @@ p.back{color:#9a5a00;font-weight:800}
 .pitrow.done .pitm{background:var(--take);color:#fff}
 .pitt{display:grid;gap:2px}.pitt b{font-size:15px}.pitt small{font-size:12px;color:var(--mut);font-weight:700}
 .pitt small s{text-decoration-color:#e0475b99}
+/* テンポ：ラウンド区切り・短いフィードバック・1行のハマり注意 */
+.pbar .bar{position:relative}
+.pbar .tk{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--ink,#1f2a44);opacity:.25;border-radius:2px;z-index:1}
+.roundpop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:80;background:linear-gradient(135deg,#ffd23f,#ff8a5c);color:#2a1a00;border-radius:24px;padding:18px 26px;text-align:center;box-shadow:0 10px 40px #0005;animation:rpop 1.3s ease forwards;pointer-events:none}
+.roundpop b{display:block;font-size:26px;font-weight:900}.roundpop span{font-size:14px;font-weight:800}
+@keyframes rpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.roundpop{animation:none;transform:translate(-50%,-50%)}}
+.fbmore{margin-top:8px;border-radius:14px;background:#0000000a;padding:0 12px}
+.fbmore summary{min-height:44px;display:flex;align-items:center;font-weight:900;cursor:pointer;list-style:none}
+.fbmore summary::-webkit-details-marker{display:none}
+.fbmore summary::after{content:"▾";margin-left:6px;opacity:.6}.fbmore[open] summary::after{content:"▴"}
+.fbmore[open]{padding-bottom:10px}
+.pitone{font-weight:800;color:#13795b;margin:6px 0 0}
+.pit.warn.one{padding:0 14px}
+.pit.warn.one summary{min-height:40px;display:flex;align-items:center;gap:4px;font-weight:800;cursor:pointer;list-style:none}
+.pit.warn.one summary::-webkit-details-marker{display:none}
+.pit.warn.one s{text-decoration-color:#e0475b}
+.pit.warn.one .pitok{margin:0 0 10px}
+.roundpop{white-space:nowrap;min-width:230px}
+.pit.warn.one summary{white-space:nowrap;overflow:hidden}
+.pit.warn.one summary s{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
