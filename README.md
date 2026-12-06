@@ -119,7 +119,7 @@ dopashin/
 3. `config.json` の `storageKey` はコースごとに別の値にする（記録が混ざらないように）
 4. ほかのコースの図解を使うときは `include` に入れる。画面の部品（`src/engine/game.js`）と同じ名前の `const` を作るとページが動かなくなるので、`npm test` が知らせます
 
-高校受験は `juken`（`order` 50）を予定しています。
+5. ワールドごとの「どこで使う？」を `content/<course>/why.json` に書く（ないと `npm test` が知らせます）
 
 ## 手元で動かす
 
