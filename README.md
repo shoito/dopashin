@@ -137,3 +137,7 @@ npx serve dist  # ブラウザで確認（任意の静的サーバーでOK）
 
 - `main` に入ると GitHub Actions が `npm test` → `npm run build` → GitHub Pages へ公開
 - 各教科の `dist/<course>/<subject>.html` は1ファイルで完結しているので、そのまま Claude の Artifact にも置ける
+
+---
+
+キャラクターデザイン：ドッペルさん（[Doppel Travel](https://doppeltravel.halito.dev/)）

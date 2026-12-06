@@ -137,3 +137,4 @@ BVIZ.kantan=eBankViz('How ＋ 形容詞！ / What a ＋ 形容詞 ＋ 名詞！'
 BVIZ.want1=eBankViz('want to ＋ 原形 / look ＋ 形容詞');
 BVIZ.talk1=eBankViz('場面ごとのきまった言い方');
 readDeck('read1','長文を読む',EPSG1);
+speakDeck('speak1','スピーキング（言ってみよう）',['v','n','u5','c','p']);

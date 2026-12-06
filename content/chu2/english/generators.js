@@ -54,3 +54,4 @@ BVIZ.qto2=eBankViz('疑問詞 ＋ to ＋ 原形 / be ＋ 形容詞 ＋ that 〜'
 readDeck('read2','長文を読む',EPSG2);
 
 BVIZ.conj2=eBankViz('接続詞：when（とき）・if（もし）・because（なぜなら）・that（〜ということ）');
+speakDeck('speak2','スピーキング（言ってみよう）',['t','m','i','u4','c']);

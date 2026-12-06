@@ -44,6 +44,7 @@ for (const c of courses()) {
         const q = SK[id].g(); count++; if (q.inp) withInp++; if (q.viz || q.evz) withViz++; if (q.traps && q.traps.some(Boolean)) withTrap++;
         const text = JSON.stringify(q);
         if (/undefined|NaN|Infinity/.test(text)) { fail(`${where0}/${id}`, `不正な値: ${text.slice(0, 160)}`); continue; }
+        if (q.type === 'speak') { if (!q.target || q.target.split(' ').length < 2) fail(`${where0}/${id}`, 'スピーキングの文がない'); continue; }
         if (q.type === 'write') { if (!q.model || !Array.isArray(q.keys) || !q.keys.length) fail(`${where0}/${id}`, '記述問題の形式エラー'); continue; }
         if (q.type === 'order') {
           if (q.words.join(' ') === q.toks.join(' ')) fail(`${where0}/${id}`, '並べかえが最初から正解の順');

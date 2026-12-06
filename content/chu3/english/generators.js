@@ -34,3 +34,4 @@ BVIZ.svoo3=eBankViz('SVOC：make / keep / find ＋ O ＋ C　SVOO：tell ＋ 人
 readDeck('read3','長文を読む',EPSG3);
 
 BVIZ.futei3=eBankViz('It is 〜 for 人 to … / want 人 to … / 間接疑問は主語＋動詞の順');BVIZ.katei3b=eBankViz('仮定法：現実とちがうこと → 過去形で表す');
+speakDeck('speak3','スピーキング（言ってみよう）',['p','o','m','k']);

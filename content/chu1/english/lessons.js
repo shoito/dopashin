@@ -65,3 +65,5 @@ lesson('kantan',{p:['How ＋ 形容詞！（How nice!）','What ＋ a ＋ 形容
 lesson('want1',{p:['want to ＋ 原形：〜したい','like to / try to ＋ 原形','look ＋ 形容詞：〜に見える'],q:'医者になりたい',a:'I want <b>to be</b> a doctor.'});
 lesson('talk1',{p:['道案内：Go along 〜. Turn left at 〜.','注文：What would you like? — I\'d like 〜.','許可・依頼：Can I 〜? / Can you 〜?'],q:'2つ目の角を右に',a:'<b>Turn right at the second corner.</b>'});
 lesson('read1',{p:['先に問いを読んで、探す情報を決める','When / Where / Who / Why で答えの形が決まる','Why → Because 〜、so の前が理由'],q:'Why did he stay home?',a:'<b>Because it was rainy.</b>'});
+
+lesson('speak1',{p:['🔊 お手本を聞いてから、🎤 をおして英語で言う','聞きとれた単語は緑、ちがった単語は赤で表示','80%以上で合格。赤い単語だけもう一度まねしよう'],q:'英語を言うときのコツ',a:'<b>まず聞いて、まねして、大きな声で</b>',v:wFig([['お手本を聞く','🔊 ゆっくりでもOK'],['まねして言う','🎤 をおしてはっきり'],['赤い単語を確認','聞きまちがえやすい音に注意'],['もう一度','3回までチャレンジ']],'スピーキングの手順')});

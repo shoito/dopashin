@@ -295,6 +295,12 @@ span.a-pop{display:inline-block}
 .wchk{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:800}.wchk .hit{color:var(--take)}.wchk .miss{color:#b7791f}
 .wself{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.wself button{min-height:52px;font-size:16px}
 .wmeta{flex-wrap:wrap}#wcnt{white-space:nowrap;margin-left:auto}.wself button{white-space:nowrap;font-size:15px;padding:0 6px}
+
+#spk{margin-top:16px;display:grid;gap:12px}.spT{padding:18px 16px;font-size:clamp(20px,5.6vw,26px);font-weight:900;line-height:1.45;text-align:center}
+.spB{display:grid;grid-template-columns:1fr 2fr;gap:10px}.spB button{min-height:58px;font-size:18px}#spM.rec{animation:apop .8s ease-in-out infinite alternate}
+.spS{justify-self:center;font-size:14px;min-height:40px;padding:0 18px}.sres{text-align:center}.sres b{font-size:28px}.sres .good{color:var(--take)}.sres .bad{color:var(--beni)}
+.sw{display:block;font-size:20px;font-weight:900;line-height:1.6}.sOk{color:var(--take)}.sNg{color:var(--beni);text-decoration:underline wavy}.micout{display:block;margin-top:6px}
+.credit{margin:18px 0 4px;text-align:center;font-size:11px;opacity:.55}.credit a{color:inherit}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -313,6 +319,7 @@ span.a-pop{display:inline-block}
 <button id="mTA" class="mode ta"><b>タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
 </div>
 <p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
+<p class="credit">キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</p>
 </div></section>
 
 <section id="world" class="scr"><div class="wrap">
@@ -332,6 +339,7 @@ span.a-pop{display:inline-block}
 <div id="ch" class="choices"></div>
 <div id="ord" hidden><div id="oa" class="oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
 <div id="inp" hidden><div class="ibox"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="答え"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="spk" hidden><div class="card spT" id="spT"></div><div class="spB"><button id="spL" class="ghost">🔊 お手本</button><button id="spM" class="go">🎤 話す</button></div><div id="spR" aria-live="polite"></div><button id="spSkip" class="ghost spS">むずかしい…次へ</button></div>
 <div id="wr" hidden><div class="wbox card"><textarea id="wtx" rows="6" spellcheck="false" aria-label="答えを書く"></textarea><div class="wmeta"><span id="wtip"></span><span id="wcnt"></span></div></div><button id="wsub" class="go">答え合わせ</button><div id="wres" hidden></div></div>
 <div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
 <div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">わかった！次へ</button></div>
@@ -427,6 +435,10 @@ const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect 
 // 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
 // items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
 function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
+// スピーキング：指定ワールドの英語の問題から文を借りて「言ってみよう」にする（音声認識が使える端末だけ表示）
+function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で言ってみよう'),target:t,ansH:t,say:t,ch:[],ok:-1,traps:[],exp:'赤い単語は、お手本を聞いてからまねしよう'});
+ def(id,name,()=>{let pool=W.filter(w=>worldIds.includes(w.id)).flatMap(w=>w.sk);if(!pool.length)pool=W.flatMap(w=>w.sk);pool=pool.filter(s=>SK[s]&&!SK[s].speak&&!SK[s].listen&&!SK[s].write);
+  for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
@@ -804,6 +816,7 @@ BVIZ.kantan=eBankViz('How ＋ 形容詞！ / What a ＋ 形容詞 ＋ 名詞！'
 BVIZ.want1=eBankViz('want to ＋ 原形 / look ＋ 形容詞');
 BVIZ.talk1=eBankViz('場面ごとのきまった言い方');
 readDeck('read1','長文を読む',EPSG1);
+speakDeck('speak1','スピーキング（言ってみよう）',['v','n','u5','c','p']);
 
 ;__ex({"eBig":typeof eBig!=='undefined'?eBig:void 0,"eFill":typeof eFill!=='undefined'?eFill:void 0,"ePat":typeof ePat!=='undefined'?ePat:void 0,"eBankViz":typeof eBankViz!=='undefined'?eBankViz:void 0,"ePsg":typeof ePsg!=='undefined'?ePsg:void 0,"readDeck":typeof readDeck!=='undefined'?readDeck:void 0,"EPSG1":typeof EPSG1!=='undefined'?EPSG1:void 0,"SUB":typeof SUB!=='undefined'?SUB:void 0,"t3":typeof t3!=='undefined'?t3:void 0,"noI":typeof noI!=='undefined'?noI:void 0,"VB":typeof VB!=='undefined'?VB:void 0,"pv":typeof pv!=='undefined'?pv:void 0,"sent":typeof sent!=='undefined'?sent:void 0,"KEY":typeof KEY!=='undefined'?KEY:void 0,"ADJ":typeof ADJ!=='undefined'?ADJ:void 0,"beX":typeof beX!=='undefined'?beX:void 0,"spell":typeof spell!=='undefined'?spell:void 0,"NN":typeof NN!=='undefined'?NN:void 0,"PR":typeof PR!=='undefined'?PR:void 0,"WH":typeof WH!=='undefined'?WH:void 0,"ING":typeof ING!=='undefined'?ING:void 0,"IMP":typeof IMP!=='undefined'?IMP:void 0,"FS":typeof FS!=='undefined'?FS:void 0,"PAST":typeof PAST!=='undefined'?PAST:void 0,"PV":typeof PV!=='undefined'?PV:void 0,"T3":typeof T3!=='undefined'?T3:void 0,"ELAST":typeof ELAST!=='undefined'?ELAST:void 0,"eViz":typeof eViz!=='undefined'?eViz:void 0});
 bank("there1","There is / are","（　）a cat under the table.（テーブルの下にネコが1ぴきいます）|There is|There are,It is,This is|1つ（単数）→ There is\n（　）two parks near my house.（家の近くに公園が2つあります）|There are|There is,They are,It are|2つ（複数）→ There are\n（　）any water in the bottle?（ビンの中に水はありますか）|Is there|Are there,Is it,Does there|water は数えない名詞 → 単数あつかいで Is there\n（　）many students in the gym.（体育館に生徒がたくさんいました）|There were|There was,There are,They were|過去・複数 → There were\nThere was a big tree here.（否定文に）|There was not a big tree here.|There not was a big tree here.,There did not a big tree here.,There was a big tree not here.|be動詞のあとに not\nAre there any books on the desk? — Yes, （　）.|there are|they are,it is,there is|答えも there を使う\nHow many cats are there in the room? — （　）three.|There are|They have,It is,There is|数をたずねる How many 〜 are there?\nThere is （　） pen on the desk.|a|an,some,two|There is のあとは単数（a pen）\nThere are （　） apples in the box.|some|a,an,much|複数の「いくつか」→ some\n（　）a festival in our town last week.（先週、町でお祭りがありました）|There was|There is,There were,It was|過去・単数 → There was\n","",{});
@@ -878,6 +891,8 @@ lesson('kantan',{p:['How ＋ 形容詞！（How nice!）','What ＋ a ＋ 形容
 lesson('want1',{p:['want to ＋ 原形：〜したい','like to / try to ＋ 原形','look ＋ 形容詞：〜に見える'],q:'医者になりたい',a:'I want <b>to be</b> a doctor.'});
 lesson('talk1',{p:['道案内：Go along 〜. Turn left at 〜.','注文：What would you like? — I\'d like 〜.','許可・依頼：Can I 〜? / Can you 〜?'],q:'2つ目の角を右に',a:'<b>Turn right at the second corner.</b>'});
 lesson('read1',{p:['先に問いを読んで、探す情報を決める','When / Where / Who / Why で答えの形が決まる','Why → Because 〜、so の前が理由'],q:'Why did he stay home?',a:'<b>Because it was rainy.</b>'});
+
+lesson('speak1',{p:['🔊 お手本を聞いてから、🎤 をおして英語で言う','聞きとれた単語は緑、ちがった単語は赤で表示','80%以上で合格。赤い単語だけもう一度まねしよう'],q:'英語を言うときのコツ',a:'<b>まず聞いて、まねして、大きな声で</b>',v:wFig([['お手本を聞く','🔊 ゆっくりでもOK'],['まねして言う','🎤 をおしてはっきり'],['赤い単語を確認','聞きまちがえやすい音に注意'],['もう一度','3回までチャレンジ']],'スピーキングの手順')});
 
 }__pre("c1");
 __snap();{const SK=__px("c2");
@@ -1160,6 +1175,7 @@ BVIZ.qto2=eBankViz('疑問詞 ＋ to ＋ 原形 / be ＋ 形容詞 ＋ that 〜'
 readDeck('read2','長文を読む',EPSG2);
 
 BVIZ.conj2=eBankViz('接続詞：when（とき）・if（もし）・because（なぜなら）・that（〜ということ）');
+speakDeck('speak2','スピーキング（言ってみよう）',['t','m','i','u4','c']);
 
 ;__ex({"ES":typeof ES!=='undefined'?ES:void 0,"EPARSE":typeof EPARSE!=='undefined'?EPARSE:void 0,"w":typeof w!=='undefined'?w:void 0,"g":typeof g!=='undefined'?g:void 0,"F":typeof F!=='undefined'?F:void 0,"ans":typeof ans!=='undefined'?ans:void 0,"ja":typeof ja!=='undefined'?ja:void 0,"e":typeof e!=='undefined'?e:void 0,"q":typeof q!=='undefined'?q:void 0,"others":typeof others!=='undefined'?others:void 0});
 bank("talk2","会話表現（Real Life English）","（旅行先で）「写真をとってもいいですか」（ていねいに）|May I take a picture?|Can you take a picture?,Must I take a picture?,May you take a picture?|May I 〜? ＝ 〜してもよろしいですか\n（旅行先で）「駅への行き方を教えていただけますか」|Could you tell me how to get to the station?|Could you tell me where to the station?,Can I tell you how to get to the station?,Could you tell me the station how to get?|Could you tell me how to get to 〜?\n「中央線に乗ってください」と答える|Take the Chuo Line.|Ride on the Chuo Line to.,Get the Chuo Line on.,Take on the Chuo Line.|乗り物に乗る → take\n「東京駅で乗りかえてください」|Change trains at Tokyo Station.|Change a train at Tokyo Station.,Change trains in Tokyo Station to.,Transfer train Tokyo Station.|change trains（複数形）\n「手伝ってくださってありがとう」|Thank you for helping me.|Thank you for help me.,Thank you to help me.,Thank you helping for me.|Thank you for 〜ing\nThank you for coming. —「どういたしまして（喜んで）」|My pleasure.|My please.,Your pleasure.,I'm pleasure.|My pleasure. ＝ どういたしまして\n（お礼状で）「またお会いできるのを楽しみにしています」|I'm looking forward to seeing you again.|I'm looking forward to see you again.,I look forward seeing you again.,I'm looking for to seeing you again.|look forward to 〜ing（to のあとは 〜ing）\n（アナウンス）「〜してはいかがですか」|Why don't you visit the museum?|Why do you visit the museum?,Why not you visit the museum?,What don't you visit the museum?|Why don't you 〜? ＝ 提案\n（買い物）店員 May I help you? —「Tシャツを探しています」|Yes, please. I'm looking for a T-shirt.|No thank you. I'm looking for a T-shirt.,Yes please. I'm looking at a T-shirt.,Yes please. I'm finding a T-shirt.|Yes, please. I'm looking for 〜.\n（買い物）「試着してもいいですか」|Can I try it on?|Can I try on it?,Can I wear it try?,May I put it try?|try 〜 on ＝ 試着する（代名詞は間に）\n（買い物）「これはいくらですか」|How much is this?|How many is this?,How much this is?,What price this?|How much 〜?\n「もう少し大きいのはありますか」|Do you have a bigger one?|Do you have a big one more?,Are you have bigger one?,Do you have more big?|比較級 ＋ one\n","",{});
@@ -1188,6 +1204,8 @@ lesson('talk2',{p:['許可：May I 〜? 依頼：Could you 〜?','道：Could yo
 lesson('qto2',{p:['how to 〜：〜のしかた','what / where / when / which to 〜','I\'m glad that 〜 / I\'m sure that 〜'],q:'この機械の使い方',a:'<b>how to use</b> this machine'});
 lesson('read2',{p:['問いの疑問詞に注目（Why → because、How long → for 〜）','However / But のあとが筆者の言いたいこと','受け身・不定詞・比較など習った文法が手がかり'],q:'Why do visitors come?',a:'<b>To see real rockets.</b>'});
 lesson('conj2',{p:['when（〜するとき）・if（もし〜なら）・because（なぜなら）','that（〜ということ）：think that / know that / hope that','if や when の中では、未来のことも現在形'],q:'もし明日雨なら',a:'<b>If it rains</b> tomorrow, …'});
+
+lesson('speak2',{p:['🔊 お手本を聞いてから、🎤 をおして英語で言う','聞きとれた単語は緑、ちがった単語は赤で表示','80%以上で合格。赤い単語だけもう一度まねしよう'],q:'英語を言うときのコツ',a:'<b>まず聞いて、まねして、大きな声で</b>',v:wFig([['お手本を聞く','🔊 ゆっくりでもOK'],['まねして言う','🎤 をおしてはっきり'],['赤い単語を確認','聞きまちがえやすい音に注意'],['もう一度','3回までチャレンジ']],'スピーキングの手順')});
 
 }__pre("c2");
 __snap();{const SK=__px("c3");
@@ -1416,6 +1434,7 @@ BVIZ.svoo3=eBankViz('SVOC：make / keep / find ＋ O ＋ C　SVOO：tell ＋ 人
 readDeck('read3','長文を読む',EPSG3);
 
 BVIZ.futei3=eBankViz('It is 〜 for 人 to … / want 人 to … / 間接疑問は主語＋動詞の順');BVIZ.katei3b=eBankViz('仮定法：現実とちがうこと → 過去形で表す');
+speakDeck('speak3','スピーキング（言ってみよう）',['p','o','m','k']);
 
 ;__ex({"WCAT":typeof WCAT!=='undefined'?WCAT:void 0,"WORDS":typeof WORDS!=='undefined'?WORDS:void 0,"IRR":typeof IRR!=='undefined'?IRR:void 0,"CMP":typeof CMP!=='undefined'?CMP:void 0,"ES3":typeof ES3!=='undefined'?ES3:void 0,"EP3":typeof EP3!=='undefined'?EP3:void 0});
 bank("talk3","会話・意見の表現（Real Life English）","（困っている人に）「お手伝いしましょうか」|Can I help you?|Can you help me?,May you help me?,Do I help you?|Can I help you? / May I help you?\n「窓を開けましょうか」|Shall I open the window?|Shall we open the window?,Will I open the window?,Should you open the window?|Shall I 〜? ＝ （私が）〜しましょうか\n「いっしょに行きましょうか」|Shall we go together?|Shall I go together?,Will we go together?,Do we go together?|Shall we 〜? ＝ （いっしょに）〜しましょうか\n「荷物を運びましょうか」（ていねいに）|Would you like me to carry your bag?|Would you like to carry me your bag?,Do you like me carry your bag?,Would you like carrying your bag?|Would you like me to 〜? ＝ 私に〜してほしいですか\n（グラフの説明）「このグラフは〜を示しています」|The graph shows the number of visitors.|The graph says the visitors number.,The graph is showing to visitors.,The graph looks the number of visitors.|The graph shows 〜.\n（意見）「私は〜だと思います」|I think that we should save energy.|I think we should to save energy.,I'm think that we save energy.,I think that we should saving energy.|I think (that) ＋ 文\n（意見）「理由は2つあります。第一に〜」|I have two reasons. First ...|I have two reason. First ...,I have reasons two. First ...,Two reasons I have. Firstly to ...|I have two reasons. First, 〜. Second, 〜.\n（意見）「私はその考えに賛成です」|I agree with the idea.|I agree to the idea with.,I'm agree with the idea.,I agree the idea.|agree with 〜 ＝ 〜に賛成\n（反対意見）「〜という点はわかりますが…」|I see your point, but I don't agree.|I see your point and I agree too.,I am seeing your point but disagree to.,I see your point but I am not agree.|..., but 〜 で自分の考えへ\n（スピーチの結び）「ご清聴ありがとうございました」|Thank you for listening.|Thank you for listen.,Thank you to listening.,Thanks for your listen.|Thank you for 〜ing\n（電話）「〜さんをお願いできますか」|May I speak to Ken, please?|May I talk Ken, please?,Can I speak Ken to?,Could I say to Ken?|電話の定番\n（電話）「伝言をお願いできますか」|Can I leave a message?|Can I take a message?,Can I give message?,May I leave message you?|Can I take a message? は受ける側\n（買い物）「見ているだけです」|I'm just looking.|I'm just seeing.,I'm only watching it.,I just look.|\n（賛成）「その考えは良いと思います」|I think that's a good idea.|I think that a good idea.,I'm thinking good idea.,That's good idea I think so.|\n（反対）「私はそうは思いません」|I don't think so.|I think not so.,I don't think it so.,I not think so.|\n（聞き返し）「もう一度言っていただけますか」|Could you say that again?|Could you say again that?,Can you said that again?,Could you again say?|\n（まとめ）「結論として、私たちは〜すべきです」|In conclusion, we should 〜.|In conclusion, we must to 〜.,Finally conclusion we should 〜.,At conclusion we should 〜.|\n（グラフ）「〜の数が増えています」|The number of 〜 is increasing.|The number of 〜 are increasing.,The numbers of 〜 is increase.,A number of 〜 is increasing.|the number of 〜 は単数あつかい\n","",{});
@@ -1441,6 +1460,8 @@ lesson('svoo3',{p:['SVOC：make ＋ 人 ＋ 形容詞（〜を…にする）','
 lesson('read3',{p:['仮定法・関係代名詞・間接疑問など3年の文法が設問のカギ','I think 〜 / 最後の文で主張をつかむ','根拠の文を見つけてから選ぶ'],q:'I wish everyone joined.',a:'みんなが参加<b>してくれたらいいのに</b>（実際はしていない）'});
 lesson('futei3',{p:['It is 〜 (for 人) to …：（人にとって）…することは〜だ','want / tell / ask 人 to …、let / help 人 ＋ 原形','間接疑問：Do you know where he lives?（疑問詞＋主語＋動詞）'],q:'私に部屋をそうじしてほしい',a:'She wants <b>me to clean</b> my room.'});
 lesson('katei3b',{p:['I wish ＋ 過去形：〜ならいいのに（実際はちがう）','If ＋ 主語 ＋ 過去形, 主語 ＋ would / could ＋ 原形','be動詞はふつう were'],q:'もし私が鳥なら',a:'If I <b>were</b> a bird, …'});
+
+lesson('speak3',{p:['🔊 お手本を聞いてから、🎤 をおして英語で言う','聞きとれた単語は緑、ちがった単語は赤で表示','80%以上で合格。赤い単語だけもう一度まねしよう'],q:'英語を言うときのコツ',a:'<b>まず聞いて、まねして、大きな声で</b>',v:wFig([['お手本を聞く','🔊 ゆっくりでもOK'],['まねして言う','🎤 をおしてはっきり'],['赤い単語を確認','聞きまちがえやすい音に注意'],['もう一度','3回までチャレンジ']],'スピーキングの手順')});
 
 }__pre("c3");
 // 高校受験 英語の長文（オリジナル・入試形式）
@@ -1475,7 +1496,7 @@ lesson('jread',{p:['先に問いを読み、探す情報を決める','However /
 lesson('weisaku',{p:['1文目で質問にまっすぐ答える（I like 〜 / I agree 〜）','2文目以降で理由・具体例（because 〜 / I can 〜）','知っている単語と文法で書く。むずかしい日本語は言いかえる'],q:'「好きな季節は？」への1文目',a:'<b>I like summer the best.</b>',v:wFig([['答え','I like 〜 / I want to 〜 / I agree'],['理由','because 〜 / It is 〜'],['具体例・つけたし','I can 〜 / For example, 〜'],['見直し','主語と動詞・三単現のs・時制・語数']],'英作文の組み立て')});
 
 const CONFIG={"storageKey":"ejquest-v1","titles":["受験生ルーキー","基礎固めの達人","総復習ハンター","弱点スレイヤー","過去問ファイター","融合問題マスター","模試の覇者","合格の勇者","志望校の主"],"dailyGoal":15,"speech":true};
-const W=[{"id":"g1","name":"文法① 中1","sub":"be動詞〜過去形","col":"#ff8a5c","sk":["c1-be","c1-do","c1-beordo","c1-can","c1-wh","c1-wh2","c1-pl","c1-imp","c1-3s","c1-pron","c1-ing","c1-prog","c1-kantan","c1-want1","c1-pform","c1-did","c1-was","c1-pprog1","c1-there1"],"why":{"t":"中1の文法が全部の土台","s":"be動詞・一般動詞・過去形が使えないと、中2・中3の文法も長文も読めない。最初に固めると一気に伸びる。","u":["入試の文法問題","長文を読む","会話","英作文"]}},{"id":"g2","name":"文法② 中2","sub":"未来・不定詞・比較・受け身","col":"#7aa2ff","sk":["c2-will","c2-tense","c2-svoo","c2-irr","c2-conj","c2-conj2","c2-toinf","c2-touse","c2-modal","c2-ger","c2-qto2","c2-cmpf","c2-comp","c2-passive"],"why":{"t":"表現の幅を広げる","s":"不定詞・比較・受け身で、理由や比較をつけた説得力のある文が書ける。","u":["入試の英作文","スピーチ","長文読解","会話"]}},{"id":"g3","name":"文法③ 中3","sub":"現在完了・関係代名詞・仮定法","col":"#3fd4b4","sk":["c3-perf","c3-puse","c3-pprog","c3-pp3","c3-svoo3","c3-genkei","c3-kansetsu","c3-futei3","c3-bunshi","c3-kankei","c3-join","c3-katei","c3-katei3b"],"why":{"t":"大人の英語へ","s":"現在完了・関係代名詞・仮定法が使えると、高校以降の英語や海外の記事が読める。","u":["入試の長文","高校の英語","海外の記事やニュース","留学"]}},{"id":"kw","name":"会話・長文","sub":"Real Life English・読む","col":"#ffd23f","sk":["c1-talk1","c1-read1","c1-mean","c1-order","c2-talk2","c2-read2","c2-there","c2-pprog","c3-talk3","c3-read3","c3-slisten3","c1-listen","c1-ldict"],"why":{"t":"使える英語","s":"会話文と長文は入試の得点の多くを占める。実際の英語のやりとりにいちばん近い問題。","u":["入試の会話文・長文","旅行や留学","英語の動画","海外の友達"]}},{"id":"t1","name":"単語 中1","sub":"中1〜中3","col":"#c58bff","sk":["c1-wd-num","c1-wd-time","c1-wd-people","c1-wd-school","c1-wd-body","c1-wd-food","c1-wd-animal","c1-wd-town","c1-wd-things","c1-wd-verb1","c1-wd-verb2","c1-wd-func","c1-vlisten","c1-wd-sport","c1-wd-house","c1-wd-basic","c1-wd-x1","c1-wd-x2","c1-wd-y1","c1-wd-y2"],"why":{"t":"単語は読む力のガソリン","s":"知らない単語が減るほど、長文を読む速さが上がる。","u":["入試の長文","英検","会話","英語の動画"]}},{"id":"t2","name":"単語 中2","sub":"中1〜中3","col":"#ff6fa8","sk":["c2-w2-feel","c2-w2-nature","c2-w2-people","c2-w2-place","c2-w2-act","c2-w2-things","c2-w2-func","c2-w2-school","c2-vlisten2","c2-slisten","c2-w2-travel","c2-w2-health","c2-w2-more","c2-w2-x1","c2-w2-x2","c2-w2-x3","c2-w2-x4","c2-w2-x5","c2-w2-y1","c2-w2-y2","c2-w2-y5","c2-w2-a1","c2-w2-a1b","c2-w2-a1c","c2-w2-a2","c2-w2-a2b","c2-w2-a3","c2-w2-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中2の単語は、入試の長文でいちばんよく出る層。","u":["入試の長文","英検","作文","会話"]}},{"id":"t3","name":"単語 中3","sub":"中1〜中3","col":"#6fd08c","sk":["c3-w3-society","c3-w3-mind","c3-w3-verb","c3-w3-adj","c3-w3-env","c3-w3-life","c3-w3-phrase","c3-w3-work","c3-w3-verb2","c3-w3-noun","c3-w3-phrase2","c3-w3-x1","c3-w3-x2","c3-w3-x3","c3-w3-x4","c3-w3-x5","c3-w3-x6","c3-w3-y1","c3-w3-y2","c3-w3-a1","c3-w3-a1b","c3-w3-a2","c3-w3-a2b","c3-w3-a3","c3-w3-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中3の単語は、環境・社会・科学など入試の長文テーマで頻出。","u":["入試の長文","英検","高校の英語","ニュース"]}},{"id":"ny","name":"入試実戦","sub":"対話文・長文・英作文","col":"#ff3b5c","sk":["jtaiwa","jread","weisaku"],"why":{"t":"入試形式で実戦","s":"対話文・長文・英作文は、入試で配点が大きい。時間内に根拠を探して答える練習。","u":["志望校合格","英検","読む速さを上げる","英作文"]}}];
+const W=[{"id":"g1","name":"文法① 中1","sub":"be動詞〜過去形","col":"#ff8a5c","sk":["c1-be","c1-do","c1-beordo","c1-can","c1-wh","c1-wh2","c1-pl","c1-imp","c1-3s","c1-pron","c1-ing","c1-prog","c1-kantan","c1-want1","c1-pform","c1-did","c1-was","c1-pprog1","c1-there1"],"why":{"t":"中1の文法が全部の土台","s":"be動詞・一般動詞・過去形が使えないと、中2・中3の文法も長文も読めない。最初に固めると一気に伸びる。","u":["入試の文法問題","長文を読む","会話","英作文"]}},{"id":"g2","name":"文法② 中2","sub":"未来・不定詞・比較・受け身","col":"#7aa2ff","sk":["c2-will","c2-tense","c2-svoo","c2-irr","c2-conj","c2-conj2","c2-toinf","c2-touse","c2-modal","c2-ger","c2-qto2","c2-cmpf","c2-comp","c2-passive"],"why":{"t":"表現の幅を広げる","s":"不定詞・比較・受け身で、理由や比較をつけた説得力のある文が書ける。","u":["入試の英作文","スピーチ","長文読解","会話"]}},{"id":"g3","name":"文法③ 中3","sub":"現在完了・関係代名詞・仮定法","col":"#3fd4b4","sk":["c3-perf","c3-puse","c3-pprog","c3-pp3","c3-svoo3","c3-genkei","c3-kansetsu","c3-futei3","c3-bunshi","c3-kankei","c3-join","c3-katei","c3-katei3b"],"why":{"t":"大人の英語へ","s":"現在完了・関係代名詞・仮定法が使えると、高校以降の英語や海外の記事が読める。","u":["入試の長文","高校の英語","海外の記事やニュース","留学"]}},{"id":"kw","name":"会話・長文","sub":"Real Life English・読む","col":"#ffd23f","sk":["c1-talk1","c1-read1","c1-mean","c1-order","c2-talk2","c2-read2","c2-there","c2-pprog","c2-speak2","c3-talk3","c3-read3","c3-slisten3","c3-speak3","c1-listen","c1-ldict","c1-speak1"],"why":{"t":"使える英語","s":"会話文と長文は入試の得点の多くを占める。実際の英語のやりとりにいちばん近い問題。","u":["入試の会話文・長文","旅行や留学","英語の動画","海外の友達"]}},{"id":"t1","name":"単語 中1","sub":"中1〜中3","col":"#c58bff","sk":["c1-wd-num","c1-wd-time","c1-wd-people","c1-wd-school","c1-wd-body","c1-wd-food","c1-wd-animal","c1-wd-town","c1-wd-things","c1-wd-verb1","c1-wd-verb2","c1-wd-func","c1-vlisten","c1-wd-sport","c1-wd-house","c1-wd-basic","c1-wd-x1","c1-wd-x2","c1-wd-y1","c1-wd-y2"],"why":{"t":"単語は読む力のガソリン","s":"知らない単語が減るほど、長文を読む速さが上がる。","u":["入試の長文","英検","会話","英語の動画"]}},{"id":"t2","name":"単語 中2","sub":"中1〜中3","col":"#ff6fa8","sk":["c2-w2-feel","c2-w2-nature","c2-w2-people","c2-w2-place","c2-w2-act","c2-w2-things","c2-w2-func","c2-w2-school","c2-vlisten2","c2-slisten","c2-w2-travel","c2-w2-health","c2-w2-more","c2-w2-x1","c2-w2-x2","c2-w2-x3","c2-w2-x4","c2-w2-x5","c2-w2-y1","c2-w2-y2","c2-w2-y5","c2-w2-a1","c2-w2-a1b","c2-w2-a1c","c2-w2-a2","c2-w2-a2b","c2-w2-a3","c2-w2-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中2の単語は、入試の長文でいちばんよく出る層。","u":["入試の長文","英検","作文","会話"]}},{"id":"t3","name":"単語 中3","sub":"中1〜中3","col":"#6fd08c","sk":["c3-w3-society","c3-w3-mind","c3-w3-verb","c3-w3-adj","c3-w3-env","c3-w3-life","c3-w3-phrase","c3-w3-work","c3-w3-verb2","c3-w3-noun","c3-w3-phrase2","c3-w3-x1","c3-w3-x2","c3-w3-x3","c3-w3-x4","c3-w3-x5","c3-w3-x6","c3-w3-y1","c3-w3-y2","c3-w3-a1","c3-w3-a1b","c3-w3-a2","c3-w3-a2b","c3-w3-a3","c3-w3-a3b"],"why":{"t":"単語は読む力のガソリン","s":"中3の単語は、環境・社会・科学など入試の長文テーマで頻出。","u":["入試の長文","英検","高校の英語","ニュース"]}},{"id":"ny","name":"入試実戦","sub":"対話文・長文・英作文","col":"#ff3b5c","sk":["jtaiwa","jread","weisaku"],"why":{"t":"入試形式で実戦","s":"対話文・長文・英作文は、入試で配点が大きい。時間内に根拠を探して答える練習。","u":["志望校合格","英検","読む速さを上げる","英作文"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン
@@ -1500,6 +1521,9 @@ const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
 
 // ---------- カードと間隔反復 ----------
 const INT=[0,1,2,4,7,14,30,60,120];// 箱（b）ごとの次の出題までの日数
+// 音声認識（使えない端末ではスピーキングのスキルを出さない）
+const SR=typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
+if(!SR)for(const w of W)w.sk=w.sk.filter(sk=>!SK[sk]||!SK[sk].speak);
 const CARDS=[],CARD={};
 for(const w of W)for(const sk of w.sk){const S=SK[sk];(S.keys||[sk]).forEach((k,i)=>{const c={k,sk,w:w.id,i:S.keys?i:-1};CARDS.push(c);CARD[k]=c})}
 const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
@@ -1607,7 +1631,7 @@ function speak(t,o={}){return new Promise(res=>{if(!t||!SP.ok||(!D.snd&&!o.force
   u.onboundary=e=>{if(ws.length&&(!e.name||e.name==='word'))mark(e.charIndex)};
   let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);ws.forEach(w=>w.classList.remove('on'));res()};
   u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+t.length*110/u.rate);SP.unlocked=true;speechSynthesis.speak(u)}catch(e){res()}})}
-const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button></span>`;
+const sayBtns=(k='')=>`<span class="sayrow"><button class="sayb" data-play="${k}">${SPK} 発音</button><button class="sayb" data-play="${k}" data-slow="1">ゆっくり</button>${SR&&k===''?'<button class="sayb" data-mic="1">🎤 まねする</button>':''}</span><span class="micout"></span>`;
 const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
 let modals=[];function modal(html,btn){modals.push([html,btn]);if(modals.length===1)nextModal()}
@@ -1631,6 +1655,7 @@ function next(){if(run.done)return;let c;
  if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!SK[x.sk].write));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ const isS=q.type==='speak';$('#spk').hidden=!isS;if(isS){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#wr').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent='スピーキング';speakUI(q);progress();hud();return}
  const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&box(c.k)>=2;
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
@@ -1643,6 +1668,25 @@ function next(){if(run.done)return;let c;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
 const wcount=(q,s)=>q.en?(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length:s.replace(/\s/g,'').length;
+// スピーキング：聞きとった英語とお手本を単語ごとにくらべる
+const SEXP={"i'm":'i am',"you're":'you are',"he's":'he is',"she's":'she is',"it's":'it is',"we're":'we are',"they're":'they are',"don't":'do not',"doesn't":'does not',"didn't":'did not',"can't":'can not',cannot:'can not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"weren't":'were not',"won't":'will not',"i'll":'i will',"let's":'let us',"that's":'that is',"what's":'what is',"i've":'i have',"haven't":'have not',"hasn't":'has not'};
+const SNUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const stoks=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean).flatMap(w=>(SEXP[w]||(/^\d+$/.test(w)&&+w<=20?SNUMW[+w]:w)).split(' ')).map(w=>w.replace(/^'+|'+$/g,''));
+function smatch(target,heard){const T=stoks(target),H=stoks(heard),L=Array.from({length:T.length+1},()=>Array(H.length+1).fill(0));
+ for(let i=T.length-1;i>=0;i--)for(let j=H.length-1;j>=0;j--)L[i][j]=T[i]===H[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ok=Array(T.length).fill(false);let i=0,j=0;while(i<T.length&&j<H.length){if(T[i]===H[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{T,ok,score:T.length?ok.filter(Boolean).length/T.length:0}}
+function listenOnce(){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};try{try{speechSynthesis.cancel()}catch(e){}const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=4;
+ r.onresult=e=>fin({alts:[...e.results[0]].map(a=>a.transcript)});r.onerror=e=>fin({err:e.error});r.onend=()=>fin({alts:[]});r.start();setTimeout(()=>{try{r.stop()}catch(e){}},9000)}catch(e){fin({err:'start'})}})}
+function smarkHtml(m,target){const o=String(target||'').split(/\s+/).filter(Boolean),W2=o.length===m.T.length?o:m.T;return W2.map((w,i)=>`<span class="${m.ok[i]?'sOk':'sNg'}">${esc(w)}</span>`).join(' ')}
+async function speakTry(target,outEl,btn){if(btn.dataset.busy)return null;btn.dataset.busy=1;const lab=btn.innerHTML;btn.innerHTML='🎙️ 聞いています…';btn.classList.add('rec');const r=await listenOnce();btn.innerHTML=lab;btn.classList.remove('rec');delete btn.dataset.busy;
+ if(r.err){outEl.innerHTML=`<p class="note">${/not-allowed|service-not-allowed/.test(r.err)?'マイクが使えません。ブラウザでマイクを許可するか、GitHub Pages 版で開いてください。':r.err==='no-speech'?'声が聞こえなかったよ。もう一度！':'うまく聞きとれませんでした（'+esc(r.err)+'）'}</p>`;return null}
+ if(!r.alts.length){outEl.innerHTML='<p class="note">声が聞こえなかったよ。もう一度！</p>';return null}
+ const best=r.alts.map(a=>smatch(target,a)).sort((a,b)=>b.score-a.score)[0],pc=Math.round(best.score*100);
+ outEl.innerHTML=`<div class="sres"><b class="${pc>=80?'good':'bad'}">${pc}%</b> <span class="sw">${smarkHtml(best,target)}</span><p class="note">聞きとった英語：${esc(r.alts[0])}</p></div>`;return best}
+function speakUI(q){run.sTry=0;$('#spT').innerHTML=kara(q.target);$('#spR').innerHTML='<p class="note">🔊 で聞いてから、🎤 をおして英語で言おう（80%以上で合格）</p>';$('#spM').disabled=false;$('#spSkip').disabled=false;$('#spT').className='card spT'}
+async function speakGo(){const q=run.q;if(run.lock)return;const m=await speakTry(q.target,$('#spR'),$('#spM'));if(!m)return;run.sTry++;
+ if(m.score>=.8){$('#spM').disabled=true;$('#spSkip').disabled=true;setTimeout(()=>judge(true,$('#spT'),null),700)}else if(run.sTry>=3){$('#spM').disabled=true;$('#spSkip').disabled=true;setTimeout(()=>judge(false,$('#spT'),null),900)}else $('#spR').insertAdjacentHTML('beforeend','<p class="note">赤い単語に気をつけて、もう一度！</p>')}
 function writeUI(q){const t=$('#wtx');t.value='';t.disabled=false;t.lang=q.en?'en':'ja';t.placeholder=q.en?'Write in English…':'ここに書こう';$('#wsub').hidden=false;$('#wsub').disabled=false;$('#wres').hidden=true;$('#wres').innerHTML='';$('.wbox').className='wbox card';
  $('#wtip').textContent=q.tip||'';const up=()=>{const n=wcount(q,t.value),u=q.en?'語':'字';$('#wcnt').textContent=(q.min||q.max)?`${n}${u}（${q.min?q.min+'〜':''}${q.max?q.max:''}${u}）`:`${n}${u}`;$('#wcnt').className=(q.min&&n<q.min)||(q.max&&n>q.max)?'bad':'good'};t.oninput=up;up();setTimeout(()=>t.focus(),80)}
 function writeCheck(){const q=run.q,t=$('#wtx'),v=t.value;if(run.lock||!v.trim())return;t.disabled=true;$('#wsub').hidden=true;const n=wcount(q,v),u=q.en?'語':'字';
@@ -1681,7 +1725,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- $('#fbH').textContent=q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
+ $('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
@@ -1761,6 +1805,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
  if(b.dataset.ws!==undefined)return writeSelf(+b.dataset.ws);
+ if(b.dataset.mic){const q=run&&run.q;if(q&&q.say){const o=b.closest('#sayrow,.sheet-in')?.querySelector('.micout')||b.parentNode;speakTry(q.say,o,b)}return}
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
@@ -1768,7 +1813,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
