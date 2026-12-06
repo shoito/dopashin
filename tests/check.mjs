@@ -19,6 +19,8 @@ for (const c of courses()) {
     try { new vm.Script(subjectScript(c.id, s) + '\n' + GAME); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }
     vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL};', ctx);
     const { SK, W, ALL } = ctx.__;
+    // どのワールドにも「どこで使う？」（why.json）があるか
+    for (const w of W) if (!w.why || !w.why.t || !w.why.s || !Array.isArray(w.why.u) || w.why.u.length < 3) fail(where0, `ワールド ${w.id} に「どこで使う？」がない（content/${c.id}/why.json）`);
     // ワールドのスキルがすべて定義されているか
     for (const id of ALL) if (!SK[id]) fail(where0, `スキル ${id} が定義されていない`);
     for (const id of ALL) if (SK[id] && !SK[id].lesson) fail(where0, `スキル ${id} にミニレッスンがない`);

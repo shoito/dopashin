@@ -261,3 +261,20 @@ span.a-pop{display:inline-block}
 .psg .pt{display:block;font-size:13px;opacity:.8;margin-bottom:2px}.psg .ps{display:inline}.psg sup{font-size:9px;opacity:.6;margin:0 2px}
 .psg .ps.on{background:#ffe08a;color:#1f2f57;border-radius:6px;box-shadow:0 0 0 2px #ffe08a;animation:afade .6s both}
 .psg .blank{color:var(--beni);font-weight:900}
+
+/* どこで使う？ */
+#why{margin:12px 0 4px}
+.why{border-radius:20px;background:var(--card);box-shadow:0 2px 0 rgba(0,0,0,.06);border:2px solid color-mix(in srgb,var(--c) 55%,transparent);overflow:hidden}
+.why summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:14px 16px;font-weight:900}
+.why summary::-webkit-details-marker{display:none}
+.why .wq{flex:none;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--c);color:#1d1b22}
+.why .wt{font-size:16px;line-height:1.35}
+.whyb{padding:0 16px 14px;font-size:15px;line-height:1.7}
+.whyb p{margin:0 0 8px}
+.whyb .mine{font-size:14px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.whyb .mine.soft{opacity:.75}
+.uopts{display:grid;gap:8px;margin:14px 0 10px}
+.uopt{font:inherit;font-weight:800;font-size:15px;padding:12px 14px;border-radius:14px;border:2px solid color-mix(in srgb,currentColor 18%,transparent);background:var(--card);color:inherit;text-align:left;cursor:pointer}
+.uopt:hover,.uopt:focus-visible{border-color:var(--c)}
+.urow{display:flex;gap:8px}.urow input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid color-mix(in srgb,currentColor 18%,transparent);background:transparent;color:inherit}
+.urow .uopt{flex:none;text-align:center}

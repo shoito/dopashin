@@ -55,7 +55,7 @@ export function subjectScript(course, subject) {
     banks,
     les,
     `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech })};`,
-    `const W=${JSON.stringify(cfg.worlds)};`,
+    `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');
 }
@@ -121,4 +121,12 @@ function topNames(src) {
     i++;
   }
   return [...out];
+}
+
+// content/<course>/why.json：ワールドごとの「どこで使う？」{ 教科: { ワールドID: [見出し, 説明, [選択肢…]] } }
+function withWhy(course, subject, worlds) {
+  const p = `content/${course}/why.json`;
+  if (!existsSync(join(ROOT, p))) return worlds;
+  const m = (json(p)[subject]) || {};
+  return worlds.map(w => m[w.id] ? { ...w, why: { t: m[w.id][0], s: m[w.id][1], u: m[w.id][2] } } : w);
 }
