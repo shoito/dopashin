@@ -58,7 +58,7 @@ export function subjectScript(course, subject) {
     banks,
     les,
     modsAfter,
-    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [] })};`,
+    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name) })};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');
@@ -133,4 +133,13 @@ function withWhy(course, subject, worlds) {
   if (!existsSync(join(ROOT, p))) return worlds;
   const m = (json(p)[subject]) || {};
   return worlds.map(w => m[w.id] ? { ...w, why: { t: m[w.id][0], s: m[w.id][1], u: m[w.id][2] } } : w);
+}
+
+// content/subjects.json：5教科それぞれが「どんな教科か」（積み上げ型など）。教科の画面で子ども向けに見せる
+const SUBJ_NAMES = { math: '数学', english: '英語', science: '理科', social: '社会', japanese: '国語' };
+function natureOf(subject, name) {
+  const all = json('content/subjects.json');
+  if (!all[subject]) return {};
+  const natAll = Object.entries(all).map(([k, v]) => ({ k, name: SUBJ_NAMES[k], type: v.type, stack: v.stack, memo: v.memo }));
+  return { subj: subject, subjName: name, nature: all[subject], natAll };
 }
