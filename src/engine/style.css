@@ -363,3 +363,20 @@ p.back{color:#9a5a00;font-weight:800}
 .nh.care{color:var(--beni-d)}
 .nlist.care li::marker{color:var(--beni)}
 .nh.tip{color:var(--take-d)}
+/* ホームの整理：ミッションは1行、ほかの遊び方はタイル */
+.misd{margin:10px 0 0;background:var(--card);border-radius:18px;box-shadow:0 2px 0 var(--line)}
+.misd summary{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:44px;font-weight:800;font-size:14px;cursor:pointer;list-style:none}
+.misd summary::-webkit-details-marker{display:none}
+.misd summary::after{content:"▾";opacity:.5;font-size:13px}
+.misd[open] summary::after{content:"▴"}
+.misd summary span:first-child{flex:1}
+.mdots{display:flex;gap:4px}.mdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.mdots i.on{background:var(--take)}
+.misd .mis{box-shadow:none;padding-top:0}
+#nextBox:not(:empty){margin-top:12px}
+.modes.tiles{grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;display:grid;gap:4px;align-content:start;padding:12px 14px;min-height:78px;border-radius:18px;background:var(--card);box-shadow:0 3px 0 var(--line)}
+.tile b{font-size:15px;font-weight:900;line-height:1.3}.tile span{font-size:12px;color:var(--mut);font-weight:700}
+.tile.ta{background:var(--ai);color:#fff;box-shadow:0 3px 0 #0f1a36}.tile.ta span{color:#b9c5e3}
+.tile.info{background:linear-gradient(135deg,#e6f7ff,#f3e9ff);color:#24304f}
+.when.flat{box-shadow:none;margin:0;padding:0;background:none}
+#lB .tcard{margin:0}
