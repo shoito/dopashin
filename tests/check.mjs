@@ -17,10 +17,14 @@ for (const c of courses()) {
     const ctx = vm.createContext({ console });
     // 画面の部品（game.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
     try { new vm.Script(subjectScript(c.id, s) + '\n' + GAME); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }
-    vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL};', ctx);
-    const { SK, W, ALL } = ctx.__;
+    vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL,CONFIG};', ctx);
+    const { SK, W, ALL, CONFIG } = ctx.__;
+    // つまずき診断・さかのぼり：参照するスキルが地図にあること
+    const inMap = new Set(W.flatMap(w => w.sk));
+    for (const [k, v] of Object.entries(CONFIG.pre || {})) for (const x of [k, ...v]) if (!inMap.has(x)) fail(where0, `pre のスキル ${x} が地図にない`);
+    for (const x of CONFIG.diag || []) if (!inMap.has(x) || SK[x].write || SK[x].speak || SK[x].listen) fail(where0, `診断のスキル ${x} が使えない`);
     // どのワールドにも「どこで使う？」（why.json）があるか
-    for (const w of W) if (!w.why || !w.why.t || !w.why.s || !Array.isArray(w.why.u) || w.why.u.length < 3) fail(where0, `ワールド ${w.id} に「どこで使う？」がない（content/${c.id}/why.json）`);
+    for (const w of W) if (!w.base && (!w.why || !w.why.t || !w.why.s || !Array.isArray(w.why.u) || w.why.u.length < 3)) fail(where0, `ワールド ${w.id} に「どこで使う？」がない（content/${c.id}/why.json）`);
     // ワールドのスキルがすべて定義されているか
     for (const id of ALL) if (!SK[id]) fail(where0, `スキル ${id} が定義されていない`);
     for (const id of ALL) if (SK[id] && !SK[id].lesson) fail(where0, `スキル ${id} にミニレッスンがない`);

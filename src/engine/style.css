@@ -319,3 +319,38 @@ span.a-pop{display:inline-block}
 .conf{display:flex;align-items:center;gap:8px;margin:14px 0 -4px;font-weight:900;font-size:14px}.conf button{min-height:40px;padding:0 18px;border-radius:999px}#ch.locked{opacity:.45;pointer-events:none}
 .gm{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff6dc;color:#5a4300;font-weight:800;font-size:14px}
 .mode.secret{background:linear-gradient(135deg,#e6f7ff,#f3e9ff);color:#24304f}
+/* つまずき診断・さかのぼり・苦手教科モード */
+.tcard.diag{background:linear-gradient(135deg,#e3f2ff,#eafff4)}
+.tcard.diag .go,.tcard.diag .ghost{width:100%;margin-top:8px}
+.dunno{display:block;width:100%;margin-top:10px}
+#qaux .qhint{display:block;width:100%;margin-top:10px}
+.qhintb{margin-top:10px;background:var(--card);border-radius:16px;padding:10px 12px}
+.qhintb .note{margin:0 0 6px}
+.choices button.gone{opacity:.28;filter:grayscale(1)}
+.wex{background:var(--card);border-radius:16px;padding:10px 14px;margin:10px 0;box-shadow:inset 0 0 0 2px var(--ai)}
+.wex summary{font-weight:900;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.wexb{margin-top:6px}
+.wexb .lead{font-size:15px}
+.wexb .math{font-size:22px}
+.wexa{margin:6px 0;font-weight:700}
+.wexa b{color:var(--take-d)}
+.dgl{list-style:none;padding:0;margin:8px 0}
+.dgl li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.dgm{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.dgl .dok .dgm{background:var(--take)}
+.dgl .dng .dgm{background:var(--beni)}
+.dgl .dng .dgn{color:var(--beni-d)}
+.dgres .note{color:#5d6275}
+.dgnext .note{color:#6b5a3a}
+.wex summary::after{content:"▾";margin-left:auto;font-size:14px;opacity:.6}
+.wex[open] summary::after{content:"▴"}
+.dgn{flex:1;font-weight:800;font-size:14px}
+.dgg{font-size:12px;color:var(--mut);flex:none}
+.dgnext{margin-top:12px;padding:12px;border-radius:16px;background:#fff6dc;color:#2a2a3a}
+.dgnext p{margin:2px 0}
+.dgnext .go{width:100%;margin-top:8px}
+.mini.back{display:block;margin-top:6px;font-size:13px;min-height:36px;background:#fff1d6;color:#7a4a00;border-radius:12px}
+.sayb.back{background:#fff1d6;color:#7a4a00}
+p.back{color:#9a5a00;font-weight:800}
+.easyl{padding-left:20px;margin:6px 0 12px}
+.easyl li{margin:3px 0}

@@ -27,18 +27,21 @@ export function subjectScript(course, subject) {
   // include：ほかのコースの図解などを共有する（例 "chu1/science/visuals.js"）
   const inc = (cfg.include || []).map(p => read(`content/${p}`)).join('\n');
   const vis = inc + '\n' + (existsSync(join(ROOT, base, 'visuals.js')) ? read(`${base}/visuals.js`) : '');
-  // modules：ほかの学年の問題（generators・lessons など）をブロックで包んで読みこむ。
+  // modules：ほかの学年の問題（generators・lessons など）を関数で包んで読みこむ（ブロックだと function 宣言が外へもれるため）。
   // 名前の衝突を避け、スキルIDに接頭辞（例 c1-）を付ける。高校受験の総復習で使う
   const bankCall = (dir, b) => `bank(${JSON.stringify(b.id)},${JSON.stringify(b.name)},${JSON.stringify(read(`content/${dir}/banks/${b.id}.txt`))},${JSON.stringify(b.lead || '')},${JSON.stringify(b.era ? { era: b.era } : {})});`;
-  const mods = (cfg.modules || []).map(m => {
+  const modJs = m => {
     const bk = m.banksFrom ? (json(`content/${m.banksFrom}/config.json`).banks || []).map(b => bankCall(m.banksFrom, b)).join('\n') : '';
     const gen = m.files.map(f => read(`content/${f}`)).join('\n');
     const les = (m.lessons || []).map(f => read(`content/${f}`)).join('\n');
     const ex = topNames(gen).filter(n => !RESERVED.has(n)).map(n => `${JSON.stringify(n)}:typeof ${n}!=='undefined'?${n}:void 0`).join(',');
     // 名前の公開は generators の直後（lessons や図解が別ファイルの関数を使うため）
-    return `__snap();{const SK=__px(${JSON.stringify(m.prefix)});\n${gen}\n;__ex({${ex}});\n${bk}\n${les}\n}__pre(${JSON.stringify(m.prefix)});`;
-  }).join('\n');
-  const modHelp = cfg.modules ? "const __px=p=>new Proxy(SK,{get:(t,k)=>t[p+'-'+k]??t[k],set:(t,k,v)=>{t[k]=v;return true}});const __ex=o=>{for(const k in o)if(o[k]!==undefined&&!(k in globalThis))globalThis[k]=o[k]};" + "let __S0;const __snap=()=>{__S0=new Set(Object.keys(SK))};const __pre=p=>{for(const k of Object.keys(SK))if(!__S0.has(k)){const s=SK[k],n=p+'-'+k;delete SK[k];if(s.keys)s.keys=s.keys.map(x=>n+x.slice(k.length));SK[n]=s}};" : '';
+    return `__snap();(()=>{const SK=__px(${JSON.stringify(m.prefix)});\n${gen}\n;__ex({${ex}});\n${bk}\n${les}\n})();__pre(${JSON.stringify(m.prefix)});`;
+  };
+  // after：その教科の問題のあとに読みこむ（下の学年の「土台」。教科自身の名前を先に作っておくため）
+  const mods = (cfg.modules || []).filter(m => !m.after).map(modJs).join('\n');
+  const modsAfter = (cfg.modules || []).filter(m => m.after).map(modJs).join('\n');
+  const modHelp = cfg.modules ? "const __px=p=>new Proxy(SK,{get:(t,k)=>t[p+'-'+k]??t[k],set:(t,k,v)=>{t[k]=v;return true}});const __ex=o=>{for(const k in o)if(o[k]!==undefined&&!(k in globalThis))globalThis[k]=o[k]};" + "let __S0;const __snap=()=>{__S0=new Map(Object.entries(SK))};const __pre=p=>{for(const k of Object.keys(SK))if(!__S0.has(k)||__S0.get(k)!==SK[k]){const s=SK[k],n=p+'-'+k;if(__S0.has(k))SK[k]=__S0.get(k);else delete SK[k];if(s.keys)s.keys=s.keys.map(x=>n+x.slice(k.length));SK[n]=s}};" : '';
   const les = existsSync(join(ROOT, base, 'lessons.js')) ? read(`${base}/lessons.js`) : '';
   const banks = (cfg.banks || []).map(b => {
     const opt = b.era ? { era: b.era } : {};
@@ -54,7 +57,8 @@ export function subjectScript(course, subject) {
     gen,
     banks,
     les,
-    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam })};`,
+    modsAfter,
+    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [] })};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');
@@ -91,7 +95,7 @@ export function buildPortal() {
 
 const RESERVED = new Set(['true', 'false', 'null', 'undefined', 'this', 'new', 'return', 'typeof']);
 // ブロックの一番外側で宣言された名前（const/let/function）を拾う（modules で外へ公開するため）
-function topNames(src) {
+export function topNames(src) {
   const out = new Set(); let d = 0, i = 0, q = null;
   const re = /^(?:const|let|var|function\*?|class)\s+/;
   while (i < src.length) {

@@ -156,6 +156,173 @@
         "w3-a3",
         "w3-a3b"
       ]
+    },
+    {
+      "id": "base",
+      "name": "土台 中1・中2の復習",
+      "sub": "つまずいたら、ここにもどろう",
+      "col": "#9aa7bd",
+      "base": true,
+      "sk": [
+        "c1-be",
+        "c1-do",
+        "c1-beordo",
+        "c1-can",
+        "c1-wh",
+        "c1-pl",
+        "c1-3s",
+        "c1-pron",
+        "c1-prog",
+        "c1-pform",
+        "c1-did",
+        "c1-was",
+        "c2-will",
+        "c2-irr",
+        "c2-conj",
+        "c2-toinf",
+        "c2-ger",
+        "c2-comp",
+        "c2-passive"
+      ]
     }
+  ],
+  "modules": [
+    {
+      "prefix": "c1",
+      "files": [
+        "chu1/english/words.js",
+        "chu1/english/reading.js",
+        "chu1/english/dokkai.js",
+        "chu1/english/generators.js"
+      ],
+      "banksFrom": "chu1/english",
+      "lessons": [
+        "chu1/english/lessons.js"
+      ],
+      "after": true
+    },
+    {
+      "prefix": "c2",
+      "files": [
+        "chu2/english/sentences.js",
+        "chu2/english/words.js",
+        "chu1/english/reading.js",
+        "chu2/english/dokkai.js",
+        "chu2/english/generators.js"
+      ],
+      "banksFrom": "chu2/english",
+      "lessons": [
+        "chu2/english/lessons.js"
+      ],
+      "after": true
+    }
+  ],
+  "pre": {
+    "c1-do": [
+      "c1-be"
+    ],
+    "c1-beordo": [
+      "c1-be",
+      "c1-do"
+    ],
+    "c1-can": [
+      "c1-do"
+    ],
+    "c1-wh": [
+      "c1-be",
+      "c1-do"
+    ],
+    "c1-3s": [
+      "c1-do"
+    ],
+    "c1-pron": [
+      "c1-be"
+    ],
+    "c1-prog": [
+      "c1-be"
+    ],
+    "c1-did": [
+      "c1-pform",
+      "c1-do"
+    ],
+    "c1-was": [
+      "c1-be"
+    ],
+    "c2-will": [
+      "c1-be",
+      "c1-did"
+    ],
+    "c2-irr": [
+      "c1-pform"
+    ],
+    "c2-conj": [
+      "c1-do"
+    ],
+    "c2-toinf": [
+      "c1-do"
+    ],
+    "c2-comp": [
+      "c1-be"
+    ],
+    "c2-passive": [
+      "c2-irr",
+      "c1-be"
+    ],
+    "pp3": [
+      "c2-irr"
+    ],
+    "perf": [
+      "pp3",
+      "c1-did"
+    ],
+    "puse": [
+      "perf"
+    ],
+    "pprog": [
+      "perf",
+      "c1-prog"
+    ],
+    "genkei": [
+      "c2-toinf"
+    ],
+    "kansetsu": [
+      "c1-wh",
+      "c1-did"
+    ],
+    "futei3": [
+      "c2-toinf"
+    ],
+    "bunshi": [
+      "c2-passive",
+      "c1-prog"
+    ],
+    "kankei": [
+      "c1-pron",
+      "c1-3s"
+    ],
+    "join": [
+      "kankei"
+    ],
+    "katei": [
+      "c1-was",
+      "c1-can"
+    ],
+    "katei3b": [
+      "katei"
+    ]
+  },
+  "diag": [
+    "c1-beordo",
+    "c1-3s",
+    "c1-did",
+    "c2-irr",
+    "c2-will",
+    "c2-toinf",
+    "c2-ger",
+    "c2-comp",
+    "c2-passive",
+    "pp3",
+    "perf",
+    "kankei"
   ]
 }

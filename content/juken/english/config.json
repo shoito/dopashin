@@ -273,5 +273,167 @@
     "weisaku"
    ]
   }
+ ],
+ "pre": {
+  "c1-do": [
+   "c1-be"
+  ],
+  "c1-beordo": [
+   "c1-be",
+   "c1-do"
+  ],
+  "c1-can": [
+   "c1-do"
+  ],
+  "c1-wh": [
+   "c1-be",
+   "c1-do"
+  ],
+  "c1-wh2": [
+   "c1-wh"
+  ],
+  "c1-imp": [
+   "c1-do"
+  ],
+  "c1-3s": [
+   "c1-do"
+  ],
+  "c1-pron": [
+   "c1-be"
+  ],
+  "c1-prog": [
+   "c1-be",
+   "c1-ing"
+  ],
+  "c1-did": [
+   "c1-pform",
+   "c1-do"
+  ],
+  "c1-was": [
+   "c1-be"
+  ],
+  "c1-pprog1": [
+   "c1-prog",
+   "c1-was"
+  ],
+  "c1-there1": [
+   "c1-be",
+   "c1-pl"
+  ],
+  "c1-mean": [
+   "c1-beordo"
+  ],
+  "c1-order": [
+   "c1-beordo"
+  ],
+  "c2-will": [
+   "c1-be",
+   "c1-did"
+  ],
+  "c2-tense": [
+   "c2-will",
+   "c1-did",
+   "c1-prog"
+  ],
+  "c2-irr": [
+   "c1-pform"
+  ],
+  "c2-svoo": [
+   "c1-do"
+  ],
+  "c2-conj": [
+   "c1-do"
+  ],
+  "c2-conj2": [
+   "c2-conj"
+  ],
+  "c2-toinf": [
+   "c1-want1",
+   "c1-do"
+  ],
+  "c2-touse": [
+   "c2-toinf"
+  ],
+  "c2-modal": [
+   "c1-can"
+  ],
+  "c2-ger": [
+   "c1-ing"
+  ],
+  "c2-qto2": [
+   "c2-toinf"
+  ],
+  "c2-comp": [
+   "c2-cmpf",
+   "c1-be"
+  ],
+  "c2-passive": [
+   "c2-irr",
+   "c1-be"
+  ],
+  "c2-pprog": [
+   "c1-prog",
+   "c1-was"
+  ],
+  "c2-there": [
+   "c1-there1"
+  ],
+  "c3-pp3": [
+   "c2-irr"
+  ],
+  "c3-perf": [
+   "c3-pp3",
+   "c1-did"
+  ],
+  "c3-puse": [
+   "c3-perf"
+  ],
+  "c3-pprog": [
+   "c3-perf",
+   "c1-prog"
+  ],
+  "c3-genkei": [
+   "c2-toinf"
+  ],
+  "c3-kansetsu": [
+   "c1-wh",
+   "c1-did"
+  ],
+  "c3-futei3": [
+   "c2-toinf"
+  ],
+  "c3-bunshi": [
+   "c2-passive",
+   "c1-prog"
+  ],
+  "c3-kankei": [
+   "c1-pron",
+   "c1-3s"
+  ],
+  "c3-join": [
+   "c3-kankei"
+  ],
+  "c3-katei": [
+   "c1-was",
+   "c1-can"
+  ],
+  "c3-katei3b": [
+   "c3-katei"
+  ]
+ },
+ "diag": [
+  "c1-be",
+  "c1-do",
+  "c1-3s",
+  "c1-did",
+  "c2-irr",
+  "c2-will",
+  "c2-toinf",
+  "c2-comp",
+  "c2-passive",
+  "c3-pp3",
+  "c3-perf",
+  "c3-kankei",
+  "c3-kansetsu"
  ]
 }

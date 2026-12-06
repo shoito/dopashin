@@ -121,6 +121,258 @@
         "hyohon",
         "zuterm3"
       ]
+    },
+    {
+      "id": "base",
+      "name": "土台 中1・中2の復習",
+      "sub": "つまずいたら、ここにもどろう",
+      "col": "#9aa7bd",
+      "base": true,
+      "sk": [
+        "c1-pn-add",
+        "c1-pn-mul",
+        "c1-pn-pow",
+        "c1-pn-ord",
+        "c1-ex-sim",
+        "c1-ex-dist",
+        "c1-ex-sub",
+        "c1-eq-basic",
+        "c1-eq-both",
+        "c1-eq-paren",
+        "c1-eq-ratio",
+        "c1-eq-word",
+        "c1-pr-a",
+        "c1-pr-quad",
+        "c1-pr-graph",
+        "c1-solid",
+        "c1-data",
+        "c2-poly-as",
+        "c2-poly-k",
+        "c2-mono",
+        "c2-henkei",
+        "c2-ren-ka",
+        "c2-ren-word",
+        "c2-lf-rate",
+        "c2-lf-shiki",
+        "c2-lf-cross",
+        "c2-kaku-tri",
+        "c2-godo",
+        "c2-nitou",
+        "c2-prob"
+      ]
     }
+  ],
+  "modules": [
+    {
+      "prefix": "c1",
+      "files": [
+        "chu1/math/generators.js"
+      ],
+      "banksFrom": "chu1/math",
+      "lessons": [
+        "chu1/math/lessons.js"
+      ],
+      "after": true
+    },
+    {
+      "prefix": "c2",
+      "files": [
+        "chu2/math/generators.js"
+      ],
+      "banksFrom": "chu2/math",
+      "lessons": [
+        "chu2/math/lessons.js"
+      ],
+      "after": true
+    }
+  ],
+  "pre": {
+    "c1-pn-mul": [
+      "c1-pn-add"
+    ],
+    "c1-pn-pow": [
+      "c1-pn-mul"
+    ],
+    "c1-pn-ord": [
+      "c1-pn-mul",
+      "c1-pn-pow"
+    ],
+    "c1-ex-sim": [
+      "c1-pn-add"
+    ],
+    "c1-ex-dist": [
+      "c1-ex-sim",
+      "c1-pn-mul"
+    ],
+    "c1-ex-sub": [
+      "c1-pn-ord"
+    ],
+    "c1-eq-basic": [
+      "c1-ex-sim",
+      "c1-pn-mul"
+    ],
+    "c1-eq-both": [
+      "c1-eq-basic"
+    ],
+    "c1-eq-paren": [
+      "c1-eq-both",
+      "c1-ex-dist"
+    ],
+    "c1-eq-ratio": [
+      "c1-eq-basic"
+    ],
+    "c1-eq-word": [
+      "c1-eq-both"
+    ],
+    "c1-pr-a": [
+      "c1-eq-basic"
+    ],
+    "c1-pr-graph": [
+      "c1-pr-a",
+      "c1-pr-quad"
+    ],
+    "c2-poly-as": [
+      "c1-ex-sim",
+      "c1-ex-dist"
+    ],
+    "c2-poly-k": [
+      "c1-ex-dist"
+    ],
+    "c2-mono": [
+      "c1-pn-pow",
+      "c1-pn-mul"
+    ],
+    "c2-henkei": [
+      "c1-eq-basic"
+    ],
+    "c2-ren-ka": [
+      "c1-eq-both",
+      "c2-poly-as"
+    ],
+    "c2-ren-word": [
+      "c2-ren-ka",
+      "c1-eq-word"
+    ],
+    "c2-lf-rate": [
+      "c1-pr-a"
+    ],
+    "c2-lf-shiki": [
+      "c2-lf-rate",
+      "c2-ren-ka"
+    ],
+    "c2-lf-cross": [
+      "c2-ren-ka",
+      "c2-lf-shiki"
+    ],
+    "c2-nitou": [
+      "c2-kaku-tri"
+    ],
+    "tenkai": [
+      "c2-poly-k",
+      "c2-mono"
+    ],
+    "insu": [
+      "tenkai"
+    ],
+    "insu2": [
+      "insu"
+    ],
+    "kufu": [
+      "tenkai"
+    ],
+    "heiho": [
+      "c1-pn-pow"
+    ],
+    "rcalc": [
+      "heiho"
+    ],
+    "yuri": [
+      "rcalc"
+    ],
+    "rsize": [
+      "heiho"
+    ],
+    "niji-k": [
+      "insu",
+      "c1-eq-basic"
+    ],
+    "niji-h": [
+      "heiho",
+      "niji-k"
+    ],
+    "niji-f": [
+      "niji-h",
+      "rcalc"
+    ],
+    "niji-w": [
+      "niji-k",
+      "c1-eq-word"
+    ],
+    "ax2-val": [
+      "c1-pr-a",
+      "c1-pn-pow"
+    ],
+    "ax2-rate": [
+      "ax2-val",
+      "c2-lf-rate"
+    ],
+    "ax2-range": [
+      "ax2-val"
+    ],
+    "ax2-graph": [
+      "ax2-val"
+    ],
+    "ax2-line": [
+      "ax2-val",
+      "c2-lf-cross"
+    ],
+    "soji": [
+      "c1-eq-ratio"
+    ],
+    "heikosen": [
+      "soji"
+    ],
+    "chuten": [
+      "heikosen"
+    ],
+    "menseki": [
+      "soji"
+    ],
+    "enshu": [
+      "c2-nitou",
+      "c2-kaku-tri"
+    ],
+    "sanhei": [
+      "heiho"
+    ],
+    "tokubetsu": [
+      "sanhei",
+      "rcalc"
+    ],
+    "kyori": [
+      "sanhei",
+      "c1-pr-quad"
+    ],
+    "rittai3": [
+      "sanhei",
+      "c1-solid"
+    ],
+    "hyohon": [
+      "c1-eq-ratio"
+    ]
+  },
+  "diag": [
+    "c1-pn-mul",
+    "c1-ex-dist",
+    "c1-eq-paren",
+    "c2-poly-as",
+    "c2-mono",
+    "c2-henkei",
+    "c2-ren-ka",
+    "c2-lf-shiki",
+    "tenkai",
+    "insu",
+    "heiho",
+    "niji-k"
   ]
 }

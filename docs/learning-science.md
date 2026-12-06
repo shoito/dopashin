@@ -74,3 +74,19 @@
 - **難しさの自動調整**：最近7日の正答率が9割を超えたら新しい問題を増やし、入力チャレンジを早める。7割を切ったら復習を増やす。少し難しい課題が最も伸びる（発達の最近接領域、望ましい困難：Bjork & Bjork, 2011）。最適な正答率はおよそ85%前後という理論研究もある（Wilson et al., 2019）。
 - **声かけ（グロースマインドセット）**：不正解のときに「まだ」「直すたびに強くなる」と伝え、ほめ言葉は結果より過程（思い出せた・落ち着いて解けた・積み重ね）に寄せる。効果は全体では小さいが、成績が下がり気味の生徒で大きい（Yeager et al., 2019; Sisk et al., 2018）。
 - **学び方のひみつ**：根拠の強い5つ（忘却曲線と復習、分散学習、想起練習、自己効力感、グロースマインドセット）を図で本人に説明する。学び方を知ること自体が、続ける理由になる。70:20:10の法則（企業研修由来で実証データが乏しい）やシグモイド成長曲線（比喩）は採用しない。
+
+## 苦手な教科のためのしくみ（2026-12）
+
+数学と英語は、前に習ったことの上に次を積む教科。今の単元ができない原因は、たいてい前の学年にある。
+
+- **つまずき診断**：やさしい順に1スキル1問（10〜15問）。途中で答え合わせをせず、「わからない」も選べる（あてずっぽうを減らして、診断を正確にする）。✗ のスキルを「土台」として記録し（D.gap）、今日のクエストに少しずつ出す。直せたら（その場で3問以上・8割正解、または★2）自動で消える。下の学年の内容は「土台ワールド」に入れ、ふだんのクエストには出さない。前提知識はその後の学習を最もよく予測する要因の1つ（Hattie, 2009; Dochy et al., 1999）。
+- **自動さかのぼり**：同じスキルで2回続けて間違えたら、そのスキルの前提（`config.json` の `pre`、作るのは `scripts/base.mjs`）のうち、いちばん身についていないものを3問はさむ。前提が抜けたまま上を練習しても伸びにくい（完全習得学習：Bloom, 1968; Kulik et al., 1990）。
+- **苦手教科モード**：新しい問題は1日4問まで、前の章から順番に。最近の正答率が8割を切ったら復習を増やす（成功率が高い練習が、苦手な生徒には特に大切：Rosenshine, 2012）。はじめての問題には「お手本」（にた問題の解き方）を見せ、慣れるにつれて「とちゅうまでの手順」のヒント → 自力、と手助けを減らす（例題効果とフェーディング：Sweller & Cooper, 1985; Renkl & Atkinson, 2003）。手助けを続けすぎると、できる生徒には逆効果なので（熟達化の逆転効果：Kalyuga et al., 2003）、箱3からはお手本もヒントも出さない。ヒントを使って正解した問題は、翌日もう一度出す。
+
+参考文献（追加）
+- Bloom, B. S. (1968). Learning for mastery. *Evaluation Comment*, 1(2).
+- Kulik, C.-L. C., Kulik, J. A., & Bangert-Drowns, R. L. (1990). Effectiveness of mastery learning programs: A meta-analysis. *Review of Educational Research*, 60(2), 265–299.
+- Dochy, F., Segers, M., & Buehl, M. M. (1999). The relation between assessment practices and outcomes of studies: The case of research on prior knowledge. *Review of Educational Research*, 69(2), 145–186.
+- Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective. *Educational Psychologist*, 38(1), 15–22.
+- Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
+- Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. *American Educator*, 36(1), 12–19.

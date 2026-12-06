@@ -164,6 +164,149 @@
         "w2-a3",
         "w2-a3b"
       ]
+    },
+    {
+      "id": "base",
+      "name": "土台 中1の復習",
+      "sub": "つまずいたら、ここにもどろう",
+      "col": "#9aa7bd",
+      "base": true,
+      "sk": [
+        "c1-be",
+        "c1-do",
+        "c1-beordo",
+        "c1-can",
+        "c1-wh",
+        "c1-pl",
+        "c1-3s",
+        "c1-pron",
+        "c1-ing",
+        "c1-prog",
+        "c1-want1",
+        "c1-pform",
+        "c1-did",
+        "c1-was",
+        "c1-there1"
+      ]
     }
+  ],
+  "modules": [
+    {
+      "prefix": "c1",
+      "files": [
+        "chu1/english/words.js",
+        "chu1/english/reading.js",
+        "chu1/english/dokkai.js",
+        "chu1/english/generators.js"
+      ],
+      "banksFrom": "chu1/english",
+      "lessons": [
+        "chu1/english/lessons.js"
+      ],
+      "after": true
+    }
+  ],
+  "pre": {
+    "c1-do": [
+      "c1-be"
+    ],
+    "c1-beordo": [
+      "c1-be",
+      "c1-do"
+    ],
+    "c1-can": [
+      "c1-do"
+    ],
+    "c1-wh": [
+      "c1-be",
+      "c1-do"
+    ],
+    "c1-3s": [
+      "c1-do"
+    ],
+    "c1-pron": [
+      "c1-be"
+    ],
+    "c1-prog": [
+      "c1-be",
+      "c1-ing"
+    ],
+    "c1-did": [
+      "c1-pform",
+      "c1-do"
+    ],
+    "c1-was": [
+      "c1-be"
+    ],
+    "c1-there1": [
+      "c1-be",
+      "c1-pl"
+    ],
+    "will": [
+      "c1-be",
+      "c1-did"
+    ],
+    "tense": [
+      "will",
+      "c1-did",
+      "c1-prog"
+    ],
+    "irr": [
+      "c1-pform"
+    ],
+    "svoo": [
+      "c1-do"
+    ],
+    "conj": [
+      "c1-do"
+    ],
+    "conj2": [
+      "conj"
+    ],
+    "toinf": [
+      "c1-want1",
+      "c1-do"
+    ],
+    "touse": [
+      "toinf"
+    ],
+    "modal": [
+      "c1-can"
+    ],
+    "ger": [
+      "c1-ing"
+    ],
+    "qto2": [
+      "toinf"
+    ],
+    "comp": [
+      "cmpf",
+      "c1-be"
+    ],
+    "passive": [
+      "irr",
+      "c1-be"
+    ],
+    "pprog": [
+      "c1-prog",
+      "c1-was"
+    ],
+    "there": [
+      "c1-there1"
+    ]
+  },
+  "diag": [
+    "c1-be",
+    "c1-do",
+    "c1-beordo",
+    "c1-3s",
+    "c1-pron",
+    "c1-prog",
+    "c1-pform",
+    "c1-did",
+    "c1-was",
+    "irr",
+    "will",
+    "toinf"
   ]
 }
