@@ -1,0 +1,873 @@
+{
+  "_about": "中学生がよくハマるポイント（数学・英語）。skills は「学年:スキルID」（最初のスキルで予防の注意を出す）、traps は問題の誤答につけた罠の名前（この罠にかかったら説明を出す）。quiz は見破り問題：q のまちがった答案を見せ、ch[0] が正しい指摘（表示するときは並べかえる）、fix が正しい答え。src は根拠。pick／qpick（正規表現）があるときは、選んだ誤答／問題文がそれに合うときだけ「ハマった」とする（罠の名前が大まかなスキル用）。",
+  "math": [
+    {
+      "id": "m-pow",
+      "name": "−3² のワナ",
+      "skills": [
+        "c1:pn-pow",
+        "c1:pn-ord"
+      ],
+      "traps": [
+        "累乗の罠",
+        "指数の罠"
+      ],
+      "bad": "−3² = 9",
+      "why": "(−3)² と見た目がにている。でも −3² は「3² にマイナスがついた数」",
+      "check": "累乗の小さい数字は、すぐ左の数だけにかかる。−3² = −(3×3) = −9",
+      "quiz": {
+        "q": "−3² ＋ 5 ＝ 9 ＋ 5 ＝ 14",
+        "ch": [
+          "−3² を 9 にしたところ",
+          "9 ＋ 5 の計算",
+          "＝ の書き方",
+          "まちがいはない"
+        ],
+        "fix": "−3² ＋ 5 ＝ −9 ＋ 5 ＝ −4"
+      },
+      "src": "累乗と符号の混同は、正負の数で代表的な誤り"
+    },
+    {
+      "id": "m-minus",
+      "name": "ひく負の数のワナ",
+      "skills": [
+        "c1:pn-add"
+      ],
+      "traps": [
+        "符号の罠"
+      ],
+      "bad": "5 − (−3) = 2",
+      "why": "「−」が2つ並ぶと、どちらの意味かわからなくなる",
+      "check": "負の数をひく ＝ 正の数をたす。5 − (−3) = 5 ＋ 3",
+      "quiz": {
+        "q": "5 − (−3) ＝ 5 − 3 ＝ 2",
+        "ch": [
+          "−(−3) を −3 にしたところ",
+          "5 − 3 の計算",
+          "かっこの書き方",
+          "まちがいはない"
+        ],
+        "fix": "5 − (−3) ＝ 5 ＋ 3 ＝ 8"
+      },
+      "src": "正負の数の加減で、符号の処理の誤りは多い"
+    },
+    {
+      "id": "m-mulsign",
+      "name": "かけ算の符号のワナ",
+      "skills": [
+        "c1:pn-mul"
+      ],
+      "traps": [
+        "符号の罠"
+      ],
+      "bad": "(−2) × (−3) × (−1) = 6",
+      "why": "「マイナス×マイナスはプラス」だけ覚えていて、3つ以上のときに数えていない",
+      "check": "負の数の個数を数える。奇数個ならマイナス、偶数個ならプラス",
+      "quiz": {
+        "q": "(−2) × (−3) × (−1) ＝ 6",
+        "ch": [
+          "負の数が3個なのに符号をプラスにした",
+          "2 × 3 × 1 の計算",
+          "かっこをつけたこと",
+          "まちがいはない"
+        ],
+        "fix": "(−2) × (−3) × (−1) ＝ −6"
+      },
+      "src": "正負の数の乗除で代表的な誤り"
+    },
+    {
+      "id": "m-order",
+      "name": "計算の順番のワナ",
+      "skills": [
+        "c1:pn-ord"
+      ],
+      "traps": [
+        "計算順序の罠"
+      ],
+      "bad": "2 ＋ 3 × 4 = 20",
+      "why": "左から順に計算してしまう",
+      "check": "かっこ・累乗 → かけ算・わり算 → たし算・ひき算 の順",
+      "quiz": {
+        "q": "2 ＋ 3 × 4 ＝ 5 × 4 ＝ 20",
+        "ch": [
+          "たし算をかけ算より先にした",
+          "5 × 4 の計算",
+          "最初の 2 を書いた",
+          "まちがいはない"
+        ],
+        "fix": "2 ＋ 3 × 4 ＝ 2 ＋ 12 ＝ 14"
+      },
+      "src": "四則の混じった計算の順序の誤り"
+    },
+    {
+      "id": "m-term",
+      "name": "項の符号のワナ",
+      "skills": [
+        "c1:ex-sim",
+        "c2:poly-as"
+      ],
+      "traps": [
+        "同類項の罠",
+        "符号の罠"
+      ],
+      "bad": "7x ＋ 9 − 5x の項は「7x、9、5x」",
+      "why": "項をぜんぶプラスだと思ってしまう。また 7x と 7x² を同類項だと思いやすい",
+      "check": "項は前の符号ごと切りとる：7x、＋9、−5x。同類項は文字も次数（右上の数）も同じもの",
+      "quiz": {
+        "q": "7x ＋ 9 − 5x ＋ 2x を計算すると、7x ＋ 5x ＋ 2x ＋ 9 ＝ 14x ＋ 9",
+        "ch": [
+          "−5x の「−」を落とした",
+          "9 を最後に書いた",
+          "7x ＋ 2x の計算",
+          "まちがいはない"
+        ],
+        "fix": "7x − 5x ＋ 2x ＋ 9 ＝ 4x ＋ 9"
+      },
+      "src": "全国学力・学習状況調査（R8 中学数学）で、すべての項を正と見る誤答が見られた"
+    },
+    {
+      "id": "m-dist",
+      "name": "分配し忘れのワナ",
+      "skills": [
+        "c1:ex-dist",
+        "c2:poly-k"
+      ],
+      "traps": [
+        "分配し忘れ",
+        "かっこの罠"
+      ],
+      "bad": "3(x ＋ 2) = 3x ＋ 2",
+      "why": "最初の項にだけかけて、うしろの項を忘れる",
+      "check": "かっこの前の数は、中のすべての項にかける：3×x と 3×2",
+      "quiz": {
+        "q": "3(x ＋ 2) ＝ 3x ＋ 2",
+        "ch": [
+          "2 にも 3 をかけていない",
+          "3x の書き方",
+          "かっこを外したこと",
+          "まちがいはない"
+        ],
+        "fix": "3(x ＋ 2) ＝ 3x ＋ 6"
+      },
+      "src": "岐阜県の学力調査で、分配法則を使う計算の正答率は約6割"
+    },
+    {
+      "id": "m-paren",
+      "name": "マイナスのかっこのワナ",
+      "skills": [
+        "c1:ex-dist",
+        "c2:poly-as"
+      ],
+      "traps": [
+        "かっこの符号の罠"
+      ],
+      "bad": "−(x − 3) = −x − 3",
+      "why": "最初の項の符号だけ変えて、あとの項を変え忘れる",
+      "check": "かっこの前がマイナスなら、中の符号を全部ひっくり返す：−x ＋ 3",
+      "quiz": {
+        "q": "(2x ＋ 1) − (x − 3) ＝ 2x ＋ 1 − x − 3 ＝ x − 2",
+        "ch": [
+          "−3 の符号を変えていない",
+          "2x − x の計算",
+          "最初のかっこを外したこと",
+          "まちがいはない"
+        ],
+        "fix": "2x ＋ 1 − x ＋ 3 ＝ x ＋ 4"
+      },
+      "src": "多項式の減法で代表的な誤り"
+    },
+    {
+      "id": "m-subst",
+      "name": "負の数の代入のワナ",
+      "skills": [
+        "c1:ex-sub",
+        "c2:atai"
+      ],
+      "traps": [
+        "代入の符号の罠"
+      ],
+      "bad": "x = −3 のとき x² = −9",
+      "why": "かっこをつけずに入れるので、−3² になってしまう",
+      "check": "負の数は、かっこをつけて代入する：(−3)² = 9",
+      "quiz": {
+        "q": "x ＝ −3 のとき、x² ＋ 2x ＝ −3² ＋ 2 × (−3) ＝ −9 − 6 ＝ −15",
+        "ch": [
+          "x² にかっこをつけずに −3² としたところ",
+          "2 × (−3) の計算",
+          "−9 − 6 の計算",
+          "まちがいはない"
+        ],
+        "fix": "(−3)² ＋ 2 × (−3) ＝ 9 − 6 ＝ 3"
+      },
+      "src": "式の値で代表的な誤り"
+    },
+    {
+      "id": "m-iko",
+      "name": "移項の符号のワナ",
+      "skills": [
+        "c1:eq-basic",
+        "c1:eq-both",
+        "c2:henkei"
+      ],
+      "traps": [
+        "移項の罠",
+        "移項の符号の罠"
+      ],
+      "bad": "x ＋ 5 = 12 → x = 12 ＋ 5",
+      "why": "「反対側に動かす」だけ覚えていて、符号を変える理由（両辺から同じ数をひく）を忘れる",
+      "check": "移項したら符号チェンジ。迷ったら「両辺から 5 をひく」と考える",
+      "quiz": {
+        "q": "x ＋ 5 ＝ 12 → x ＝ 12 ＋ 5 → x ＝ 17",
+        "ch": [
+          "＋5 を移項したのに符号を変えていない",
+          "12 ＋ 5 の計算",
+          "x を左に残したこと",
+          "まちがいはない"
+        ],
+        "fix": "x ＝ 12 − 5 → x ＝ 7"
+      },
+      "src": "移項の理解のむずかしさは研究でも指摘されている（山梨大学の研究など）"
+    },
+    {
+      "id": "m-denom",
+      "name": "分母のはらい忘れのワナ",
+      "skills": [
+        "c1:eq-paren"
+      ],
+      "traps": [
+        "分母のはらい忘れ"
+      ],
+      "bad": "x/3 ＋ 1 = 2 → x ＋ 1 = 6",
+      "why": "分数の項にだけ 3 をかけて、ほかの項にかけ忘れる",
+      "check": "両辺に分母をかけるときは、全部の項にかける",
+      "quiz": {
+        "q": "x/3 ＋ 1 ＝ 2 → 両辺に 3 をかけて x ＋ 1 ＝ 6 → x ＝ 5",
+        "ch": [
+          "1 に 3 をかけていない",
+          "2 × 3 の計算",
+          "x ＝ 5 の移項",
+          "まちがいはない"
+        ],
+        "fix": "x ＋ 3 ＝ 6 → x ＝ 3"
+      },
+      "src": "分数をふくむ方程式で代表的な誤り"
+    },
+    {
+      "id": "m-expr-eq",
+      "name": "式なのに分母をはらうワナ",
+      "skills": [
+        "c2:poly-frac"
+      ],
+      "traps": [
+        "分母をたす罠"
+      ],
+      "bad": "x/2 ＋ x/3 を計算すると 3x ＋ 2x = 5x",
+      "why": "方程式（＝がある）のときのやり方を、ただの式の計算でも使ってしまう",
+      "check": "＝ がない式は、分母をはらえない。通分して計算する：3x/6 ＋ 2x/6 = 5x/6",
+      "quiz": {
+        "q": "x/2 ＋ x/3 ＝ 3x ＋ 2x ＝ 5x",
+        "ch": [
+          "式の計算なのに分母をはらった",
+          "3x ＋ 2x の計算",
+          "x/2 の書き方",
+          "まちがいはない"
+        ],
+        "fix": "x/2 ＋ x/3 ＝ 3x/6 ＋ 2x/6 ＝ 5x/6"
+      },
+      "src": "式の計算と方程式の混同は、文字式の研究で代表的なつまずき"
+    },
+    {
+      "id": "m-hirei",
+      "name": "比例と反比例のワナ",
+      "skills": [
+        "c1:pr-inv",
+        "c1:pr-a"
+      ],
+      "traps": [
+        "比例と反比例の混同",
+        "比例と反比例の取りちがえ"
+      ],
+      "bad": "y = 12/x は、x が2倍になると y も2倍",
+      "why": "「x が変わると y も変わる」＝比例、と思いこむ",
+      "check": "比例は y/x（わり算）が一定、反比例は xy（かけ算）が一定",
+      "quiz": {
+        "q": "y ＝ 12/x で、x が 2 から 4 になると、y は 6 から 12 になる",
+        "ch": [
+          "反比例なのに y も2倍にした",
+          "x ＝ 2 のときの y",
+          "12/x の書き方",
+          "まちがいはない"
+        ],
+        "fix": "x が2倍 → y は 1/2 倍。y は 6 から 3 になる"
+      },
+      "src": "比例と反比例の取りちがえは、関数の学習で代表的な誤り"
+    },
+    {
+      "id": "m-seppen",
+      "name": "切片のワナ",
+      "skills": [
+        "c2:lf-shiki",
+        "c2:lf-rate"
+      ],
+      "traps": [
+        "y 座標を切片にした",
+        "切片と混同",
+        "傾きの符号の罠",
+        "切片の符号の罠"
+      ],
+      "bad": "点 (2, 5) を通る直線の切片は 5",
+      "why": "グラフ上の点の y 座標と、切片（y 軸と交わる点）を同じものだと思う",
+      "check": "切片は x = 0 のときの y。点の y 座標とはちがう",
+      "quiz": {
+        "q": "傾き 2 で点 (2, 5) を通る直線は、切片が 5 なので y ＝ 2x ＋ 5",
+        "ch": [
+          "点の y 座標をそのまま切片にした",
+          "傾きを 2 にしたこと",
+          "y ＝ ax ＋ b の形",
+          "まちがいはない"
+        ],
+        "fix": "5 ＝ 2×2 ＋ b → b ＝ 1。y ＝ 2x ＋ 1"
+      },
+      "src": "一次関数の式を求める問題で代表的な誤り"
+    },
+    {
+      "id": "m-kagen",
+      "name": "加減法の符号のワナ",
+      "skills": [
+        "c2:ren-ka"
+      ],
+      "traps": [
+        "ひき算の罠",
+        "符号の罠"
+      ],
+      "bad": "(2x ＋ y) − (2x − y) の y を y − y = 0 とした",
+      "why": "ひく式のうしろの項まで符号を変えるのを忘れる",
+      "check": "式どうしをひくときは、ひく式全体にかっこをつけて、符号を全部変える",
+      "quiz": {
+        "q": "2x ＋ y ＝ 7 と 2x − y ＝ 1 をひいて、y − y ＝ 7 − 1 → 0 ＝ 6",
+        "ch": [
+          "y − (−y) を y − y にした",
+          "7 − 1 の計算",
+          "2x を消したこと",
+          "まちがいはない"
+        ],
+        "fix": "y − (−y) ＝ 2y なので 2y ＝ 6 → y ＝ 3"
+      },
+      "src": "連立方程式の加減法で代表的な誤り"
+    },
+    {
+      "id": "m-expand",
+      "name": "2乗の展開のワナ",
+      "skills": [
+        "c3:tenkai"
+      ],
+      "traps": [
+        "2ab を忘れ",
+        "2倍し忘れ",
+        "xの項を忘れ",
+        "2乗し忘れ"
+      ],
+      "bad": "(x ＋ 3)² = x² ＋ 9",
+      "why": "「それぞれを2乗すればいい」と思ってしまう",
+      "check": "(a ＋ b)² = a² ＋ 2ab ＋ b²。まん中の 2ab を忘れない",
+      "quiz": {
+        "q": "(x ＋ 3)² ＝ x² ＋ 9",
+        "ch": [
+          "まん中の 6x（2 × x × 3）がない",
+          "3² ＝ 9 の計算",
+          "x² を書いたこと",
+          "まちがいはない"
+        ],
+        "fix": "(x ＋ 3)² ＝ x² ＋ 6x ＋ 9"
+      },
+      "src": "乗法公式で最も多い誤りの1つ"
+    },
+    {
+      "id": "m-root",
+      "name": "√ のたし算のワナ",
+      "skills": [
+        "c3:rcalc"
+      ],
+      "traps": [
+        "√の中どうしをたした",
+        "たし算にした"
+      ],
+      "bad": "√2 ＋ √3 = √5",
+      "why": "かけ算（√2 × √3 = √6）と同じように、たし算でも中どうしをまとめられると思う",
+      "check": "√ の中どうしをまとめられるのは、かけ算・わり算だけ。√2 ＋ √3 はこれ以上まとまらない",
+      "quiz": {
+        "q": "√2 ＋ √3 ＝ √5",
+        "ch": [
+          "たし算なのに √ の中どうしをたした",
+          "√2 の書き方",
+          "＝ の位置",
+          "まちがいはない"
+        ],
+        "fix": "√2 ＋ √3 は、これ以上まとまらない（約 3.15。√5 は約 2.24）"
+      },
+      "src": "平方根の計算で代表的な誤り"
+    },
+    {
+      "id": "m-divx",
+      "name": "x でわるワナ",
+      "skills": [
+        "c3:niji-k"
+      ],
+      "traps": [
+        "x ＝ 0 を忘れ"
+      ],
+      "bad": "x² = 3x → 両辺を x でわって x = 3",
+      "why": "x ＝ 0 の可能性があるのに、x でわってしまう",
+      "check": "x でわらない。移項して x² − 3x = 0 → x(x − 3) = 0 → x = 0, 3",
+      "quiz": {
+        "q": "x² ＝ 3x → 両辺を x でわって x ＝ 3",
+        "ch": [
+          "x でわったので x ＝ 0 の解をなくした",
+          "3x の書き方",
+          "x² の書き方",
+          "まちがいはない"
+        ],
+        "fix": "x(x − 3) ＝ 0 → x ＝ 0, 3"
+      },
+      "src": "二次方程式で代表的な誤り"
+    },
+    {
+      "id": "m-pm",
+      "name": "± を忘れるワナ",
+      "skills": [
+        "c3:niji-h"
+      ],
+      "traps": [
+        "負の数を忘れ"
+      ],
+      "bad": "x² = 9 → x = 3",
+      "why": "2乗して 9 になる数は 3 だけだと思う",
+      "check": "2乗して 9 になる数は 3 と −3 の2つ。x = ±3",
+      "quiz": {
+        "q": "x² ＝ 9 → x ＝ 3",
+        "ch": [
+          "−3 を忘れた",
+          "9 の平方根を 3 にしたこと",
+          "x² の書き方",
+          "まちがいはない"
+        ],
+        "fix": "x ＝ ±3"
+      },
+      "src": "平方根・二次方程式で代表的な誤り"
+    },
+    {
+      "id": "m-ratio",
+      "name": "面積比のワナ",
+      "skills": [
+        "c3:menseki"
+      ],
+      "traps": [
+        "相似比のまま",
+        "相似比で計算",
+        "面積比と混同"
+      ],
+      "bad": "相似比 1 : 2 なら、面積比も 1 : 2",
+      "why": "長さが2倍なら、面積も2倍だと思う",
+      "check": "面積比は相似比の2乗（1 : 4）、体積比は3乗（1 : 8）",
+      "quiz": {
+        "q": "相似比 1 : 2 の三角形で、小さいほうの面積が 5 cm² なので、大きいほうは 10 cm²",
+        "ch": [
+          "面積比を 1 : 2 のままにした",
+          "5 × 2 の計算",
+          "単位 cm²",
+          "まちがいはない"
+        ],
+        "fix": "面積比は 1 : 4 なので 20 cm²"
+      },
+      "src": "相似の面積比・体積比で代表的な誤り"
+    }
+  ],
+  "english": [
+    {
+      "id": "e-bedo",
+      "name": "be動詞と一般動詞のワナ",
+      "skills": [
+        "c1:beordo",
+        "c1:do"
+      ],
+      "traps": [
+        "be動詞と一般動詞の混同",
+        "be動詞の罠"
+      ],
+      "bad": "I am play tennis.",
+      "why": "「〜です」の am と「〜する」の play を、両方入れてしまう",
+      "check": "動詞は1つの文に1つ。play があるなら am はいらない：I play tennis.",
+      "quiz": {
+        "q": "I am play tennis every day.",
+        "ch": [
+          "am と play を両方使っている",
+          "tennis の前に the がない",
+          "every day の位置",
+          "まちがいはない"
+        ],
+        "fix": "I play tennis every day."
+      },
+      "src": "be動詞と一般動詞の区別は、中1英語の土台で、混同が非常に多い"
+    },
+    {
+      "id": "e-3s",
+      "name": "三単現の s のワナ",
+      "skills": [
+        "c1:3s"
+      ],
+      "traps": [
+        "三単現の罠"
+      ],
+      "bad": "She live in Rome.",
+      "why": "主語が I や you のときと同じ形で書いてしまう",
+      "check": "主語が he / she / it / 1人の人で、今のことなら、動詞に s：She lives in Rome.",
+      "quiz": {
+        "q": "My sister live in Rome.",
+        "ch": [
+          "live に s がない",
+          "My の書き方",
+          "in の使い方",
+          "まちがいはない"
+        ],
+        "fix": "My sister lives in Rome."
+      },
+      "src": "全国学力・学習状況調査の英作文（She lives in Rome. と書く問題）で、岡山県の正答は約3割、She live 〜 と書いた生徒が約16%"
+    },
+    {
+      "id": "e-does",
+      "name": "does のあとの s のワナ",
+      "skills": [
+        "c1:3s"
+      ],
+      "traps": [],
+      "bad": "Does he plays soccer?",
+      "why": "三単現の s を、does と動詞の両方につけてしまう",
+      "check": "does / doesn't のあとは原形（s をつけない）：Does he play soccer?",
+      "quiz": {
+        "q": "Does he plays soccer after school?",
+        "ch": [
+          "does のあとなのに plays にした",
+          "after school の位置",
+          "he の位置",
+          "まちがいはない"
+        ],
+        "fix": "Does he play soccer after school?"
+      },
+      "src": "三単現の疑問文・否定文で代表的な誤り",
+      "pick": "s$",
+      "qpick": "[Dd]oes|doesn"
+    },
+    {
+      "id": "e-did",
+      "name": "did のあとの過去形のワナ",
+      "skills": [
+        "c1:did"
+      ],
+      "traps": [
+        "did の罠",
+        "過去形の罠"
+      ],
+      "bad": "Did you went to the park?",
+      "why": "過去のことだから、動詞も過去形にしたくなる",
+      "check": "did / didn't のあとは原形。過去のしるしは did が1回だけつける：Did you go 〜?",
+      "quiz": {
+        "q": "I didn't went to school yesterday.",
+        "ch": [
+          "didn't のあとなのに went にした",
+          "yesterday の位置",
+          "to school の使い方",
+          "まちがいはない"
+        ],
+        "fix": "I didn't go to school yesterday."
+      },
+      "src": "過去形の疑問文・否定文で代表的な誤り"
+    },
+    {
+      "id": "e-prog",
+      "name": "進行形の be 忘れのワナ",
+      "skills": [
+        "c1:prog"
+      ],
+      "traps": [
+        "進行形の罠"
+      ],
+      "bad": "He playing soccer now.",
+      "why": "「〜している」＝ ing と覚えていて、be動詞を忘れる",
+      "check": "進行形は be動詞 ＋ 〜ing のセット：He is playing soccer now.",
+      "quiz": {
+        "q": "My brother playing a video game now.",
+        "ch": [
+          "is（be動詞）がない",
+          "a video game の a",
+          "now の位置",
+          "まちがいはない"
+        ],
+        "fix": "My brother is playing a video game now."
+      },
+      "src": "現在進行形で代表的な誤り"
+    },
+    {
+      "id": "e-ing",
+      "name": "ing のつづりのワナ",
+      "skills": [
+        "c1:ing"
+      ],
+      "traps": [],
+      "bad": "runing / makeing / swiming",
+      "why": "どの動詞にもそのまま ing をつければいいと思う",
+      "check": "e で終わる → e をとって ing（making）。短い母音＋子音1つ → 子音を重ねる（running, swimming）",
+      "quiz": {
+        "q": "We are swiming in the river.",
+        "ch": [
+          "swimming の m が1つ",
+          "are の使い方",
+          "in the river の使い方",
+          "まちがいはない"
+        ],
+        "fix": "We are swimming in the river."
+      },
+      "src": "ing 形・過去形のつづりの誤り",
+      "pick": "ing$"
+    },
+    {
+      "id": "e-was",
+      "name": "was と were のワナ",
+      "skills": [
+        "c1:was"
+      ],
+      "traps": [
+        "was と were の罠"
+      ],
+      "bad": "You was busy. / They was happy.",
+      "why": "過去は全部 was だと思ってしまう",
+      "check": "I と he / she / it は was、you と複数（they, we, 2人以上）は were",
+      "quiz": {
+        "q": "My parents was very tired last night.",
+        "ch": [
+          "主語が複数なのに was にした",
+          "very の位置",
+          "last night の使い方",
+          "まちがいはない"
+        ],
+        "fix": "My parents were very tired last night."
+      },
+      "src": "be動詞の過去形で代表的な誤り"
+    },
+    {
+      "id": "e-pron",
+      "name": "代名詞の形のワナ",
+      "skills": [
+        "c1:pron"
+      ],
+      "traps": [
+        "格の罠",
+        "所有代名詞",
+        "のもの"
+      ],
+      "bad": "I like he. / This bag is my.",
+      "why": "「彼」「私の」を、どこでも同じ形で使ってしまう",
+      "check": "〜は：he / 〜の：his / 〜を・〜に：him / 〜のもの：his。私なら I / my / me / mine",
+      "quiz": {
+        "q": "Ken is my friend. I play tennis with he.",
+        "ch": [
+          "with のあとなのに he にした",
+          "my friend の my",
+          "play tennis の使い方",
+          "まちがいはない"
+        ],
+        "fix": "I play tennis with him."
+      },
+      "src": "代名詞の格の誤り"
+    },
+    {
+      "id": "e-pl",
+      "name": "複数形のワナ",
+      "skills": [
+        "c1:pl"
+      ],
+      "traps": [
+        "複数形の罠"
+      ],
+      "bad": "I have two book. / I have a books.",
+      "why": "日本語には複数形がないので、s を忘れたり a と一緒に使ったりする",
+      "check": "2つ以上なら名詞に s。複数のときは a / an をつけない",
+      "quiz": {
+        "q": "I have three dog.",
+        "ch": [
+          "three なのに dog に s がない",
+          "have の使い方",
+          "three の位置",
+          "まちがいはない"
+        ],
+        "fix": "I have three dogs."
+      },
+      "src": "名詞の複数形の誤り"
+    },
+    {
+      "id": "e-will",
+      "name": "will のあとのワナ",
+      "skills": [
+        "c2:will"
+      ],
+      "traps": [],
+      "bad": "She will goes. / I will to go.",
+      "why": "三単現の s や to を、will のあとにもつけてしまう",
+      "check": "will のあとは、いつでも原形：She will go.",
+      "quiz": {
+        "q": "It will rains tomorrow.",
+        "ch": [
+          "will のあとなのに rains にした",
+          "tomorrow の位置",
+          "It を主語にしたこと",
+          "まちがいはない"
+        ],
+        "fix": "It will rain tomorrow."
+      },
+      "src": "助動詞のあとの動詞の形の誤り",
+      "pick": "^(is|are|am|was|were|being|goes|plays|comes)$",
+      "qpick": "will"
+    },
+    {
+      "id": "e-irr",
+      "name": "不規則動詞のワナ",
+      "skills": [
+        "c2:irr"
+      ],
+      "traps": [
+        "規則変化の罠",
+        "変化の罠"
+      ],
+      "bad": "goed / buyed / eated",
+      "why": "過去形はどれも ed をつければいいと思う",
+      "check": "よく使う動詞ほど不規則。go – went – gone は、声に出して3つセットで覚える",
+      "quiz": {
+        "q": "I buyed a new bike last week.",
+        "ch": [
+          "buy の過去形は bought",
+          "last week の位置",
+          "a new bike の a",
+          "まちがいはない"
+        ],
+        "fix": "I bought a new bike last week."
+      },
+      "src": "不規則動詞を規則変化させる誤りは、英語を学ぶ人に共通（過剰一般化）"
+    },
+    {
+      "id": "e-to",
+      "name": "to のあとのワナ",
+      "skills": [
+        "c2:toinf"
+      ],
+      "traps": [],
+      "bad": "I want to went there. / She likes to plays.",
+      "why": "過去や三単現のしるしを、to のあとの動詞にもつけてしまう",
+      "check": "to のあとは、いつでも原形。時や主語のしるしは、前の動詞（wanted / likes）がつける",
+      "quiz": {
+        "q": "I wanted to visited Kyoto.",
+        "ch": [
+          "to のあとなのに visited にした",
+          "wanted の過去形",
+          "Kyoto の書き方",
+          "まちがいはない"
+        ],
+        "fix": "I wanted to visit Kyoto."
+      },
+      "src": "不定詞の形の誤り",
+      "pick": "(ing|s|ed)$|^(ate|went|caught|took|saw|came|made|got|bought)$",
+      "qpick": "\\bto\\b|To "
+    },
+    {
+      "id": "e-comp",
+      "name": "比較の形のワナ",
+      "skills": [
+        "c2:cmpf",
+        "c2:comp"
+      ],
+      "traps": [],
+      "bad": "more taller / most biggest",
+      "why": "-er と more を両方つければ、もっと「比較」っぽくなると思う",
+      "check": "短い語は -er / -est、長い語は more / most。両方はつけない",
+      "quiz": {
+        "q": "This box is more bigger than that one.",
+        "ch": [
+          "more と -er を両方つけた",
+          "than の使い方",
+          "that one の one",
+          "まちがいはない"
+        ],
+        "fix": "This box is bigger than that one."
+      },
+      "src": "比較級・最上級の形の誤り",
+      "pick": "^(more|most) "
+    },
+    {
+      "id": "e-passive",
+      "name": "受け身の形のワナ",
+      "skills": [
+        "c2:passive"
+      ],
+      "traps": [
+        "形の罠"
+      ],
+      "bad": "This cake was make by Yui. / English is speak in Australia.",
+      "why": "be動詞のあとに原形や過去形を入れてしまう",
+      "check": "受け身は be動詞 ＋ 過去分詞：was made / is spoken",
+      "quiz": {
+        "q": "This temple was build 500 years ago.",
+        "ch": [
+          "build を過去分詞（built）にしていない",
+          "was の使い方",
+          "ago の位置",
+          "まちがいはない"
+        ],
+        "fix": "This temple was built 500 years ago."
+      },
+      "src": "受け身の形の誤り"
+    },
+    {
+      "id": "e-perf",
+      "name": "現在完了と過去の時のワナ",
+      "skills": [
+        "c3:perf"
+      ],
+      "traps": [],
+      "bad": "I have visited Kyoto last year.",
+      "why": "「〜したことがある」の日本語に、過去の時（last year）を足してしまう",
+      "check": "現在完了は、yesterday / last 〜 / 〜 ago / when 〜? といっしょに使えない。過去形にする",
+      "quiz": {
+        "q": "I have seen the movie yesterday.",
+        "ch": [
+          "現在完了に yesterday をつけた",
+          "the movie の the",
+          "seen の形",
+          "まちがいはない"
+        ],
+        "fix": "I saw the movie yesterday."
+      },
+      "src": "現在完了と過去形の使い分けで代表的な誤り"
+    },
+    {
+      "id": "e-if",
+      "name": "if の中の will のワナ",
+      "skills": [
+        "c2:conj"
+      ],
+      "traps": [],
+      "bad": "If it will rain tomorrow, I'll stay home.",
+      "why": "明日のことなので、if の中にも will を入れたくなる",
+      "check": "「もし〜なら」の if や when の中は、未来のことでも現在形：If it rains tomorrow",
+      "quiz": {
+        "q": "If it will be sunny tomorrow, let's go to the beach.",
+        "ch": [
+          "if の中に will を入れた",
+          "let's のあとの go",
+          "the beach の the",
+          "まちがいはない"
+        ],
+        "fix": "If it is sunny tomorrow, let's go to the beach."
+      },
+      "src": "時・条件を表す接続詞で代表的な誤り",
+      "pick": "^will "
+    }
+  ]
+}

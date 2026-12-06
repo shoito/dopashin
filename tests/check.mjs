@@ -8,6 +8,7 @@ const N = Number(process.env.ROUNDS || 1500);
 // 図解は SVG 1枚か、動く解説（steps）。動く解説は各コマが空でないこと
 const okViz = v => /^<svg[\s\S]*<\/svg>$/.test(v) || (/^<div class="steps" data-n="(\d+)">[\s\S]*<\/div>$/.test(v) && (v.match(/<template>/g) || []).length === +v.match(/data-n="(\d+)"/)[1] && !/<template><div class="sf"><\/div>/.test(v));
 let failures = 0;
+const PITSEEN = new Set();
 const fail = (where, msg) => { failures++; if (failures <= 30) console.error(`✗ ${where}: ${msg}`); };
 
 for (const c of courses()) {
@@ -22,6 +23,12 @@ for (const c of courses()) {
     // つまずき診断・さかのぼり：参照するスキルが地図にあること
     const inMap = new Set(W.flatMap(w => w.sk));
     for (const [k, v] of Object.entries(CONFIG.pre || {})) for (const x of [k, ...v]) if (!inMap.has(x)) fail(where0, `pre のスキル ${x} が地図にない`);
+    // ハマりポイント：見破り問題の形と、罠の名前が教室の問題にあるか
+    for (const p of CONFIG.pits || []) {
+      if (!p.quiz || p.quiz.ch.length !== 4 || new Set(p.quiz.ch).size !== 4 || !p.quiz.fix || !p.check || !p.bad) fail(where0, `ハマりポイント ${p.id} の形が不正`);
+      const on = p.skills.filter(x => inMap.has(x));
+      if (on.length) PITSEEN.add(p.id);
+    }
     for (const x of CONFIG.diag || []) if (!inMap.has(x) || SK[x].write || SK[x].speak || SK[x].listen) fail(where0, `診断のスキル ${x} が使えない`);
     // どのワールドにも「どこで使う？」（why.json）があるか
     for (const w of W) if (!w.base && (!w.why || !w.why.t || !w.why.s || !Array.isArray(w.why.u) || w.why.u.length < 3)) fail(where0, `ワールド ${w.id} に「どこで使う？」がない（content/${c.id}/why.json）`);
@@ -75,5 +82,6 @@ for (const c of courses()) {
     console.log(`✓ ${where0}  ${W.length}ワールド ${ALL.length}スキル ${ids.size}カード ${count}問を確認（入力 ${Math.round(withInp / count * 100)}%・図解 ${Math.round(withViz / count * 100)}%・罠 ${Math.round(withTrap / count * 100)}%）`);
   }
 }
+{ const all = JSON.parse(readFileSync(ROOT + '/content/pitfalls.json', 'utf8')); for (const k of ['math', 'english']) for (const p of all[k]) if (!PITSEEN.has(p.id)) fail('pitfalls.json', `ハマりポイント ${p.id} がどの教室のスキルにもつながっていない`); }
 if (failures) { console.error(`\n${failures} 件の問題が見つかりました`); process.exit(1); }
 console.log('\nすべてOK');

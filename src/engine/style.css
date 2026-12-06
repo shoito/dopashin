@@ -380,3 +380,24 @@ p.back{color:#9a5a00;font-weight:800}
 .tile.info{background:linear-gradient(135deg,#e6f7ff,#f3e9ff);color:#24304f}
 .when.flat{box-shadow:none;margin:0;padding:0;background:none}
 #lB .tcard{margin:0}
+/* ハマりポイント */
+.pit{border-radius:16px;padding:10px 14px;margin:10px 0;background:#fff4e0;color:#3a2a10;text-align:left}
+.pit.warn{background:#fff8e6;box-shadow:inset 0 0 0 2px #f6c453}
+.pit.hit{background:#fff1ec;box-shadow:inset 0 0 0 2px #ff9e80}
+.pit p{margin:4px 0;line-height:1.55}
+.pith{font-weight:800}
+.pitbad span{display:inline-block;font-size:11px;font-weight:900;background:#e0475b;color:#fff;border-radius:8px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.pitbad{font-weight:800;text-decoration:line-through;text-decoration-color:#e0475b80}
+.pitok{font-weight:800;color:#13795b}
+.pitwhy{font-size:14px}
+.pit .sayb{margin-top:6px}
+.pitans{font-size:19px;font-weight:900;background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:inset 0 0 0 2px #e0475b55;line-height:1.5}
+.pitch button{font-size:16px;min-height:52px}
+.pitres{font-size:18px;font-weight:900;margin:12px 0 4px}.pitres.good{color:var(--take-d)}.pitres.ng{color:var(--beni-d)}
+.pitfix b{color:var(--take-d)}
+.pitl{display:grid;gap:8px;margin-top:8px}
+.pitrow{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--line);width:100%}
+.pitrow .pitm{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--line)}
+.pitrow.done .pitm{background:var(--take);color:#fff}
+.pitt{display:grid;gap:2px}.pitt b{font-size:15px}.pitt small{font-size:12px;color:var(--mut);font-weight:700}
+.pitt small s{text-decoration-color:#e0475b99}
