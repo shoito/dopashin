@@ -26,6 +26,7 @@
 |---|---|---|
 | 間違えたらすぐ正解 → 動く図 → ことばの順で解説 | 即時の訂正フィードバック、言葉と図の二重符号化 | Butler & Roediger（2008）、Mayer（2009） |
 | 誤答に「罠」の名前をつけ、よくかかる罠を記録 | 誤りからの学習・メタ認知 | Metcalfe（2017） |
+| ハマりポイント：はじめてのスキルで「ハマり注意」、罠にかかったら説明、図鑑で「見破りチャレンジ」（まちがった答案のどこが違うかを見つける） | 誤答例から学ぶ（正しい例と比べる・誤りを見つけて直す） | Große & Renkl（2007）、Durkin & Rittle-Johnson（2012）、Adams ら（2014） |
 | 答える前にときどき「自信は？」。自信ありで間違えた問題は翌日もう一度 | ハイパーコレクション効果、キャリブレーション | Butterfield & Metcalfe（2001） |
 
 ### わかるようにする
@@ -84,6 +85,14 @@
 約4問に1問、答える前に「自信ある／ない」を選びます。自信があったのに間違えた問題は、訂正すると特に記憶に残りやすい（ハイパーコレクション効果）ので、翌日にもう一度出します。
 記録画面に「自信あり／なし別の正答率」を出し、自分の実力を見積もる力（メタ認知）を育てます。
 
+### ハマりポイント（数学・英語）
+中学生がよくハマるところを、数学19・英語16項目にまとめています（`content/pitfalls.json`）。項目は、全国学力・学習状況調査の解答類型の分析（例：多項式の項を全部プラスと見る誤り、She live 〜 と書く誤り）、県の学力調査、文字式・方程式のつまずきの研究、そしてよく知られた典型的な誤りから選びました。
+
+- **予防**：そのスキルにはじめて出会ったとき、1回だけ「ハマり注意」（よくある間違い・正しい考え方）を見せます。
+- **その場の説明**：誤答に付けた罠の名前（と、選んだ誤答の形）から、どのハマりポイントにかかったかを見分け、「なぜハマるか」と予防のチェックを見せます。
+- **見破りチャレンジ**：図鑑で、まちがった答案の「どこが違うか」を選び、正しい答えと理由を確かめます。誤答例を見て誤りを見つけ、正しい例と比べる学習は、正しい例だけを見るより理解や転移が深まるという研究があります（Große & Renkl, 2007; Durkin & Rittle-Johnson, 2012; Adams ら, 2014）。
+- まちがった例はいつも取り消し線で示し、すぐ横に正しい形を置きます（誤りだけが記憶に残らないように）。
+
 ### つまずき診断・土台・自動さかのぼり（数学・英語）
 数学と英語は、前に習ったことの上に次を積む教科です。今の単元ができない原因は、たいてい前の学年や前の章にあります。前提知識は、その後の学習を最もよく予測する要因の1つです（Dochy ら, 1999; Hattie, 2009）。
 
@@ -122,9 +131,11 @@
 - **ゲーミフィケーション**：効果は「小〜中程度」です（認知面 g = .49、意欲面 g = .36、行動面 g = .25）。物語の要素（ゲームフィクション）がある場合に行動面の効果が出やすい、という結果もあります。内発的動機づけへの影響は研究によって結果がまちまちです。
 - **宝箱**は1日1回、今日のクエストをクリアしたときだけです。「もう1回ひくために延々と続ける」形にはしていません。
 - **つまずき診断**は1スキル1問なので、まぐれ当たりや、うっかりミスもありえます。目安として使い、直している土台は練習の結果で自動的に更新します。
+- **ハマりポイント**の多くは「代表的な誤り」として広く知られたもので、項目ごとの全国的な誤答率まではわかっていません。根拠は各項目の src に書いています。誤答例を使う学習は、正しい例と組み合わせ、自分で誤りを説明させたときに効果が出やすいとされています。
 - **スピーキング**は端末の音声認識に頼るため、発音の細かい評価はできません。「通じるか」の目安です。
 
 ## 参考文献
+- Adams, D. M., McLaren, B. M., Durkin, K., Mayer, R. E., Rittle-Johnson, B., Isotani, S., & van Velsen, M. (2014). Using erroneous examples to improve mathematics learning with a web-based tutoring system. *Computers in Human Behavior*, 36, 401–411.
 - Atkinson, R. K., Derry, S. J., Renkl, A., & Wortham, D. (2000). Learning from examples: Instructional principles from the worked examples research. *Review of Educational Research*, 70(2), 181–214.
 - Bandura, A. (1997). *Self-efficacy: The exercise of control*. W. H. Freeman.
 - Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher et al. (Eds.), *Psychology and the real world* (pp. 56–64). Worth.
@@ -137,7 +148,9 @@
 - Dochy, F., Segers, M., & Buehl, M. M. (1999). The relation between assessment practices and outcomes of studies: The case of research on prior knowledge. *Review of Educational Research*, 69(2), 145–186.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
 - Dunlosky, J., et al. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*.
+- Durkin, K., & Rittle-Johnson, B. (2012). The effectiveness of using incorrect examples to support learning about decimal magnitude. *Learning and Instruction*, 22(3), 206–214.
 - Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. *Advances in Experimental Social Psychology*, 38, 69–119.
+- Große, C. S., & Renkl, A. (2007). Finding and fixing errors in worked examples: Can this foster learning outcomes? *Learning and Instruction*, 17(6), 612–634.
 - Hattie, J. (2009). *Visible learning*. Routledge.
 - Hulleman, C. S., & Harackiewicz, J. M. (2009). Promoting interest and performance in high school science classes. *Science*, 326(5958), 1410–1412.
 - Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
