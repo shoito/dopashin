@@ -162,7 +162,12 @@ function next(){if(run.done)return;let c;
  progress();hud()}
 function inputUI(q){const p=q.inp,box=$('.ibox'),f=$('#ival');box.className='ibox card';$('#ipre').textContent=p.pre;$('#isuf').textContent=p.suf;f.value='';f.disabled=false;$('#isub').disabled=false;
  if(p.kb==='num'){f.readOnly=true;f.inputMode='none';$('#kp').hidden=false;$('#kp').innerHTML=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','/'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
- else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=true;setTimeout(()=>f.focus(),50)}}
+ else{f.readOnly=false;f.inputMode='text';$('#kp').hidden=p.term?false:true;if(p.term)$('#kp').innerHTML=`<button class="ghost ihelp" data-ih="hint">ヒント</button><button class="ghost ihelp" data-ih="mc">選択肢にする</button>`;setTimeout(()=>f.focus(),50)}}
+// 用語の答え合わせ：カタカナとひらがな、全角と半角、記号のちがいは同じとみなす。1文字ちがいは「おしい」で正解
+const kn=s=>String(s).normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[−ー－‐-]/g,'ー').replace(/[\s・･.,、。「」『』（）()]/g,'').toLowerCase();
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+function inHelp(k){const q=run.q;if(run.lock||!run.inMode)return;if(k==='hint'){const v=q.inp.val;$('#kp').querySelector('[data-ih="hint"]').outerHTML=`<span class="ihint">${[...v].length}文字・最初は「${[...v][0]}」</span>`;run.hinted=1;return}
+ run.inMode=false;$('#inp').hidden=true;$('#qbadge').textContent='';const long=q.ch.some(x=>plain(x).length>11);$('#ch').hidden=false;$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('')}
 const norm=s=>String(s).replace(/[−ー－‐]/g,'-').replace(/[　\s]+/g,'').toLowerCase();
 function hud(){const c=$('#combo');c.textContent=run.combo>=2?run.combo+' COMBO!':'';c.classList.remove('pop');void c.offsetWidth;if(run.combo>=2)c.classList.add('pop');$('#xpNow').textContent='+'+run.xp+' XP'}
 function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):`<span class="ph">${q.ph||'下の単語を順番にタップ'}</span>`;
@@ -194,7 +199,7 @@ function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(
  const m=$('#mini');m.className='minipet';void m.offsetWidth;m.className='minipet '+(ok?'yay':'oops');
  try{navigator.vibrate&&navigator.vibrate(ok?12:[30,40,30])}catch(e){}
  if(ok&&run.mode!=='ta'){$('#okT').textContent=(run.combo>=2?run.combo+1+' COMBO！ ':'')+pick(PRAISE);$('#okb').hidden=false}}
-function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;const ok=norm(v)===norm(q.inp.val);$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
+function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;let ok=norm(v)===norm(q.inp.val);if(!ok&&q.inp.term){const kv=kn(v);ok=[q.inp.val,...(q.inp.alts||[])].some(x=>kn(x)===kv);if(!ok&&/^[ぁ-んー]+$/.test(kv)&&/[一-龥]/.test(q.inp.val)&&run.kTry!==q){run.kTry=q;floatT('漢字に変換してみよう！',$('.ibox'),'fev');$('#ival').focus();return}if(!ok&&kn(q.inp.val).length>=4&&lev(kv,kn(q.inp.val))<=1){ok=true;floatT('おしい！正しくは「'+q.inp.val+'」',$('.ibox'),'fev')}}$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
 function afterFb(){if(run.mode==='boss'&&run.boss.hearts<=0)return finish();if(run.mode==='boss'&&!run.queue.length)return finish();next()}
 
 function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);try{speechSynthesis.cancel()}catch(e){}
@@ -263,6 +268,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
+ if(b.dataset.ih){return inHelp(b.dataset.ih)}
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
  if(b.dataset.o!==undefined){if(!run.lock){run.sel.splice(+b.dataset.o,1);ord()}return}
@@ -279,7 +285,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
 document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
  if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
- if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
+ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-w]')){world(document.activeElement.closest('[data-w]').dataset.w)}});
 // ---------- 動く解説のステップ再生 ----------

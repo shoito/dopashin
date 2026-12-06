@@ -59,7 +59,7 @@ for (const c of courses()) {
         if (q.inp) {
           const norm = t => String(t).replace(/<[^>]+>/g, '').replace(/[−ー－‐]/g, '-').replace(/[\s　]+/g, '').toLowerCase();
           const full = norm((q.inp.kb === 'text' ? '' : q.inp.pre) + q.inp.val + q.inp.suf);
-          if (q.inp.kb === 'text' ? norm(q.inp.val) !== norm(q.ansH) : full !== norm(q.ansH)) fail(`${where0}/${id}`, `入力モードの正解が選択肢の正解と違う: ${q.inp.val} / ${q.ansH}`);
+          if (q.inp.kb === 'text' ? (q.inp.term ? !norm(q.ansH).startsWith(norm(q.inp.val)) : norm(q.inp.val) !== norm(q.ansH)) : full !== norm(q.ansH)) fail(`${where0}/${id}`, `入力モードの正解が選択肢の正解と違う: ${q.inp.val} / ${q.ansH}`);
           if (q.inp.kb === 'num' && !/^-?\d+(\.\d+)?$/.test(norm(q.inp.val))) fail(`${where0}/${id}`, `数字キーで入力できない答え: ${q.inp.val}`);
         }
         // 図解は SVG か
