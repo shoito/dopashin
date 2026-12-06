@@ -26,9 +26,19 @@ const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
 const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
+// 問題集の答えが短い用語なら、覚えてきたら自分で書いて答える（思い出す練習）
+function termInp(q,a){if(/<|\d{3,}/.test(a)||/[（(]/.test(a.replace(/（[^）]*）$|\([^)]*\)$/,'')))return null;const main=a.replace(/（[^）]*）|\([^)]*\)/g,'').trim(),plainA=main.replace(/\s/g,'');
+ const alts=[a,...(a.match(/（([^）]+)）/g)||[]).map(x=>x.slice(1,-1))].filter(x=>!/[、。]/.test(x)&&x.length<=16);
+ if(!plainA||plainA.length>12||/[、。,，→＋/／？!！「」～〜]/.test(main))return null;
+ const en=/^[A-Za-z][A-Za-z' .-]*$/.test(main),blank=/（[　\s]*）|\([\s　]*\)|_{2,}/.test(q);
+ if(en&&!(blank||/何という|英語で|英語/.test(q)))return null;
+ if(!en&&/[ぁ-ん]/.test(main.replace(/[ぁ-ん]+$/,'')+'')&&!/何という|何と呼|を何|だれ|人物は|名前/.test(q))return null;
+ if(!en&&!/何という|何と呼|を何|だれ|人物|名前|は？|は何|品詞|どれ？|何群|何型|何類/.test(q)&&!blank)return null;
+ if(/どれ|正しい|あてはまる|ふくまれない|まちが|誤っ|適切|理由|なぜ|どうなる|どのよう/.test(q)||(/意味/.test(q)&&/[ぁ-ん]{3}/.test(main)))return null;
+ return{val:main,alts,kb:'text',pre:'',suf:'',term:1}}
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(!o.inp){const t=termInp(q,a);if(t)o.inp=t}const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]

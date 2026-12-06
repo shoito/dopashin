@@ -278,3 +278,5 @@ span.a-pop{display:inline-block}
 .uopt:hover,.uopt:focus-visible{border-color:var(--c)}
 .urow{display:flex;gap:8px}.urow input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid color-mix(in srgb,currentColor 18%,transparent);background:transparent;color:inherit}
 .urow .uopt{flex:none;text-align:center}
+
+.kp .ihelp{grid-column:span 2;min-height:44px;font-size:15px}.ihint{grid-column:span 2;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:var(--beni)}
