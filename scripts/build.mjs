@@ -1,5 +1,5 @@
 // dist/ に1ファイルHTMLを書き出す。dist/<course>/<subject>.html と dist/index.html
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, courses, buildSubject, buildPortal } from './lib.mjs';
 
@@ -12,4 +12,5 @@ for (const c of courses()) {
   }
 }
 writeFileSync(join(out, 'index.html'), buildPortal());
+copyFileSync(join(ROOT, 'site', 'apple-touch-icon.png'), join(out, 'apple-touch-icon.png'));
 console.log('dist/index.html');
