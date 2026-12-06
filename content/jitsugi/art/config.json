@@ -4,16 +4,67 @@
   "background": "#ffe7c4",
   "mathSize": "clamp(20px,5.8vw,28px)",
   "storageKey": "arjquest-v1",
-  "include": ["jitsugi/common.js"],
-  "titles": ["美術ルーキー","色の見習い","技法コレクター","彫刻刀つかい","デザイナーの卵","名画ハンター","美術館の常連","美術の勇者","巨匠"],
+  "include": [
+    "jitsugi/common.js",
+    "jitsugi/art/figs.js"
+  ],
+  "titles": [
+    "美術ルーキー",
+    "色の見習い",
+    "技法コレクター",
+    "彫刻刀つかい",
+    "デザイナーの卵",
+    "名画ハンター",
+    "美術館の常連",
+    "美術の勇者",
+    "巨匠"
+  ],
   "banks": [
-    {"id":"shikisai","name":"色彩（三属性・三原色）"},
-    {"id":"gihou","name":"表現の技法・彫刻刀・デザイン"},
-    {"id":"bijutsushi","name":"美術史（作品と作者）"}
+    {
+      "id": "shikisai",
+      "name": "色彩（三属性・三原色）"
+    },
+    {
+      "id": "gihou",
+      "name": "表現の技法・彫刻刀・デザイン"
+    },
+    {
+      "id": "bijutsushi",
+      "name": "美術史（作品と作者）"
+    }
   ],
   "worlds": [
-    {"id":"sk","name":"色彩","sub":"色相環で補色を見ぬけ","col":"#ff8a5c","sk":["hoshoku","shikisai"]},
-    {"id":"gh","name":"技法とデザイン","sub":"モダンテクニック・彫刻刀","col":"#3fd4b4","sk":["gihou"]},
-    {"id":"bs","name":"美術史","sub":"世界と日本の名作","col":"#c58bff","sk":["bijutsushi"]}
+    {
+      "id": "sk",
+      "name": "色彩",
+      "sub": "色相環・明度・彩度・三原色",
+      "col": "#ff8a5c",
+      "sk": [
+        "hoshoku",
+        "meido",
+        "shikisai"
+      ]
+    },
+    {
+      "id": "gh",
+      "name": "技法とデザイン",
+      "sub": "遠近法・構図・彫刻刀・版画",
+      "col": "#3fd4b4",
+      "sk": [
+        "enkin",
+        "chokoku",
+        "gihou"
+      ]
+    },
+    {
+      "id": "bs",
+      "name": "美術史",
+      "sub": "世界と日本の名作",
+      "col": "#c58bff",
+      "sk": [
+        "bijutsuzu",
+        "bijutsushi"
+      ]
+    }
   ]
 }

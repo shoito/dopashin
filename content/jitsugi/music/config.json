@@ -4,16 +4,69 @@
   "background": "#ffd6f0",
   "mathSize": "clamp(20px,5.8vw,28px)",
   "storageKey": "mujquest-v1",
-  "include": ["jitsugi/common.js"],
-  "titles": ["音楽ルーキー","リズムの見習い","記号ハンター","歌の語り手","鑑賞の達人","伝統音楽の名人","オーケストラ通","音楽の勇者","マエストロ"],
+  "include": [
+    "jitsugi/common.js",
+    "jitsugi/music/figs.js"
+  ],
+  "titles": [
+    "音楽ルーキー",
+    "リズムの見習い",
+    "記号ハンター",
+    "歌の語り手",
+    "鑑賞の達人",
+    "伝統音楽の名人",
+    "オーケストラ通",
+    "音楽の勇者",
+    "マエストロ"
+  ],
   "banks": [
-    {"id":"gakuten","name":"楽典（記号・強弱・速度）"},
-    {"id":"kashou","name":"歌唱共通教材（作曲者・作詞者）"},
-    {"id":"kansho","name":"鑑賞（作曲者・楽器・伝統音楽）"}
+    {
+      "id": "gakuten",
+      "name": "楽典（記号・強弱・速度）"
+    },
+    {
+      "id": "kashou",
+      "name": "歌唱共通教材（作曲者・作詞者）"
+    },
+    {
+      "id": "kansho",
+      "name": "鑑賞（作曲者・楽器・伝統音楽）"
+    }
   ],
   "worlds": [
-    {"id":"gk","name":"楽典","sub":"音符と記号","col":"#ff6fa8","sk":["onpu","gakuten"]},
-    {"id":"ks","name":"歌唱","sub":"共通教材7曲","col":"#7aa2ff","sk":["kashou"]},
-    {"id":"kn","name":"鑑賞","sub":"西洋の名曲と日本の伝統音楽","col":"#ffd23f","sk":["kansho"]}
+    {
+      "id": "gk",
+      "name": "楽典",
+      "sub": "五線譜・鍵盤・記号",
+      "col": "#ff6fa8",
+      "sk": [
+        "onpu",
+        "onmei",
+        "kenban",
+        "kyojaku",
+        "kurikaeshi",
+        "gakuten"
+      ]
+    },
+    {
+      "id": "ks",
+      "name": "歌唱",
+      "sub": "共通教材7曲",
+      "col": "#7aa2ff",
+      "sk": [
+        "kashou"
+      ]
+    },
+    {
+      "id": "kn",
+      "name": "鑑賞",
+      "sub": "西洋の名曲と日本の伝統音楽",
+      "col": "#ffd23f",
+      "sk": [
+        "jidai",
+        "gakki",
+        "kansho"
+      ]
+    }
   ]
 }
