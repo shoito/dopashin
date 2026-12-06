@@ -5,6 +5,7 @@
  "mathSize": "clamp(22px,6.8vw,34px)",
  "storageKey": "mjquest-v1",
  "speech": false,
+ "exam": true,
  "include": [
   "chu1/math/visuals.js",
   "chu2/math/visuals.js",

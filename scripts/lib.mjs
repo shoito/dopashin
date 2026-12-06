@@ -54,7 +54,7 @@ export function subjectScript(course, subject) {
     gen,
     banks,
     les,
-    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech })};`,
+    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam })};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');

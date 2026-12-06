@@ -24,6 +24,6 @@ const W=[];for(const[id,name,sub,col,refs]of D.g){const sk=[];let s=sub;for(cons
 const [oid,oname,osub,ocol,osk]=D.own.w;W.push({id:oid,name:oname,sub:osub,col:ocol,sk:osk});
 const all=new Set(W.flatMap(w=>w.sk));for(const y of ['chu1','chu2','chu3'])for(const w of cfg(y).worlds)for(const k of w.sk)if(!all.has('c'+y[3]+'-'+k))console.log('MISSING',y,k);
 const c3=cfg('chu3');
-const out={name:c3.name,tagline:D.tag,background:c3.background,mathSize:c3.mathSize,storageKey:D.key,speech:!!c3.speech,include:top,modules:prev.modules,
+const out={name:c3.name,tagline:D.tag,background:c3.background,mathSize:c3.mathSize,storageKey:D.key,speech:!!c3.speech,exam:true,include:top,modules:prev.modules,
  titles:['受験生ルーキー','基礎固めの達人','総復習ハンター','弱点スレイヤー','過去問ファイター','融合問題マスター','模試の覇者','合格の勇者','志望校の主'],banks:D.own.banks,worlds:W};
 fs.writeFileSync(`content/juken/${subj}/config.json`,JSON.stringify(out,null,1));console.log(subj,W.length,'worlds',[...all].length,'skills');
