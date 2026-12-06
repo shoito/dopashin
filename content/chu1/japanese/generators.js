@@ -7,3 +7,5 @@ deck('kaeri','返り点の読む順',KAERI.map(([t,k],i)=>['k'+i,()=>{const ch=k
 deck('dokkai','読解（指示語・接続語・要点）',PSG.flatMap((ps,i)=>ps.qs.map((x,k)=>[`p${i}q${k}`,()=>{const[qq,a,w,e,hl]=x;const cj=Object.values(CONJ).flat().includes(a);const fr=[{s:jPsg(ps,hl),c:`根拠は <b>${hl+1}文目</b>（黄色）`}];if(cj){const k2=Object.keys(CONJ).find(n=>CONJ[n].includes(a));fr.push({s:vChips(Object.entries(CONJ).map(([n,ws])=>[`${n}<small>${ws.join('・')}</small>`,n===k2?'r a-pop':'k']),'lab col'),c:`「${a}」は <b>${k2}</b>`})}return V(Q(`<div class="lead">${qq}</div>${jPsg(ps)}`,a,w.split(','),e),{e:vSteps(fr)})}])));
 // ===== 情報の扱い方・話し合い・共通語と方言・書写（東京書籍『新しい国語1』の「情報」「言葉」） =====
 BVIZ.joho1=(q,a,e)=>vSteps([{s:jBig(a.split('（')[0])+`<p class="jline">${(e||'').slice(0,60)}</p>`,c:/方言|共通語/.test(q+a)?'場面と相手で使い分ける':/引用|出典/.test(q+a)?'引用＝原文のまま「」＋出典':/司会|記録|話し合い/.test(q)?'話し合いの役割':/画|筆順|行書|活字/.test(q)?'書写の知識':'情報と情報の関係'}]);
+
+{const o1=BVIZ.joho1;BVIZ.joho1=(q,a,e,w)=>{const k=jInfoKind(q+a);return k?vSteps([{s:jInfo(k),c:(e||'').replace(/<[^>]+>/g,'')||a}]):o1(q,a,e,w)}}

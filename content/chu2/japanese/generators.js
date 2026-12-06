@@ -39,3 +39,5 @@ BVIZ.koten=(q,a)=>{const s=q+a;if(/絶句|律詩|押韻|起承転結/.test(s))re
 deck('dokkai2','読解（接続語・指示内容・要旨・心情）',PSG2.flatMap((ps,i)=>ps.qs.map((x,k)=>[`p${i}q${k}`,()=>{const[qq,a,w,e,hl]=x;const fr=[{s:jPsg(ps,hl),c:`根拠は <b>${hl+1}文目</b>（黄色）`}];const k2=Object.keys(CONJ).find(n=>CONJ[n].includes(a))||(a==='一方'?'対比・選択':a==='このように'?'言いかえ・例示':Object.keys(CONJ).find(n=>a.startsWith(n))||null);if(k2)fr.push({s:vChips(Object.entries(CONJ).map(([n,ws])=>[`${n}<small>${ws.join('・')}</small>`,n===k2?'r a-pop':'k']),'lab col'),c:`「${a}」は <b>${k2}</b> のつなぎことば`});return V(Q(`<div class="lead">${qq}</div>${jPsg(ps)}`,a,w.split(','),e),{e:vSteps(fr)})}])));
 // ===== 情報の扱い方・話し合い（東京書籍『新しい国語2』） =====
 BVIZ.joho2=(q,a,e)=>vSteps([{s:jBig(a.split('（')[0].slice(0,24))+`<p class="jline">${(e||'').slice(0,60)}</p>`,c:/具体|抽象/.test(q+a)?'具体 ⇄ 抽象':/根拠|意見/.test(q+a)?'意見と根拠':/話し言葉|書き言葉/.test(q)?'話し言葉と書き言葉':'情報の整理と話し合い'}]);
+
+{const o2=BVIZ.joho2;BVIZ.joho2=(q,a,e,w)=>{const k=jInfoKind(q+a);return k?vSteps([{s:jInfo(k),c:(e||'').replace(/<[^>]+>/g,'')||a}]):o2(q,a,e,w)}}
