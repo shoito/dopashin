@@ -268,6 +268,23 @@ span.a-pop{display:inline-block}
 .psg .pt{display:block;font-size:13px;opacity:.8;margin-bottom:2px}.psg .ps{display:inline}.psg sup{font-size:9px;opacity:.6;margin:0 2px}
 .psg .ps.on{background:#ffe08a;color:#1f2f57;border-radius:6px;box-shadow:0 0 0 2px #ffe08a;animation:afade .6s both}
 .psg .blank{color:var(--beni);font-weight:900}
+
+/* どこで使う？ */
+#why{margin:12px 0 4px}
+.why{border-radius:20px;background:var(--card);box-shadow:0 2px 0 rgba(0,0,0,.06);border:2px solid color-mix(in srgb,var(--c) 55%,transparent);overflow:hidden}
+.why summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:14px 16px;font-weight:900}
+.why summary::-webkit-details-marker{display:none}
+.why .wq{flex:none;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--c);color:#1d1b22}
+.why .wt{font-size:16px;line-height:1.35}
+.whyb{padding:0 16px 14px;font-size:15px;line-height:1.7}
+.whyb p{margin:0 0 8px}
+.whyb .mine{font-size:14px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.whyb .mine.soft{opacity:.75}
+.uopts{display:grid;gap:8px;margin:14px 0 10px}
+.uopt{font:inherit;font-weight:800;font-size:15px;padding:12px 14px;border-radius:14px;border:2px solid color-mix(in srgb,currentColor 18%,transparent);background:var(--card);color:inherit;text-align:left;cursor:pointer}
+.uopt:hover,.uopt:focus-visible{border-color:var(--c)}
+.urow{display:flex;gap:8px}.urow input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid color-mix(in srgb,currentColor 18%,transparent);background:transparent;color:inherit}
+.urow .uopt{flex:none;text-align:center}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -291,6 +308,7 @@ span.a-pop{display:inline-block}
 <section id="world" class="scr"><div class="wrap">
 <div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div><button id="back2" class="mini">もどる</button></div>
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">ボスに挑む</button></div></div>
+<div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
 <p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
 </div></section>
@@ -822,7 +840,7 @@ lesson('taisho',{p:['第一次世界大戦（1914）→ ベルサイユ条約・
 lesson('hord2',{p:['世紀ごとの大きな流れをつかむ','江戸（1603〜1867）→ 明治（1868〜1912）→ 大正（1912〜1926）','ペリー来航（1853）・大政奉還（1867）・憲法発布（1889）を軸に'],q:'ペリー来航 → ? → 大政奉還',a:'<b>日米修好通商条約（1858）</b>'});
 
 const CONFIG={"storageKey":"so2quest-v1","titles":["中2の旅人","地図記号ルーキー","県庁所在地ハンター","地方マスター","江戸の目利き","開国ナビゲーター","明治のリーダー","社会の勇者","伝説の中2"],"dailyGoal":15,"speech":false};
-const W=[{"id":"map","name":"地域調査と地図","sub":"地図記号・縮尺・都道府県","col":"#ff8a5c","sk":["kigoz","shuku","chiiki","chihoz","kenz","kench"]},{"id":"jp","name":"日本の地域的特色","sub":"気候・人口・産業","col":"#7aa2ff","sk":["kikoz","nihon"]},{"id":"rg1","name":"西の地方","sub":"九州・中国四国・近畿","col":"#3fd4b4","sk":["kyushu","chushi","kinki"]},{"id":"rg2","name":"東の地方","sub":"中部・関東・東北・北海道","col":"#9be0bf","sk":["chubu","kanto","tohoku","hokkaido"]},{"id":"edo","name":"江戸時代","sub":"幕藩体制と三大改革","col":"#ffd23f","sk":["edo1","edo2","kaikaku"]},{"id":"mod","name":"近代の日本","sub":"開国から大正デモクラシーへ","col":"#c58bff","sk":["kindai","kaikoku","portz","meiji","nichiro","senso","taisho","hord2"]}];
+const W=[{"id":"map","name":"地域調査と地図","sub":"地図記号・縮尺・都道府県","col":"#ff8a5c","sk":["kigoz","shuku","chiiki","chihoz","kenz","kench"],"why":{"t":"地図アプリ・防災・まちづくり","s":"地図記号や縮尺がわかると、地形図やハザードマップを読める。地域調査は、自分のまちの課題を見つける方法。","u":["地図アプリや登山","ハザードマップ","自分のまちを調べる","旅行の計画"]}},{"id":"jp","name":"日本の地域的特色","sub":"気候・人口・産業","col":"#7aa2ff","sk":["kikoz","nihon"],"why":{"t":"日本のくらしの土台","s":"気候・人口・エネルギー・交通を知ると、電気代やお米の値段、地方の人口減少などのニュースの意味がわかる。","u":["ニュースを理解する","将来住む場所を考える","エネルギー問題","防災"]}},{"id":"rg1","name":"西の地方","sub":"九州・中国四国・近畿","col":"#3fd4b4","sk":["kyushu","chushi","kinki"],"why":{"t":"旅行と特産品と産業","s":"九州・中国四国・近畿の自然と産業を知ると、修学旅行や家族旅行がもっと楽しくなる。産地を知ると買い物も変わる。","u":["旅行や修学旅行","特産品や食べ物","産業や仕事","ニュースを理解する"]}},{"id":"rg2","name":"東の地方","sub":"中部・関東・東北・北海道","col":"#9be0bf","sk":["chubu","kanto","tohoku","hokkaido"],"why":{"t":"茨城・つくばのことも","s":"関東地方には、つくばの研究学園都市や茨城のメロン・れんこんも出てくる。自分の住む地域が日本の中でどんな役割かがわかる。","u":["自分の地域を知る","茨城の特産品","研究や科学の仕事","旅行"]}},{"id":"edo","name":"江戸時代","sub":"幕藩体制と三大改革","col":"#ffd23f","sk":["edo1","edo2","kaikaku"],"why":{"t":"今の日本文化の多くは江戸生まれ","s":"寿司・浮世絵・歌舞伎・寺子屋など、今につながる文化が江戸時代に広がった。水戸藩や偕楽園など茨城の歴史も出てくる。","u":["日本文化（寿司・歌舞伎）","時代劇や漫画","茨城の歴史","観光"]}},{"id":"mod","name":"近代の日本","sub":"開国から大正デモクラシーへ","col":"#c58bff","sk":["kindai","kaikoku","portz","meiji","nichiro","senso","taisho","hord2"],"why":{"t":"今の日本のしくみができた時代","s":"鉄道・学校・憲法・選挙など、今の社会のしくみの多くは明治以降につくられた。外国との付き合い方を考えるヒントにもなる。","u":["今の政治やしくみの理解","外国との関係","鉄道や近代化","歴史ドラマや小説"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン
@@ -919,8 +937,14 @@ let curW=null;
 function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[wid]||0;document.documentElement.style.setProperty('--c',w.col);
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
- $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
+ whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
   return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+
+// ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
+// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
+function whyCard(w){const y=w.why,el=$('#why');if(!y){el.hidden=true;return}D.whys=D.whys||{};D.myuse=D.myuse||{};const first=!D.whys[w.id],mine=D.myuse[w.id];
+ el.innerHTML=`<details class="why"${first?' open':''}><summary><span class="wq">どこで使う？</span><span class="wt">${esc(y.t)}</span></summary><div class="whyb"><p>${y.s}</p>${mine?`<p class="mine">きみの答え：<b>${esc(mine)}</b></p>`:y.u?'<p class="mine soft">ボスを倒したら、きみの考えも聞かせてね</p>':''}</div></details>`;el.hidden=false;if(first){D.whys[w.id]=1;save()}}
+function useAsk(w){return`<h2>この単元、きみなら何に使えそう？</h2><p>正解はないよ。いちばん近いものを選ぶか、自分の言葉で書こう</p><div class="uopts">${w.why.u.map(o=>`<button class="uopt" data-use="${esc(o)}" data-uw="${w.id}">${esc(o)}</button>`).join('')}</div><div class="urow"><input id="useIn" maxlength="40" placeholder="自分の言葉で（40字まで）" aria-label="自分の言葉で"><button class="uopt" data-usein="${w.id}">これにする</button></div>`}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -1022,7 +1046,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  const t=TODAY(),m=run.mode;let head,sub,extra='';
  if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
  else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'撃破！':'敗北…';sub=win?`ハート ${b.hearts} つ残し`:'解説を読んで特訓してから再挑戦しよう';
-  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg])modal(monCard(b.seed,{stage:4,boss:true},'BOSS','ボスが仲間になった！','図鑑に登録されたよ'));D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
+  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){modal(monCard(b.seed,{stage:4,boss:true},'BOSS','ボスが仲間になった！','図鑑に登録されたよ'));const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else{head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=m==='daily'?'今日のクエスト クリア！':'特訓おつかれさま！';
   if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
    modal(`<h2>宝箱をゲット！</h2><svg viewBox="0 0 120 90" width="140" style="margin:6px auto;display:block"><rect x="14" y="36" width="92" height="46" rx="6" fill="#c47a2c" stroke="#1d1a2b" stroke-width="3"/><path d="M14 40Q60 0 106 40Z" fill="#e09a45" stroke="#1d1a2b" stroke-width="3"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/></svg><p>今日のノルマ達成。ひらいてみよう！</p>`,'ひらく');
@@ -1079,6 +1103,7 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
 // ---------- 操作 ----------
 document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.use!==undefined||b.dataset.usein!==undefined){const wid=b.dataset.uw||b.dataset.usein,v=b.dataset.use!==undefined?b.dataset.use:($('#useIn')?.value||'').trim();if(!v)return;D.myuse=D.myuse||{};D.myuse[wid]=v;save();tone(880,.1);tone(1175,.12,'triangle',.1,.08);modals.shift();nextModal();if(curW===wid)whyCard(W.find(x=>x.id===wid));return}
  if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
  if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);

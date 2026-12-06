@@ -268,6 +268,23 @@ span.a-pop{display:inline-block}
 .psg .pt{display:block;font-size:13px;opacity:.8;margin-bottom:2px}.psg .ps{display:inline}.psg sup{font-size:9px;opacity:.6;margin:0 2px}
 .psg .ps.on{background:#ffe08a;color:#1f2f57;border-radius:6px;box-shadow:0 0 0 2px #ffe08a;animation:afade .6s both}
 .psg .blank{color:var(--beni);font-weight:900}
+
+/* どこで使う？ */
+#why{margin:12px 0 4px}
+.why{border-radius:20px;background:var(--card);box-shadow:0 2px 0 rgba(0,0,0,.06);border:2px solid color-mix(in srgb,var(--c) 55%,transparent);overflow:hidden}
+.why summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:14px 16px;font-weight:900}
+.why summary::-webkit-details-marker{display:none}
+.why .wq{flex:none;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--c);color:#1d1b22}
+.why .wt{font-size:16px;line-height:1.35}
+.whyb{padding:0 16px 14px;font-size:15px;line-height:1.7}
+.whyb p{margin:0 0 8px}
+.whyb .mine{font-size:14px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.whyb .mine.soft{opacity:.75}
+.uopts{display:grid;gap:8px;margin:14px 0 10px}
+.uopt{font:inherit;font-weight:800;font-size:15px;padding:12px 14px;border-radius:14px;border:2px solid color-mix(in srgb,currentColor 18%,transparent);background:var(--card);color:inherit;text-align:left;cursor:pointer}
+.uopt:hover,.uopt:focus-visible{border-color:var(--c)}
+.urow{display:flex;gap:8px}.urow input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid color-mix(in srgb,currentColor 18%,transparent);background:transparent;color:inherit}
+.urow .uopt{flex:none;text-align:center}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -291,6 +308,7 @@ span.a-pop{display:inline-block}
 <section id="world" class="scr"><div class="wrap">
 <div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div><button id="back2" class="mini">もどる</button></div>
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">ボスに挑む</button></div></div>
+<div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
 <p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
 </div></section>
@@ -959,7 +977,7 @@ lesson('ruiseki',{p:['度数：その階級に入る人数。階級値：階級�
 lesson('pr-use',{p:['ともなって変わる2つの量 → 比例（y＝ax）か反比例（xy＝一定）か見きわめる','歯車：歯数×回転数＝一定（反比例）','針金：長さと重さは比例'],q:'歯数20が毎分3回転、歯数15の歯車は？',a:'20×3＝15×y → <b>4回転</b>'});
 
 const CONFIG={"storageKey":"m1quest-v1","titles":["見習い冒険者","計算ルーキー","符号ハンター","式のつかい手","移項の剣士","方程式ナイト","比例マスター","数学の勇者","伝説の中1"],"dailyGoal":15,"speech":false};
-const W=[{"id":"pn","name":"1章 正負の数","sub":"0章の素因数分解から","col":"#ff8a5c","sk":["soin","pn-add","pn-mul","pn-pow","pn-ord","pn-abs"]},{"id":"ex","name":"2章 文字と式","sub":"xを自在にあやつれ","col":"#7aa2ff","sk":["ex-sim","ex-dist","ex-sub","ex-word","futo"]},{"id":"eq","name":"3章 方程式","sub":"移項で x を追いつめろ","col":"#3fd4b4","sk":["eq-basic","eq-both","eq-paren","eq-ratio","eq-word"]},{"id":"pr","name":"4章 比例と反比例","sub":"グラフの世界を制覇せよ","col":"#c98bff","sk":["pr-a","pr-inv","pr-quad","pr-graph","pr-use"]},{"id":"fig","name":"5章 平面図形","sub":"作図とおうぎ形","col":"#ffd23f","sk":["heimen","sector","gterm"]},{"id":"kk","name":"6章 空間図形","sub":"立体を見ぬけ","col":"#3fd4b4","sk":["kukan","solid"]},{"id":"dat","name":"7章 データの分析と活用","sub":"数字の山から真実を読め","col":"#ff9ec7","sk":["data","ruiseki","dterm"]}];
+const W=[{"id":"pn","name":"1章 正負の数","sub":"0章の素因数分解から","col":"#ff8a5c","sk":["soin","pn-add","pn-mul","pn-pow","pn-ord","pn-abs"],"why":{"t":"気温・貯金・ゲームのスコア","s":"マイナスを使うと「0より下」や「へった量」を1つの数で表せる。冬の最低気温−5℃、天気予報の「前日比−3℃」、スポーツの得失点差もぜんぶ正負の数。","u":["天気予報や気温","お金の増え減り","ゲームのスコアやランキング","スポーツの得失点差"]}},{"id":"ex","name":"2章 文字と式","sub":"xを自在にあやつれ","col":"#7aa2ff","sk":["ex-sim","ex-dist","ex-sub","ex-word","futo"],"why":{"t":"スマホの料金・ゲームのダメージ計算","s":"「基本料1000円＋1GBごとに300円」は 1000＋300x と書ける。文字を使うと、どんな場合にも使える“計算のルール”を1行で表せる。ゲームの攻撃力の式も同じしくみ。","u":["料金プランをくらべる","ゲームの計算式","表計算ソフトの式","プログラミング"]}},{"id":"eq","name":"3章 方程式","sub":"移項で x を追いつめろ","col":"#3fd4b4","sk":["eq-basic","eq-both","eq-paren","eq-ratio","eq-word"],"why":{"t":"わからない数を逆算する","s":"「あと何個売れば目標の売上？」「何分後に追いつく？」のように、答えから逆にたどる道具が方程式。お店の仕入れや部活の予算づくりにも使われる。","u":["買い物や予算の計算","待ち合わせの時間","部活やクラスの会計","テストの目標点の計算"]}},{"id":"pr","name":"4章 比例と反比例","sub":"グラフの世界を制覇せよ","col":"#c98bff","sk":["pr-a","pr-inv","pr-quad","pr-graph","pr-use"],"why":{"t":"速さ・料金・レシピの分量","s":"4人分のレシピを6人分にする、時速と時間から距離を出す…片方が2倍になるともう片方も2倍、が比例。歯車や電池の持ち時間は反比例の考え方。","u":["料理の分量を変える","速さと時間の計算","自転車のギアや歯車","スマホの電池の持ち"]}},{"id":"fig","name":"5章 平面図形","sub":"作図とおうぎ形","col":"#ffd23f","sk":["heimen","sector","gterm"],"why":{"t":"地図アプリ・デザイン・建物の設計","s":"作図は、コンパスと定規だけで正確な形をつくる技。ロゴのデザイン、地図の距離の測り方、ピザやケーキを等分する角度（おうぎ形）にも使われる。","u":["デザインやイラスト","ピザやケーキを切り分ける","地図で距離をはかる","ものづくり"]}},{"id":"kk","name":"6章 空間図形","sub":"立体を見ぬけ","col":"#3fd4b4","sk":["kukan","solid"],"why":{"t":"3Dゲーム・ものづくり・箱のデザイン","s":"展開図を考えられると、段ボール箱やパッケージがつくれる。3DゲームやCGのモデルも、立方体や円柱など立体の組み合わせでできている。","u":["3Dゲームやマイクラ","箱や工作をつくる","建物や家具の設計","容器の量をくらべる"]}},{"id":"dat","name":"7章 データの分析と活用","sub":"数字の山から真実を読め","col":"#ff9ec7","sk":["data","ruiseki","dterm"],"why":{"t":"テスト結果・スポーツの成績・アンケート","s":"平均・中央値・ヒストグラムを使うと、たくさんの数字から“傾向”が見える。スポーツのデータ分析や、YouTubeの再生数の分析もこの考え方から始まる。","u":["テストの点を分析する","スポーツの成績","アンケートをまとめる","動画やSNSの数字を読む"]}}];
 const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;
 //--UI--
 // ドパシン v2 ゲームエンジン
@@ -1056,8 +1074,14 @@ let curW=null;
 function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[wid]||0;document.documentElement.style.setProperty('--c',w.col);
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
- $('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
+ whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk];
   return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'数字が毎回変わる問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small></div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+
+// ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
+// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
+function whyCard(w){const y=w.why,el=$('#why');if(!y){el.hidden=true;return}D.whys=D.whys||{};D.myuse=D.myuse||{};const first=!D.whys[w.id],mine=D.myuse[w.id];
+ el.innerHTML=`<details class="why"${first?' open':''}><summary><span class="wq">どこで使う？</span><span class="wt">${esc(y.t)}</span></summary><div class="whyb"><p>${y.s}</p>${mine?`<p class="mine">きみの答え：<b>${esc(mine)}</b></p>`:y.u?'<p class="mine soft">ボスを倒したら、きみの考えも聞かせてね</p>':''}</div></details>`;el.hidden=false;if(first){D.whys[w.id]=1;save()}}
+function useAsk(w){return`<h2>この単元、きみなら何に使えそう？</h2><p>正解はないよ。いちばん近いものを選ぶか、自分の言葉で書こう</p><div class="uopts">${w.why.u.map(o=>`<button class="uopt" data-use="${esc(o)}" data-uw="${w.id}">${esc(o)}</button>`).join('')}</div><div class="urow"><input id="useIn" maxlength="40" placeholder="自分の言葉で（40字まで）" aria-label="自分の言葉で"><button class="uopt" data-usein="${w.id}">これにする</button></div>`}
 
 // ---------- 効果 ----------
 let AC;function tone(f,d,type='triangle',v=.12,dl=0){if(!D.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -1159,7 +1183,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  const t=TODAY(),m=run.mode;let head,sub,extra='';
  if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
  else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'撃破！':'敗北…';sub=win?`ハート ${b.hearts} つ残し`:'解説を読んで特訓してから再挑戦しよう';
-  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg])modal(monCard(b.seed,{stage:4,boss:true},'BOSS','ボスが仲間になった！','図鑑に登録されたよ'));D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
+  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){modal(monCard(b.seed,{stage:4,boss:true},'BOSS','ボスが仲間になった！','図鑑に登録されたよ'));const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else{head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=m==='daily'?'今日のクエスト クリア！':'特訓おつかれさま！';
   if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
    modal(`<h2>宝箱をゲット！</h2><svg viewBox="0 0 120 90" width="140" style="margin:6px auto;display:block"><rect x="14" y="36" width="92" height="46" rx="6" fill="#c47a2c" stroke="#1d1a2b" stroke-width="3"/><path d="M14 40Q60 0 106 40Z" fill="#e09a45" stroke="#1d1a2b" stroke-width="3"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/></svg><p>今日のノルマ達成。ひらいてみよう！</p>`,'ひらく');
@@ -1216,6 +1240,7 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
 // ---------- 操作 ----------
 document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(wEl&&$('#home').classList.contains('on'))return world(wEl.dataset.w);
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.use!==undefined||b.dataset.usein!==undefined){const wid=b.dataset.uw||b.dataset.usein,v=b.dataset.use!==undefined?b.dataset.use:($('#useIn')?.value||'').trim();if(!v)return;D.myuse=D.myuse||{};D.myuse[wid]=v;save();tone(880,.1);tone(1175,.12,'triangle',.1,.08);modals.shift();nextModal();if(curW===wid)whyCard(W.find(x=>x.id===wid));return}
  if(b.dataset.learn)return showLesson(b.dataset.learn,b.dataset.help?'help':'world');
  if(b.classList.contains('lreveal')){b.hidden=true;b.nextElementSibling.hidden=false;return}
  if(b.dataset.sk)return start('skill',b.dataset.sk);
