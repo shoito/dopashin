@@ -52,8 +52,10 @@ const MOCKN=20,MOCKMIN=15;
 function buildMock(){const ws=W.map(w=>CARDS.filter(c=>c.w===w.id&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
  for(const a of ws)out.push(...sh(a).slice(0,per));const rest=sh(ws.flat().filter(c=>!out.includes(c)));out.push(...rest.slice(0,MOCKN-out.length));return out.slice(0,MOCKN).sort((a,b)=>W.findIndex(w=>w.id===a.w)-W.findIndex(w=>w.id===b.w))}
 function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
+// 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
+const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
 function buildDaily(){const t=TODAY(),due=dueCards().sort((a,b)=>(inTest(a)?0:1)-(inTest(b)?0:1)||D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
- const nDue=Math.min(due.length,GOAL-3),nNew=GOAL-nDue,list=due.slice(0,nDue);
+ const ac=accRecent(),nDue=Math.min(due.length,ac!==null&&ac<.7?GOAL-2:ac!==null&&ac>.9?GOAL-6:GOAL-3),nNew=GOAL-nDue,list=due.slice(0,nDue);
  const pools=W.filter(w=>!testOn()||D.test.w.includes(w.id)).flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);let i=0;
  while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)list.push(p.shift());i++}
  if(list.length<GOAL){const rest=sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!SK[c.sk].write&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k));list.push(...rest.slice(0,GOAL-list.length))}
@@ -170,12 +172,14 @@ function next(){if(run.done)return;let c;
  if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!SK[x.sk].write));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  run.card=c;run.q=genQ(c);run.t0=Date.now();run.lock=false;const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
+ $('#confRow')?.remove();$('#ch').classList.remove('locked');
  const isS=q.type==='speak';$('#spk').hidden=!isS;if(isS){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#wr').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent='スピーキング';speakUI(q);progress();hud();return}
  const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
- const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&box(c.k)>=2;
+ const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&box(c.k)>=((accRecent()||0)>.9?1:2);
  $('#qbadge').textContent=run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('')}
+ run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
+ if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
@@ -222,11 +226,11 @@ const norm=s=>String(s).replace(/[−ー－‐]/g,'-').replace(/[　\s]+/g,'').t
 function hud(){const c=$('#combo');c.textContent=run.combo>=2?run.combo+' COMBO!':'';c.classList.remove('pop');void c.offsetWidth;if(run.combo>=2)c.classList.add('pop');$('#xpNow').textContent='+'+run.xp+' XP'}
 function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):`<span class="ph">${q.ph||'下の単語を順番にタップ'}</span>`;
  $('#op').innerHTML=q.words.map((w,k)=>run.sel.includes(k)?`<button class="chip used" disabled>${w}</button>`:`<button class="chip" data-p="${k}">${w}</button>`).join('');$('#oc').disabled=run.sel.length!==q.words.length}
-function answer(i,btn){if(run.lock||run.done)return;if(run.mode==='mock'){btn.classList.add('pick');return judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}
+function answer(i,btn){if(run.lock||run.done)return;if(run.askConf&&!run.conf){banner('先に「自信」をえらんでね');return}if(run.mode==='mock'){btn.classList.add('pick');return judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}
 function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=run.q,c=run.card,t=TODAY(),dt=Date.now()-run.t0,mode=run.mode;
  const st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
  const first=!run.seen[c.k];run.seen[c.k]=1;if(first&&!D.cards[c.k])misAdd('new');const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode?5000:0);
- if(first)srs(c.k,ok,fast);if(mode==='mock'){const r=run.mw[c.w]||(run.mw[c.w]=[0,0]);r[1]++;if(ok)r[0]++}
+ if(first)srs(c.k,ok,fast);if(run.conf&&first){D.cal=D.cal||{hiOk:0,hiNg:0,loOk:0,loNg:0};D.cal[(run.conf==='hi'?'hi':'lo')+(ok?'Ok':'Ng')]++;if(run.conf==='hi'&&!ok&&D.cards[c.k]){D.cards[c.k].hc=1;D.cards[c.k].due=t+1}}if(mode==='mock'){const r=run.mw[c.w]||(run.mw[c.w]=[0,0]);r[1]++;if(ok)r[0]++}
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);if(run.inMode)misAdd('inp');let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
   run.wr[c.sk]=0;if(run.combo>=5&&mode!=='ta'){if(!$('#play').classList.contains('fever')){$('#play').classList.add('fever');floatT('🔥 FEVER！ XP 1.5倍',$('#qc'),'fev');misAdd('fever')}g=Math.round(g*1.5);run.xp+=g-Math.round(g/1.5);D.xp+=g-Math.round(g/1.5)}react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
@@ -241,10 +245,12 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
  $('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':trap?trap+'にかかった！':'罠にかかった！';
- $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}`;
+ const gm=run.conf==='hi'?'<p class="gm">💡 自信があったのにまちがえた問題は、ここで直すといちばん記憶に残るよ。明日もう一度出すね。</p>':`<p class="gm">${pick(GROW)}</p>`;
+ $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||''}<p class="fbx">${q.exp}</p>${mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':''}${gm}`;
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
-const PRAISE=['いいね！','その調子！','ナイス！','さすが！','完ぺき！','冴えてる！'];
+const PRAISE=['いいね！','その調子！','ナイス！','よく思い出せた！','落ち着いて解けた！','積み重ねが効いてる！','前より速い！'];
+const GROW=['「まだ」できないだけ。解説を読んで直せば、次は取れる。','まちがいは伸びしろ。脳は直すたびに強くなる。','ここで間違えたのはラッキー。本番の前に気づけた。','どこでつまずいたか分かれば、半分できたようなもの。','思い出そうとがんばった分だけ、記憶は強くなる。'];
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
  const m=$('#mini');m.className='minipet';void m.offsetWidth;m.className='minipet '+(ok?'yay':'oops');
  try{navigator.vibrate&&navigator.vibrate(ok?12:[30,40,30])}catch(e){}
@@ -287,7 +293,7 @@ document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- ミニレッスン ----------
 // pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
 let lctx=null;
-function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
  $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
@@ -326,6 +332,21 @@ const RISKY=IOS&&!STANDALONE&&!EMBED;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function safeHtml(){const t=TODAY();if(RISKY&&!(D.iosHide>t))return`<div class="tcard safe"><h3>📲 ホーム画面に追加しよう</h3><p>Safari のままだと、しばらく開かない日が続くと記録が消えることがあります。ホーム画面のアイコンから開けば消えません。</p><ol class="steps2"><li>下の「記録をコピー」で今の記録をコピー（メモなどに保存）</li><li>Safari の共有ボタン <b>⬆︎</b> →「ホーム画面に追加」</li><li>追加したアイコンで開き、設定 →「記録の引っ越し」に貼りつけて読みこむ</li></ol><p class="note">ホーム画面のアイコンと Safari では記録が別々に保存されるので、③で記録を移してね。</p><div class="btns"><button class="go" id="safeCopy">記録をコピー</button><button class="ghost" id="safeLater">あとで</button></div></div>`;
  const gap=t-(D.bak||D.first||t),lim=RISKY||EMBED?7:30;if(D.total>=30&&gap>=lim)return`<div class="tcard safe"><h3>💾 記録のバックアップ</h3><p>${D.bak?`最後のバックアップから ${gap} 日。`:'まだバックアップしていません。'}コードをコピーしてメモなどに保存しておくと、端末をかえたときや記録が消えたときに戻せます。</p><div class="btns"><button class="go" id="safeCopy">記録をコピー</button><button class="ghost" id="safeLater">あとで</button></div></div>`;return''}
+// ---------- 学び方のひみつ（根拠の強い5つ）----------
+const ST=(x,y,s,o='')=>vT(x,y,s,`${o} text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"`);
+function secretFigs(){const H='var(--c2,#ff3b5c)';
+ let p1='',p2='M30 30';for(let x=0;x<=260;x+=4){p1+=(x?'L':'M')+(30+x)+' '+(30+120*(1-Math.exp(-x/45)))}
+ const rv=[50,120,200];let y=30,lx=30;for(const r of rv){for(let x=lx;x<=r+30;x+=4){const d=x-lx;p2+=` L${x} ${30+Math.min(110,(1-Math.exp(-d/(r===50?45:r===120?90:160)))*120)}`}p2+=` L${r+30} 30`;lx=r+30}for(let x=lx;x<=290;x+=4)p2+=` L${x} ${30+(1-Math.exp(-(x-lx)/260))*120}`;
+ const f1=vS(320,190,`<line x1="30" y1="150" x2="300" y2="150" stroke="currentColor"/><line x1="30" y1="20" x2="30" y2="150" stroke="currentColor"/><path d="${p1}" fill="none" stroke="#9aa3b5" stroke-width="3"/><path d="${p2}" fill="none" stroke="${H}" stroke-width="3"/>`+rv.map(r=>ST(r+30,168,'復習','font-size="10" fill="'+H+'"')).join('')+ST(250,138,'復習しないと…','font-size="10" fill="#7a8294"')+ST(240,24,'思い出すたびに忘れにくくなる','font-size="10" fill="'+H+'"')+ST(14,90,'記憶','font-size="10"')+ST(170,186,'日にち →','font-size="10"'),'忘却曲線と復習');
+ const cal=(x,n,lab,col)=>`<rect x="${x}" y="40" width="120" height="70" rx="12" fill="${col}" fill-opacity=".3"/>`+Array.from({length:n},(_,i)=>`<rect x="${x+12+i*36}" y="58" width="28" height="34" rx="6" fill="${col}"/>`).join('')+ST(x+60,132,lab);
+ const f2=vS(320,170,cal(20,1,'1日に60分まとめて','#9aa3b5')+cal(180,3,'20分×3日にわける',H)+ST(160,26,'同じ60分でも…')+ST(240,158,'こっちが長く残る！','fill="'+H+'"'),'分散学習');
+ const f3=vS(320,170,`<rect x="20" y="30" width="125" height="100" rx="12" fill="#9aa3b5" fill-opacity=".25"/><rect x="175" y="30" width="125" height="100" rx="12" fill="${H}" fill-opacity=".2"/>`+ST(82,60,'📖 読み返す','font-size="14"')+ST(82,86,'わかった気になる','font-size="10"')+ST(82,104,'→ すぐ忘れる','font-size="10"')+ST(237,60,'💭 思い出す','font-size="14"')+ST(237,86,'教科書を閉じて答える','font-size="10"')+ST(237,104,'→ 長く残る','font-size="10" fill="'+H+'"')+ST(160,158,'ドパシンが選択肢を消して「書かせる」のはこのため','font-size="10"'),'想起練習');
+ const f4=vS(320,180,[0,1,2,3].map(i=>`<rect x="${30+i*65}" y="${130-i*28}" width="60" height="${30+i*28}" rx="6" fill="${['#ffd23f','#7aa2ff','#3fd4b4',H][i]}" fill-opacity=".6"/>`+ST(60+i*65,124-i*28,['1問','1日','1週間','ボス'][i],'font-size="11"')).join('')+ST(160,24,'小さな「できた」を積み重ねると')+ST(160,42,'「自分ならできる」が育つ',`fill="${H}"`),'自己効力感');
+ const f5=vS(320,170,`<rect x="20" y="40" width="130" height="80" rx="12" fill="#9aa3b5" fill-opacity=".25"/><rect x="170" y="40" width="130" height="80" rx="12" fill="${H}" fill-opacity=".2"/>`+ST(85,72,'「自分にはできない」','font-size="11"')+ST(85,96,'→ 挑戦しなくなる','font-size="10"')+ST(235,72,'「まだできない」','font-size="13" fill="'+H+'"')+ST(235,96,'→ 練習すれば伸びる','font-size="10"')+ST(160,148,'脳は、まちがいを直すたびに強くなる','font-size="11"'),'グロースマインドセット');
+ return[[f1,'① 忘れかけたころに思い出すと、記憶が強くなる（エビングハウスの忘却曲線）'],[f2,'② 一気にやるより、毎日少しずつ（スペーシング効果）'],[f3,'③ 読むより、思い出す（想起練習）'],[f4,'④ 小さな成功が自信をつくる（自己効力感）'],[f5,'⑤ 「まだ」できないだけ（グロースマインドセット）']]}
+function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方のひみつ';
+ $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>ドパシンの「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやボスで、小さな「できた」を積み重ねる（④）</li><li>まちがえても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、くり返し実験で確かめられている学び方です。</p>`;
+ $('#lGo').textContent='わかった！';$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
@@ -357,6 +378,7 @@ function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.car
  if(traps.length)h+=`<div class="st"><h2>よくかかる罠</h2>${traps.map(([k,v])=>`<div class="trap"><span>${esc(k)}</span><div class="bar"><i style="width:${v/tmax*100}%"></i></div><b>${v}回</b></div>`).join('')}<p class="note" style="margin:6px 0 0">誤答の中身から、どんなミスが多いかを数えています。</p></div>`;
  h+=W.map(w=>`<div class="st"><h2>${esc(w.name)}</h2>`+w.sk.map(sk=>{const s=D.sk[sk],a=s&&s.n?s.c/s.n:null,m=mastery(sk);return`<div class="row"><span>${esc(SK[sk].name)}</span><div class="bar"><i style="width:${m*100}%;background:${w.col}"></i></div><b>${a===null?'未挑戦':Math.round(a*100)+'%（'+s.n+'）'}</b></div>`}).join('')+'</div>').join('');
  h+='<p class="note">バーの長さは習熟度（何日先まで覚えていられるか）、右は正答率（解いた数）です。</p>';
+ const cl=D.cal;if(cl&&(cl.hiOk+cl.hiNg+cl.loOk+cl.loNg)>=5){const hi=cl.hiOk+cl.hiNg,lo=cl.loOk+cl.loNg;h+=`<div class="st"><h2>自分の実力の見積もり</h2><div class="kv"><div><b>${hi?Math.round(cl.hiOk/hi*100)+'%':'—'}</b><span>「自信ある」のときの正答率（${hi}問）</span></div><div><b>${lo?Math.round(cl.loOk/lo*100)+'%':'—'}</b><span>「自信ない」のときの正答率（${lo}問）</span></div></div><p class="note" style="margin:4px 0 0">「自信ある」で正答率が高いほど、自分の実力を正しくつかめています（メタ認知）。</p></div>`}
  $('#stB').innerHTML=h;repUI();$('#reset').textContent='記録をリセット';show('stats')}
 
 // ---------- 操作 ----------
@@ -369,6 +391,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.i!==undefined&&b.parentNode.id==='ch')return answer(+b.dataset.i,b);
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
  if(b.dataset.ws!==undefined)return writeSelf(+b.dataset.ws);
+ if(b.dataset.conf){run.conf=b.dataset.conf;$('#confRow').innerHTML=`<span>自信：${b.dataset.conf==='hi'?'ある':'ない'}</span>`;$('#ch').classList.remove('locked');return}
  if(b.dataset.when){D.when=b.dataset.when;save();banner('⏰ 約束しました：'+D.when);return home()}
  if(b.dataset.mic){const q=run&&run.q;if(q&&q.say){const o=b.closest('#sayrow,.sheet-in')?.querySelector('.micout')||b.parentNode;speakTry(q.say,o,b)}return}
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
@@ -378,7 +401,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();home();break;case'tGo':start('test');break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;
  case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
  case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでね');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
  case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;

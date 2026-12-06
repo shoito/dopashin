@@ -316,3 +316,6 @@ span.a-pop{display:inline-block}
 #ch button.pick{box-shadow:inset 0 0 0 3px #5b8cff}
 #resC .st{color:var(--ink);background:var(--card)}#resC .st h2{color:var(--ink)}
 .tcard.safe{background:linear-gradient(135deg,#e6f7ff,#fff6dc)}.steps2{margin:6px 0;padding-left:20px;font-size:13px;font-weight:700;line-height:1.7}
+.conf{display:flex;align-items:center;gap:8px;margin:14px 0 -4px;font-weight:900;font-size:14px}.conf button{min-height:40px;padding:0 18px;border-radius:999px}#ch.locked{opacity:.45;pointer-events:none}
+.gm{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff6dc;color:#5a4300;font-weight:800;font-size:14px}
+.mode.secret{background:linear-gradient(135deg,#e6f7ff,#f3e9ff);color:#24304f}
