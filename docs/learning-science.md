@@ -15,7 +15,7 @@
 |---|---|---|
 | すべてが「問題に答える」形式 | 想起練習（テスト効果） | Dunlosky ら（2013）が10の学習法を比べ、「練習テスト」と「分散学習」の2つだけを最も有用（high utility）と評価 |
 | 今日のクエスト（忘れかけた日に出し直す） | 間隔反復（分散学習） | 同上。Cepeda ら（2006）のメタ分析 |
-| 間違えた問題は同じセッションの少しあとで解き直し、翌日以降もくり返す | 成功するまでの再学習（successive relearning） | Rawson & Dunlosky（2011）、Dunlosky ら（2022） |
+| 間違えた問題は同じセッションの少しあとで解き直し、翌日以降もくり返す | 成功するまでの再学習（successive relearning） | Rawson & Dunlosky（2011, 2022） |
 | 今日のクエストは単元をまぜて出す | インターリーブ（交互練習） | Rohrer ら（2020）：中1数学の54クラスのランダム化比較試験で、1か月後の抜き打ちテストが 61% 対 38%（d = 0.83） |
 | 覚えてきたら選択肢を消して自分で入力・記述させる | 再認より再生（短答式の練習） | Kang, McDermott & Roediger（2007）、Butler & Roediger（2007） |
 | 英語は声に出してまねする・話す（スピーキング） | 声に出すと覚えやすい（産出効果） | MacLeod ら（2010） |
@@ -162,12 +162,11 @@
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380.
 - Dochy, F., Segers, M., & Buehl, M. M. (1999). The relation between assessment practices and outcomes of studies: The case of research on prior knowledge. *Review of Educational Research*, 69(2), 145–186.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
-- Dunlosky, J., et al. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*.
 - Durkin, K., & Rittle-Johnson, B. (2012). The effectiveness of using incorrect examples to support learning about decimal magnitude. *Learning and Instruction*, 22(3), 206–214.
 - Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. *Advances in Experimental Social Psychology*, 38, 69–119.
 - Große, C. S., & Renkl, A. (2007). Finding and fixing errors in worked examples: Can this foster learning outcomes? *Learning and Instruction*, 17(6), 612–634.
 - Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement: An empirical study of MOOC videos. *Proceedings of the First ACM Conference on Learning @ Scale*, 41–50.
-- Hattie, J. (2009). *Visible learning*. Routledge.
+- Hattie, J. (2009). *Visible learning: A synthesis of over 800 meta-analyses relating to achievement*. Routledge.
 - Hulleman, C. S., & Harackiewicz, J. M. (2009). Promoting interest and performance in high school science classes. *Science*, 326(5958), 1410–1412.
 - Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
 - Kang, S. H. K., McDermott, K. B., & Roediger, H. L. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. *European Journal of Cognitive Psychology*, 19(4–5), 528–558.
@@ -178,6 +177,7 @@
 - Metcalfe, J. (2017). Learning from errors. *Annual Review of Psychology*, 68, 465–489.
 - Murre, J. M. J., & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. *PLOS ONE*, 10(7), e0120644.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *Journal of Experimental Psychology: General*, 140(3), 283–302.
+- Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*. https://doi.org/10.1177/09637214221100484
 - Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective. *Educational Psychologist*, 38(1), 15–22.
 - Rohrer, D., Dedrick, R. F., & Burgess, K. (2014). The benefit of interleaved mathematics practice is not limited to superficially similar kinds of problems. *Psychonomic Bulletin & Review*, 21(5), 1323–1330.
 - Rohrer, D., Dedrick, R. F., Hartwig, M. K., & Cheung, C.-N. (2020). A randomized controlled trial of interleaved mathematics practice. *Journal of Educational Psychology*, 112(1), 40–52.
