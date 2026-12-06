@@ -371,6 +371,23 @@ p.back{color:#9a5a00;font-weight:800}
 .nh.care{color:var(--beni-d)}
 .nlist.care li::marker{color:var(--beni)}
 .nh.tip{color:var(--take-d)}
+/* ホームの整理：ミッションは1行、ほかの遊び方はタイル */
+.misd{margin:10px 0 0;background:var(--card);border-radius:18px;box-shadow:0 2px 0 var(--line)}
+.misd summary{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:44px;font-weight:800;font-size:14px;cursor:pointer;list-style:none}
+.misd summary::-webkit-details-marker{display:none}
+.misd summary::after{content:"▾";opacity:.5;font-size:13px}
+.misd[open] summary::after{content:"▴"}
+.misd summary span:first-child{flex:1}
+.mdots{display:flex;gap:4px}.mdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.mdots i.on{background:var(--take)}
+.misd .mis{box-shadow:none;padding-top:0}
+#nextBox:not(:empty){margin-top:12px}
+.modes.tiles{grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;display:grid;gap:4px;align-content:start;padding:12px 14px;min-height:78px;border-radius:18px;background:var(--card);box-shadow:0 3px 0 var(--line)}
+.tile b{font-size:15px;font-weight:900;line-height:1.3}.tile span{font-size:12px;color:var(--mut);font-weight:700}
+.tile.ta{background:var(--ai);color:#fff;box-shadow:0 3px 0 #0f1a36}.tile.ta span{color:#b9c5e3}
+.tile.info{background:linear-gradient(135deg,#e6f7ff,#f3e9ff);color:#24304f}
+.when.flat{box-shadow:none;margin:0;padding:0;background:none}
+#lB .tcard{margin:0}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -382,19 +399,12 @@ p.back{color:#9a5a00;font-weight:800}
 </div></div>
 <div class="wrap paper">
 <button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
-<button id="more" class="more" hidden>おかわり：苦手を10問</button>
-<div id="safeBox"></div>
-<div id="testBox" style="margin-top:12px"></div>
-<div id="diagBox"></div>
 <div id="misBox"></div>
-<div id="whenBox"></div>
+<button id="more" class="more" hidden>おかわり：苦手を10問</button>
+<div id="nextBox"></div>
 <h2 class="sec">旅の地図</h2><div id="map" class="map"></div>
 <h2 class="sec">ほかの遊び方</h2>
-<div class="modes">
-<button id="mTA" class="mode ta"><b>タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
-<button id="mNature" class="mode secret" hidden><b>🧭 この教科ってどんな教科？</b><span>とくちょうと、気をつけること</span></button>
-<button id="mSecret" class="mode secret"><b>📖 学び方のひみつ</b><span>脳科学でわかった、伸びる勉強のしかた</span></button>
-</div>
+<div id="modes" class="modes tiles"></div>
 <p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
 <p class="credit">キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</p>
 </div></section>
@@ -448,6 +458,7 @@ p.back{color:#9a5a00;font-weight:800}
 <div id="vB"></div>
 <div class="st" id="planSet" hidden></div>
 <div class="st" id="easySet"></div>
+<div class="st" id="whenSet"></div>
 <div class="st" id="testSet"></div>
 <div class="st" id="bakSet"></div>
 </div></section>
@@ -2024,7 +2035,7 @@ const misToday=()=>{const t=TODAY();let h=0;for(const ch of String(t)+SKEY)h=(h*
 function misAdd(k,v=1,mx=false){const t=TODAY();D.mis=D.mis&&D.mis.d===t?D.mis:{d:t,p:{},got:{}};const m=misToday().find(x=>x[0]===k);if(!m)return;const p=D.mis.p;p[k]=mx?Math.max(p[k]||0,v):(p[k]||0)+v;
  if(p[k]>=m[2]&&!D.mis.got[k]){D.mis.got[k]=1;D.xp+=30;setTimeout(()=>{try{banner('🎯 ミッション達成！ +30 XP');tone(988,.12,'triangle',.12)}catch(e){}},400);
   if(misToday().every(x=>D.mis.got[x[0]])){const seed=SKEY+'-mis-'+t;D.mons.push({seed,rar:'R',day:t});modal(monCard(seed,{stage:3,rarity:'R'},'R','今日のミッションをコンプリート！','3つのミッションをすべて達成した証。図鑑に登録されたよ'))}}save()}
-function misHtml(){const t=TODAY(),st=D.mis&&D.mis.d===t?D.mis:{p:{},got:{}};return`<h2 class="sec">今日のミッション</h2><div class="mis">${misToday().map(([k,lab,n])=>{const v=Math.min(st.p[k]||0,n),ok=st.got[k];return`<div class="mrow${ok?' ok':''}"><span class="mchk">${ok?'✓':''}</span><span class="mlab">${lab}</span><span class="mbar"><i style="width:${v/n*100}%"></i></span><span class="mn">${v}/${n}</span></div>`}).join('')}<p class="note">3つ達成すると、レアモンスターが仲間になるよ</p></div>`}
+function misHtml(){const t=TODAY(),st=D.mis&&D.mis.d===t?D.mis:{p:{},got:{}},M=misToday(),n=M.filter(([k])=>st.got[k]).length;return`<details class="misd"><summary><span>🎯 今日のミッション</span><span class="mdots">${M.map(([k])=>`<i class="${st.got[k]?'on':''}"></i>`).join('')}</span><b>${n}/3</b></summary><div class="mis">${M.map(([k,lab,n])=>{const v=Math.min(st.p[k]||0,n),ok=st.got[k];return`<div class="mrow${ok?' ok':''}"><span class="mchk">${ok?'✓':''}</span><span class="mlab">${lab}</span><span class="mbar"><i style="width:${v/n*100}%"></i></span><span class="mn">${v}/${n}</span></div>`}).join('')}<p class="note">3つ達成すると、レアモンスターが仲間になるよ</p></div></details>`}
 
 // ---------- カードと間隔反復 ----------
 const INT=[0,1,2,4,7,14,30,60,120];// 箱（b）ごとの次の出題までの日数
@@ -2097,7 +2108,7 @@ const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">�
 
 // ---------- 画面 ----------
 const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0)}
+function show(id){$('#lesson').hidden=true;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0)}
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd27a"/></svg>';
 function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくはまだたまご。いっしょに問題を解いたら、かえるかも。';
  if(done)return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。';
@@ -2108,11 +2119,11 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- $('#bubble').textContent=bubbleText(L1,due,done,st);if($('#misBox'))$('#misBox').innerHTML=misHtml();$('#safeBox').innerHTML=safeHtml();$('#testBox').innerHTML=examHtml()+testHtml();$('#diagBox').innerHTML=diagHome();$('#whenBox').innerHTML=whenHtml();
+ $('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--take)':'var(--yama-d)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
  $('#dSub').textContent=done?'もう一回やってもOK。宝箱は明日また出るよ':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
- $('#more').hidden=!done;$('#taBest').textContent=D.ta?`自己ベスト ${D.ta} 問`:'まだ記録なし';
+ $('#more').hidden=!done;
  const dn=D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
 // 旅の地図：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
@@ -2346,7 +2357,7 @@ document.addEventListener('pointerdown',unlockSpeech,{once:true});
 let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
- $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- 図鑑・記録 ----------
@@ -2397,7 +2408,20 @@ function secretFigs(){const H='var(--c2,#ff3b5c)';
  return[[f1,'① 忘れかけたころに思い出すと、記憶が強くなる（エビングハウスの忘却曲線）'],[f2,'② 一気にやるより、毎日少しずつ（スペーシング効果）'],[f3,'③ 読むより、思い出す（想起練習）'],[f4,'④ 小さな成功が自信をつくる（自己効力感）'],[f5,'⑤ 「まだ」できないだけ（グロースマインドセット）']]}
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方のひみつ';
  $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>ドパシンの「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやボスで、小さな「できた」を積み重ねる（④）</li><li>まちがえても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、くり返し実験で確かめられている学び方です。</p>`;
- $('#lGo').textContent='わかった！';$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
+ $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
+// ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの遊び方」のタイルにしまう ----------
+// 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
+function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
+ if((CONFIG.diag||[]).length&&!D.diagR)return diagHome();if(!D.when&&D.total>=15)return whenHtml();return''}
+function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||[]).slice(-1)[0],T=(id,cls,h,sub)=>`<button id="${id}" class="tile ${cls}"><b>${h}</b><span>${sub}</span></button>`;
+ return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問とける？'),
+  CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
+  (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
+  T('tTest','',`📅 定期テスト`,testOn()?(D.test.d-t===0?'今日！':`あと ${D.test.d-t} 日`):'範囲と日にちを設定'),
+  CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
+  T('mSecret','info','📖 学び方のひみつ','伸びる勉強のしかた')].join('')}
+function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='ほかの遊び方';$('#lT').textContent=title;$('#lB').innerHTML=html.replace(/<h3>[\s\S]*?<\/h3>/,'');$('#lClose').hidden=false;$('#lClose').textContent='閉じる';$('#lGo').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0}
+function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
 // ---------- この教科ってどんな教科？（content/subjects.json） ----------
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
 function natFig(k){const H='var(--c2,#ff3b5c)',C=['#ffd23f','#ff8a5c','#7aa2ff','#3fd4b4','#c58bff','#ff6fa8'];
@@ -2419,7 +2443,7 @@ function showNature(){const N=CONFIG.nature;if(!N)return;D.natSeen=1;save();lctx
  <h3 class="nh care">⚠️ 気をつけること</h3><ul class="nlist care">${li(N.care)}</ul>
  <h3 class="nh tip">💡 こうするといい</h3><ul class="nlist tip">${li(N.tips)}</ul>
  <h3 class="nh">5教科くらべ</h3>${natCompare()}<p class="note">●の数は目安。教科によって、勉強のしかたを変えるのがコツ。</p>`;
- $('#lGo').textContent='わかった！';$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
+ $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
@@ -2467,7 +2491,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.ih){return inHelp(b.dataset.ih)}
  if(b.dataset.ws!==undefined)return writeSelf(+b.dataset.ws);
  if(b.dataset.conf){run.conf=b.dataset.conf;$('#confRow').innerHTML=`<span>自信：${b.dataset.conf==='hi'?'ある':'ない'}</span>`;$('#ch').classList.remove('locked');return}
- if(b.dataset.when){D.when=b.dataset.when;save();banner('⏰ 約束しました：'+D.when);return home()}
+ if(b.dataset.when){D.when=b.dataset.when;save();banner('⏰ 約束しました：'+D.when);return $('#voiceS').classList.contains('on')?whenUI():home()}
  if(b.dataset.mic){const q=run&&run.q;if(q&&q.say){const o=b.closest('#sayrow,.sheet-in')?.querySelector('.micout')||b.parentNode;speakTry(q.say,o,b)}return}
  if(b.dataset.k!==undefined){if(run.lock)return;const f=$('#ival');f.value=b.dataset.k==='⌫'?f.value.slice(0,-1):(f.value+b.dataset.k).slice(0,12);return}
  if(b.dataset.p!==undefined){if(!run.lock){run.sel.push(+b.dataset.p);ord()}return}
@@ -2476,13 +2500,13 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'苦手教科モードをオンにしました':'苦手教科モードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ 苦手教科モードをオンにしました</p>';break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'苦手教科モードをオンにしました':'苦手教科モードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ 苦手教科モードをオンにしました</p>';break;
  case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
  case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでね');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
  case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
  case'bOut':D.bak=TODAY();save();$('#bCode').value=bakCode();$('#bCode').select();break;case'bCopy':D.bak=TODAY();save();copyText($('#bCode').value||bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
  case'bFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='dopashin-'+SKEY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
- case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
@@ -2506,7 +2530,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 globalThis.__dopa={get run(){return run},get D(){return D},CARDS,start:(m,a)=>start(m,a)};
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
 home();
-if(CONFIG.nature){$('#mNature').hidden=false;$('#mNature b').textContent=`🧭 ${CONFIG.subjName}ってどんな教科？`;if(!D.natSeen&&!window.__e2e)setTimeout(showNature,400)}
+if(CONFIG.nature&&!D.natSeen&&!window.__e2e)setTimeout(showNature,400)
 
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='bIn'&&e.target.files[0]){const r=new FileReader();r.onload=()=>bakLoad(r.result);r.readAsText(e.target.files[0]);e.target.value=''}});
 

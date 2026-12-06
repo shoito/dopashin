@@ -17,19 +17,12 @@
 </div></div>
 <div class="wrap paper">
 <button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
-<button id="more" class="more" hidden>おかわり：苦手を10問</button>
-<div id="safeBox"></div>
-<div id="testBox" style="margin-top:12px"></div>
-<div id="diagBox"></div>
 <div id="misBox"></div>
-<div id="whenBox"></div>
+<button id="more" class="more" hidden>おかわり：苦手を10問</button>
+<div id="nextBox"></div>
 <h2 class="sec">旅の地図</h2><div id="map" class="map"></div>
 <h2 class="sec">ほかの遊び方</h2>
-<div class="modes">
-<button id="mTA" class="mode ta"><b>タイムアタック</b><span>60秒で何問とける？</span><em id="taBest"></em></button>
-<button id="mNature" class="mode secret" hidden><b>🧭 この教科ってどんな教科？</b><span>とくちょうと、気をつけること</span></button>
-<button id="mSecret" class="mode secret"><b>📖 学び方のひみつ</b><span>脳科学でわかった、伸びる勉強のしかた</span></button>
-</div>
+<div id="modes" class="modes tiles"></div>
 <p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
 <p class="credit">キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</p>
 </div></section>
@@ -83,6 +76,7 @@
 <div id="vB"></div>
 <div class="st" id="planSet" hidden></div>
 <div class="st" id="easySet"></div>
+<div class="st" id="whenSet"></div>
 <div class="st" id="testSet"></div>
 <div class="st" id="bakSet"></div>
 </div></section>
