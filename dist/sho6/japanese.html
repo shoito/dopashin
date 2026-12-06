@@ -301,6 +301,9 @@ span.a-pop{display:inline-block}
 .spS{justify-self:center;font-size:14px;min-height:40px;padding:0 18px}.sres{text-align:center}.sres b{font-size:28px}.sres .good{color:var(--take)}.sres .bad{color:var(--beni)}
 .sw{display:block;font-size:20px;font-weight:900;line-height:1.6}.sOk{color:var(--take)}.sNg{color:var(--beni);text-decoration:underline wavy}.micout{display:block;margin-top:6px}
 .credit{margin:18px 0 4px;text-align:center;font-size:11px;opacity:.55}.credit a{color:inherit}
+.mis{display:grid;gap:8px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 2px 0 var(--line)}.mrow{display:grid;grid-template-columns:22px 1fr 70px 38px;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.mchk{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px}.mrow.ok .mchk{background:var(--take);border-color:var(--take);color:#fff}.mrow.ok .mlab{opacity:.6;text-decoration:line-through}
+.mbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.mbar i{display:block;height:100%;background:var(--yama-d,#f0b429)}.mn{font-size:12px;text-align:right;opacity:.8}.mis .note{margin:2px 0 0}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -313,6 +316,7 @@ span.a-pop{display:inline-block}
 <div class="wrap paper">
 <button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
+<div id="misBox"></div>
 <h2 class="sec">旅の地図</h2><div id="map" class="map"></div>
 <h2 class="sec">ほかの遊び方</h2>
 <div class="modes">
@@ -778,6 +782,13 @@ D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
 for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
+// ---------- 今日のミッション（毎日3つ。達成でXP、3つそろうとモンスター）----------
+const MIS=[['inp','入力チャレンジで5問正解',5],['fever','フィーバーを1回出す',1],['new','新しい問題に8問挑戦',8],['combo','8コンボを出す',8],['boss','ボスに1回挑む',1],['lesson','30秒レッスンを1つ見る',1],['right','20問正解する',20]];
+const misToday=()=>{const t=TODAY();let h=0;for(const ch of String(t)+SKEY)h=(h*31+ch.charCodeAt(0))>>>0;const pool=MIS.slice(),out=[];while(out.length<3){out.push(pool.splice(h%pool.length,1)[0]);h=Math.floor(h/7)+13}return out};
+function misAdd(k,v=1,mx=false){const t=TODAY();D.mis=D.mis&&D.mis.d===t?D.mis:{d:t,p:{},got:{}};const m=misToday().find(x=>x[0]===k);if(!m)return;const p=D.mis.p;p[k]=mx?Math.max(p[k]||0,v):(p[k]||0)+v;
+ if(p[k]>=m[2]&&!D.mis.got[k]){D.mis.got[k]=1;D.xp+=30;setTimeout(()=>{try{floatT('ミッション達成！ +30 XP',$('#qc')&&$('#play').classList.contains('on')?$('#qc'):$('#daily'),'fev');tone(988,.12,'triangle',.12)}catch(e){}},400);
+  if(misToday().every(x=>D.mis.got[x[0]])){const seed=SKEY+'-mis-'+t;D.mons.push({seed,rar:'R',day:t});modal(monCard(seed,{stage:3,rarity:'R'},'R','今日のミッションをコンプリート！','3つのミッションをすべて達成した証。図鑑に登録されたよ'))}}save()}
+function misHtml(){const t=TODAY(),st=D.mis&&D.mis.d===t?D.mis:{p:{},got:{}};return`<h2 class="sec">今日のミッション</h2><div class="mis">${misToday().map(([k,lab,n])=>{const v=Math.min(st.p[k]||0,n),ok=st.got[k];return`<div class="mrow${ok?' ok':''}"><span class="mchk">${ok?'✓':''}</span><span class="mlab">${lab}</span><span class="mbar"><i style="width:${v/n*100}%"></i></span><span class="mn">${v}/${n}</span></div>`}).join('')}<p class="note">3つ達成すると、レアモンスターが仲間になるよ</p></div>`}
 
 // ---------- カードと間隔反復 ----------
 const INT=[0,1,2,4,7,14,30,60,120];// 箱（b）ごとの次の出題までの日数
@@ -832,7 +843,7 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- $('#bubble').textContent=bubbleText(L1,due,done,st);
+ $('#bubble').textContent=bubbleText(L1,due,done,st);if($('#misBox'))$('#misBox').innerHTML=misHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--take)':'var(--yama-d)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
  $('#dSub').textContent=done?'もう一回やってもOK。宝箱は明日また出るよ':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
@@ -905,7 +916,7 @@ function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
- if(mode==='boss'){const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
+ if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
  $('#mini').innerHTML=monster(PET,{stage:Math.max(1,stageOf(lvl(D.xp))),rarity:'N'});$('#mini').className='minipet';run.res=[];$('#dots').innerHTML='';
  show('play');next()}
@@ -970,11 +981,11 @@ function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)
 function answer(i,btn){if(run.lock||run.done)return;[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}
 function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=run.q,c=run.card,t=TODAY(),dt=Date.now()-run.t0,mode=run.mode;
  const st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
- const first=!run.seen[c.k];run.seen[c.k]=1;const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode?5000:0);
+ const first=!run.seen[c.k];run.seen[c.k]=1;if(first&&!D.cards[c.k])misAdd('new');const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode?5000:0);
  if(first)srs(c.k,ok,fast);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
- if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
-  run.wr[c.sk]=0;if(run.combo>=5&&mode!=='ta'){if(!$('#play').classList.contains('fever')){$('#play').classList.add('fever');floatT('🔥 FEVER！ XP 1.5倍',$('#qc'),'fev')}g=Math.round(g*1.5);run.xp+=g-Math.round(g/1.5);D.xp+=g-Math.round(g/1.5)}react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+ if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);if(run.inMode)misAdd('inp');let g=(10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1);run.xp+=g;D.xp+=g;
+  run.wr[c.sk]=0;if(run.combo>=5&&mode!=='ta'){if(!$('#play').classList.contains('fever')){$('#play').classList.add('fever');floatT('🔥 FEVER！ XP 1.5倍',$('#qc'),'fev');misAdd('fever')}g=Math.round(g*1.5);run.xp+=g-Math.round(g/1.5);D.xp+=g-Math.round(g/1.5)}react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
@@ -1029,7 +1040,7 @@ document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- ミニレッスン ----------
 // pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
 let lctx=null;
-function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;lctx={sk,mode};$('#lT').textContent=SK[sk].name;
+function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
  $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
