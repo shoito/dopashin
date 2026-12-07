@@ -68,7 +68,7 @@ export function subjectScript(course, subject) {
 export function buildSubject(course, subject) {
   const c = courses().find(x => x.id === course);
   const cfg = subjectConfig(course, subject);
-  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js'));
+  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js'));
   const vars = {
     SUBJECT: cfg.name, COURSE: c.name, COURSE_SHORT: c.short, TAGLINE: cfg.tagline,
     BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css'), SCRIPT: script,

@@ -1042,7 +1042,7 @@ const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">�
 
 // ---------- 画面 ----------
 const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
-function show(id){$('#lesson').hidden=true;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0)}
+function show(id){$('#lesson').hidden=true;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0);if(typeof hScr==='function')hScr(id)}
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd27a"/></svg>';
 function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくはまだたまご。いっしょに問題を解いたら、かえるかも。';
  if(done)return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。';
@@ -1547,8 +1547,39 @@ function stepInit(root){(root.querySelectorAll?root.querySelectorAll('.steps:not
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList&&n.classList.contains('steps'))stepInit(n.parentNode);else stepInit(n)}}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.sre');if(!b)return;const el=b.closest('.steps');el._m=1;clearInterval(el._t);stepGo(el,b.classList.contains('sre')?0:el._i+(b.classList.contains('snext')?1:-1));e.stopPropagation()},true);
 // 自動テスト用の窓口（ゲームの動作には影響しない）
-globalThis.__dopa={get run(){return run},get D(){return D},get shs(){return shs},get SHLIST(){return SHLIST},shScene:i=>shScene(i),CARDS,start:(m,a)=>start(m,a)};
+globalThis.__dopa={get run(){return run},get D(){return D},get shs(){return shs},get SHLIST(){return SHLIST},shScene:i=>shScene(i),get HS(){return HS},CARDS,start:(m,a)=>start(m,a)};
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
+// ブラウザの戻る／進む対応
+// 画面の積み重ね（HS.st）とオーバーレイ（レッスン・ショート・モーダル）の数から「あるべき履歴の深さ」を出し、
+// 実際の履歴（HS.hd）と食いちがったら pushState / history.go で合わせる。
+// 戻る：いちばん上のもの（モーダル→ショート→パネル→クエスト→画面）を1つ閉じる。進む：直前に戻った画面だけ開き直す。
+const HS={st:['home'],hd:0,skip:0,fwd:[],ok:true,q:false};
+try{HS.hd=(history.state&&history.state.dopa)||0;if(!history.state)history.replaceState({dopa:0},'')}catch(e){HS.ok=false}
+const HOV=['#modal','#shortS','#lesson'];
+const hOpen=s=>{const el=$(s);return!!el&&!el.hidden};
+const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS')}};
+function hScr(id){const s=HS.st;if(id==='home'){HS.st=['home'];return}
+ if((id==='result'||id==='play')&&(s[s.length-1]==='play'||s[s.length-1]==='result'))s.pop();
+ const i=s.indexOf(id);if(i>=0)s.length=i+1;else s.push(id);hQ()}
+function hWant(){return HS.st.length-1+HOV.filter(hOpen).length}
+function hSync(){HS.q=false;if(!HS.ok)return;const d=hWant();
+ try{if(d>HS.hd){while(HS.hd<d)history.pushState({dopa:++HS.hd},'');HS.fwd=[]}
+ else if(d<HS.hd){const n=HS.hd-d;HS.hd=d;HS.skip++;history.go(-n)}}catch(e){HS.ok=false}}
+function hQ(){if(!HS.q){HS.q=true;queueMicrotask(hSync)}}
+function hQuitRun(){clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}}
+function hBack(){
+ if(hOpen('#modal')){$('#mOk').click();return}
+ if(hOpen('#shortS')){shClose();return}
+ if(hOpen('#lesson')){closeLesson(false);return}
+ const top=HS.st[HS.st.length-1];if(top==='home')return;
+ if(top==='play'&&run&&!run.done){let y=true;try{y=confirm('クエストをやめる？\n（ここまでの記録は残るよ）')}catch(e){}if(!y)return;hQuitRun()}
+ HS.st.pop();if(HREN[top])HS.fwd.push(top);const prev=HS.st[HS.st.length-1];(HREN[prev]||(()=>show(prev)))()}
+addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
+ const n=(e.state&&e.state.dopa)||0;
+ if(n>HS.hd){HS.hd=n;const id=HS.fwd.pop();if(id&&HREN[id]&&!HOV.some(hOpen))HREN[id]();hQ();return}
+ HS.hd=n;hBack();hQ()});
+new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
+
 home();
 
 
