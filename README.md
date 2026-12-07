@@ -98,7 +98,7 @@ dopashin/
 ├─ site/index.html      入口ページのテンプレート
 ├─ scripts/             ビルド
 ├─ tests/check.mjs      全問題の自動チェック
-└─ dist/                ビルド結果（Pages と Artifact に使う1ファイルHTML）
+└─ dist/                ビルド結果（GitHub Pages で公開する1ファイルHTML）
 ```
 
 ## 問題を足す・直す
@@ -149,7 +149,6 @@ npx serve dist  # ブラウザで確認（任意の静的サーバーでOK）
 ## 公開
 
 - `main` に入ると GitHub Actions が `npm test` → `npm run build` → GitHub Pages へ公開
-- 各教科の `dist/<course>/<subject>.html` は1ファイルで完結しているので、そのまま Claude の Artifact にも置ける
 
 ---
 
