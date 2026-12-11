@@ -96,6 +96,7 @@ dopashin/
 │     ├─ lessons.js     スキルごとの30秒レッスン（全スキル必須。テストで確認）
 │     └─ banks/*.txt    問題集（1行1問）
 ├─ site/index.html      入口ページのテンプレート
+├─ site/quest.html      成績アップ・クエスト（勉強のしかたを体験する1ページ。dist/quest.html にそのままコピー）
 ├─ scripts/             ビルド
 ├─ tests/check.mjs      全問題の自動チェック
 └─ dist/                ビルド結果（GitHub Pages で公開する1ファイルHTML）

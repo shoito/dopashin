@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成績アップ・クエスト</title>
+<meta name="claude:search" content="中学生向けの、科学的に効果が確かめられた勉強法をゲーム感覚で体験するインタラクティブページ。勉強法と集中時間で記憶タンクが満ちる計算機、忘却曲線と復習タイミングのシミュレーター、勉強法ランク当てクイズ、スマホ・タブレット・PCの置き場所と集中のシミュレーション、やる気ループ、毎日のミッションとXP・レベル。黄色とコーラルのポップなゲーム画面風。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game for a 13-year-old, loud but clear
+   IDEA a handheld game's stage select: HUD with XP, five stages, each a playable toy
+   PICTURE the 記憶タンク flask filling live as method/time/phone change
+   COLOUR sunny yellow ground, ink navy-violet, coral accent, sky blue support
+   TYPE M PLUS Rounded 1c 800 + Zen Kaku Gothic New
+   LAYOUT HUD strip, hero = controls left + tank right; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#fff8e1,#17142a);--ink:light-dark(#1b1838,#f6f1ff);--panel:light-dark(#ffffff,#24203d);--sun:#ffd23f;--coral:#ff5d5d;--sky:light-dark(#2f7cf6,#5aa8ff);--mute:light-dark(#5d5a7a,#b9b3d6);--soft:light-dark(#fff1b8,#2e2950)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"M PLUS Rounded 1c",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,38px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.card{background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px}
+button,select{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:3px solid var(--ink);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--soft)}button:active{transform:translate(2px,2px)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.p{display:inline-block}
+h1,h2,h3,p,li,.verdict,.ex,.rules div{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+.seg button,.days button,.tag,.hud nav a,.leg span,.rank,.g button{white-space:nowrap}
+.on{background:var(--ink)!important;color:var(--bg)!important}
+.note{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-family:"M PLUS Rounded 1c";font-weight:800;background:var(--coral);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hud{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px max(5vw,16px)}
+.hud b{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:18px;color:var(--sun)}
+.xpbar{flex:1 1 160px;height:14px;border-radius:99px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.hud nav{display:flex;flex-wrap:wrap;gap:6px}.hud nav a{color:var(--bg);text-decoration:none;font-size:14px;border:2px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:99px;padding:2px 10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--coral);color:#fff;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:20px;padding:10px 22px;border-radius:99px;border:3px solid #1b1838;transition:transform .3s;z-index:9;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<div class="hud" role="status">
+  <b id="lv">LV 1</b><div class="xpbar"><i id="xpf"></i></div><span id="xpt">0 / 100 XP</span>
+  <nav><a href="#s1">1 記憶</a><a href="#s2">2 武器</a><a href="#s3">3 集中</a><a href="#s4">4 やる気</a><a href="#s5">5 土台</a></nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<style>
+.hero{background:var(--sun);color:#1b1838}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero p{max-width:34em}
+.eq{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:clamp(18px,2.6vw,24px);background:#fff;border:3px solid #1b1838;border-radius:14px;padding:8px 14px;display:inline-block;margin:6px 0 14px;color:#1b1838}
+.eq em{font-style:normal;color:#e23b3b}
+.ctl{background:#fff;color:#1b1838;border:3px solid #1b1838;border-radius:18px;box-shadow:5px 5px 0 #1b1838;padding:16px;display:grid;gap:12px}
+.ctl label{font-weight:700;display:block;margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{background:#fff;color:#1b1838;border-color:#1b1838;font-size:15px;padding:6px 10px}
+.seg button.on{background:#1b1838!important;color:#ffd23f!important}
+input[type=range]{width:100%;accent-color:#ff5d5d;height:32px}
+.tank{position:relative;min-height:360px}.tank svg{position:absolute;inset:0;width:100%;height:100%}
+.verdict{font-weight:700;margin-top:6px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.tank{min-height:300px;order:-1}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="p">成績アップ・</span><span class="p">クエスト</span></h1>
+      <p>頭のいい人だけが伸びるわけじゃない。科学者たちが何十年も調べてわかった「点が伸びる仕組み」を、遊びながら手に入れよう。</p>
+      <div class="eq"><span class="p">成績パワー ＝ </span><span class="p"><em>勉強法</em> × </span><span class="p"><em>集中した時間</em> × </span><span class="p"><em>「できる」感</em></span></div>
+      <div class="ctl">
+        <div><label>どうやって勉強する？</label><div class="seg" id="mSeg"></div></div>
+        <div><label for="tm">勉強時間：<span id="tmv">60</span>分</label><input type="range" id="tm" min="10" max="120" step="10" value="60"></div>
+        <div><label>スマホ/タブレット/PCはどこ？</label><div class="seg" id="pSeg"></div></div>
+      </div>
+    </div>
+    <div class="tank"><svg id="tankSvg" aria-label="記憶タンク"></svg></div>
+  </div>
+  <div class="wrap"><p class="verdict" id="verdict"></p><p class="note" style="color:#4a4560">※数字は研究の傾向をもとにした「イメージ」です。正確な点数予測ではありません。</p></div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.days button{min-width:52px;padding:4px 8px}
+.score{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+.score div{flex:1 1 120px}.score .big{font-size:clamp(34px,5vw,48px)}
+</style>
+<section class="band" id="s1">
+  <div class="wrap two">
+    <div>
+      <span class="tag">STAGE 1</span>
+      <h2><span class="p">脳は</span><span class="p">「思い出した回数」で</span><span class="p">覚える</span></h2>
+      <p>覚えたことは、何もしないとどんどん消えていく。でも<b>間をあけて、思い出す練習</b>をするたびに、消えるスピードが遅くなる。</p>
+      <p>テストは14日目。<b>何日目に復習する？</b>日付をタップして、テスト日の記憶を70%以上にしよう。</p>
+      <div class="days" id="days"></div>
+      <div class="seg"><button id="cram">一夜漬けにする</button><button id="best">おすすめ配置</button><button id="clr">リセット</button></div>
+      <div class="score"><div><div class="note">テスト日（14日目）</div><div class="big" id="r14">-</div></div><div><div class="note">1か月後（30日目）</div><div class="big" id="r30">-</div></div></div>
+      <p class="note">一夜漬けでもテスト日は覚えていられる。でも1か月後にはほぼ消える。次の単元はその上に積むから、ここで差がつく。（簡略化したモデル）</p>
+    </div>
+    <div class="card fig"><svg id="curve" aria-label="忘却曲線グラフ"></svg></div>
+  </div>
+</section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
+.tc{display:flex;flex-direction:column;gap:8px}
+.tc h3{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rank{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:26px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:3px solid var(--ink);background:var(--soft)}
+.rank.S{background:var(--coral);color:#fff}.rank.A{background:var(--sky);color:#fff}.rank.C{background:#9a96b5;color:#fff}
+.tc .g{display:flex;gap:6px}.tc .g button{flex:1;padding:4px}
+.tc .ex{font-size:15px;display:none}.tc.done .ex{display:block}.tc.done .g{display:none}
+</style>
+<section class="band" id="s2" style="background:var(--soft)">
+  <div class="wrap">
+    <span class="tag">STAGE 2</span>
+    <h2><span class="p">勉強法の</span><span class="p">武器ランク、</span><span class="p">当ててみて</span></h2>
+    <p>アメリカの心理学者チームが、たくさんの実験をまとめて勉強法を採点した。みんながよくやる方法ほど、実はランクが低い。<b>S・A・Cのどれか予想してタップ。</b>当たるとXPが多くもらえる。</p>
+    <div class="tiers" id="tiers"></div>
+    <p class="note" style="margin-top:14px">正解数：<span id="tscore">0</span> / 7</p>
+  </div>
+</section>
+
+<style>
+.desk{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin:14px 0 6px}
+.desk i{height:44px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);transition:background .2s}
+.desk i.f{background:var(--sky)}.desk i.x{background:var(--coral)}.desk i.r{background:#f5a524}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.leg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+</style>
+<section class="band" id="s3">
+  <div class="wrap two">
+    <div>
+      <span class="tag">STAGE 3</span>
+      <h2><span class="p">ボスは</span><span class="p">スマホ/タブレット/PC。</span><span class="p">置き場所で</span><span class="p">勝負が決まる</span></h2>
+      <p>大学生を調べた研究では、<b>気が散らない場所で勉強する人の方が、勉強時間が短いのに成績が高かった</b>。通知を1回見ると、見ている時間だけでなく、元の集中に戻るまでにも時間がかかる。</p>
+      <p>スマホ/タブレット/PCを置く場所を選んで、30分の勉強をスタート。</p>
+      <div class="seg" id="fSeg"></div>
+    </div>
+    <div class="card">
+      <h3><span class="p">30分のうち、</span><span class="p">本当に</span><span class="p">集中できたのは</span> <span class="big" id="fmin" style="font-size:40px;color:var(--sky)">-</span> 分</h3>
+      <div class="desk" id="desk"></div>
+      <div class="leg"><span style="--c:var(--sky)">集中</span><span style="--c:var(--coral)">画面を見た</span><span style="--c:#f5a524">集中に戻るまで</span></div>
+      <p class="note">1マス＝1分のイメージ。通知の回数は例です。</p>
+      <button id="frun" style="margin-top:8px">▶ 30分スタート</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.loop{min-height:360px}
+.ms{display:grid;gap:10px}
+.mi{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 14px}
+.mi .bx{width:30px;height:30px;border:3px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;font-weight:800}
+.mi.ok{background:var(--sun);color:#1b1838}.mi.ok .bx{background:#1b1838;color:var(--sun)}
+.streak{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:12px}
+.streak i{aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.streak i.y{background:var(--coral)}.streak i.t{outline:3px solid var(--ink)}
+</style>
+<section class="band" id="s4" style="background:var(--soft)">
+  <div class="wrap two">
+    <div>
+      <span class="tag">STAGE 4</span>
+      <h2><span class="p">やる気は</span><span class="p">「待つ」ものじゃない。</span><span class="p">作るもの</span></h2>
+      <p>研究でいちばん成績とつながっていたのは、「<b>自分はこの点を取れる</b>」という感覚と、<b>具体的な目標点</b>。そしてこの感覚は、小さく勝つと育つ。勝つ → 自信 → またやる → 点が上がる、のループだ。</p>
+      <div class="card" style="margin-top:14px">
+        <h3>今日のミッション</h3>
+        <div class="ms" id="ms" style="margin-top:10px"></div>
+        <div class="note" style="margin-top:12px">直近14日の記録（1つでもクリアで点灯）</div>
+        <div class="streak" id="streak"></div>
+      </div>
+    </div>
+    <div class="card fig loop"><svg id="loopSvg" aria-label="やる気ループ"></svg></div>
+  </div>
+</section>
+
+<style>
+.tower{display:flex;flex-direction:column-reverse;gap:6px;max-width:420px;margin:0 auto;transition:transform .5s;transform-origin:50% 100%}
+.blk{min-height:52px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-weight:800;font-family:"M PLUS Rounded 1c";background:var(--sky);color:#fff;transition:transform .5s}
+.blk.hole{background:repeating-linear-gradient(45deg,transparent 0 8px,color-mix(in srgb,var(--coral) 35%,transparent) 8px 16px);color:var(--coral);border-style:dashed;cursor:pointer}
+.tilt .blk.up{transform:translateX(18px) rotate(4deg)}
+</style>
+<section class="band" id="s5">
+  <div class="wrap two">
+    <div>
+      <span class="tag">STAGE 5</span>
+      <h2><span class="p">点が伸びないときは、</span><span class="p">下の段に</span><span class="p">穴がある</span></h2>
+      <p>「今の成績」をいちばん左右するのは、<b>それまでに分かっていること</b>。数学は積み木だから、下の段に穴があると、上をどれだけ頑張ってもグラグラする。</p>
+      <p>タワーの穴をタップして埋めよう。わからない問題に出会ったら、<b>1つ前の単元に戻って自分テスト</b>するのが近道。</p>
+      <div class="seg"><button id="newhole">別の穴をつくる</button></div>
+    </div>
+    <div class="card"><div class="tower" id="tower"></div><p class="note" style="text-align:center;margin-top:10px" id="tmsg"></p></div>
+  </div>
+</section>
+
+<style>
+.fin{background:var(--ink);color:var(--bg)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.rules div{border:3px solid var(--sun);border-radius:16px;padding:16px}
+.rules b{font-family:"M PLUS Rounded 1c";font-size:22px;color:var(--sun);display:block}
+.fin a{color:var(--sun)}
+.fin details{margin-top:28px;font-size:14px}
+</style>
+<section class="band fin">
+  <div class="wrap">
+    <h2><span class="p">攻略まとめ：</span><span class="p">3つのルール</span></h2>
+    <div class="rules">
+      <div><b>読む前に、思い出す</b>教科書を閉じて、自分にテスト。答えられなかった所だけ見直す。</div>
+      <div><b>スマホ/タブレット/PCは別の部屋</b>短くても集中した25分の方が、ダラダラ2時間より強い。</div>
+      <div><b>小さく勝って、自信を貯める</b>毎日ミッション1つ。わからない所は1つ前の単元から。</div>
+    </div>
+    <p style="margin-top:22px"><a href="./">ドパシンにもどって、今日のクエストをやる →</a></p>
+    <details>
+      <summary>保護者の方へ：もとになった研究</summary>
+      <ul>
+        <li>勉強法の評価：<a href="https://doi.org/10.1177/1529100612453266">Dunlosky et al. (2013) Psychological Science in the Public Interest</a></li>
+        <li>勉強時間と集中環境：<a href="https://doi.org/10.1016/j.cedpsych.2004.06.001">Plant et al. (2005) Contemporary Educational Psychology</a></li>
+        <li>自己効力感・目標点：<a href="https://doi.org/10.1037/a0026838">Richardson, Abraham &amp; Bond (2012) Psychological Bulletin</a></li>
+        <li>自己概念と成績の相互作用：<a href="https://doi.org/10.1007/s10648-022-09662-9">Marsh, Pekrun &amp; Lüdtke (2022) Educational Psychology Review</a></li>
+        <li>既有知識と学習：<a href="https://doi.org/10.1080/00461520.2021.1939700">Simonsmeier et al. (2022) Educational Psychologist</a></li>
+      </ul>
+      <p>ページ内の倍率・忘却曲線・集中のシミュレーションは、研究の方向性を子ども向けに単純化したイメージです。</p>
+    </details>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='dopa-howto-v1';
+let st={xp:0,got:{},days:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let tt;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)};
+const hud=()=>{const lv=Math.floor(st.xp/100)+1,r=st.xp%100;$('lv').textContent='LV '+lv;$('xpf').style.width=r+'%';$('xpt').textContent=r+' / 100 XP'};
+const gain=(n,key,msg)=>{if(key){if(st.got[key])return;st.got[key]=1}const before=Math.floor(st.xp/100);st.xp+=n;save();hud();toast(Math.floor(st.xp/100)>before?'レベルアップ！ LV '+(Math.floor(st.xp/100)+1):'+'+n+' XP '+(msg||''))};
+hud();
+
+/* hero tank */
+const M=[['読むだけ',1],['マーカー',1],['まとめ書き',1.3],['自分テスト',2.2],['自分テスト＋間隔',3]];
+const P=[['机の上',.55],['カバンの中',.85],['別の部屋',1]];
+let mi=0,pi=0;
+$('mSeg').innerHTML=M.map((m,i)=>`<button data-i="${i}">${m[0]}</button>`).join('');
+$('pSeg').innerHTML=P.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+const ts=$('tankSvg');
+const drawTank=()=>{
+  const W=ts.clientWidth,H=ts.clientHeight,t=+$('tm').value;
+  const pow=Math.round(t*P[pi][1]*M[mi][1]),lvl=Math.min(pow/300,1);
+  const base=Math.round(120*1*1),bl=Math.min(base/300,1);
+  const w=Math.min(W*.62,240),x=(W-w)/2,top=50,bot=H-40,h=bot-top,neck=w*.34;
+  const fy=bot-h*lvl,by=bot-h*bl;
+  ts.innerHTML=`<defs><clipPath id="cl"><path d="M${x+w/2-neck/2},${top} h${neck} v${h*.18} q${w/2-neck/2+4},${h*.08} ${w/2-neck/2+4},${h*.3} v${h*.44} q0,${h*.08} -20,${h*.08} h${-(w-32)} q-20,0 -20,${-h*.08} v${-h*.44} q0,${-h*.22} ${w/2-neck/2+4},${-h*.3}z"/></clipPath>
+  <linearGradient id="lq" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#e23b3b"/></linearGradient></defs>
+  <ellipse cx="${W/2+8}" cy="${bot+14}" rx="${w*.55}" ry="10" fill="#1b1838" opacity=".18"/>
+  <g clip-path="url(#cl)"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/><rect x="0" y="${fy}" width="${W}" height="${H}" fill="url(#lq)" style="transition:y .5s"/>
+  <rect x="${x+12}" y="${top}" width="10" height="${h}" fill="#fff" opacity=".45"/></g>
+  <path d="M${x+w/2-neck/2},${top} h${neck} v${h*.18} q${w/2-neck/2+4},${h*.08} ${w/2-neck/2+4},${h*.3} v${h*.44} q0,${h*.08} -20,${h*.08} h${-(w-32)} q-20,0 -20,${-h*.08} v${-h*.44} q0,${-h*.22} ${w/2-neck/2+4},${-h*.3}z" fill="none" stroke="#1b1838" stroke-width="4"/>
+  <line x1="${x-6}" x2="${x+w+6}" y1="${by}" y2="${by}" stroke="#1b1838" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="${x+w+10}" y="${by+4}" style="stroke:#ffd23f" fill="#1b1838">${W>420?'読むだけ120分':'読むだけ2h'}</text>
+  <text x="${W/2}" y="${top-14}" text-anchor="middle" style="font:800 ${W>420?22:18}px 'M PLUS Rounded 1c';stroke:#ffd23f" fill="#1b1838">記憶タンク ${pow}</text>`;
+  $('tmv').textContent=t;
+  [...$('mSeg').children].forEach((b,i)=>b.classList.toggle('on',i===mi));
+  [...$('pSeg').children].forEach((b,i)=>b.classList.toggle('on',i===pi));
+  $('verdict').textContent=pow>=base?`「読むだけ×2時間」(${base})に勝った！ 時間を増やすより、方法と環境を変える方が効く。`:`「読むだけ×2時間」は ${base}。勉強法とスマホ/タブレット/PCの場所を変えて超えてみよう。`;
+  if(pow>=base&&t<=60)gain(30,'tankwin','少ない時間で勝利！');
+};
+$('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){mi=+b.dataset.i;gain(5,'m'+mi);drawTank()}};
+$('pSeg').onclick=e=>{const b=e.target.closest('button');if(b){pi=+b.dataset.i;drawTank()}};
+$('tm').oninput=drawTank;
+const roT=new ResizeObserver(drawTank);roT.observe(ts);
+
+/* forgetting curve */
+const DAYS=[1,2,3,5,7,10,12,13];let rev=new Set();
+const ret=t=>{let S=1.5,last=0;for(const d of [...rev].sort((a,b)=>a-b)){if(d<t){S*=2.4;last=d}}return Math.exp(-(t-last)/S)};
+const cv=$('curve');
+const drawCurve=()=>{
+  const W=cv.clientWidth,H=cv.clientHeight,L=40,R=16,T=20,B=34,iw=W-L-R,ih=H-T-B;
+  const X=d=>L+iw*d/30,Y=v=>T+ih*(1-v);
+  let p='';for(let i=0;i<=300;i++){const t=i/10;p+=(i?'L':'M')+X(t).toFixed(1)+','+Y(ret(t)).toFixed(1)}
+  const sm=W<520;
+  cv.innerHTML=`${[0,.5,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" fill="currentColor">${v*100}%</text>`).join('')}
+  <rect x="${X(14)-2}" y="${T}" width="4" height="${ih}" fill="#ff5d5d" opacity=".5"/><text x="${X(14)}" y="${T+12}" text-anchor="middle" fill="#ff5d5d" font-weight="700">テスト</text>
+  ${[...rev].map(d=>`<circle cx="${X(d)}" cy="${Y(ret(d-0.001))}" r="6" fill="#2f7cf6" stroke="var(--panel)" stroke-width="2"/>`).join('')}
+  <path d="${p}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  ${[0,7,14,21,30].filter(d=>!sm||d%14===0||d===30).map(d=>`<text x="${X(d)}" y="${H-10}" text-anchor="middle" fill="currentColor">${d}日</text>`).join('')}`;
+  const a=Math.round(ret(14)*100),b=Math.round(ret(30)*100);
+  $('r14').textContent=a+'%';$('r30').textContent=b+'%';$('r14').style.color=a>=70?'var(--sky)':'var(--coral)';
+  [...$('days').children].forEach(x=>x.classList.toggle('on',rev.has(+x.dataset.d)));
+  if(a>=70&&b>=40)gain(30,'curve','記憶マスター！');
+};
+$('days').innerHTML=DAYS.map(d=>`<button data-d="${d}">${d}日目</button>`).join('');
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;rev.has(d)?rev.delete(d):rev.add(d);drawCurve()};
+$('cram').onclick=()=>{rev=new Set([13]);drawCurve()};
+$('best').onclick=()=>{rev=new Set([1,3,7,12]);drawCurve()};
+$('clr').onclick=()=>{rev=new Set();drawCurve()};
+const roC=new ResizeObserver(drawCurve);roC.observe(cv);
+
+/* tier game */
+const T=[['自分テスト','S','答えを見ずに思い出す。100年以上の研究で、年齢も教科も問わず効くと確認された最強武器。'],
+['間隔をあけて復習','S','一気にやるより、日をあけて何回か。ステージ1で体験したやつ。'],
+['いろんな問題を混ぜて解く','A','同じタイプを連続でなく、混ぜて解く。数学で特に効く。'],
+['「なぜ？」を自分に説明','A','「なぜそうなる？」を自分の言葉で説明する。理解が深まる。'],
+['まとめノートを書く','C','書き方のコツが要って、効く場面が限られる。時間がかかりがち。'],
+['マーカーを引く','C','やった気になるけど、点にはつながりにくい。'],
+['教科書を読み直す','C','いちばん人気なのに、効果は安定しない。読むより「思い出す」。']];
+let tsc=0;
+$('tiers').innerHTML=T.map((t,i)=>`<div class="card tc" data-i="${i}"><h3>${t[0]}<span class="rank" data-r>?</span></h3><div class="g">${['S','A','C'].map(r=>`<button data-g="${r}">${r}</button>`).join('')}</div><div class="ex"></div></div>`).join('');
+$('tiers').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const c=b.closest('.tc'),t=T[+c.dataset.i],ok=b.dataset.g===t[1];
+  const r=c.querySelector('[data-r]');r.textContent=t[1];r.className='rank '+t[1];c.classList.add('done');
+  c.querySelector('.ex').textContent=(ok?'正解！ ':'ざんねん、正解は'+t[1]+'。 ')+t[2];
+  if(ok){tsc++;$('tscore').textContent=tsc}gain(ok?15:5,'t'+c.dataset.i,ok?'正解！':'')};
+
+/* focus sim */
+const F=[['机の上（通知オン）',[4,9,14,19,24]],['カバンの中',[12]],['別の部屋',[]]];let fi=0,timer;
+$('fSeg').innerHTML=F.map((f,i)=>`<button data-i="${i}" class="${i?'':'on'}">${f[0]}</button>`).join('');
+$('desk').innerHTML='<i></i>'.repeat(30);
+const plan=()=>{const a=Array(30).fill('f');for(const s of F[fi][1]){a[s]='x';for(let k=1;k<=2;k++)if(s+k<30)a[s+k]='r'}return a};
+const runF=()=>{clearInterval(timer);const a=plan(),cells=[...$('desk').children];cells.forEach(c=>c.className='');let k=0;$('fmin').textContent='…';
+  timer=setInterval(()=>{cells[k].className=a[k];k++;if(k>=30){clearInterval(timer);const n=a.filter(v=>v==='f').length;$('fmin').textContent=n;gain(10,'f'+fi,'集中チェック')}},55)};
+$('fSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;fi=+b.dataset.i;[...$('fSeg').children].forEach((x,i)=>x.classList.toggle('on',i===fi));runF()};
+$('frun').onclick=runF;
+
+/* loop */
+const lp=$('loopSvg');let ang=0;
+const ST=['小さく勝つ','「できる」感','またやる','点が上がる'];
+const drawLoop=()=>{const W=lp.clientWidth,H=lp.clientHeight,cx=W/2,cy=H/2,r=Math.min(W,H)*.33,bw=Math.min(130,W*.3);
+  lp.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <circle id="tok" r="13" fill="#ff5d5d" stroke="var(--ink)" stroke-width="3"/>
+  ${ST.map((s,i)=>{const a=-Math.PI/2+i*Math.PI/2,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);return `<g><rect x="${x-bw/2}" y="${y-22}" width="${bw}" height="44" rx="12" fill="${i===1?'#ffd23f':'var(--panel)'}" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${i===1?'#1b1838':'currentColor'}" style="font:800 ${W<420?13:15}px 'M PLUS Rounded 1c';stroke:none">${s}</text></g>`}).join('')}
+  <text x="${cx}" y="${cy+5}" text-anchor="middle" fill="currentColor" style="font:800 16px 'M PLUS Rounded 1c';stroke:none">ループ</text>`;moveTok()};
+const moveTok=()=>{const t=lp.querySelector('#tok');if(!t)return;const W=lp.clientWidth,H=lp.clientHeight,r=Math.min(W,H)*.33,a=-Math.PI/2+Math.PI/4+ang;t.setAttribute('cx',W/2+r*Math.cos(a));t.setAttribute('cy',H/2+r*Math.sin(a))};
+const roL=new ResizeObserver(drawLoop);roL.observe(lp);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const tick=()=>{ang+=.012;moveTok();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+/* missions */
+const MS=['教科書を閉じて、自分テスト10問','昨日やった所を5分だけ思い出す','スマホ/タブレット/PCを別の部屋に置いて25分'];
+const drawMs=()=>{const d=st.days[today()]||[];
+  $('ms').innerHTML=MS.map((m,i)=>`<button class="mi ${d.includes(i)?'ok':''}" data-i="${i}"><span class="bx">${d.includes(i)?'✓':''}</span>${m}</button>`).join('');
+  const cells=[];for(let k=13;k>=0;k--){const x=new Date();x.setDate(x.getDate()-k);const key=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');cells.push(`<i class="${(st.days[key]||[]).length?'y':''} ${k?'':'t'}" title="${key}"></i>`)}
+  $('streak').innerHTML=cells.join('')};
+$('ms').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=today(),d=st.days[k]||[];
+  if(d.includes(i)){st.days[k]=d.filter(v=>v!==i);save()}else{d.push(i);st.days[k]=d;gain(20,'ms'+k+i,d.length===3?'今日コンプリート！':'ミッションクリア')}drawMs()};
+drawMs();
+
+/* tower */
+const BL=['正負の数','文字式','一次方程式','方程式の文章題','比例・反比例'];let hole=2;
+const drawTower=()=>{$('tower').innerHTML=BL.map((b,i)=>`<div class="blk ${i===hole?'hole':''} ${hole>=0&&i>hole?'up':''}" data-i="${i}">${i===hole?'？ここが穴（タップ）':b}</div>`).join('');
+  $('tower').parentElement.classList.toggle('tilt',hole>=0);
+  $('tmsg').textContent=hole>=0?`「${BL[hole]}」が抜けているから、上の${BL.length-1-hole}段がグラグラ。`:'まっすぐ立った！ 下の段が固まると、上の単元はぐっと楽になる。'};
+$('tower').onclick=e=>{const b=e.target.closest('.hole');if(!b)return;hole=-1;drawTower();gain(25,'tower','土台を固めた！')};
+$('newhole').onclick=()=>{hole=Math.floor(Math.random()*4);drawTower()};
+drawTower();
+}
+</script>
+</body>
+</html>
