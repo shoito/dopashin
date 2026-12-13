@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>成績アップ・クエスト</title>
-<meta name="claude:search" content="中学生向けの、科学的に効果が確かめられた勉強法をゲーム感覚で体験するインタラクティブページ。勉強法と集中時間で記憶タンクが満ちる計算機、忘却曲線と復習タイミングのシミュレーター、勉強法ごとの絵つきランク当てクイズ、スマホ・タブレット・PCの置き場所と集中のシミュレーション、やる気ループ、テスト本番のワザ（解く順番ゲーム・ケアレスミス探し・前日のすごし方）、毎日のミッションとXP・レベル。黄色とコーラルのポップなゲーム画面風。">
+<meta name="claude:search" content="中学生向けの、科学的に効果が確かめられた勉強法をゲーム感覚で体験するインタラクティブページ。勉強法と集中時間で記憶タンクが満ちる計算機、忘却曲線と復習タイミングのシミュレーター、勉強法ごとの絵つきランク当てクイズ、スマホ・タブレット・PCの置き場所と集中のシミュレーション、やる気ループ、テスト本番のワザ（教科別の解く順番ゲーム・ケアレスミス探し・教科ごとのワザ・前日のすごし方）、毎日のミッションとXP・レベル。黄色とコーラルのポップなゲーム画面風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -249,6 +249,17 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
 .c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
 .c4 div{display:grid;justify-items:center;gap:4px;background:var(--panel);border:3px solid var(--ink);border-radius:14px;padding:8px 4px;font-weight:800;font-size:14px;text-align:center}
 .c4 svg{width:100%;max-width:64px;height:auto}
+.subj{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 0}
+.subj button{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-bottom-width:7px;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:16px}
+.subj button svg{width:34px;height:34px}
+.subj button.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)}
+.dq.fix{cursor:default;background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 6%,transparent) 10px 20px)}
+.dq .lk{position:absolute;top:8px;right:10px;font-size:13px;font-weight:800;color:var(--mute)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.tips .card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:12px}
+.tips svg{width:72px;height:72px;background:var(--soft);border-radius:14px;padding:4px}
+.tips b{display:block;font-family:"M PLUS Rounded 1c";font-size:17px}.tips span{font-size:15px}
+@media(max-width:520px){.subj{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.subj button{font-size:13px;padding:6px 2px}.subj button svg{width:26px;height:26px}}
 </style>
 <section class="band" id="s6" style="background:var(--soft)">
   <div class="wrap">
@@ -256,13 +267,15 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
     <h2><span class="p">本番のワザ：</span><span class="p">同じ実力でも、</span><span class="p">点が変わる</span></h2>
     <p>テストの点は、覚えた量だけでは決まらない。<b>解く順番・見直し・前日の過ごし方</b>で、同じ実力でも点が変わる。3つのワザを試してみよう。</p>
     <div class="w3" id="w3"></div>
+    <div class="subj" id="subj" role="tablist" aria-label="教科"></div>
 
     <h3 class="sub6" id="wz1"><svg viewBox="0 0 120 100" data-ic="order"></svg>ワザ1　解ける問題から解く</h3>
     <div class="two" style="margin-top:6px">
       <div>
-        <p>数学のテスト、50分。全部ちゃんと解くと62分かかる。<b>どの順番で解く？</b>大問をタップして順番を決めてスタート。</p>
+        <p id="ordIntro"></p>
         <div class="seg" id="ordPre"><button data-p="0">1番から順に</button><button data-p="1">むずかしい問題から</button><button data-p="2">解けそうな問題から</button></div>
         <div class="paper" id="paper"></div>
+        <p class="note" id="ordNote"></p>
         <div class="seg" style="margin-top:10px"><button id="ordGo">▶ 50分スタート</button><button id="ordClr">順番を消す</button></div>
       </div>
       <div class="card">
@@ -270,7 +283,7 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
         <div class="tl" id="tl"></div>
         <div class="tlx"><span>0分</span><span>25分</span><span>50分（終わり）</span></div>
         <div class="res6"><span class="big" id="ordSc">-</span><span id="ordMsg" style="font-weight:700"></span></div>
-        <p class="note">時間切れになった大問は、解けたところまでの半分くらいの点、という「イメージ」の計算です。</p>
+        <p class="note">テストは例です。時間切れになった大問は、解けたところまでの半分くらいの点、という「イメージ」の計算です。</p>
       </div>
     </div>
 
@@ -292,8 +305,10 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
       </div>
     </div>
 
-    <h3 class="sub6" id="wz3"><svg viewBox="0 0 120 100" data-ic="night"></svg>ワザ3　前の晩と、始まる直前</h3>
+    <h3 class="sub6" id="wz3"><svg viewBox="0 0 120 100" data-ic="night"></svg>ワザ3　前の晩と、始まる直前（どの教科も）</h3>
     <div class="waza" id="waza"></div>
+    <h3 class="sub6" id="tipH" style="margin-top:30px"></h3>
+    <div class="tips" id="tips"></div>
   </div>
 </section>
 
@@ -469,37 +484,56 @@ $('tower').onclick=e=>{const b=e.target.closest('.hole');if(!b)return;hole=-1;dr
 $('newhole').onclick=()=>{hole=Math.floor(Math.random()*4);drawTower()};
 drawTower();
 
-/* stage 6: exam technique */
-const DQ=[['大問1','計算',20,6,1],['大問2','小問いろいろ',20,9,2],['大問3','関数',20,12,3],['大問4','図形の証明',20,25,4],['大問5','資料の読み取り',20,10,2]];
+/* stage 6: exam technique, by subject */
+const S6={
+ math:{n:'数学',col:'#ff5d5d',q:[['大問1','計算',20,6,1],['大問2','小問いろいろ',20,9,2],['大問3','関数',20,12,3],['大問4','図形の証明',20,25,4],['大問5','資料の読み取り',20,10,2]],
+  note:'数学は大問1・2の小問集合の配点が大きい。ここを速く正確に取って、残りの時間を後半に回す。',hint:'むずかしい証明をあとに回すと、取れる点を落とさずにすむ。',
+  sheet:[['名前','',1,'名前が空らん。どんなに解けても0点になることも。'],['−3 ×（−4）を計算しなさい','−12',1,'負×負は正。答えは 12。符号のミス。'],['正しくないものを、ア〜エから選びなさい','イ（正しい式）',1,'「正しくないもの」を聞いているのに、正しいものを選んでいる。'],['2x + 5 = 11 を解きなさい','x = 3',0,'これは正しい。'],['たて3cm・横4cmの長方形の面積','12cm',1,'面積の単位は cm²。単位のミス。'],['（−2）² を計算しなさい','4',0,'これは正しい。']],
+  c4:[['名前','名'],['符号','±'],['〜でない','でない'],['単位','cm²']]},
+ english:{n:'英語',col:'#2f7cf6',q:[['放送','聞き取り',30,15,2,'fix'],['大問2','語句・文法',15,6,1],['大問3','対話文',15,8,2],['大問4','長文読解',25,22,4],['大問5','英作文',15,9,3]],
+  note:'英語は最初の15分が聞き取り（放送）。ここは順番を変えられない。残りの35分をどう使うかが勝負。',hint:'長文に時間を取られすぎると、英作文が書けなくなる。',
+  sheet:[['He（ play ）soccer every day. 正しい形に','play',1,'主語が He なので plays。三単現の s が抜けている。'],['I（ go ）to Tokyo yesterday. 正しい形に','go',1,'yesterday があるので過去形 went。時制のミス。'],['I have two（ book ）. 正しい形に','book',1,'two なので複数形 books。'],['下線部 beautiful の意味を、日本語で答えなさい','beautiful',1,'「日本語で」と言われているのに、英語のまま書いている。'],['She（　）my sister. に入る語','is',0,'これは正しい。'],['（　）you like music? に入る語','Do',0,'これは正しい。']],
+  c4:[['三単現','s'],['時制','ed'],['複数形','複'],['答え方','日']]},
+ japanese:{n:'国語',col:'#1fa36a',q:[['大問1','漢字・知識',15,6,1],['大問2','説明文',25,15,3],['大問3','物語',25,13,3],['大問4','古文',15,8,2],['大問5','作文',20,14,3,'all']],
+  note:'このゲームでは、書き終わらなかった作文は0点として計算します（作文は最後まで書けないと点になりにくい）。',hint:'作文は、最後に回すと書ききれない。作文の時間を先に確保しよう。',
+  sheet:[['「かんたん」を漢字で書きなさい','簡短',1,'正しくは「簡単」。漢字のミス。'],['20字以内で書きなさい','（23字の答え）',1,'20字をこえている。書いたら字数を数える。'],['「季節」の読みを、ひらがなで答えなさい','キセツ',1,'「ひらがなで」なのに、カタカナで書いている。'],['筆者の考えに合うものを、記号で答えなさい','自然を守ること',1,'「記号で」なのに、言葉で書いている。'],['「美しい」の品詞を答えなさい','形容詞',0,'これは正しい。'],['「正確」の読みを、ひらがなで答えなさい','せいかく',0,'これは正しい。']],
+  c4:[['漢字','漢'],['字数','字'],['ひらがな','ひ'],['答え方','ア']]},
+ science:{n:'理科',col:'#f5a524',q:[['大問1','小問いろいろ',20,7,1],['大問2','物理（計算）',20,25,4],['大問3','化学',20,10,2],['大問4','生物',20,8,1],['大問5','地学',20,9,2]],
+  note:'理科は4分野からまんべんなく出る。計算でハマりそうな大問があっても、ほかの分野で取れる点を先に。',hint:'計算でハマりそうな大問は、印をつけてあとへ。',
+  sheet:[['密度を、単位をつけて答えなさい','2.7',1,'単位がない。2.7g/cm³。'],['植物が日光に当たると、養分ができる理由を説明しなさい','光合成',1,'用語だけで、理由が書いていない。「なぜ」まで書く。'],['水を化学式で書きなさい','水',1,'「化学式で」なので H₂O。'],['電流計の目もりを読みなさい','0.5A',0,'これは正しい。'],['正しくないものを、ア〜エから選びなさい','ウ（正しい文）',1,'「正しくないもの」を聞いているのに、正しいものを選んでいる。'],['ものが燃えるときに使われる気体','酸素',0,'これは正しい。']],
+  c4:[['単位','g'],['理由','なぜ'],['化学式','H₂O'],['〜でない','でない']]},
+ social:{n:'社会',col:'#9b6bff',q:[['大問1','小問いろいろ',20,6,1],['大問2','資料の記述',20,22,4],['大問3','地理',20,9,2],['大問4','歴史',20,10,2],['大問5','公民',20,9,2]],
+  note:'社会はグラフや表などの資料を読む問題もよく出る。書く量の多い記述は時間がかかる。',hint:'書く量が多い記述は、ほかを解いてから時間を見て。',
+  sheet:[['明治時代の改革を、漢字で書きなさい','ぶんめいかいか',1,'「漢字で」なので「文明開化」。'],['古い順に並べなさい（鎌倉・平安・江戸）','鎌倉→平安→江戸',1,'古い順は 平安→鎌倉→江戸。順番のミス。'],['当てはまる国を、記号で答えなさい','ブラジル',1,'「記号で」なのに、国名を書いている。'],['表から人口を答えなさい（単位：万人）','1300人',1,'表の単位は「万人」。1300万人。'],['江戸幕府を開いた人物','徳川家康',0,'これは正しい。'],['経度0度の線が通る国','イギリス',0,'これは正しい。']],
+  c4:[['漢字で','漢'],['順番','①②'],['記号で','ア'],['資料の単位','万']]}
+};
+const TIPS={"math": [["大問1・2を速く正確に", "配点の大きい小問集合をまず確実に取って、残りの時間を大問3〜6に回す。", "calc"], ["大問の最後の小問はあと回し", "最後の小問はむずかしいことが多い。前の小問を取ったら先へ進み、時間が残ったらもどる。", "last"], ["途中式を書く", "見直しのとき、どこでまちがえたかを見つけやすい。符号のミスは途中式で見つかる。", "steps"]], "english": [["放送の前に選択肢を読む", "何を聞きとればいいかが分かってから聞くと、聞きのがしが減る。", "listen"], ["35分の配分を先に決める", "長文で時間を使いきると英作文が書けない。英作文の時間を残しておく。", "clock"], ["英作文は確実に書ける文で", "むずかしい表現より、自信のある文法と単語で。主語と動詞、三単現のsを見直す。", "abc"]], "japanese": [["漢字・知識から確実に", "短い時間で取れる問題を先に取る。", "kanji"], ["作文の時間を先に確保", "作文を最後に回すと時間切れになりやすい。何分残すか決めておく。", "pen"], ["設問を先に見てから読む", "何をさがしながら読むかが分かると、長い文章でも速く読める。", "read"]], "science": [["記述は「用語＋理由」", "用語だけで終わらず、「なぜそうなるか」まで書く。", "reason"], ["計算は単位を確認", "g・cm³・Ω・Jなど、答えの単位を問題文とそろえる。", "unit"], ["実験は「変えた条件」を見る", "何を変えて、何を同じにしたかに注目すると、答えが見えてくる。", "flask"]], "social": [["資料は「タイトル・単位・年」を先に", "グラフや表は、何の数字かを先に確認してから読む。", "graph"], ["記述は資料の言葉を使う", "資料から読みとれることを根拠にして書く。", "quote"], ["答え方の指定に注意", "「漢字で」「記号で」「年代の古い順に」などの指定を、線を引いて確認する。", "mark"]]};
 const DC=['#ffd23f','#ffb3a7','#9cc3ff','#c7b8ff','#a8e6c1'];
-let ord=[];
-const drawPaper=()=>{$('paper').innerHTML=DQ.map((d,i)=>{const k=ord.indexOf(i);return `<button class="dq ${k>=0?'sel':''}" data-i="${i}" style="border-left:10px solid ${DC[i]}"><span class="no">${k+1}</span><b>${d[0]} ${d[1]}</b><small>${d[2]}点・ちゃんと解くと${d[3]}分</small><small>むずかしさ ${'★'.repeat(d[4])}${'☆'.repeat(4-d[4])}</small><span class="tb"><i style="width:${d[3]/25*100}%;background:${DC[i]}"></i></span></button>`}).join('')};
-const runOrd=()=>{const o=ord.concat(DQ.map((_,i)=>i).filter(i=>!ord.includes(i)));let t=0,sc=0,done=0;const segs=[];
-  for(const i of o){const d=DQ[i];if(t>=50)break;const use=Math.min(d[3],50-t);segs.push([i,use]);if(use===d[3]){sc+=d[2];done++}else sc+=Math.round(d[2]*use/d[3]*.5);t+=use}
-  $('tl').innerHTML=segs.map(([i,u])=>`<i style="width:${u*2}%;background:${DC[i]}">${u>=6?DQ[i][0]:''}</i>`).join('')+'<span class="end" style="right:0"></span>';
+let sj=S6[st.s6]?st.s6:'math',ord=[],mk=new Set();
+const SJ=()=>S6[sj];
+const fixedIdx=()=>SJ().q.map((d,i)=>d[5]==='fix'?i:-1).filter(i=>i>=0);
+const fullOrd=o=>{const f=fixedIdx(),rest=o.filter(i=>!f.includes(i));return f.concat(rest,SJ().q.map((_,i)=>i).filter(i=>!f.includes(i)&&!rest.includes(i)))};
+const score=o=>{const Q=SJ().q;let t=0,sc=0,done=0;const segs=[];for(const i of fullOrd(o)){const d=Q[i];if(t>=50)break;const use=Math.min(d[3],50-t);segs.push([i,use]);if(use===d[3]){sc+=d[2];done++}else sc+=d[5]==='all'?0:Math.round(d[2]*use/d[3]*.5);t+=use}return{sc,done,segs}};
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).map(p=>[x,...p]));
+const bestSc=()=>{const f=fixedIdx(),free=SJ().q.map((_,i)=>i).filter(i=>!f.includes(i));return Math.max(...perms(free).map(p=>score(p).sc))};
+const presets=()=>{const Q=SJ().q,ix=Q.map((_,i)=>i);return[ix.slice(),ix.slice().sort((a,b)=>Q[b][4]-Q[a][4]||a-b),ix.slice().sort((a,b)=>Q[a][4]-Q[b][4]||Q[a][3]-Q[b][3])]};
+const drawPaper=()=>{const Q=SJ().q,f=fixedIdx(),o=fullOrd(ord).filter(i=>f.includes(i)||ord.includes(i));
+  $('paper').innerHTML=Q.map((d,i)=>{const k=o.indexOf(i),fx=d[5]==='fix';return `<button class="dq ${k>=0?'sel':''} ${fx?'fix':''}" data-i="${i}" style="border-left:10px solid ${DC[i]}">${fx?'':`<span class="no">${k+1}</span>`}<b>${d[0]} ${d[1]}</b>${fx?'<small style="color:var(--coral)">最初の15分に固定（放送）</small>':''}<small>${d[2]}点・ちゃんと解くと${d[3]}分</small><small>むずかしさ ${'★'.repeat(d[4])}${'☆'.repeat(4-d[4])}</small><span class="tb"><i style="width:${Math.min(d[3]/25,1)*100}%;background:${DC[i]}"></i></span></button>`}).join('')};
+const runOrd=()=>{const Q=SJ().q,{sc,done,segs}=score(ord),best=bestSc();
+  $('tl').innerHTML=segs.map(([i,u])=>`<i style="width:${u*2}%;background:${DC[i]}">${u>=6?Q[i][0]:''}</i>`).join('')+'<span class="end" style="right:0"></span>';
   $('ordSc').textContent=sc+'点';
-  $('ordMsg').textContent=sc>=85?`最後まで解けた大問 ${done}つ。むずかしい大問4をあとに回したから、取れる点を全部取れた！`:`最後まで解けた大問 ${done}つ。時間を食う問題を先にやると、解けるはずの問題に時間が残らない。`;
-  if(sc>=85)gain(30,'ord','解く順番マスター！')};
-const PRE=[[0,1,2,3,4],[3,2,1,4,0],[0,1,4,2,3]];
-$('paper').onclick=e=>{const b=e.target.closest('.dq');if(!b)return;const i=+b.dataset.i,k=ord.indexOf(i);k>=0?ord.splice(k,1):ord.push(i);drawPaper()};
-$('ordPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;ord=PRE[+b.dataset.p].slice();drawPaper();runOrd()};
-$('ordGo').onclick=runOrd;$('ordClr').onclick=()=>{ord=[];drawPaper()};
-drawPaper();$('tl').innerHTML='<span class="end" style="right:0"></span>';
+  $('ordMsg').textContent=(sc>=best?'ベストの順番！ ':`あと ${best-sc}点 取れる順番がある。`)+SJ().hint;
+  if(sc>=best)gain(30,'ord_'+sj,SJ().n+'の解く順番マスター！')};
+$('paper').onclick=e=>{const b=e.target.closest('.dq');if(!b||b.classList.contains('fix'))return;const i=+b.dataset.i,k=ord.indexOf(i);k>=0?ord.splice(k,1):ord.push(i);drawPaper()};
+$('ordPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;ord=presets()[+b.dataset.p];drawPaper();runOrd()};
+$('ordGo').onclick=runOrd;$('ordClr').onclick=()=>{ord=[];drawPaper();$('tl').innerHTML='<span class="end" style="right:0"></span>';$('ordSc').textContent='-';$('ordMsg').textContent=''};
 
-const SH=[['名前','',1,'名前が空らん。どんなに解けても0点になることも。'],
-['−3 ×（−4）を計算しなさい','−12',1,'負×負は正。答えは 12。符号のミス。'],
-['正しくないものを、ア〜エから選びなさい','イ（正しい文）',1,'「正しくないもの」を聞いているのに、正しいものを選んでいる。'],
-['2x + 5 = 11 を解きなさい','x = 3',0,'これは正しい。'],
-['地図記号の名前を、記号で答えなさい','神社',1,'「記号で答えなさい」なのに、言葉で書いている。'],
-['I（　）a student. に入る語','am',0,'これは正しい。']];
-let mk=new Set();
-const drawSheet=()=>{$('sheet').classList.remove('chk');$('sheet').innerHTML=SH.map((s,i)=>`<button class="ans ${mk.has(i)?'mk':''}" data-i="${i}"><span class="q">${s[0]}</span><span class="a">${s[1]||'（空らん）'}</span><span class="why"></span></button>`).join('');$('shMsg').textContent=''};
+const drawSheet=()=>{$('sheet').classList.remove('chk');$('sheet').innerHTML=SJ().sheet.map((s,i)=>`<button class="ans ${mk.has(i)?'mk':''}" data-i="${i}"><span class="q">${s[0]}</span><span class="a">${s[1]||'（空らん）'}</span><span class="why"></span></button>`).join('');$('shMsg').textContent=''};
 $('sheet').onclick=e=>{const b=e.target.closest('.ans');if(!b||$('sheet').classList.contains('chk'))return;const i=+b.dataset.i;mk.has(i)?mk.delete(i):mk.add(i);b.classList.toggle('mk')};
-$('shChk').onclick=()=>{const sh=$('sheet');sh.classList.add('chk');let hit=0,fp=0;[...sh.children].forEach((b,i)=>{const bad=SH[i][2]===1;b.classList.add(bad?'bad':'ok');b.querySelector('.why').textContent=(bad?(mk.has(i)?'見つけた！ ':'見のがし… '):(mk.has(i)?'これはミスじゃない。 ':''))+SH[i][3];if(bad&&mk.has(i))hit++;if(!bad&&mk.has(i))fp++});
-  $('shMsg').textContent=`4つ中 ${hit}つ見つけた。${hit===4&&!fp?'完ぺき！ 名前・符号・「〜でないもの」・答え方。この4つは毎回チェック。':'名前・符号・「〜でないもの」・答え方（記号か言葉か）の4つを毎回チェックしよう。'}`;
-  if(hit===4&&!fp)gain(30,'sheet','ミス探しの名人！');else gain(10,'sheet0')};
+$('shChk').onclick=()=>{const sh=$('sheet'),SH=SJ().sheet,L=SJ().c4.map(c=>c[0]).join('・');sh.classList.add('chk');let hit=0,fp=0;[...sh.children].forEach((b,i)=>{const bad=SH[i][2]===1;b.classList.add(bad?'bad':'ok');b.querySelector('.why').textContent=(bad?(mk.has(i)?'見つけた！ ':'見のがし… '):(mk.has(i)?'これはミスじゃない。 ':''))+SH[i][3];if(bad&&mk.has(i))hit++;if(!bad&&mk.has(i))fp++});
+  $('shMsg').textContent=`4つ中 ${hit}つ見つけた。${hit===4&&!fp?'完ぺき！ ':''}${SJ().n}は「${L}」の4つを毎回チェック。`;
+  if(hit===4&&!fp)gain(30,'sheet_'+sj,'ミス探しの名人！');else gain(10,'sheet0_'+sj)};
 $('shRe').onclick=()=>{mk=new Set();drawSheet()};
-drawSheet();
 
 const K6='var(--ink)';
 const WZ=[['前の晩は、しっかり寝る','徹夜すると、その日に覚えたことが残りにくくなる。寝ている間に、脳が記憶を整理しているから。',`<rect x="40" y="60" width="160" height="34" rx="8" fill="#9cc3ff" stroke="${K6}" stroke-width="3"/><rect x="40" y="46" width="44" height="22" rx="8" fill="#fff" stroke="${K6}" stroke-width="3"/><circle cx="62" cy="40" r="14" fill="#ffd9b8" stroke="${K6}" stroke-width="3"/><path d="M186 22a16 16 0 1 0 14 22 13 13 0 1 1-14-22z" fill="#ffd23f" stroke="${K6}" stroke-width="2.5"/><text x="120" y="34">Zzz…</text>`],
@@ -517,11 +551,44 @@ const QIC={
 };
 document.querySelectorAll('svg[data-ic]').forEach(e=>e.innerHTML=QIC[e.dataset.ic]);
 $('w3').innerHTML=[['wz1','order','解く順番'],['wz2','look','ミス探し'],['wz3','night','前の晩']].map(([id,ic,t],k)=>`<a class="card" href="#${id}"><svg viewBox="0 0 120 100" aria-hidden="true">${QIC[ic]}</svg><span>ワザ${k+1}<br>${t}</span></a>`).join('');
-const C4=[['名前',`<rect x="6" y="18" width="52" height="28" rx="6" fill="${QP}" ${QS} stroke-width="3"/><circle cx="16" cy="32" r="4" fill="${QK}"/><path d="M26 32h24" stroke="#ff5d5d" stroke-width="4" stroke-linecap="round"/>`],
-['符号',`<circle cx="32" cy="32" r="24" fill="${QP}" ${QS} stroke-width="3"/><text x="32" y="42" text-anchor="middle" style="font:800 28px sans-serif;fill:#ff5d5d">±</text>`],
-['〜でない',`<path d="M8 12h48v30H30l-10 10v-10H8z" fill="${QP}" ${QS} stroke-width="3"/><text x="32" y="33" text-anchor="middle" style="font:800 12px sans-serif;fill:${QK}">でない</text><path d="M14 38h36" stroke="#ff5d5d" stroke-width="3" stroke-linecap="round"/>`],
-['答え方',`<rect x="4" y="16" width="24" height="30" rx="5" fill="#ffd23f" ${QS} stroke-width="3"/><text x="16" y="38" text-anchor="middle" style="font:800 16px sans-serif;fill:#1b1838">ア</text><rect x="36" y="16" width="24" height="30" rx="5" fill="${QP}" ${QS} stroke-width="3"/><text x="48" y="37" text-anchor="middle" style="font:800 12px sans-serif;fill:${QK}">言葉</text>`]];
-$('c4').innerHTML=C4.map(([t,svg])=>`<div><svg viewBox="0 0 64 60" aria-hidden="true">${svg}</svg>${t}</div>`).join('');
+const QWZ=(()=>{const K='var(--ink)',P='var(--panel)',Y='#ffd23f',R='#ff5d5d',G='#1fa36a',B='#5b8def',s=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+ const page=(x,y,w,h,f=P)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" ${s}/>`,ln=(x,y,w)=>`<path d="M${x} ${y}h${w}" ${s} opacity=".45"/>`;
+ return{
+ look:`${page(6,14,20,30)}${page(22,10,20,30)}${page(38,14,20,30)}<ellipse cx="32" cy="52" rx="15" ry="8" fill="${P}" ${s}/><circle cx="32" cy="52" r="4" fill="${K}"/>`,
+ skip:`${page(4,36,18,20,R)}<text x="13" y="51" text-anchor="middle" style="font:800 13px sans-serif;fill:#fff">?</text><path d="M13 32Q30 4 50 30" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/><path d="M44 27l6 6 3-8" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${page(41,36,18,20,G)}<path d="M45 46l3 3 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+ write:`${page(8,8,34,48)}${ln(14,20,22)}${ln(14,30,18)}${ln(14,40,14)}<path d="M40 52l14-26 6 3-14 26-7 2z" fill="${Y}" ${s}/>`,
+ check:`${page(12,10,40,46)}<rect x="24" y="6" width="16" height="8" rx="2" fill="${K}"/>${[20,30,40].map(y=>`<path d="M18 ${y+2}l3 3 6-7" fill="none" stroke="${G}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${ln(31,y+2,15)}`).join('')}`,
+ sleep:`<path d="M40 8a20 20 0 1 0 16 30 16 16 0 1 1-16-30z" fill="${Y}" ${s}/><text x="10" y="22" style="font:800 13px sans-serif;fill:${B}">Z</text><text x="18" y="12" style="font:800 10px sans-serif;fill:${B}">z</text>`,
+ calc:`${page(12,6,40,52)}<rect x="17" y="11" width="30" height="12" rx="2" fill="${G}"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${17+c*11}" y="${28+r*9}" width="8" height="6" rx="1.5" fill="${r===2&&c===2?R:K}" opacity="${r===2&&c===2?1:.5}"/>`).join('')).join('')}`,
+ last:`${[0,1,2,3].map(k=>`<rect x="${6+k*13}" y="${46-k*10}" width="13" height="${12+k*10}" fill="${k===3?R:B}" ${s}/>`).join('')}<text x="51" y="30" text-anchor="middle" style="font:800 13px sans-serif;fill:#fff">?</text>`,
+ steps:`${page(10,6,44,52)}<text x="16" y="20" style="font:800 10px sans-serif;fill:${K}">3x+2=8</text><path d="M32 23v5" ${s}/><text x="20" y="38" style="font:800 10px sans-serif;fill:${K}">3x=6</text><path d="M32 41v5" ${s}/><text x="22" y="54" style="font:800 10px sans-serif;fill:${R}">x=2</text>`,
+ listen:`<path d="M12 40v-10a20 20 0 0 1 40 0v10" fill="none" ${s}/><rect x="8" y="36" width="12" height="18" rx="5" fill="${B}" ${s}/><rect x="44" y="36" width="12" height="18" rx="5" fill="${B}" ${s}/><path d="M26 30q6-6 12 0M23 24q9-10 18 0" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>`,
+ clock:`<circle cx="32" cy="34" r="22" fill="${P}" ${s}/><path d="M32 34V20M32 34l10 6" ${s}/><path d="M32 34 L32 12 A22 22 0 0 1 51 45 Z" fill="${Y}" opacity=".5"/><rect x="27" y="6" width="10" height="6" rx="2" fill="${K}"/>`,
+ abc:`${page(8,10,48,40)}<text x="32" y="36" text-anchor="middle" style="font:800 16px sans-serif;fill:${B}">I am…</text><path d="M14 56h36" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`,
+ kanji:`<rect x="10" y="10" width="44" height="44" rx="6" fill="${P}" ${s}/><path d="M32 10v44M10 32h44" stroke="${K}" stroke-width="1.5" stroke-dasharray="3 3" opacity=".5"/><text x="32" y="43" text-anchor="middle" style="font:800 28px serif;fill:${R}">漢</text>`,
+ pen:`${page(8,8,48,48)}${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<rect x="${13+c*8}" y="${13+r*8}" width="6" height="6" fill="none" stroke="${G}" stroke-width="1.2"/>`).join('')).join('')}<path d="M44 58l12-22 5 3-12 22-6 2z" fill="${Y}" ${s}/>`,
+ read:`<text x="14" y="26" style="font:800 22px sans-serif;fill:${R}">?</text><path d="M24 18h8" ${s}/><path d="M28 14l5 4-5 4" fill="none" ${s}/><path d="M10 34q11-5 22 0v20q-11-5-22 0z" fill="${P}" ${s}/><path d="M32 34q11-5 22 0v20q-11-5-22 0z" fill="${P}" ${s}/><circle cx="46" cy="18" r="8" fill="none" ${s}/><path d="M52 24l6 6" ${s}/>`,
+ reason:`<circle cx="22" cy="26" r="13" fill="${Y}" ${s}/><rect x="16" y="39" width="12" height="7" rx="2" fill="${K}"/><path d="M36 22h20M36 32h16M36 42h18" ${s} opacity=".5"/><text x="46" y="16" text-anchor="middle" style="font:800 10px sans-serif;fill:${R}">なぜ</text>`,
+ unit:`<rect x="6" y="24" width="52" height="16" rx="3" fill="${Y}" ${s}/>${[0,1,2,3,4,5,6,7,8].map(k=>`<path d="M${12+k*5.5} 24v${k%2?5:9}" stroke="${K}" stroke-width="2"/>`).join('')}<text x="32" y="56" text-anchor="middle" style="font:800 13px sans-serif;fill:${R}">g・cm³</text>`,
+ flask:`<path d="M24 8h16M27 8v16L12 52a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L37 24V8" fill="${P}" ${s}/><path d="M17 44h30l5 8a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="${B}" opacity=".7"/><circle cx="28" cy="38" r="2.5" fill="${B}"/><circle cx="36" cy="32" r="2" fill="${B}"/>`,
+ graph:`<rect x="8" y="8" width="48" height="48" rx="4" fill="${P}" ${s}/><path d="M14 16h26" stroke="${R}" stroke-width="4" stroke-linecap="round"/>${[[16,22],[27,14],[38,28]].map(([x,h])=>`<rect x="${x}" y="${50-h}" width="8" height="${h}" fill="${B}" ${s} stroke-width="2"/>`).join('')}<path d="M14 50h36" ${s}/>`,
+ quote:`${page(8,8,40,48)}<rect x="13" y="17" width="22" height="7" rx="2" fill="${Y}"/>${ln(14,20,26)}${ln(14,32,28)}<rect x="13" y="39" width="18" height="7" rx="2" fill="${Y}"/>${ln(14,42,24)}<path d="M44 40l14 10-14 10z" fill="${G}" ${s}/>`,
+ mark:`${page(8,10,48,44)}<text x="14" y="28" style="font:800 11px sans-serif;fill:${K}">記号で</text><path d="M13 32h34" stroke="${R}" stroke-width="3" stroke-linecap="round"/><text x="14" y="47" style="font:800 11px sans-serif;fill:${K}">漢字で</text><path d="M13 51h34" stroke="${R}" stroke-width="3" stroke-linecap="round"/>`
+ }})();
+const badge=(g,c)=>`<rect x="8" y="6" width="48" height="48" rx="12" fill="${c}" ${QS} stroke-width="3"/><text x="32" y="${g.length>2?36:40}" text-anchor="middle" style="font:800 ${g.length>3?11:g.length>2?14:g.length>1?18:24}px 'M PLUS Rounded 1c',sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2px">${g}</text>`;
+const SJI={math:'calc',english:'abc',japanese:'kanji',science:'flask',social:'graph'};
+$('subj').innerHTML=Object.entries(S6).map(([k,v])=>`<button data-k="${k}" role="tab" style="border-bottom-color:${v.col}"><svg viewBox="0 0 64 64" aria-hidden="true">${QWZ[SJI[k]]}</svg>${v.n}</button>`).join('');
+const setSj=k=>{sj=k;st.s6=k;save();ord=[];mk=new Set();const v=SJ(),tot=v.q.reduce((a,d)=>a+d[3],0);
+  [...$('subj').children].forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('ordIntro').innerHTML=`${v.n}のテスト（例）、50分。全部ちゃんと解くと${tot}分かかる。<b>どの順番で解く？</b>大問をタップして順番を決めてスタート。`;
+  $('ordNote').textContent=v.note;
+  drawPaper();$('tl').innerHTML='<span class="end" style="right:0"></span>';$('ordSc').textContent='-';$('ordMsg').textContent='';
+  $('c4').innerHTML=v.c4.map(([t,g])=>`<div><svg viewBox="0 0 64 60" aria-hidden="true">${badge(g,v.col)}</svg>${t}</div>`).join('');
+  drawSheet();
+  $('tipH').textContent=v.n+'だけのワザ';
+  $('tips').innerHTML=TIPS[k].map(([h,s,ic])=>`<div class="card"><svg viewBox="0 0 64 64" aria-hidden="true">${QWZ[ic]||''}</svg><div><b>${h}</b><span>${s}</span></div></div>`).join('')};
+$('subj').onclick=e=>{const b=e.target.closest('button');if(b)setSj(b.dataset.k)};
+setSj(sj);
 }
 </script>
 </body>
