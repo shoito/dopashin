@@ -2,6 +2,7 @@
 // 使い方：node scripts/doc-cards.mjs → docs/img/methods/<id>.svg
 // 文言を直したら、このファイルを編集して作り直す（1行は全角16文字くらいまで）
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const CAT = {
   mem: { name: '記憶に残す', c: '#1f2f57', t: '#e6ebf5' },
@@ -20,8 +21,8 @@ const ART = {
 <path d="M20 80 Q32 150 44 160 L44 80 Q62 140 78 150 L78 80 Q102 125 124 132 L124 80 Q140 100 156 104" fill="none" stroke="${N}" stroke-width="3"/>
 <g fill="${Y}"><circle cx="44" cy="80" r="6"/><circle cx="78" cy="80" r="6"/><circle cx="124" cy="80" r="6"/></g>
 <text x="44" y="222" text-anchor="middle" style="font-size:13px">1日</text><text x="78" y="222" text-anchor="middle" style="font-size:13px">2日</text><text x="124" y="222" text-anchor="middle" style="font-size:13px">4日…</text>`,
-  relearn: `<defs><marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${N}"/></marker></defs>
-<path d="M135 128 A50 50 0 1 1 122 94" fill="none" stroke="${N}" stroke-width="4" marker-end="url(#m)"/>
+  relearn: `<defs><marker id="mc-relearn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${N}"/></marker></defs>
+<path d="M135 128 A50 50 0 1 1 122 94" fill="none" stroke="${N}" stroke-width="4" marker-end="url(#mc-relearn)"/>
 <circle cx="50" cy="90" r="16" fill="${R}"/><text x="50" y="97" text-anchor="middle" style="font-size:18px;font-weight:800;fill:#fff">×</text>
 <circle cx="85" cy="128" r="22" fill="${G}"/><text x="85" y="137" text-anchor="middle" style="font-size:24px;font-weight:800;fill:#fff">✓</text>
 <text x="85" y="210" text-anchor="middle" style="font-size:14px;font-weight:700">できるまで</text>`,
@@ -103,14 +104,39 @@ const CARDS = [
   { id: 'game', cat: 'mot', title: 'ゲームのしかけ', sub: 'ゲーミフィケーション', what: ['点数・レベル・ごほうびで', '続けやすくなる'], dopa: ['XP・コンボ・ボス戦・', '相棒・今日のミッション'], src: 'Sailer & Homner 2020（効果は小〜中）' },
 ];
 
+const FONT = "'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif";
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-function card(k) {
+// inline:true はアプリに埋めこむ用（id を使わず aria-label に。<style> はページ全体に効いてしまうので使わない）
+// アプリ用：縦長（絵が上、文字が下）。スマホの幅でも文字が読める大きさになる
+function tallCard(k) {
+  const c = CAT[k.cat], W = 400, H = 496;
+  const label = `${k.title}${k.sub ? `（${k.sub}）` : ''}：${k.what.join('')}。ドパシンでは、${k.dopa.join('')}。根拠：${k.src}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="${FONT}" fill="${N}">
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M1 21 Q1 1 21 1 H${W - 21} Q${W - 1} 1 ${W - 1} 21 V200 H1z" fill="${c.t}"/>
+<rect x="14" y="16" width="${[...c.name].length * 13 + 18}" height="24" rx="12" fill="${c.fill || c.c}"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:${c.fill ? N : '#fff'}">${c.name}</text>
+${k.big ? `<rect x="${W - 92}" y="16" width="74" height="26" rx="13" fill="${Y}"/><text x="${W - 55}" y="34" text-anchor="middle" style="font-size:14px;font-weight:800">効果大</text>` : ''}
+<g transform="translate(115,-34)">${ART[k.id]}</g>
+<text x="24" y="246" style="font-size:28px;font-weight:800">${esc(k.title)}</text>
+${k.sub ? `<text x="24" y="272" style="font-size:15px;fill:#4a5878">${esc(k.sub)}</text>` : ''}
+${k.what.map((l, i) => `<text x="24" y="${312 + i * 29}" style="font-size:21px">${esc(l)}</text>`).join('')}
+<rect x="24" y="364" width="104" height="24" rx="12" fill="${c.t}"/><text x="36" y="381" style="font-size:13px;font-weight:700;fill:${c.c}">ドパシンでは</text>
+${k.dopa.map((l, i) => `<text x="24" y="${414 + i * 28}" style="font-size:20px;font-weight:700">${esc(l)}</text>`).join('')}
+<text x="${W - 18}" y="${H - 14}" text-anchor="end" style="font-size:12px;fill:#8a97b3">${esc(k.src)}</text>
+</svg>`;
+}
+export function card(k, { inline = false, tall = false } = {}) {
+  if (tall) return tallCard(k);
   const c = CAT[k.cat], W = 600, H = 260;
+  const label = `${k.title}${k.sub ? `（${k.sub}）` : ''}：${k.what.join('')}。ドパシンでは、${k.dopa.join('')}。根拠：${k.src}`;
   const titleW = [...k.title].length * 27;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
+  const head = inline
+    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="${FONT}" fill="${N}">`
+    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d" font-family="${FONT}" fill="${N}">
 <title id="t">${esc(k.title)}${k.sub ? `（${esc(k.sub)}）` : ''}</title>
-<desc id="d">${esc(k.what.join(''))}。ドパシンでは、${esc(k.dopa.join(''))}。根拠：${esc(k.src)}</desc>
-<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:${N}}</style>
+<desc id="d">${esc(k.what.join(''))}。ドパシンでは、${esc(k.dopa.join(''))}。根拠：${esc(k.src)}</desc>`;
+  return `${head}
 <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
 <path d="M21 1 H170 V${H - 1} H21 Q1 ${H - 1} 1 ${H - 21} V21 Q1 1 21 1z" fill="${c.t}"/>
 <rect x="14" y="16" width="${[...c.name].length * 13 + 18}" height="24" rx="12" fill="${c.fill || c.c}"/>
@@ -127,7 +153,9 @@ ${k.dopa.map((l, i) => `<text x="194" y="${198 + i * 26}" style="font-size:19px;
 `;
 }
 
-mkdirSync('docs/img/methods', { recursive: true });
-for (const k of CARDS) writeFileSync(`docs/img/methods/${k.id}.svg`, card(k));
-console.log(`docs/img/methods/ に ${CARDS.length} 枚`);
 export { CARDS, CAT };
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  mkdirSync('docs/img/methods', { recursive: true });
+  for (const k of CARDS) writeFileSync(`docs/img/methods/${k.id}.svg`, card(k));
+  console.log(`docs/img/methods/ に ${CARDS.length} 枚`);
+}

@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" fill="#1f2f57">
 <title id="t">ちょうどいい難しさ（望ましい困難）</title>
 <desc id="d">少し手ごたえがあるほうが記憶に残る。ドパシンでは、正答率が8割前後になるよう問題を自動で調整。根拠：Bjork &amp; Bjork 2011・Wilson ら 2019</desc>
-<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
 <rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
 <path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e3f4ea"/>
 <rect x="14" y="16" width="109" height="24" rx="12" fill="#2f9e5b"/>

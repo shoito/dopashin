@@ -403,8 +403,14 @@ function secretFigs(){const H='var(--c2,#ff3b5c)';
  const f4=vS(320,180,[0,1,2,3].map(i=>`<rect x="${30+i*65}" y="${130-i*28}" width="60" height="${30+i*28}" rx="6" fill="${['#ffd23f','#7aa2ff','#3fd4b4',H][i]}" fill-opacity=".6"/>`+ST(60+i*65,124-i*28,['1問','1日','1週間','ボス'][i],'font-size="11"')).join('')+ST(160,24,'小さな「できた」を積み重ねると')+ST(160,42,'「自分ならできる」が育つ',`fill="${H}"`),'自己効力感');
  const f5=vS(320,170,`<rect x="20" y="40" width="130" height="80" rx="12" fill="#9aa3b5" fill-opacity=".25"/><rect x="170" y="40" width="130" height="80" rx="12" fill="${H}" fill-opacity=".2"/>`+ST(85,72,'「自分にはできない」','font-size="11"')+ST(85,96,'→ 挑戦しなくなる','font-size="10"')+ST(235,72,'「まだできない」','font-size="13" fill="'+H+'"')+ST(235,96,'→ 練習すれば伸びる','font-size="10"')+ST(160,148,'脳は、まちがいを直すたびに強くなる','font-size="11"'),'グロースマインドセット');
  return[[f1,'① 忘れかけたころに思い出すと、記憶が強くなる（エビングハウスの忘却曲線）'],[f2,'② 一気にやるより、毎日少しずつ（スペーシング効果）'],[f3,'③ 読むより、思い出す（想起練習）'],[f4,'④ 小さな成功が自信をつくる（自己効力感）'],[f5,'⑤ 「まだ」できないだけ（グロースマインドセット）']]}
+// 16の学び方カード（scripts/doc-cards.mjs から。docs/learning-science.md と同じ）：1枚ずつめくる
+function mcarHtml(){return`<h3 class="mch">16の学び方</h3><div class="mcar"><div class="mcv" aria-live="polite">${MCARDS[0]}</div><div class="mcn"><button class="mcb" data-mc="-1" aria-label="前のカード">◀</button><span class="mcc">1 / ${MCARDS.length}</span><button class="mcb" data-mc="1" aria-label="次のカード">▶</button></div></div>`}
+function mcGo(el,d){const n=MCARDS.length,i=((+(el.dataset.i||0)+d)%n+n)%n;el.dataset.i=i;el.querySelector('.mcv').innerHTML=MCARDS[i];el.querySelector('.mcc').textContent=`${i+1} / ${n}`}
+document.addEventListener('click',e=>{const b=e.target.closest('.mcb');if(!b)return;mcGo(b.closest('.mcar'),+b.dataset.mc);e.stopPropagation()},true);
+document.addEventListener('touchstart',e=>{const v=e.target.closest('.mcv');if(v)v._x=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{const v=e.target.closest('.mcv');if(!v||v._x==null)return;const dx=e.changedTouches[0].clientX-v._x;v._x=null;if(Math.abs(dx)>40)mcGo(v.closest('.mcar'),dx<0?1:-1)},{passive:true});
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方のひみつ';
- $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>ドパシンの「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやボスで、小さな「できた」を積み重ねる（④）</li><li>まちがえても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、くり返し実験で確かめられている学び方です。</p>`;
+ $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>ドパシンの「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやボスで、小さな「できた」を積み重ねる（④）</li><li>まちがえても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、くり返し実験で確かめられている学び方です。</p>${mcarHtml()}`;
  $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- ハマりポイント（content/pitfalls.json：中学生がよくハマるところ） ----------
 // はじめてのスキルで「ハマり注意」（予防）→ その罠にかかったら「ハマりポイント」の説明 → 図鑑で「見破りチャレンジ」（まちがった答案のどこが違うかを見つける）

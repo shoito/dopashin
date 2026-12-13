@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" fill="#1f2f57">
 <title id="t">お手本から自力へ（例題効果）</title>
 <desc id="d">はじめはお手本、慣れたら手助けを少しずつ減らす。ドパシンでは、30秒レッスン、苦手教科モードのヒント。根拠：Sweller &amp; Cooper 1985・Renkl &amp; Atkinson 2003</desc>
-<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
 <rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
 <path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#fff4d6"/>
 <rect x="14" y="16" width="122" height="24" rx="12" fill="#f2b632"/>

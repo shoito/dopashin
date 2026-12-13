@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CARDS as MCARDS, card as mcard } from './doc-cards.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(ROOT, p), 'utf8');
@@ -60,6 +61,7 @@ export function subjectScript(course, subject) {
     modsAfter,
     existsSync(join(ROOT, `content/shorts/${subject}.js`)) ? read(`content/shorts/${subject}.js`) : '',
     `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name, course), waza: cfg.exam ? wazaOf(course, subject) : null })};`,
+    `const MCARDS=${JSON.stringify(MCARDS.map(k => mcard(k, { tall: true })))};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');
