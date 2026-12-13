@@ -59,7 +59,7 @@ export function subjectScript(course, subject) {
     les,
     modsAfter,
     existsSync(join(ROOT, `content/shorts/${subject}.js`)) ? read(`content/shorts/${subject}.js`) : '',
-    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name, course) })};`,
+    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name, course), waza: cfg.exam ? wazaOf(course, subject) : null })};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');
@@ -134,6 +134,14 @@ function withWhy(course, subject, worlds) {
   if (!existsSync(join(ROOT, p))) return worlds;
   const m = (json(p)[subject]) || {};
   return worlds.map(w => m[w.id] ? { ...w, why: { t: m[w.id][0], s: m[w.id][1], u: m[w.id][2] } } : w);
+}
+
+// content/<course>/waza.json：受験コースの「本番のワザ」（共通のワザ＋教科ごとの入試の形とワザ）
+function wazaOf(course, subject) {
+  const p = `content/${course}/waza.json`;
+  if (!existsSync(join(ROOT, p))) return null;
+  const all = json(p), s = all.subjects[subject];
+  return s ? { fmt: s.fmt, tips: s.tips, common: all.common, src: all.src } : null;
 }
 
 // content/subjects.json：5教科それぞれが「どんな教科か」（積み上げ型など）。教科の画面で子ども向けに見せる

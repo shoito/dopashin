@@ -134,6 +134,14 @@
 - **声かけ**：不正解のときは「まだ」「直すたびに強くなる」と伝え、ほめ言葉は結果より過程（思い出せた・落ち着いて解けた・積み重ね）に寄せます。効果は全体では小さいものの、成績が下がり気味の生徒で大きく出ています（Yeager ら, 2019; Sisk ら, 2018）。
 - **学び方のひみつ**：根拠の強い5つ（忘却曲線と復習、分散学習、想起練習、自己効力感、グロースマインドセット）を図で本人に説明します。学び方を知ること自体が、続ける理由になります。
 
+### 本番のワザ（高校受験）
+- 教科のホームの「🎯 本番のワザ」で、茨城県の入試の形（各教科50分・100点、英語は最初の15分が聞き取り、国語は課題作文など）と、教科ごとのワザ3つ・どの教科でも使えるワザ5つを見せる（`content/juken/waza.json`、`npm test` で形を確認）。
+- 実戦模試に「あとで解く（とばす）」：今の問題を同じ問題のまま最後に回す。結果に「時間の使い方」（分野ごとにかけた時間）を出し、時間を使ったのに正解が少ない分野があれば「あとで解く」をすすめる。解ける問題から解き、手が止まったら先に進む練習を、本番と同じ時間制限の中でさせるため。
+- 見直しで答えを変えてよい：答えの書き直しは「×→○」が「○→×」の約2倍で、書き直す人の方が点が上がる（Kruger, Wirtz & Miller, 2005。「最初の直感を信じろ」は根拠がない）。
+- 前の晩に寝る：学習後の徹夜は記憶を弱める（Newbury et al., 2021 のメタ分析）。
+- 試験の直前に不安を書き出す：テスト不安の強い生徒で点が上がった（Ramirez & Beilock, 2011）。ただし教室で効果が再現されなかった研究もあるため、「試してみる価値がある」という言い方にとどめる。
+- 成績アップ・クエスト（`site/quest.html`）の STAGE 6 で、解く順番ゲーム・ケアレスミス探しとして体験できる。
+
 ## 採用しなかったもの
 - **ダニング・クルーガー効果の「自信の山と谷」の曲線**：もとの研究の図ではなく、根拠が弱い通俗的な図です。自信の確認は、実際の正答率とくらべる形にしています。
 - **70:20:10の法則**：企業研修の経験則で、実証データが乏しいものです。
@@ -171,11 +179,14 @@
 - Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
 - Kang, S. H. K., McDermott, K. B., & Roediger, H. L. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. *European Journal of Cognitive Psychology*, 19(4–5), 528–558.
 - Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 35(4), 989–998.
+- Kruger, J., Wirtz, D., & Miller, D. T. (2005). Counterfactual thinking and the first instinct fallacy. *Journal of Personality and Social Psychology*, 88(5), 725–735.
 - Kulik, C.-L. C., Kulik, J. A., & Bangert-Drowns, R. L. (1990). Effectiveness of mastery learning programs: A meta-analysis. *Review of Educational Research*, 60(2), 265–299.
 - MacLeod, C. M., Gopie, N., Hourihan, K. L., Neary, K. R., & Ozubko, J. D. (2010). The production effect: Delineation of a phenomenon. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 36(3), 671–685.
 - Mayer, R. E. (2009). *Multimedia learning* (2nd ed.). Cambridge University Press.
 - Metcalfe, J. (2017). Learning from errors. *Annual Review of Psychology*, 68, 465–489.
 - Murre, J. M. J., & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. *PLOS ONE*, 10(7), e0120644.
+- Newbury, C. R., Crowley, R., Rastle, K., & Tamminen, J. (2021). Sleep deprivation and memory: Meta-analytic reviews of studies on sleep deprivation before and after learning. *Psychological Bulletin*, 147(11), 1215–1240.
+- Ramirez, G., & Beilock, S. L. (2011). Writing about testing worries boosts exam performance in the classroom. *Science*, 331(6014), 211–213.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *Journal of Experimental Psychology: General*, 140(3), 283–302.
 - Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*. https://doi.org/10.1177/09637214221100484
 - Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective. *Educational Psychologist*, 38(1), 15–22.
@@ -184,7 +195,7 @@
 - Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. *American Educator*, 36(1), 12–19.
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32(1), 77–112.
 - Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. *Psychological Science*, 29(4), 549–571.
-- Szpunar, K. K., Khan, N. Y., & Schacter, D. L. (2013). Interpolated memory tests reduce mind wandering and improve learning of online lectures. *Proceedings of the National Academy of Sciences*, 110(16), 6313–6317.
 - Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1), 59–89.
+- Szpunar, K. K., Khan, N. Y., & Schacter, D. L. (2013). Interpolated memory tests reduce mind wandering and improve learning of online lectures. *Proceedings of the National Academy of Sciences*, 110(16), 6313–6317.
 - Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The Eighty Five Percent Rule for optimal learning. *Nature Communications*, 10, 4646.
 - Yeager, D. S., et al. (2019). A national experiment reveals where a growth mindset improves achievement. *Nature*, 573, 364–369.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>成績アップ・クエスト</title>
-<meta name="claude:search" content="中学生向けの、科学的に効果が確かめられた勉強法をゲーム感覚で体験するインタラクティブページ。勉強法と集中時間で記憶タンクが満ちる計算機、忘却曲線と復習タイミングのシミュレーター、勉強法ごとの絵つきランク当てクイズ、スマホ・タブレット・PCの置き場所と集中のシミュレーション、やる気ループ、毎日のミッションとXP・レベル。黄色とコーラルのポップなゲーム画面風。">
+<meta name="claude:search" content="中学生向けの、科学的に効果が確かめられた勉強法をゲーム感覚で体験するインタラクティブページ。勉強法と集中時間で記憶タンクが満ちる計算機、忘却曲線と復習タイミングのシミュレーター、勉強法ごとの絵つきランク当てクイズ、スマホ・タブレット・PCの置き場所と集中のシミュレーション、やる気ループ、テスト本番のワザ（解く順番ゲーム・ケアレスミス探し・前日のすごし方）、毎日のミッションとXP・レベル。黄色とコーラルのポップなゲーム画面風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ h1,h2,h3,p,li,.verdict,.ex,.rules div{word-break:auto-phrase;line-break:strict;t
 </style>
 <div class="hud" role="status">
   <b id="lv">LV 1</b><div class="xpbar"><i id="xpf"></i></div><span id="xpt">0 / 100 XP</span>
-  <nav><a href="#s1">1 記憶</a><a href="#s2">2 武器</a><a href="#s3">3 集中</a><a href="#s4">4 やる気</a><a href="#s5">5 土台</a></nav>
+  <nav><a href="#s1">1 記憶</a><a href="#s2">2 武器</a><a href="#s3">3 集中</a><a href="#s4">4 やる気</a><a href="#s5">5 土台</a><a href="#s6">6 本番</a></nav>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -213,6 +213,78 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
 .fin a{color:var(--sun)}
 .fin details{margin-top:28px;font-size:14px}
 </style>
+<style>
+.paper{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.dq{text-align:left;display:grid;gap:2px;padding:10px 12px;position:relative;min-height:96px}
+.dq b{font-family:"M PLUS Rounded 1c";font-size:17px;padding-right:34px}
+.dq small{font-size:14px;color:var(--mute);font-weight:700}
+.dq .no{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;display:none;place-items:center;font-family:"M PLUS Rounded 1c";font-weight:800}
+.dq.sel{background:var(--soft)}.dq.sel .no{display:grid}
+.tl{position:relative;display:flex;height:46px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;margin:16px 0 4px;background:var(--panel)}
+.tl i{display:grid;place-items:center;font-size:13px;font-weight:800;color:#1b1838;border-right:2px solid var(--ink);white-space:nowrap;overflow:hidden;transition:width .4s}
+.tl .end{position:absolute;top:-3px;bottom:-3px;width:4px;background:var(--coral)}
+.tlx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.res6{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:8px}
+.res6 .big{font-size:clamp(36px,6vw,52px)}
+.sheet{display:grid;gap:8px;margin-top:12px}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;padding:10px 12px}
+.ans .q{font-size:15px;font-weight:500}.ans .a{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:18px;color:var(--sky)}
+.ans.mk{outline:4px solid var(--coral);outline-offset:-4px}
+.ans .why{grid-column:1/-1;font-size:14px;font-weight:700;display:none}
+.chk .ans .why{display:block}.chk .ans.bad .why{color:var(--coral)}.chk .ans.ok .why{color:var(--mute)}
+.chg{display:grid;gap:8px;margin-top:10px}
+.waza{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+.waza .card{display:grid;grid-template-rows:auto auto 1fr;gap:8px}
+.waza svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:12px}
+.waza svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;fill:var(--ink);stroke:none}
+.waza p{margin:0;font-size:15px}
+.sub6{margin-top:38px;font-size:clamp(22px,3vw,28px)}
+</style>
+<section class="band" id="s6" style="background:var(--soft)">
+  <div class="wrap">
+    <span class="tag">STAGE 6</span>
+    <h2><span class="p">本番のワザ：</span><span class="p">同じ実力でも、</span><span class="p">点が変わる</span></h2>
+    <p>テストの点は、覚えた量だけでは決まらない。<b>解く順番・見直し・前日の過ごし方</b>で、同じ実力でも点が変わる。3つのワザを試してみよう。</p>
+
+    <h3 class="sub6">ワザ1　解ける問題から解く</h3>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <p>数学のテスト、50分。全部ちゃんと解くと62分かかる。<b>どの順番で解く？</b>大問をタップして順番を決めてスタート。</p>
+        <div class="seg" id="ordPre"><button data-p="0">1番から順に</button><button data-p="1">むずかしい問題から</button><button data-p="2">解けそうな問題から</button></div>
+        <div class="paper" id="paper"></div>
+        <div class="seg" style="margin-top:10px"><button id="ordGo">▶ 50分スタート</button><button id="ordClr">順番を消す</button></div>
+      </div>
+      <div class="card">
+        <h3>テストの50分</h3>
+        <div class="tl" id="tl"></div>
+        <div class="tlx"><span>0分</span><span>25分</span><span>50分（終わり）</span></div>
+        <div class="res6"><span class="big" id="ordSc">-</span><span id="ordMsg" style="font-weight:700"></span></div>
+        <p class="note">時間切れになった大問は、解けたところまでの半分くらいの点、という「イメージ」の計算です。</p>
+      </div>
+    </div>
+
+    <h3 class="sub6">ワザ2　見直しは「ミスのクセ」を探す</h3>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <p>友だちの答案。<b>ケアレスミスが4つ</b>かくれている。あやしいと思う行をタップして、答え合わせしよう。</p>
+        <p>見直しで「やっぱり違う」と思ったら、<b>理由があるなら答えを変えてOK</b>。大学生の答案を調べた研究では、書き直しのうち「×→○」が約半分、「○→×」は約4分の1だった。</p>
+        <div class="chg">
+          <div class="row" style="grid-template-columns:7em minmax(0,1fr) 3em;display:grid;gap:10px;align-items:center;font-weight:700"><span>×→○</span><div style="height:24px;border:3px solid var(--ink);border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:51%;background:var(--sky)"></i></div><span>51%</span></div>
+          <div class="row" style="grid-template-columns:7em minmax(0,1fr) 3em;display:grid;gap:10px;align-items:center;font-weight:700"><span>○→×</span><div style="height:24px;border:3px solid var(--ink);border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:25%;background:var(--coral)"></i></div><span>25%</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sheet" id="sheet"></div>
+        <div class="seg" style="margin-top:10px"><button id="shChk">答え合わせ</button><button id="shRe">もう一度</button></div>
+        <p id="shMsg" style="font-weight:700;margin:8px 0 0"></p>
+      </div>
+    </div>
+
+    <h3 class="sub6">ワザ3　前の晩と、始まる直前</h3>
+    <div class="waza" id="waza"></div>
+  </div>
+</section>
+
 <section class="band fin">
   <div class="wrap">
     <h2><span class="p">攻略まとめ：</span><span class="p">3つのルール</span></h2>
@@ -229,9 +301,12 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
         <li>勉強時間と集中環境：<a href="https://doi.org/10.1016/j.cedpsych.2004.06.001">Plant et al. (2005) Contemporary Educational Psychology</a></li>
         <li>自己効力感・目標点：<a href="https://doi.org/10.1037/a0026838">Richardson, Abraham &amp; Bond (2012) Psychological Bulletin</a></li>
         <li>自己概念と成績の相互作用：<a href="https://doi.org/10.1007/s10648-022-09662-9">Marsh, Pekrun &amp; Lüdtke (2022) Educational Psychology Review</a></li>
+        <li>答えの書き直し（first instinct fallacy）：<a href="https://doi.org/10.1037/0022-3514.88.5.725">Kruger, Wirtz &amp; Miller (2005) Journal of Personality and Social Psychology</a></li>
+        <li>試験前に不安を書き出す：<a href="https://doi.org/10.1126/science.1199427">Ramirez &amp; Beilock (2011) Science</a>（再現されなかった研究もあり）</li>
+        <li>睡眠不足と記憶：<a href="https://doi.org/10.1037/bul0000348">Newbury et al. (2021) Psychological Bulletin</a></li>
         <li>既有知識と学習：<a href="https://doi.org/10.1080/00461520.2021.1939700">Simonsmeier et al. (2022) Educational Psychologist</a></li>
       </ul>
-      <p>ページ内の倍率・忘却曲線・集中のシミュレーションは、研究の方向性を子ども向けに単純化したイメージです。</p>
+      <p>ページ内の倍率・忘却曲線・集中のシミュレーション・解く順番ゲームの点数は、研究の方向性を子ども向けに単純化したイメージです。</p>
     </details>
   </div>
 </section>
@@ -381,6 +456,45 @@ const drawTower=()=>{$('tower').innerHTML=BL.map((b,i)=>`<div class="blk ${i===h
 $('tower').onclick=e=>{const b=e.target.closest('.hole');if(!b)return;hole=-1;drawTower();gain(25,'tower','土台を固めた！')};
 $('newhole').onclick=()=>{hole=Math.floor(Math.random()*4);drawTower()};
 drawTower();
+
+/* stage 6: exam technique */
+const DQ=[['大問1','計算',20,6,1],['大問2','小問いろいろ',20,9,2],['大問3','関数',20,12,3],['大問4','図形の証明',20,25,4],['大問5','資料の読み取り',20,10,2]];
+const DC=['#ffd23f','#ffb3a7','#9cc3ff','#c7b8ff','#a8e6c1'];
+let ord=[];
+const drawPaper=()=>{$('paper').innerHTML=DQ.map((d,i)=>{const k=ord.indexOf(i);return `<button class="dq ${k>=0?'sel':''}" data-i="${i}" style="border-left:10px solid ${DC[i]}"><span class="no">${k+1}</span><b>${d[0]} ${d[1]}</b><small>${d[2]}点・ちゃんと解くと${d[3]}分</small><small>むずかしさ ${'★'.repeat(d[4])}${'☆'.repeat(4-d[4])}</small></button>`}).join('')};
+const runOrd=()=>{const o=ord.concat(DQ.map((_,i)=>i).filter(i=>!ord.includes(i)));let t=0,sc=0,done=0;const segs=[];
+  for(const i of o){const d=DQ[i];if(t>=50)break;const use=Math.min(d[3],50-t);segs.push([i,use]);if(use===d[3]){sc+=d[2];done++}else sc+=Math.round(d[2]*use/d[3]*.5);t+=use}
+  $('tl').innerHTML=segs.map(([i,u])=>`<i style="width:${u*2}%;background:${DC[i]}">${u>=6?DQ[i][0]:''}</i>`).join('')+'<span class="end" style="right:0"></span>';
+  $('ordSc').textContent=sc+'点';
+  $('ordMsg').textContent=sc>=85?`最後まで解けた大問 ${done}つ。むずかしい大問4をあとに回したから、取れる点を全部取れた！`:`最後まで解けた大問 ${done}つ。時間を食う問題を先にやると、解けるはずの問題に時間が残らない。`;
+  if(sc>=85)gain(30,'ord','解く順番マスター！')};
+const PRE=[[0,1,2,3,4],[3,2,1,4,0],[0,1,4,2,3]];
+$('paper').onclick=e=>{const b=e.target.closest('.dq');if(!b)return;const i=+b.dataset.i,k=ord.indexOf(i);k>=0?ord.splice(k,1):ord.push(i);drawPaper()};
+$('ordPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;ord=PRE[+b.dataset.p].slice();drawPaper();runOrd()};
+$('ordGo').onclick=runOrd;$('ordClr').onclick=()=>{ord=[];drawPaper()};
+drawPaper();$('tl').innerHTML='<span class="end" style="right:0"></span>';
+
+const SH=[['名前','',1,'名前が空らん。どんなに解けても0点になることも。'],
+['−3 ×（−4）を計算しなさい','−12',1,'負×負は正。答えは 12。符号のミス。'],
+['正しくないものを、ア〜エから選びなさい','イ（正しい文）',1,'「正しくないもの」を聞いているのに、正しいものを選んでいる。'],
+['2x + 5 = 11 を解きなさい','x = 3',0,'これは正しい。'],
+['地図記号の名前を、記号で答えなさい','神社',1,'「記号で答えなさい」なのに、言葉で書いている。'],
+['I（　）a student. に入る語','am',0,'これは正しい。']];
+let mk=new Set();
+const drawSheet=()=>{$('sheet').classList.remove('chk');$('sheet').innerHTML=SH.map((s,i)=>`<button class="ans ${mk.has(i)?'mk':''}" data-i="${i}"><span class="q">${s[0]}</span><span class="a">${s[1]||'（空らん）'}</span><span class="why"></span></button>`).join('');$('shMsg').textContent=''};
+$('sheet').onclick=e=>{const b=e.target.closest('.ans');if(!b||$('sheet').classList.contains('chk'))return;const i=+b.dataset.i;mk.has(i)?mk.delete(i):mk.add(i);b.classList.toggle('mk')};
+$('shChk').onclick=()=>{const sh=$('sheet');sh.classList.add('chk');let hit=0,fp=0;[...sh.children].forEach((b,i)=>{const bad=SH[i][2]===1;b.classList.add(bad?'bad':'ok');b.querySelector('.why').textContent=(bad?(mk.has(i)?'見つけた！ ':'見のがし… '):(mk.has(i)?'これはミスじゃない。 ':''))+SH[i][3];if(bad&&mk.has(i))hit++;if(!bad&&mk.has(i))fp++});
+  $('shMsg').textContent=`4つ中 ${hit}つ見つけた。${hit===4&&!fp?'完ぺき！ 名前・符号・「〜でないもの」・答え方。この4つは毎回チェック。':'名前・符号・「〜でないもの」・答え方（記号か言葉か）の4つを毎回チェックしよう。'}`;
+  if(hit===4&&!fp)gain(30,'sheet','ミス探しの名人！');else gain(10,'sheet0')};
+$('shRe').onclick=()=>{mk=new Set();drawSheet()};
+drawSheet();
+
+const K6='var(--ink)';
+const WZ=[['前の晩は、しっかり寝る','徹夜すると、その日に覚えたことが残りにくくなる。寝ている間に、脳が記憶を整理しているから。',`<rect x="40" y="60" width="160" height="34" rx="8" fill="#9cc3ff" stroke="${K6}" stroke-width="3"/><rect x="40" y="46" width="44" height="22" rx="8" fill="#fff" stroke="${K6}" stroke-width="3"/><circle cx="62" cy="40" r="14" fill="#ffd9b8" stroke="${K6}" stroke-width="3"/><path d="M186 22a16 16 0 1 0 14 22 13 13 0 1 1-14-22z" fill="#ffd23f" stroke="${K6}" stroke-width="2.5"/><text x="120" y="34">Zzz…</text>`],
+['始まる前に、不安を書き出す','「どうしよう」を紙に書くと、頭のメモ帳が空いて点が上がったという研究がある（効かなかった研究もあるので、試してみる価値あり）。',`<rect x="50" y="14" width="96" height="84" rx="6" fill="#fff" stroke="${K6}" stroke-width="3"/><text x="62" y="40" style="font-size:13px">ミスしたら…</text><text x="62" y="62" style="font-size:13px">時間が…</text><path d="M62 78h60" stroke="${K6}" stroke-width="3" opacity=".4"/><path d="M160 92l30-56 12 6-30 56-13 4z" fill="#ffd23f" stroke="${K6}" stroke-width="3" stroke-linejoin="round"/>`],
+['記述は、空らんにしない','書いた中身によって、部分点がもらえることがある。空らんは必ず0点。分かるところまで書く。',`<rect x="20" y="20" width="90" height="70" rx="6" fill="#fff" stroke="${K6}" stroke-width="3" stroke-dasharray="6 5"/><text x="65" y="62" text-anchor="middle" style="fill:#ff5d5d;font-size:22px">0点</text><rect x="130" y="20" width="90" height="70" rx="6" fill="#fff" stroke="${K6}" stroke-width="3"/><path d="M142 40h66M142 56h52M142 72h40" stroke="${K6}" stroke-width="3" opacity=".5"/><text x="175" y="108" text-anchor="middle" style="font-size:13px">部分点かも</text>`],
+['はじめに、全体を見る','始まったらまず全部のページをざっと見て、どこに時間がかかりそうか決めてから解く。',`${[0,1,2].map(k=>`<rect x="${30+k*64}" y="${24+k*6}" width="54" height="70" rx="5" fill="#fff" stroke="${K6}" stroke-width="3"/><path d="M${40+k*64} ${44+k*6}h34M${40+k*64} ${58+k*6}h26" stroke="${K6}" stroke-width="3" opacity=".4"/>`).join('')}<circle cx="200" cy="34" r="16" fill="#fff" stroke="${K6}" stroke-width="3"/><path d="M200 24v10l7 5" fill="none" stroke="${K6}" stroke-width="3" stroke-linecap="round"/>`]];
+$('waza').innerHTML=WZ.map(w=>`<div class="card"><svg viewBox="0 0 240 116" aria-hidden="true">${w[2]}</svg><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
 }
 </script>
 </body>

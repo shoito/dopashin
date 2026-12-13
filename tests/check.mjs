@@ -30,6 +30,8 @@ for (const c of courses()) {
       if (on.length) PITSEEN.add(p.id);
     }
     for (const x of CONFIG.diag || []) if (!inMap.has(x) || SK[x].write || SK[x].speak || SK[x].listen) fail(where0, `診断のスキル ${x} が使えない`);
+    // 受験コース：本番のワザ（content/juken/waza.json）が教科ごとにそろっているか
+    if (CONFIG.exam) { const z = CONFIG.waza; if (!z || !z.fmt || !z.src || !Array.isArray(z.tips) || z.tips.length < 3 || !Array.isArray(z.common) || z.common.length < 3 || [...z.tips, ...z.common].some(t => !Array.isArray(t) || t.length !== 2 || !t[0] || !t[1])) fail(where0, '本番のワザがない、または形が不正（content/juken/waza.json）'); }
     // どのワールドにも「どこで使う？」（why.json）があるか
     for (const w of W) if (!w.base && (!w.why || !w.why.t || !w.why.s || !Array.isArray(w.why.u) || w.why.u.length < 3)) fail(where0, `ワールド ${w.id} に「どこで使う？」がない（content/${c.id}/why.json）`);
     // ワールドのスキルがすべて定義されているか
