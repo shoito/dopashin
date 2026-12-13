@@ -1998,7 +1998,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- const hp=q.type==='order'||q.type==='write'||q.type==='speak'?null:pitHit(c.sk,trap,run.inMode?($('#ival').value||''):run.pick||'',plain(q.q));$('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':hp?'🚧 '+hp.name+'にハマった！':trap?trap+'にかかった！':'罠にかかった！';
+ const hp=q.type==='order'||q.type==='write'||q.type==='speak'?null:pitHit(c.sk,trap,run.inMode?($('#ival').value||''):run.pick||'',plain(q.q));$('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':hp?'🚧 '+hp.name+'にハマった！':trap?trap+'にかかった！':'ここで覚えよう！';
  const gm=run.conf==='hi'?'<p class="gm">💡 自信があったのにまちがえた問題は、ここで直すといちばん記憶に残るよ。明日もう一度出すね。</p>':`<p class="gm">${pick(GROW)}</p>`;
  // 間違えたとき：見せるのは「正解・図・一言」だけ。くわしい説明・ハマりポイント・レッスンは「くわしく」をタップしたら（苦手教科モードでは開いておく）
  const one=hp?`<p class="pitone">✓ ${esc(hp.check)}</p>`:gm,lessonB=run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'',
