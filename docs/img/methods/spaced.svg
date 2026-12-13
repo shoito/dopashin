@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">間隔反復（分散学習）</title>
+<desc id="d">忘れかけた頃にもう一度思い出す。ドパシンでは、今日のクエストがちょうどいい日に出し直す。根拠：Cepeda ら 2006・Dunlosky ら 2013</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e6ebf5"/>
+<rect x="14" y="16" width="83" height="24" rx="12" fill="#1f2f57"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">記憶に残す</text>
+<g transform="translate(0,4)"><path d="M18 70 L18 200 L156 200" fill="none" stroke="#8a97b3" stroke-width="2"/>
+<path d="M20 80 Q32 150 44 160 L44 80 Q62 140 78 150 L78 80 Q102 125 124 132 L124 80 Q140 100 156 104" fill="none" stroke="#1f2f57" stroke-width="3"/>
+<g fill="#f2b632"><circle cx="44" cy="80" r="6"/><circle cx="78" cy="80" r="6"/><circle cx="124" cy="80" r="6"/></g>
+<text x="44" y="222" text-anchor="middle" style="font-size:13px">1日</text><text x="78" y="222" text-anchor="middle" style="font-size:13px">2日</text><text x="124" y="222" text-anchor="middle" style="font-size:13px">4日…</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">間隔反復</text>
+<text x="312" y="56" style="font-size:15px;fill:#4a5878">分散学習</text>
+<rect x="508" y="20" width="74" height="26" rx="13" fill="#f2b632"/><text x="545" y="38" text-anchor="middle" style="font-size:14px;font-weight:800">効果大</text>
+<text x="194" y="96" style="font-size:20px">忘れかけた頃に</text><text x="194" y="124" style="font-size:20px">もう一度思い出す</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e6ebf5"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#1f2f57">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">今日のクエストが</text><text x="194" y="224" style="font-size:19px;font-weight:700">ちょうどいい日に出し直す</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Cepeda ら 2006・Dunlosky ら 2013</text>
+</svg>

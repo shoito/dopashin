@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">書く・声に出す（再生・産出効果）</title>
+<desc id="d">選ぶより書くほうが、声に出すほうが覚える。ドパシンでは、覚えてきたら選択肢を消して入力。英語は話して練習。根拠：Kang ら 2007・MacLeod ら 2010</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e6ebf5"/>
+<rect x="14" y="16" width="83" height="24" rx="12" fill="#1f2f57"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">記憶に残す</text>
+<g transform="translate(0,4)"><rect x="22" y="66" width="126" height="30" rx="8" fill="#fff" stroke="#8a97b3"/><rect x="22" y="104" width="126" height="30" rx="8" fill="#fff" stroke="#8a97b3"/>
+<path d="M18 78 L152 122" stroke="#d9435a" stroke-width="3"/>
+<rect x="22" y="152" width="126" height="40" rx="8" fill="#fff" stroke="#1f2f57" stroke-width="3"/><path d="M40 162 v20" stroke="#1f2f57" stroke-width="3"/>
+<path d="M118 196 l22 -40 8 4 -22 40 -10 4z" fill="#f2b632" stroke="#1f2f57" stroke-width="2"/>
+<path d="M30 214 q10 -10 20 0 t20 0 t20 0" fill="none" stroke="#1f2f57" stroke-width="2"/><text x="100" y="220" style="font-size:13px">声に出す</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">書く・声に出す</text>
+<text x="393" y="56" style="font-size:15px;fill:#4a5878">再生・産出効果</text>
+
+<text x="194" y="96" style="font-size:20px">選ぶより書くほうが、</text><text x="194" y="124" style="font-size:20px">声に出すほうが覚える</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e6ebf5"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#1f2f57">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">覚えてきたら選択肢を消して</text><text x="194" y="224" style="font-size:19px;font-weight:700">入力。英語は話して練習</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Kang ら 2007・MacLeod ら 2010</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">まちがい例から学ぶ</title>
+<desc id="d">まちがった答えのどこが違うかを見つける。ドパシンでは、誤答に「罠」の名前、ハマりポイントの見破り。根拠：Große &amp; Renkl 2007・Adams ら 2014</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#fbe5e8"/>
+<rect x="14" y="16" width="109" height="24" rx="12" fill="#d9435a"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">間違いから学ぶ</text>
+<g transform="translate(0,4)"><rect x="22" y="72" width="126" height="120" rx="10" fill="#fff" stroke="#1f2f57" stroke-width="2"/>
+<text x="34" y="104" style="font-size:16px;font-weight:700">x + 5 = 12</text><text x="34" y="138" style="font-size:16px;font-weight:700">x = 12 + 5</text>
+<path d="M32 132 h104" stroke="#d9435a" stroke-width="2" opacity=".8"/><text x="34" y="172" style="font-size:16px;font-weight:700;fill:#2f9e5b">x = 12 − 5</text>
+<circle cx="126" cy="196" r="20" fill="none" stroke="#1f2f57" stroke-width="4"/><path d="M140 210 l14 14" stroke="#1f2f57" stroke-width="6" stroke-linecap="round"/></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">まちがい例から学ぶ</text>
+
+
+<text x="194" y="96" style="font-size:20px">まちがった答えの</text><text x="194" y="124" style="font-size:20px">どこが違うかを見つける</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#fbe5e8"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#d9435a">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">誤答に「罠」の名前、</text><text x="194" y="224" style="font-size:19px;font-weight:700">ハマりポイントの見破り</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Große &amp; Renkl 2007・Adams ら 2014</text>
+</svg>

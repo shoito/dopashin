@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">想起練習（テスト効果）</title>
+<desc id="d">見直すより、自分で思い出すほうが残る。ドパシンでは、すべてを「問題に答える」形で練習する。根拠：Dunlosky ら 2013</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e6ebf5"/>
+<rect x="14" y="16" width="83" height="24" rx="12" fill="#1f2f57"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">記憶に残す</text>
+<g transform="translate(0,4)"><rect x="30" y="70" width="110" height="80" rx="12" fill="#fff" stroke="#1f2f57" stroke-width="3"/><text x="85" y="126" text-anchor="middle" style="font-size:48px;font-weight:800;fill:#1f2f57">?</text>
+<path d="M85 160 v22" stroke="#1f2f57" stroke-width="3"/><path d="M78 176 l7 9 7-9" fill="none" stroke="#1f2f57" stroke-width="3"/>
+<circle cx="85" cy="212" r="20" fill="#f2b632"/><text x="85" y="221" text-anchor="middle" style="font-size:24px;font-weight:800;fill:#1f2f57">!</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">想起練習</text>
+<text x="312" y="56" style="font-size:15px;fill:#4a5878">テスト効果</text>
+<rect x="508" y="20" width="74" height="26" rx="13" fill="#f2b632"/><text x="545" y="38" text-anchor="middle" style="font-size:14px;font-weight:800">効果大</text>
+<text x="194" y="96" style="font-size:20px">見直すより、自分で</text><text x="194" y="124" style="font-size:20px">思い出すほうが残る</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e6ebf5"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#1f2f57">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">すべてを「問題に答える」</text><text x="194" y="224" style="font-size:19px;font-weight:700">形で練習する</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Dunlosky ら 2013</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">インターリーブ（交互練習）</title>
+<desc id="d">単元をまぜて解くと、解き方を選ぶ力がつく。ドパシンでは、今日のクエストはいろいろな単元をまぜて出す。根拠：Rohrer ら 2020（中1数学）</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e6ebf5"/>
+<rect x="14" y="16" width="83" height="24" rx="12" fill="#1f2f57"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">記憶に残す</text>
+<g transform="translate(0,4)"><text x="18" y="84" style="font-size:13px;fill:#4a5878">まとめて</text>
+<rect x="18" y="92" width="20" height="28" rx="5" fill="#1f2f57"/><text x="28" y="111" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">A</text><rect x="41" y="92" width="20" height="28" rx="5" fill="#1f2f57"/><text x="51" y="111" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">A</text><rect x="64" y="92" width="20" height="28" rx="5" fill="#1f2f57"/><text x="74" y="111" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">A</text><rect x="87" y="92" width="20" height="28" rx="5" fill="#f2b632"/><text x="97" y="111" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#1f2f57">B</text><rect x="110" y="92" width="20" height="28" rx="5" fill="#f2b632"/><text x="120" y="111" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#1f2f57">B</text><rect x="133" y="92" width="20" height="28" rx="5" fill="#2f9e5b"/><text x="143" y="111" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">C</text>
+<text x="18" y="160" style="font-size:13px;fill:#4a5878;font-weight:700">まぜて</text>
+<rect x="18" y="168" width="20" height="28" rx="5" fill="#1f2f57"/><text x="28" y="187" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">A</text><rect x="41" y="168" width="20" height="28" rx="5" fill="#2f9e5b"/><text x="51" y="187" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">C</text><rect x="64" y="168" width="20" height="28" rx="5" fill="#f2b632"/><text x="74" y="187" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#1f2f57">B</text><rect x="87" y="168" width="20" height="28" rx="5" fill="#1f2f57"/><text x="97" y="187" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">A</text><rect x="110" y="168" width="20" height="28" rx="5" fill="#2f9e5b"/><text x="120" y="187" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">C</text><rect x="133" y="168" width="20" height="28" rx="5" fill="#f2b632"/><text x="143" y="187" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#1f2f57">B</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">インターリーブ</text>
+<text x="393" y="56" style="font-size:15px;fill:#4a5878">交互練習</text>
+
+<text x="194" y="96" style="font-size:20px">単元をまぜて解くと、</text><text x="194" y="124" style="font-size:20px">解き方を選ぶ力がつく</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e6ebf5"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#1f2f57">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">今日のクエストは</text><text x="194" y="224" style="font-size:19px;font-weight:700">いろいろな単元をまぜて出す</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Rohrer ら 2020（中1数学）</text>
+</svg>

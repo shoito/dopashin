@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">土台から固める（完全習得学習）</title>
+<desc id="d">前の内容がわかってから次へ進む。ドパシンでは、つまずき診断と自動さかのぼり。根拠：Bloom 1968・Kulik ら 1990</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#fff4d6"/>
+<rect x="14" y="16" width="122" height="24" rx="12" fill="#f2b632"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#1f2f57">わかるようにする</text>
+<g transform="translate(0,4)"><rect x="30" y="170" width="110" height="34" rx="6" fill="#f2b632" stroke="#1f2f57" stroke-width="2"/><text x="85" y="193" text-anchor="middle" style="font-size:14px;font-weight:700">土台</text>
+<rect x="46" y="130" width="78" height="34" rx="6" fill="#fff" stroke="#1f2f57" stroke-width="2"/><rect x="62" y="90" width="46" height="34" rx="6" fill="#fff" stroke="#1f2f57" stroke-width="2"/>
+<path d="M150 186 V104" stroke="#2f9e5b" stroke-width="4"/><path d="M143 112 l7 -10 7 10" fill="none" stroke="#2f9e5b" stroke-width="4"/></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">土台から固める</text>
+<text x="393" y="56" style="font-size:15px;fill:#4a5878">完全習得学習</text>
+
+<text x="194" y="96" style="font-size:20px">前の内容がわかってから</text><text x="194" y="124" style="font-size:20px">次へ進む</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#fff4d6"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#b07d00">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">つまずき診断と</text><text x="194" y="224" style="font-size:19px;font-weight:700">自動さかのぼり</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Bloom 1968・Kulik ら 1990</text>
+</svg>

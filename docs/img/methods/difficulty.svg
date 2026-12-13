@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">ちょうどいい難しさ（望ましい困難）</title>
+<desc id="d">少し手ごたえがあるほうが記憶に残る。ドパシンでは、正答率が8割前後になるよう問題を自動で調整。根拠：Bjork &amp; Bjork 2011・Wilson ら 2019</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e3f4ea"/>
+<rect x="14" y="16" width="109" height="24" rx="12" fill="#2f9e5b"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">続ける・やる気</text>
+<g transform="translate(0,4)"><path d="M24 160 A61 61 0 0 1 146 160" fill="none" stroke="#d8deea" stroke-width="16"/>
+<path d="M108 109 A61 61 0 0 1 134 128" fill="none" stroke="#2f9e5b" stroke-width="16"/>
+<path d="M85 160 L118 120" stroke="#1f2f57" stroke-width="4" stroke-linecap="round"/><circle cx="85" cy="160" r="6" fill="#1f2f57"/>
+<text x="24" y="186" style="font-size:12px;fill:#4a5878">むずかしい</text><text x="146" y="186" text-anchor="end" style="font-size:12px;fill:#4a5878">かんたん</text>
+<text x="85" y="216" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2f9e5b">正答率 8割前後</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">ちょうどいい難しさ</text>
+<text x="447" y="56" style="font-size:15px;fill:#4a5878">望ましい困難</text>
+
+<text x="194" y="96" style="font-size:20px">少し手ごたえがあるほうが</text><text x="194" y="124" style="font-size:20px">記憶に残る</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e3f4ea"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#2f9e5b">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">正答率が8割前後になるよう</text><text x="194" y="224" style="font-size:19px;font-weight:700">問題を自動で調整</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Bjork &amp; Bjork 2011・Wilson ら 2019</text>
+</svg>

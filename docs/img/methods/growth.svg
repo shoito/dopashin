@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">のびると知る（グロースマインドセット）</title>
+<desc id="d">能力は練習でのびる、と知ると挑戦しやすい。ドパシンでは、まちがえたときの声かけ、過程をほめる。根拠：Yeager ら 2019・Sisk ら 2018（効果は小さめ）</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e3f4ea"/>
+<rect x="14" y="16" width="109" height="24" rx="12" fill="#2f9e5b"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">続ける・やる気</text>
+<g transform="translate(0,4)"><path d="M20 196 H150" stroke="#8a97b3" stroke-width="2"/>
+<ellipse cx="38" cy="190" rx="9" ry="6" fill="#b07d00"/>
+<path d="M85 196 V170" stroke="#2f9e5b" stroke-width="3"/><path d="M85 178 q-12 -4 -14 -14 q12 2 14 14z M85 174 q12 -4 14 -14 q-12 2 -14 14z" fill="#2f9e5b"/>
+<path d="M132 196 V110" stroke="#2f9e5b" stroke-width="4"/><path d="M132 160 q-22 -6 -24 -24 q20 4 24 24z M132 140 q22 -6 24 -24 q-20 4 -24 24z M132 118 q-16 -6 -16 -22 q16 6 16 22z" fill="#2f9e5b"/>
+<path d="M50 150 q30 -40 70 -60" fill="none" stroke="#f2b632" stroke-width="3" stroke-dasharray="5 5"/></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">のびると知る</text>
+<text x="366" y="56" style="font-size:15px;fill:#4a5878">グロースマインドセット</text>
+
+<text x="194" y="96" style="font-size:20px">能力は練習でのびる、と</text><text x="194" y="124" style="font-size:20px">知ると挑戦しやすい</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e3f4ea"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#2f9e5b">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">まちがえたときの声かけ、</text><text x="194" y="224" style="font-size:19px;font-weight:700">過程をほめる</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Yeager ら 2019・Sisk ら 2018（効果は小さめ）</text>
+</svg>

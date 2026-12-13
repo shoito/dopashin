@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">ことばと図（二重符号化）</title>
+<desc id="d">説明と図をいっしょに見るとわかりやすい。ドパシンでは、図解、コマ送りの解説、ショート。根拠：Mayer 2009</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#fff4d6"/>
+<rect x="14" y="16" width="122" height="24" rx="12" fill="#f2b632"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#1f2f57">わかるようにする</text>
+<g transform="translate(0,4)"><rect x="20" y="78" width="60" height="70" rx="8" fill="#fff" stroke="#1f2f57" stroke-width="2"/><path d="M30 96h40M30 110h40M30 124h28" stroke="#8a97b3" stroke-width="4" stroke-linecap="round"/>
+<text x="92" y="122" text-anchor="middle" style="font-size:24px;font-weight:800">+</text>
+<rect x="104" y="78" width="50" height="70" rx="8" fill="#fff" stroke="#1f2f57" stroke-width="2"/><path d="M110 128 L122 104 L134 118 L148 92" fill="none" stroke="#f2b632" stroke-width="4"/>
+<path d="M85 160 v18" stroke="#1f2f57" stroke-width="3"/><path d="M78 172 l7 9 7-9" fill="none" stroke="#1f2f57" stroke-width="3"/>
+<circle cx="85" cy="208" r="18" fill="#f2b632"/><text x="85" y="215" text-anchor="middle" style="font-size:20px;font-weight:800">!</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">ことばと図</text>
+<text x="339" y="56" style="font-size:15px;fill:#4a5878">二重符号化</text>
+
+<text x="194" y="96" style="font-size:20px">説明と図をいっしょに</text><text x="194" y="124" style="font-size:20px">見るとわかりやすい</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#fff4d6"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#b07d00">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">図解、コマ送りの解説、</text><text x="194" y="224" style="font-size:19px;font-weight:700">ショート</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Mayer 2009</text>
+</svg>

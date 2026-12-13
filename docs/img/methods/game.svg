@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">ゲームのしかけ（ゲーミフィケーション）</title>
+<desc id="d">点数・レベル・ごほうびで続けやすくなる。ドパシンでは、XP・コンボ・ボス戦・相棒・今日のミッション。根拠：Sailer &amp; Homner 2020（効果は小〜中）</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e3f4ea"/>
+<rect x="14" y="16" width="109" height="24" rx="12" fill="#2f9e5b"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">続ける・やる気</text>
+<g transform="translate(0,4)"><rect x="22" y="84" width="126" height="22" rx="11" fill="#d8deea"/><rect x="22" y="84" width="84" height="22" rx="11" fill="#f2b632"/><text x="30" y="100" style="font-size:13px;font-weight:800">XP</text>
+<path d="M60 128 h50 v26 q0 26 -25 26 q-25 0 -25 -26z" fill="#f2b632" stroke="#1f2f57" stroke-width="2"/><path d="M60 136 h-12 q0 18 14 20 M110 136 h12 q0 18 -14 20" fill="none" stroke="#1f2f57" stroke-width="2"/>
+<rect x="74" y="180" width="22" height="10" fill="#1f2f57"/><rect x="64" y="190" width="42" height="10" rx="3" fill="#1f2f57"/>
+<text x="140" y="140" style="font-size:20px;fill:#f2b632">★</text><text x="20" y="150" style="font-size:16px;fill:#f2b632">★</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">ゲームのしかけ</text>
+<text x="393" y="56" style="font-size:15px;fill:#4a5878">ゲーミフィケーション</text>
+
+<text x="194" y="96" style="font-size:20px">点数・レベル・ごほうびで</text><text x="194" y="124" style="font-size:20px">続けやすくなる</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e3f4ea"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#2f9e5b">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">XP・コンボ・ボス戦・</text><text x="194" y="224" style="font-size:19px;font-weight:700">相棒・今日のミッション</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Sailer &amp; Homner 2020（効果は小〜中）</text>
+</svg>

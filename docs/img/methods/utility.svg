@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="t d">
+<title id="t">何に使えるか（有用性の気づき）</title>
+<desc id="d">生活とのつながりに気づくとやる気が続く。ドパシンでは、「どこで使う？」と「きみなら何に使えそう？」。根拠：Hulleman &amp; Harackiewicz 2009</desc>
+<style>text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}</style>
+<rect x="1" y="1" width="598" height="258" rx="20" fill="#fff" stroke="#d8deea" stroke-width="2"/>
+<path d="M21 1 H170 V259 H21 Q1 259 1 239 V21 Q1 1 21 1z" fill="#e3f4ea"/>
+<rect x="14" y="16" width="109" height="24" rx="12" fill="#2f9e5b"/>
+<text x="23" y="33" style="font-size:13px;font-weight:700;fill:#fff">続ける・やる気</text>
+<g transform="translate(0,4)"><rect x="20" y="96" width="50" height="62" rx="6" fill="#fff" stroke="#1f2f57" stroke-width="2"/><path d="M45 96 v62" stroke="#1f2f57" stroke-width="2"/>
+<text x="45" y="178" text-anchor="middle" style="font-size:12px">教科書</text>
+<path d="M76 127 h18" stroke="#1f2f57" stroke-width="3" stroke-dasharray="4 3"/><path d="M90 120 l7 7 -7 7" fill="none" stroke="#1f2f57" stroke-width="3"/>
+<circle cx="125" cy="127" r="28" fill="#fff" stroke="#1f2f57" stroke-width="2"/><path d="M99 127 h52 M125 99 q-16 28 0 56 q16 -28 0 -56" fill="none" stroke="#2f9e5b" stroke-width="2"/>
+<text x="125" y="178" text-anchor="middle" style="font-size:12px">くらし</text></g>
+<text x="194" y="56" style="font-size:27px;font-weight:800">何に使えるか</text>
+<text x="366" y="56" style="font-size:15px;fill:#4a5878">有用性の気づき</text>
+
+<text x="194" y="96" style="font-size:20px">生活とのつながりに</text><text x="194" y="124" style="font-size:20px">気づくとやる気が続く</text>
+<rect x="194" y="148" width="104" height="24" rx="12" fill="#e3f4ea"/><text x="206" y="165" style="font-size:13px;font-weight:700;fill:#2f9e5b">ドパシンでは</text>
+<text x="194" y="198" style="font-size:19px;font-weight:700">「どこで使う？」と</text><text x="194" y="224" style="font-size:19px;font-weight:700">「きみなら何に使えそう？」</text>
+<text x="582" y="246" text-anchor="end" style="font-size:12px;fill:#8a97b3">Hulleman &amp; Harackiewicz 2009</text>
+</svg>
