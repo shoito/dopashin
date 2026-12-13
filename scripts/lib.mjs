@@ -141,7 +141,7 @@ function wazaOf(course, subject) {
   const p = `content/${course}/waza.json`;
   if (!existsSync(join(ROOT, p))) return null;
   const all = json(p), s = all.subjects[subject];
-  return s ? { fmt: s.fmt, tips: s.tips, common: all.common, src: all.src } : null;
+  return s ? { fmt: s.fmt, vis: s.vis, tips: s.tips, common: all.common, src: all.src, time: all.time, points: all.points } : null;
 }
 
 // content/subjects.json：5教科それぞれが「どんな教科か」（積み上げ型など）。教科の画面で子ども向けに見せる

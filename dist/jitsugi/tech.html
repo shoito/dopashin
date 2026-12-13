@@ -469,6 +469,13 @@ p.back{color:#9a5a00;font-weight:800}
 body.noscroll{overflow:hidden}
 .shstage{box-shadow:none!important;border-radius:0}
 .wz{font-size:15px;margin:14px 0 4px}.steps2 li{margin-bottom:6px}
+.wzf .wzhd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:900;font-size:17px}.wzf .wzhd>span:first-child{flex:1 1 100%}
+.wzch{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:2px 12px 2px 4px;font-size:16px}.wzch .wzi{width:30px;height:30px}.wzch:last-child{padding-left:12px}
+.wzbar{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:10px 0 4px;box-shadow:inset 0 0 0 2px #0002}.wzbar i{display:grid;place-items:center;color:#fff;font-style:normal}.wzbar b{font-size:16px;text-shadow:0 1px 2px #0005}
+.wzlab{display:flex;gap:6px;font-size:13px;font-weight:700}.wzlab span{display:flex;gap:4px;align-items:baseline;min-width:0}.wzlab em{width:10px;height:10px;border-radius:3px;flex:none;align-self:center}
+.wztiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:10px 0 4px}.wztiles span{display:grid;place-items:center;min-height:44px;border-radius:12px;color:#fff;font-weight:900;text-shadow:0 1px 2px #0005;text-align:center;padding:4px}
+.wzl{display:grid;gap:10px}.wzr{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+.wzr .wzi{width:60px;height:60px;background:var(--soft);border-radius:14px;padding:4px}.wzr b{display:block;font-size:16px}.wzr span{display:block;font-size:13px;color:var(--mut);font-weight:700;line-height:1.55}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -1480,8 +1487,37 @@ function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#l
 function mockTime(){if(!run||!run.mt||!run.card||!run.t0)return;const w=run.card.w;run.mt[w]=(run.mt[w]||0)+(Date.now()-run.t0);run.t0=0}
 // 実戦模試で今の問題をとばして、最後に回す（同じ問題のまま）
 function laterQ(){if(!run||run.mode!=='mock'||run.lock||run.done)return;mockTime();run.saved[run.card.k]=run.q;run.queue.push(run.card);run.skip++;next()}
-function wazaHtml(){const z=CONFIG.waza;if(!z)return'';const li=a=>a.map(([h,s])=>`<li><b>${esc(h)}</b><br>${esc(s)}</li>`).join('');
- return`<h3>🎯 本番のワザ</h3><div class="tcard exam"><h3>茨城県の入試：${esc(CONFIG.subjName)}</h3><p>${esc(z.fmt)}</p></div><h3 class="wz">${esc(CONFIG.subjName)}のワザ</h3><ol class="steps2">${li(z.tips)}</ol><h3 class="wz">どの教科でも使えるワザ</h3><ol class="steps2">${li(z.common)}</ol><button class="go" id="mockGo">実戦模試で「あとで解く」を試す</button><p class="note" style="margin-top:10px"><a href="../quest.html#s6">解く順番ゲーム・ミス探しで体験する（成績アップ・クエスト）</a></p><p class="note">${esc(z.src)}</p>`}
+// 本番のワザの絵（64×64）。content/juken/waza.json の3つ目の値で選ぶ
+const WZI=(()=>{const K='var(--ink)',P='var(--card)',Y='var(--yama)',R='var(--beni)',G='var(--take)',B='#5b8def',s=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+ const page=(x,y,w,h,f=P)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" ${s}/>`,ln=(x,y,w)=>`<path d="M${x} ${y}h${w}" ${s} opacity=".45"/>`;
+ return{
+ look:`${page(6,14,20,30)}${page(22,10,20,30)}${page(38,14,20,30)}<ellipse cx="32" cy="52" rx="15" ry="8" fill="${P}" ${s}/><circle cx="32" cy="52" r="4" fill="${K}"/>`,
+ skip:`${page(4,36,18,20,R)}<text x="13" y="51" text-anchor="middle" style="font:800 13px sans-serif;fill:#fff">?</text><path d="M13 32Q30 4 50 30" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/><path d="M44 27l6 6 3-8" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${page(41,36,18,20,G)}<path d="M45 46l3 3 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+ write:`${page(8,8,34,48)}${ln(14,20,22)}${ln(14,30,18)}${ln(14,40,14)}<path d="M40 52l14-26 6 3-14 26-7 2z" fill="${Y}" ${s}/>`,
+ check:`${page(12,10,40,46)}<rect x="24" y="6" width="16" height="8" rx="2" fill="${K}"/>${[20,30,40].map(y=>`<path d="M18 ${y+2}l3 3 6-7" fill="none" stroke="${G}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${ln(31,y+2,15)}`).join('')}`,
+ sleep:`<path d="M40 8a20 20 0 1 0 16 30 16 16 0 1 1-16-30z" fill="${Y}" ${s}/><text x="10" y="22" style="font:800 13px sans-serif;fill:${B}">Z</text><text x="18" y="12" style="font:800 10px sans-serif;fill:${B}">z</text>`,
+ calc:`${page(12,6,40,52)}<rect x="17" y="11" width="30" height="12" rx="2" fill="${G}"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${17+c*11}" y="${28+r*9}" width="8" height="6" rx="1.5" fill="${r===2&&c===2?R:K}" opacity="${r===2&&c===2?1:.5}"/>`).join('')).join('')}`,
+ last:`${[0,1,2,3].map(k=>`<rect x="${6+k*13}" y="${46-k*10}" width="13" height="${12+k*10}" fill="${k===3?R:B}" ${s}/>`).join('')}<text x="51" y="30" text-anchor="middle" style="font:800 13px sans-serif;fill:#fff">?</text>`,
+ steps:`${page(10,6,44,52)}<text x="16" y="20" style="font:800 10px sans-serif;fill:${K}">3x+2=8</text><path d="M32 23v5" ${s}/><text x="20" y="38" style="font:800 10px sans-serif;fill:${K}">3x=6</text><path d="M32 41v5" ${s}/><text x="22" y="54" style="font:800 10px sans-serif;fill:${R}">x=2</text>`,
+ listen:`<path d="M12 40v-10a20 20 0 0 1 40 0v10" fill="none" ${s}/><rect x="8" y="36" width="12" height="18" rx="5" fill="${B}" ${s}/><rect x="44" y="36" width="12" height="18" rx="5" fill="${B}" ${s}/><path d="M26 30q6-6 12 0M23 24q9-10 18 0" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>`,
+ clock:`<circle cx="32" cy="34" r="22" fill="${P}" ${s}/><path d="M32 34V20M32 34l10 6" ${s}/><path d="M32 34 L32 12 A22 22 0 0 1 51 45 Z" fill="${Y}" opacity=".5"/><rect x="27" y="6" width="10" height="6" rx="2" fill="${K}"/>`,
+ abc:`${page(8,10,48,40)}<text x="32" y="36" text-anchor="middle" style="font:800 16px sans-serif;fill:${B}">I am…</text><path d="M14 56h36" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`,
+ kanji:`<rect x="10" y="10" width="44" height="44" rx="6" fill="${P}" ${s}/><path d="M32 10v44M10 32h44" stroke="${K}" stroke-width="1.5" stroke-dasharray="3 3" opacity=".5"/><text x="32" y="43" text-anchor="middle" style="font:800 28px serif;fill:${R}">漢</text>`,
+ pen:`${page(8,8,48,48)}${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<rect x="${13+c*8}" y="${13+r*8}" width="6" height="6" fill="none" stroke="${G}" stroke-width="1.2"/>`).join('')).join('')}<path d="M44 58l12-22 5 3-12 22-6 2z" fill="${Y}" ${s}/>`,
+ read:`<text x="14" y="26" style="font:800 22px sans-serif;fill:${R}">?</text><path d="M24 18h8" ${s}/><path d="M28 14l5 4-5 4" fill="none" ${s}/><path d="M10 34q11-5 22 0v20q-11-5-22 0z" fill="${P}" ${s}/><path d="M32 34q11-5 22 0v20q-11-5-22 0z" fill="${P}" ${s}/><circle cx="46" cy="18" r="8" fill="none" ${s}/><path d="M52 24l6 6" ${s}/>`,
+ reason:`<circle cx="22" cy="26" r="13" fill="${Y}" ${s}/><rect x="16" y="39" width="12" height="7" rx="2" fill="${K}"/><path d="M36 22h20M36 32h16M36 42h18" ${s} opacity=".5"/><text x="46" y="16" text-anchor="middle" style="font:800 10px sans-serif;fill:${R}">なぜ</text>`,
+ unit:`<rect x="6" y="24" width="52" height="16" rx="3" fill="${Y}" ${s}/>${[0,1,2,3,4,5,6,7,8].map(k=>`<path d="M${12+k*5.5} 24v${k%2?5:9}" stroke="${K}" stroke-width="2"/>`).join('')}<text x="32" y="56" text-anchor="middle" style="font:800 13px sans-serif;fill:${R}">g・cm³</text>`,
+ flask:`<path d="M24 8h16M27 8v16L12 52a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L37 24V8" fill="${P}" ${s}/><path d="M17 44h30l5 8a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="${B}" opacity=".7"/><circle cx="28" cy="38" r="2.5" fill="${B}"/><circle cx="36" cy="32" r="2" fill="${B}"/>`,
+ graph:`<rect x="8" y="8" width="48" height="48" rx="4" fill="${P}" ${s}/><path d="M14 16h26" stroke="${R}" stroke-width="4" stroke-linecap="round"/>${[[16,22],[27,14],[38,28]].map(([x,h])=>`<rect x="${x}" y="${50-h}" width="8" height="${h}" fill="${B}" ${s} stroke-width="2"/>`).join('')}<path d="M14 50h36" ${s}/>`,
+ quote:`${page(8,8,40,48)}<rect x="13" y="17" width="22" height="7" rx="2" fill="${Y}"/>${ln(14,20,26)}${ln(14,32,28)}<rect x="13" y="39" width="18" height="7" rx="2" fill="${Y}"/>${ln(14,42,24)}<path d="M44 40l14 10-14 10z" fill="${G}" ${s}/>`,
+ mark:`${page(8,10,48,44)}<text x="14" y="28" style="font:800 11px sans-serif;fill:${K}">記号で</text><path d="M13 32h34" stroke="${R}" stroke-width="3" stroke-linecap="round"/><text x="14" y="47" style="font:800 11px sans-serif;fill:${K}">漢字で</text><path d="M13 51h34" stroke="${R}" stroke-width="3" stroke-linecap="round"/>`
+ }})();
+const wzI=n=>`<svg class="wzi" viewBox="0 0 64 64" aria-hidden="true">${WZI[n]||WZI.check}</svg>`;
+const WZC=['var(--beni)','#5b8def','var(--take)','var(--yama)'];
+function wazaVis(z){const v=z.vis||{};if(v.parts){const tot=v.parts.reduce((a,p)=>a+p[1],0);return`<div class="wzbar">${v.parts.map((p,i)=>`<i style="flex:${p[1]};background:${WZC[i%4]}"><b>${p[1]}${esc(v.by)}</b></i>`).join('')}</div><div class="wzlab">${v.parts.map((p,i)=>`<span style="flex:${p[1]}"><em style="background:${WZC[i%4]}"></em>${esc(p[0])}</span>`).join('')}</div>`}
+ if(v.tiles)return`<div class="wztiles" style="grid-template-columns:repeat(${v.tiles.length},minmax(0,1fr))">${v.tiles.map((t,i)=>`<span style="background:${WZC[i%4]}">${esc(t)}</span>`).join('')}</div>`;return''}
+function wazaHtml(){const z=CONFIG.waza;if(!z)return'';const li=a=>`<div class="wzl">${a.map(([h,s,ic])=>`<div class="wzr">${wzI(ic)}<div><b>${esc(h)}</b><span>${esc(s)}</span></div></div>`).join('')}</div>`;
+ return`<h3>🎯 本番のワザ</h3><div class="tcard exam wzf"><div class="wzhd"><span>茨城県の入試：${esc(CONFIG.subjName)}</span><span class="wzch">${wzI('clock')}<b>${z.time}分</b></span><span class="wzch"><b>${z.points}点</b></span></div>${wazaVis(z)}<p>${esc(z.fmt)}</p></div><h3 class="wz">${esc(CONFIG.subjName)}のワザ</h3>${li(z.tips)}<h3 class="wz">どの教科でも使えるワザ</h3>${li(z.common)}<button class="go" id="mockGo">実戦模試で「あとで解く」を試す</button><p class="note" style="margin-top:10px"><a href="../quest.html#s6">解く順番ゲーム・ミス探しで体験する（成績アップ・クエスト）</a></p><p class="note">${esc(z.src)}</p>`}
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
 // ---------- この教科ってどんな教科？（content/subjects.json） ----------
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える

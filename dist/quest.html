@@ -238,15 +238,26 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
 .waza svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:12px}
 .waza svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;fill:var(--ink);stroke:none}
 .waza p{margin:0;font-size:15px}
-.sub6{margin-top:38px;font-size:clamp(22px,3vw,28px)}
+.sub6{margin-top:38px;font-size:clamp(22px,3vw,28px);display:flex;align-items:center;gap:10px}
+.sub6 svg{width:44px;height:44px;flex:none}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.w3 a{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:800;font-family:"M PLUS Rounded 1c";text-align:center;padding:12px 8px}
+.w3 svg{width:100%;max-width:150px;height:auto}
+.w3 span{font-size:clamp(14px,2.2vw,18px)}
+.dq .tb{display:block;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;margin-top:4px}
+.dq .tb i{display:block;height:100%;border-radius:5px}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.c4 div{display:grid;justify-items:center;gap:4px;background:var(--panel);border:3px solid var(--ink);border-radius:14px;padding:8px 4px;font-weight:800;font-size:14px;text-align:center}
+.c4 svg{width:100%;max-width:64px;height:auto}
 </style>
 <section class="band" id="s6" style="background:var(--soft)">
   <div class="wrap">
     <span class="tag">STAGE 6</span>
     <h2><span class="p">本番のワザ：</span><span class="p">同じ実力でも、</span><span class="p">点が変わる</span></h2>
     <p>テストの点は、覚えた量だけでは決まらない。<b>解く順番・見直し・前日の過ごし方</b>で、同じ実力でも点が変わる。3つのワザを試してみよう。</p>
+    <div class="w3" id="w3"></div>
 
-    <h3 class="sub6">ワザ1　解ける問題から解く</h3>
+    <h3 class="sub6" id="wz1"><svg viewBox="0 0 120 100" data-ic="order"></svg>ワザ1　解ける問題から解く</h3>
     <div class="two" style="margin-top:6px">
       <div>
         <p>数学のテスト、50分。全部ちゃんと解くと62分かかる。<b>どの順番で解く？</b>大問をタップして順番を決めてスタート。</p>
@@ -263,10 +274,11 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
       </div>
     </div>
 
-    <h3 class="sub6">ワザ2　見直しは「ミスのクセ」を探す</h3>
+    <h3 class="sub6" id="wz2"><svg viewBox="0 0 120 100" data-ic="look"></svg>ワザ2　見直しは「ミスのクセ」を探す</h3>
     <div class="two" style="margin-top:6px">
       <div>
         <p>友だちの答案。<b>ケアレスミスが4つ</b>かくれている。あやしいと思う行をタップして、答え合わせしよう。</p>
+        <div class="c4" id="c4"></div>
         <p>見直しで「やっぱり違う」と思ったら、<b>理由があるなら答えを変えてOK</b>。大学生の答案を調べた研究では、書き直しのうち「×→○」が約半分、「○→×」は約4分の1だった。</p>
         <div class="chg">
           <div class="row" style="grid-template-columns:7em minmax(0,1fr) 3em;display:grid;gap:10px;align-items:center;font-weight:700"><span>×→○</span><div style="height:24px;border:3px solid var(--ink);border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:51%;background:var(--sky)"></i></div><span>51%</span></div>
@@ -280,7 +292,7 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;paint-order
       </div>
     </div>
 
-    <h3 class="sub6">ワザ3　前の晩と、始まる直前</h3>
+    <h3 class="sub6" id="wz3"><svg viewBox="0 0 120 100" data-ic="night"></svg>ワザ3　前の晩と、始まる直前</h3>
     <div class="waza" id="waza"></div>
   </div>
 </section>
@@ -461,7 +473,7 @@ drawTower();
 const DQ=[['大問1','計算',20,6,1],['大問2','小問いろいろ',20,9,2],['大問3','関数',20,12,3],['大問4','図形の証明',20,25,4],['大問5','資料の読み取り',20,10,2]];
 const DC=['#ffd23f','#ffb3a7','#9cc3ff','#c7b8ff','#a8e6c1'];
 let ord=[];
-const drawPaper=()=>{$('paper').innerHTML=DQ.map((d,i)=>{const k=ord.indexOf(i);return `<button class="dq ${k>=0?'sel':''}" data-i="${i}" style="border-left:10px solid ${DC[i]}"><span class="no">${k+1}</span><b>${d[0]} ${d[1]}</b><small>${d[2]}点・ちゃんと解くと${d[3]}分</small><small>むずかしさ ${'★'.repeat(d[4])}${'☆'.repeat(4-d[4])}</small></button>`}).join('')};
+const drawPaper=()=>{$('paper').innerHTML=DQ.map((d,i)=>{const k=ord.indexOf(i);return `<button class="dq ${k>=0?'sel':''}" data-i="${i}" style="border-left:10px solid ${DC[i]}"><span class="no">${k+1}</span><b>${d[0]} ${d[1]}</b><small>${d[2]}点・ちゃんと解くと${d[3]}分</small><small>むずかしさ ${'★'.repeat(d[4])}${'☆'.repeat(4-d[4])}</small><span class="tb"><i style="width:${d[3]/25*100}%;background:${DC[i]}"></i></span></button>`}).join('')};
 const runOrd=()=>{const o=ord.concat(DQ.map((_,i)=>i).filter(i=>!ord.includes(i)));let t=0,sc=0,done=0;const segs=[];
   for(const i of o){const d=DQ[i];if(t>=50)break;const use=Math.min(d[3],50-t);segs.push([i,use]);if(use===d[3]){sc+=d[2];done++}else sc+=Math.round(d[2]*use/d[3]*.5);t+=use}
   $('tl').innerHTML=segs.map(([i,u])=>`<i style="width:${u*2}%;background:${DC[i]}">${u>=6?DQ[i][0]:''}</i>`).join('')+'<span class="end" style="right:0"></span>';
@@ -495,6 +507,21 @@ const WZ=[['前の晩は、しっかり寝る','徹夜すると、その日に�
 ['記述は、空らんにしない','書いた中身によって、部分点がもらえることがある。空らんは必ず0点。分かるところまで書く。',`<rect x="20" y="20" width="90" height="70" rx="6" fill="#fff" stroke="${K6}" stroke-width="3" stroke-dasharray="6 5"/><text x="65" y="62" text-anchor="middle" style="fill:#ff5d5d;font-size:22px">0点</text><rect x="130" y="20" width="90" height="70" rx="6" fill="#fff" stroke="${K6}" stroke-width="3"/><path d="M142 40h66M142 56h52M142 72h40" stroke="${K6}" stroke-width="3" opacity=".5"/><text x="175" y="108" text-anchor="middle" style="font-size:13px">部分点かも</text>`],
 ['はじめに、全体を見る','始まったらまず全部のページをざっと見て、どこに時間がかかりそうか決めてから解く。',`${[0,1,2].map(k=>`<rect x="${30+k*64}" y="${24+k*6}" width="54" height="70" rx="5" fill="#fff" stroke="${K6}" stroke-width="3"/><path d="M${40+k*64} ${44+k*6}h34M${40+k*64} ${58+k*6}h26" stroke="${K6}" stroke-width="3" opacity=".4"/>`).join('')}<circle cx="200" cy="34" r="16" fill="#fff" stroke="${K6}" stroke-width="3"/><path d="M200 24v10l7 5" fill="none" stroke="${K6}" stroke-width="3" stroke-linecap="round"/>`]];
 $('waza').innerHTML=WZ.map(w=>`<div class="card"><svg viewBox="0 0 240 116" aria-hidden="true">${w[2]}</svg><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+
+/* stage 6 pictures */
+const QK='var(--ink)',QP='var(--panel)',QS=`stroke="${QK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+const QIC={
+ order:`<circle cx="30" cy="58" r="26" fill="${QP}" ${QS}/><path d="M30 58V40M30 58l12 8" ${QS}/><rect x="24" y="22" width="12" height="8" rx="2" fill="${QK}"/>${[['#ffd23f','1',62],['#a8e6c1','2',80],['#c7b8ff','3',98]].map(([c,n,x],k)=>`<rect x="${x-9}" y="${30+k*14}" width="20" height="26" rx="4" fill="${c}" ${QS} stroke-width="3"/><text x="${x+1}" y="${49+k*14}" text-anchor="middle" style="font:800 15px sans-serif;fill:#1b1838">${n}</text>`).join('')}`,
+ look:`<rect x="14" y="10" width="64" height="82" rx="6" fill="${QP}" ${QS}/>${[28,44,60,76].map(y=>`<path d="M26 ${y}h40" ${QS} stroke-width="3" opacity=".4"/>`).join('')}<circle cx="44" cy="44" r="12" fill="none" stroke="#ff5d5d" stroke-width="4"/><circle cx="82" cy="56" r="20" fill="#9cc3ff" fill-opacity=".45" ${QS}/><path d="M96 70l16 18" ${QS} stroke-width="7"/>`,
+ night:`<path d="M58 12a34 34 0 1 0 30 50 28 28 0 1 1-30-50z" fill="#ffd23f" ${QS}/><text x="18" y="30" style="font:800 18px sans-serif;fill:var(--sky)">Z</text><text x="30" y="16" style="font:800 13px sans-serif;fill:var(--sky)">z</text><path d="M84 94l22-40 9 5-22 40-11 3z" fill="#ff8a8a" ${QS} stroke-width="3"/>`
+};
+document.querySelectorAll('svg[data-ic]').forEach(e=>e.innerHTML=QIC[e.dataset.ic]);
+$('w3').innerHTML=[['wz1','order','解く順番'],['wz2','look','ミス探し'],['wz3','night','前の晩']].map(([id,ic,t],k)=>`<a class="card" href="#${id}"><svg viewBox="0 0 120 100" aria-hidden="true">${QIC[ic]}</svg><span>ワザ${k+1}<br>${t}</span></a>`).join('');
+const C4=[['名前',`<rect x="6" y="18" width="52" height="28" rx="6" fill="${QP}" ${QS} stroke-width="3"/><circle cx="16" cy="32" r="4" fill="${QK}"/><path d="M26 32h24" stroke="#ff5d5d" stroke-width="4" stroke-linecap="round"/>`],
+['符号',`<circle cx="32" cy="32" r="24" fill="${QP}" ${QS} stroke-width="3"/><text x="32" y="42" text-anchor="middle" style="font:800 28px sans-serif;fill:#ff5d5d">±</text>`],
+['〜でない',`<path d="M8 12h48v30H30l-10 10v-10H8z" fill="${QP}" ${QS} stroke-width="3"/><text x="32" y="33" text-anchor="middle" style="font:800 12px sans-serif;fill:${QK}">でない</text><path d="M14 38h36" stroke="#ff5d5d" stroke-width="3" stroke-linecap="round"/>`],
+['答え方',`<rect x="4" y="16" width="24" height="30" rx="5" fill="#ffd23f" ${QS} stroke-width="3"/><text x="16" y="38" text-anchor="middle" style="font:800 16px sans-serif;fill:#1b1838">ア</text><rect x="36" y="16" width="24" height="30" rx="5" fill="${QP}" ${QS} stroke-width="3"/><text x="48" y="37" text-anchor="middle" style="font:800 12px sans-serif;fill:${QK}">言葉</text>`]];
+$('c4').innerHTML=C4.map(([t,svg])=>`<div><svg viewBox="0 0 64 60" aria-hidden="true">${svg}</svg>${t}</div>`).join('');
 }
 </script>
 </body>
