@@ -1,6 +1,6 @@
 // すべての問題を何千回も作って、壊れた問題がないか確かめる
 import vm from 'node:vm';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { courses, subjectConfig, subjectScript, ROOT } from '../scripts/lib.mjs';
 const GAME = readFileSync(ROOT + '/src/engine/game.js', 'utf8');
 
@@ -85,5 +85,12 @@ for (const c of courses()) {
   }
 }
 { const all = JSON.parse(readFileSync(ROOT + '/content/pitfalls.json', 'utf8')); for (const k of ['math', 'english']) for (const p of all[k]) if (!PITSEEN.has(p.id)) fail('pitfalls.json', `ハマりポイント ${p.id} がどの教室のスキルにもつながっていない`); }
+// 選択肢の「くせ」：正解だけがいちばん長いと、長さで当てられてしまう（偶然なら約25%）。40問以上の教科で35%をこえたら知らせる
+{ const plainT = x => x.replace(/<[^>]+>/g, '');
+  for (const c of courses()) for (const s of c.subjects) {
+    const dir = `${ROOT}/content/${c.id}/${s}/banks`; let n = 0, l = 0;
+    try { for (const f of readdirSync(dir)) for (const line of readFileSync(`${dir}/${f}`, 'utf8').split('\n')) { const p = line.split('|'); if (p.length < 3 || line.startsWith('#')) continue; n++; const w = p[2].split(/,(?! )/).map(x => [...plainT(x)].length); if ([...plainT(p[1])].length > Math.max(...w)) l++; } } catch (e) { continue; }
+    if (n >= 40 && l / n > 0.35) fail(`${c.id}/${s}`, `正解がいちばん長い問題が ${Math.round(l / n * 100)}%（${l}/${n}）。誤答を、よくある勘違いで同じくらいの長さにする`);
+  } }
 if (failures) { console.error(`\n${failures} 件の問題が見つかりました`); process.exit(1); }
 console.log('\nすべてOK');
