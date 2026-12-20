@@ -92,5 +92,13 @@ for (const c of courses()) {
     try { for (const f of readdirSync(dir)) for (const line of readFileSync(`${dir}/${f}`, 'utf8').split('\n')) { const p = line.split('|'); if (p.length < 3 || line.startsWith('#')) continue; n++; const w = p[2].split(/,(?! )/).map(x => [...plainT(x)].length); if ([...plainT(p[1])].length > Math.max(...w)) l++; } } catch (e) { continue; }
     if (n >= 40 && l / n > 0.35) fail(`${c.id}/${s}`, `正解がいちばん長い問題が ${Math.round(l / n * 100)}%（${l}/${n}）。誤答を、よくある勘違いで同じくらいの長さにする`);
   } }
+// 問題集の解説：まちがえたとき「答え：〜」だけにならないよう、4つ目の欄に解説を書く（国語の読み書きと、小6の英単語カードは答えだけでよい）
+{ const noExp = new Set(['sho6/english/word.txt']);
+  for (const c of courses()) for (const s of c.subjects) {
+    if (s === 'japanese') continue;
+    const dir = `${ROOT}/content/${c.id}/${s}/banks`; let files;
+    try { files = readdirSync(dir); } catch (e) { continue; }
+    for (const f of files) { if (noExp.has(`${c.id}/${s}/${f}`)) continue; readFileSync(`${dir}/${f}`, 'utf8').split('\n').forEach((line, i) => { const p = line.split('|'); if (p.length >= 3 && !line.startsWith('#') && !(p[3] || '').trim()) fail(`${c.id}/${s}/banks/${f}:${i + 1}`, `解説がない: ${p[0]}`); }); }
+  } }
 if (failures) { console.error(`\n${failures} 件の問題が見つかりました`); process.exit(1); }
 console.log('\nすべてOK');

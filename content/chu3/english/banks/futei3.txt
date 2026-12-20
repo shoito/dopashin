@@ -7,7 +7,7 @@ Please let me（　）your bag.|carry|to carry,carrying,carried|let 人 ＋ 原�
 My father helped me（　）my homework.|do|to doing,did,done|help 人 ＋ 原形
 Do you know where（　）？（彼がどこに住んでいるか）|he lives|does he live,he live,lives he|間接疑問：疑問詞 ＋ 主語 ＋ 動詞
 I don't know what time（　）.|it is|is it,it was is,does it|間接疑問は肯定文の語順
-Tell me what you（　）for your birthday.|want|do want,wants,wanting|
+Tell me what you（　）for your birthday.|want|do want,wants,wanting|文の中に疑問詞が入る間接疑問は「疑問詞＋主語＋動詞」の順。主語が you なので動詞は want のまま。do want のように do を入れない
 I wonder（　）he will come.|if|that,what,to|if 〜：〜かどうか
-I asked him（　）he was from.|where|what,when,how|
+I asked him（　）he was from.|where|what,when,how|「彼にどこの出身か尋ねた」。be from ＋場所で出身を表すので、場所をたずねる where。間接疑問なので where he was from の語順になる
 This box is too heavy for me（　）.|to carry|carry,carrying,carried|too 〜 to …：〜すぎて…できない

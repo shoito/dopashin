@@ -5,8 +5,8 @@ I wish I（　）speak French.|could|can,will,am able|I wish I could 〜：〜�
 If it（　）sunny, we would go to the beach.|were|is,will be,are|現実は晴れていない
 If I knew his number, I（　）call him.|would|will,can,am|現実は番号を知らない
 「もし私があなたなら、そうはしないだろう」|If I were you, I wouldn't do that.|If I am you, I won't do that.,If I was you, I don't do that.,If I were you, I will not do that.|アドバイスの定番
-I wish I had a brother. の意味は？|兄弟がいたらいいのに（実際はいない）|兄弟がいてうれしい,兄弟がいたことがある,兄弟がほしくない|
-If I（　）a car, I could drive to the sea.|had|have,will have,has|
-「もっと時間があればいいのに」|I wish I had more time.|I wish I have more time.,I hope I had more time.,I wish I will have more time.|
+I wish I had a brother. の意味は？|兄弟がいたらいいのに（実際はいない）|兄弟がいてうれしい,兄弟がいたことがある,兄弟がほしくない|I wish ＋過去形は「〜ならいいのに」と、実際とはちがうことへの願いを表す。実際には兄弟がいない
+If I（　）a car, I could drive to the sea.|had|have,will have,has|今の事実とちがうことの仮定は「If ＋主語＋過去形, 主語＋could ＋動詞の原形」。「車を持っていたら、海までドライブできるのに」
+「もっと時間があればいいのに」|I wish I had more time.|I wish I have more time.,I hope I had more time.,I wish I will have more time.|今かなわない願いは「I wish ＋主語＋過去形」。I hope は実現しそうなことを願うときに使う
 If you were a teacher, what（　）you teach?|would|will,do,can|疑問文の仮定法
-I wish it（　）snowing.|were not|is not,was not been,will not|
+I wish it（　）snowing.|were not|is not,was not been,will not|I wish の後の be 動詞は、主語に関係なく were を使うのが基本。「雪が降っていなければいいのに」
