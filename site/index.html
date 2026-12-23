@@ -16,7 +16,7 @@ h1,h2,h3{margin:0;font-weight:900;line-height:1.2}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 a{color:inherit}
 /* 夜空の看板 */
-.hero{background:radial-gradient(120% 100% at 75% 0%,#3a5592 0%,var(--ai) 55%,#141e3a 100%);color:#eef1f7;position:relative;overflow:hidden;padding:36px 0 0}
+.hero{background:radial-gradient(120% 100% at 75% 0%,#3a5592 0%,var(--ai) 55%,#141e3a 100%);color:#eef1f7;position:relative;overflow:hidden;padding:max(36px,calc(env(safe-area-inset-top,0px) + 14px)) 0 0}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fffa 50%,transparent 51%),radial-gradient(2px 2px at 64% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 86% 10%,#fffb 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 34%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 92% 38%,#fff9 50%,transparent 51%);pointer-events:none}
 .moon{position:absolute;right:8%;top:28px;width:64px;height:64px;border-radius:50%;background:#fff3c4;box-shadow:0 0 40px #fff3c480}
 .moon::after{content:"";position:absolute;left:18px;top:-6px;width:60px;height:60px;border-radius:50%;background:#2a3f72}
@@ -133,6 +133,6 @@ document.getElementById('stats').innerHTML=`<span class="pill">${FL}${streak}日
 // コース
 document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.length?`<div class="course on" data-c="${c.id}" role="button" tabindex="0"><b>${esc(c.name)}</b><span>${c.subjects.map(s=>esc(s.name)).join('・')}</span></div>`:`<div class="course soon"><b>${esc(c.name)}</b><span>準備中</span></div>`).join('');
 render();
-}
+{{VER}}}
 </script>
 </body></html>

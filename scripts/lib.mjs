@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CARDS as MCARDS, card as mcard } from './doc-cards.mjs';
@@ -82,7 +83,7 @@ const headTags = ({ up = '', path, title, desc, icon = 'apple-touch-icon.png', f
 export function buildSubject(course, subject) {
   const c = courses().find(x => x.id === course);
   const cfg = subjectConfig(course, subject);
-  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js')).replace('//@ADV@', read('src/engine/adv.js'));
+  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js')).replace('//@ADV@', read('src/engine/adv.js')).replace('//@VER@', read('src/engine/ver.js')).replaceAll('@@ISLE@@', isleV());
   const vars = {
     HEAD: headTags({ up: '../', path: `${course}/${subject}.html`, title: `ドパシン ${cfg.name} ${c.short}`, desc: `${c.name}の${cfg.name}。1日15問、忘れる前に思い出すから、ちゃんと残る。ゲーム型の学習ドリル。`,
       icon: `icons/${course}-${subject}.png`, fav: svgUri(read(`site/icons/fav/${course}-${subject}.svg`)) }),
@@ -96,10 +97,11 @@ export function buildSubject(course, subject) {
 }
 
 // オモイダス島（3D）：three.js（src/vendor）とゲーム本体を1つのファイルにまとめる。各教室は必要になったときだけ読みこむ
-export function buildAdv3D() {
-  const files = readdirSync(join(ROOT, 'src/adv3d')).filter(f => f.endsWith('.js')).sort();
-  return read('src/vendor/three-r188.min.js') + '\n(()=>{\n' + files.map(f => read(`src/adv3d/${f}`)).join('\n') + '\n})();\n';
-}
+// 中身から作った印（@@ISLE@@）を、3Dのデータと各教室のページの両方に入れて、版のちがいに気づけるようにする
+export const sha = s => createHash('sha1').update(s).digest('hex').slice(0, 10);
+const isleSrc = () => read('src/vendor/three-r188.min.js') + '\n(()=>{\n' + readdirSync(join(ROOT, 'src/adv3d')).filter(f => f.endsWith('.js')).sort().map(f => read(`src/adv3d/${f}`)).join('\n') + '\n})();\n';
+let isleHash; const isleV = () => isleHash ??= sha(isleSrc());
+export const buildAdv3D = () => isleSrc().replaceAll('@@ISLE@@', isleV());
 
 // 成績アップ・クエスト：絵はアプリと同じ絵のセット（art.js・art-study.js）を読みこんで使う
 export function buildQuest() {
@@ -119,9 +121,9 @@ export function buildPortal() {
   }));
   const planned = json('site/plan.json').filter(p => !live.some(c => c.id === p.id)).map(p => ({ ...p, subjects: [] }));
   const data = { courses: [...live, ...planned].sort((a, b) => a.order - b.order) };
-  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') + read('src/engine/art.js'),
+  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') + read('src/engine/art.js'), VER: read('src/engine/ver.js'),
     HEAD: headTags({ path: '', title: 'ドパシン｜ドパガキたちの進学塾', desc: '1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。中学生向けのゲーム型学習ドリル。', app: true }) };
-  return read('site/index.html').replace(/\{\{(DATA|ENGINE|HEAD)\}\}/g, (_, k) => vars[k]);
+  return read('site/index.html').replace(/\{\{(DATA|ENGINE|HEAD|VER)\}\}/g, (_, k) => vars[k]);
 }
 
 const RESERVED = new Set(['true', 'false', 'null', 'undefined', 'this', 'new', 'return', 'typeof']);

@@ -2,9 +2,9 @@
 let root,G;const $a=s=>root.querySelector(s);
 const ICO={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffd23f"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13A8 8 0 0 1 15 3z" fill="#ffe08a"/></svg>',coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f0a500"/><circle cx="12" cy="12" r="7.5" fill="#ffd23f"/><path d="M12 7v10" stroke="#f0a500" stroke-width="3" stroke-linecap="round"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L2 9.400l7-.8z"/></svg>'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),txt=h=>String(h).replace(/<[^>]+>/g,'');
-function uiInit(){root=document.getElementById('adv');if(!root){root=document.createElement('div');root.id='adv';root.className='adv';root.hidden=true;document.body.appendChild(root)}root.hidden=false;root.dataset.in=matchMedia('(pointer:coarse)').matches?'touch':'key';inp.kind=root.dataset.in;
- root.innerHTML=`<canvas class="advc"></canvas><div class="avig"></div><div class="aflash"></div><div class="atz"></div>
-<div class="ahud"><div class="aday">${ICO.sun}<div class="apips"></div>${ICO.moon}</div><div class="ahr"><span class="achip acn">${ICO.coin}<b>0</b></span><span class="achip ast"></span><button class="apz" aria-label="ポーズ"><i></i><i></i></button></div></div>
+function uiInit(){root=document.getElementById('isle');if(!root){root=document.createElement('div');root.id='isle';root.className='isle';root.hidden=true;document.body.appendChild(root)}root.hidden=false;root.dataset.in=matchMedia('(pointer:coarse)').matches?'touch':'key';inp.kind=root.dataset.in;
+ root.innerHTML=`<canvas class="islec"></canvas><div class="avig"></div><div class="aflash"></div><div class="atz"></div>
+<div class="ahud"><div class="iday">${ICO.sun}<div class="apips"></div>${ICO.moon}</div><div class="ahr"><span class="achip acn">${ICO.coin}<b>0</b></span><span class="achip ast"></span><button class="apz" aria-label="ポーズ"><i></i><i></i></button></div></div>
 <div class="abhp" hidden><b></b><div></div></div><div class="acombo"></div><div class="atoast" aria-live="polite"></div><div class="aarw" hidden><svg viewBox="0 0 40 40"><path d="M20 4L35 31L20 24L5 31Z"/></svg><b></b></div><div class="ahint" hidden></div><b class="anum" hidden></b>
 <div class="aqz"><div class="aq qcard" hidden></div></div><div class="ach" hidden></div><div class="afb" hidden role="dialog" aria-live="assertive"></div><div class="amini" hidden></div><div class="ambt" hidden></div>
 <div class="atouch"><div class="ajoy"><i></i></div><button class="abd" aria-label="ダッシュ">ダッシュ</button><button class="abj" aria-label="ジャンプ">ジャンプ</button></div>`;
@@ -16,13 +16,14 @@ function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add
 function floatT(t,x,y,z,cls=''){const v=V3(x,y,z).project(camera);if(v.z>1)return;const e=document.createElement('span');e.className='aflt '+cls;e.textContent=t;e.style.left=(v.x*.5+.5)*root.clientWidth+'px';e.style.top=(-v.y*.5+.5)*root.clientHeight+'px';root.appendChild(e);setTimeout(()=>e.remove(),1100)}
 // ---------- 問題と4つのわざ ----------
 const btnL=()=>inp.kind==='key'?['↑','←','→','↓']:['X','Y','A','B'];
-// 思いうかべてから選ぶ：選択肢は、はじめの4秒だけふせておく（q.rc＝選択肢を見なくても考えられる問題）。見てから選ぶより、自分で思い出すほうが記憶に残るため
-const HOLD=4;
+// 思いうかべてから選ぶ：選択肢は、問題を読むあいだだけふせておく（q.rc＝選択肢を見なくても考えられる問題）。見てから選ぶより、自分で思い出すほうが記憶に残るため
+// 短い問題は1.5秒、長い問題でも3秒まで。もう読んだことのある問題（リベンジ）は短くする。4秒では長く感じるという声があった
+const holdT=(q,o)=>clamp(1.1+[...txt(q.q)].length*.05,1.5,3)*(o.rv?.7:1);
 function ask(q,o={}){return new Promise(res=>{const c=$a('.aq'),a=$a('.ach'),len=max(...q.ch.map(x=>[...txt(x)].length)),big=/class="math"/.test(q.q);
  c.innerHTML=`<div class="qhead"><span class="qtag">${esc(q.tag||'')}</span>${o.badge?`<span class="qbadge">${o.badge}</span>`:''}</div><div class="aqb${q.viz?' hv':''}"><div>${q.q}</div>${q.viz?`<div class="aqv">${q.viz}</div>`:''}</div>`;c.className='aq qcard in'+(big?'':' tx');c.hidden=false;
  a.className='ach '+(len>15?'one':len>8?'grid':'dia')+(q.rc?' hid':'');a.innerHTML=q.ch.map((x,i)=>`<button class="ab ab${i}" data-i="${i}"><em>${btnL()[i]}</em><span>${x}</span></button>`).join('');if(q.rc)a.insertAdjacentHTML('beforeend','<div class="amem"><b>まず、頭の中で答えよう</b><i></i></div>');a.hidden=false;a.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.i)));root.classList.add('ask');
  const A=G.asking={q,res,t:performance.now(),lock:false,hold:!!q.rc};fitQ();
- if(q.rc){const g=a.querySelector('.amem i');tween(HOLD,t=>{g.style.transform=`scaleX(${t})`}).then(()=>{if(!G||G.asking!==A)return;A.hold=false;a.querySelector('.amem').remove();a.classList.remove('hid');a.classList.add('flip');SND.play('sel')})}})}
+ if(q.rc){const g=a.querySelector('.amem i');tween(holdT(q,o),t=>{g.style.transform=`scaleX(${t})`}).then(()=>{if(!G||G.asking!==A)return;A.hold=false;a.querySelector('.amem').remove();a.classList.remove('hid');a.classList.add('flip');SND.play('sel')})}})}
 // 問題カードと答えのボタンが、どの大きさの画面でも重ならず、スクロールなしで読めるように合わせる。低い画面で図のある問題は、左に問題・右に答え
 function fitQ(){const A=G&&G.asking,c=$a('.aq'),a=$a('.ach');if(!A||c.hidden)return;const W=root.clientWidth,H=root.clientHeight,side=H<=480&&W>H&&!!A.q.viz,cut=()=>[...a.querySelectorAll('span')].some(s=>s.scrollWidth>s.clientWidth+1);
  root.classList.toggle('side',side);a.classList.remove('s1','s2','s3');for(const k of ['s1','s2','s3']){if(!cut())break;a.classList.remove('s1','s2');a.classList.add(k)}

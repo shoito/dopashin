@@ -28,7 +28,10 @@ const ADVSEE=/どれ|どちら|どっち|正しい|適切|適当|ふさわしい
 // 長い文章を読む問題は、2Dの今日のクエストにまかせる（戦いの途中では読みにくい）
 function advQ(c){for(let k=0;k<12;k++){let q;try{q=genQ(c)}catch(e){continue}if(!q.type&&q.ch&&q.ch.length===4){const t=plain(q.q);if(t.length>90)return null;q.rc=!!q.inp||!ADVSEE.test(t);q.q=bl(q.q);q.tag=SK[c.sk].name;return q}}return null}
 const advAt=(L,c)=>{let n=0;for(const x of L){if(x===c)return n;if(x.sk===c.sk)n++}return n};
-const advLoad=()=>typeof Adv3D!=='undefined'?Promise.resolve():new Promise((ok,ng)=>{const s=document.createElement('script');s.src='../adv3d.js';s.onload=ok;s.onerror=()=>{s.remove();ng()};document.head.appendChild(s)});
+// 3Dのデータ（dist/island.js、約700KB）は、ボタンをおしたときに初めて読みこむ。@@ISLE@@ は中身から作った印で、前の版がブラウザに残っていても取りちがえない
+const ADVV='@@ISLE@@',ADVU='../island.js?v='+ADVV,advErr=(code,e)=>Object.assign(new Error(e&&e.message||code),{code}),advTag=()=>new Promise((ok,ng)=>{const s=document.createElement('script'),T=setTimeout(()=>ng(advErr('slow')),25000);s.src=ADVU;s.onload=()=>{clearTimeout(T);typeof Adv3D!=='undefined'?ok():ng(advErr('js'))};s.onerror=()=>{clearTimeout(T);s.remove();ng(advErr('net'))};document.head.appendChild(s)});
+// 広告ブロックには、スクリプトの読みこみだけを止めるものがある。電波はあるのに読みこめなかったときは、中身を文字として受け取って動かす
+async function advLoad(){if(typeof Adv3D!=='undefined')return;try{await advTag()}catch(e){if(e.code!=='net'||location.protocol==='file:')throw e;let t='';try{const r=await fetch(ADVU);if(r.ok)t=await r.text()}catch(x){}if(!t)throw e;const s=document.createElement('script');s.textContent=t;document.head.appendChild(s);if(typeof Adv3D==='undefined')throw advErr('js')}}
 function advStart(manual){
  // 途中でやめた冒険は、同じ日なら同じ問題の続きから。まだ1問も答えていなければ、問題は選び直す（歩いた時間だけ引きつぐ）
  const o=advRun(),L0=o&&o.s.some(x=>x)?o.k.map(k=>CARD[k]):advCards(),r=o&&o.s.some(x=>x)?o:{d:TODAY(),k:L0.map(c=>c.k),s:L0.map(()=>''),w:o?o.w:0,c:0,x:0,m:0};D.adv.run=r;save();
@@ -44,7 +47,9 @@ function advStart(manual){
   // 前に色をもどした場所は、日がたつほどうすくなって残っている
   paint:(f,S)=>{const t=TODAY();S.forEach(([x,z],i)=>{const d=D.adv.paint[i];if(d!==undefined)f(x,z,19,Math.max(.12,.62-.1*Math.max(0,t-d)),9)})},
   pal:c=>{const k=seed(c),nw=!D.adv.pal[k];D.adv.pal[k]=(D.adv.pal[k]||0)+1;save();return nw},star:id=>{D.adv.star[id]=TODAY();save()},shrine:(n,ok)=>{D.xp+=20;run.xp+=20;D.adv.sh=D.adv.sh||{};D.adv.sh[n]=Math.max(D.adv.sh[n]||0,ok);save()},
-  grade:(c,q,r,o={})=>advGrade(c.src,q,r,o),summary:()=>({maxc:run.maxc,xp:run.xp}),close:(ok,s)=>advClose(ok,s)})}catch(e){console.error(e);run.done=true;delete D.adv.run;save();banner('この端末では3Dの島を表示できませんでした。同じ復習は「おかわり」でできるよ')}}
+  // 3Dの画面が止まったとき（アプリを裏に置いたあとなど）。ここまでの記録は残っているので、いったんホームにもどす
+  lost:()=>modal('<h2>3Dの画面が止まった</h2><p>いったんホームにもどったよ。<br>「オモイダス島のつづき」から続きができる。</p><p class="note">また止まるときは、アプリを上にはじいて完全に終わらせてから、開き直してね。</p>','わかった'),
+  grade:(c,q,r,o={})=>advGrade(c.src,q,r,o),summary:()=>({maxc:run.maxc,xp:run.xp}),close:(ok,s)=>advClose(ok,s)})}catch(e){run.done=true;if(!r.s.some(x=>x))delete D.adv.run;save();throw e}}
 // 記録のつけ方は judge() と同じ。画面の表示だけ3D側にまかせる
 function advGrade(c,q,r,o){const t=TODAY(),ok=r.ok,st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
  const first=!run.seen[c.k];run.seen[c.k]=1;if(first&&!D.cards[c.k])misAdd('new');const fast=r.dt<Math.min(16000,5000+plain(q.q).length*90);// 自分で入力する段階（箱2から）のカードは、4択で早く当たっただけでは2つ進めない
@@ -54,15 +59,26 @@ function advGrade(c,q,r,o){const t=TODAY(),ok=r.ok,st=D.sk[c.sk]||(D.sk[c.sk]={c
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);let g=10+Math.min(run.combo,10)*2+(fast?5:0);if(o.rv)g*=2;if(run.combo>=5){g=Math.round(g*1.5);out.fever=true;if(run.combo===5)misAdd('fever')}run.xp+=g;D.xp+=g;Object.assign(out,{xp:g,combo:run.combo})}
  else{run.combo=0;run.miss.push(q);if(r.trap)D.traps[r.trap]=(D.traps[r.trap]||0)+1;const hp=pitHit(c.sk,r.trap,r.pick||'',plain(q.q));out.head=hp?'🚧 '+hp.name+'にハマった！':r.trap?trapT(r.trap):'ここで覚えよう！';out.one=hp?`<p class="pitone">✓ ${esc(hp.check)}</p>`:`<p class="gm">${pick(GROW)}</p>`}
  save();return out}
-function advClose(ok,s){const b=$('#adv');if(b)b.hidden=true;if(!ok){if(run&&run.mode==='adv'){run.done=true;save()}home();return}
+function advClose(ok,s){const b=$('#isle');if(b)b.hidden=true;if(!ok){if(run&&run.mode==='adv'){run.done=true;save()}home();return}
  const d=D.adv.run?D.adv.run.d:TODAY();D.adv.n++;D.adv.day=d;D.adv.coin=(D.adv.coin||0)+s.coin;delete D.adv.run;run.one=s.one;for(let i=0;i<15;i++)D.adv.paint[i]=d;save();finish()}
 globalThis.__adv={start:advStart,cards:advCards,q:advQ,gen:genQ,all:CARDS,sk:SK};
 
 // ホームの島のボタン。クエストを終えるまでは、絵も色のない島のまま
-function advBtn(){const st=advSt(),b=$('#advGo'),r=advRun(),[h,sub,tag]={lock:['オモイダス島','今日のクエストを終えると、1回行けるよ','🔒'],rush:['オモイダス島','おかわりをじっくり解くと、道がひらくよ','🔒'],open:['オモイダス島へ出発','今日まちがえた問題で、色をとりもどせ！',D.adv.n?'1日1回':'NEW'],on:['オモイダス島のつづき',r?(n=>n?`のこり ${n} 問。今日中なら続きから`:'もうすぐクリア。今日中なら続きから')(r.s.filter(x=>!x||x==='ng').length):'','途中'],done:['オモイダス島','今日はクリア。また明日！','✓']}[st];
- b.hidden=false;b.className='adv-go '+(st==='rush'?'lock':st);b.querySelector('b').textContent=h;b.querySelector('.dtx span').textContent=sub;b.querySelector('.adv-new').textContent=tag;const g=$('#advGo2');g.hidden=st!=='open'&&st!=='on';g.textContent=h}
-// 3Dのデータ（dist/adv3d.js、約700KB）は、ボタンをおしたときに初めて読みこむ
-function advGo(b,tx){const st=advSt();if(b.disabled)return;if(st==='done')return banner('今日の冒険はクリアしたよ。明日のクエストのあとに、また行こう');
+function advBtn(){const st=advSt(),b=$('#isleGo'),r=advRun(),[h,sub,tag]={lock:['オモイダス島','クエストを終えると、1回行けるよ','🔒'],rush:['オモイダス島','おかわり10問を、じっくり解くとひらくよ','🔒'],open:['オモイダス島へ出発','今日まちがえた問題で、色をとりもどせ！',D.adv.n?'1日1回':'NEW'],on:['オモイダス島のつづき',r?(n=>n?`のこり ${n} 問。今日中なら続きから`:'もうすぐクリア。今日中なら続きから')(r.s.filter(x=>!x||x==='ng').length):'','途中'],done:['オモイダス島','今日はクリア。また明日！','✓']}[st];
+ b.hidden=false;b.className='isle-go '+(st==='rush'?'lock':st);b.querySelector('b').textContent=h;b.querySelector('.dtx span').textContent=sub;b.querySelector('.isle-new').textContent=tag;const g=$('#isleGo2');g.hidden=st!=='open'&&st!=='on';g.textContent=h}
+// 開けなかったときは、見のがさないように大きく、理由と直し方を出す（code は、相談するときの手がかり）
+function advFail(e){const c=e&&e.code||'gl',T={net:'島のデータを読みこめなかった。<br>電波のよいところで、もう一度ためしてね。',slow:'島のデータの読みこみに時間がかかりすぎている。<br>電波のよいところで、もう一度ためしてね。',js:'このブラウザでは、島を動かせないみたい。<br>ブラウザや端末を新しくすると、動くことがあるよ。',
+  gl:'いまは、3Dの画面を作れないみたい。<br>アプリ（ブラウザ）を上にはじいて<b>完全に終わらせてから</b>、開き直してみてね。',hide:'広告ブロックが、島の画面をかくしているみたい。<br>このサイトだけ、広告ブロック（コンテンツブロッカー）をオフにしてね。',file:'島は、ネット版か、ZIPでまるごとダウンロードした版で遊べるよ。'};
+ console.error(e);modal(`<h2>島をひらけなかった</h2><p>${T[c]}</p>${c==='net'?'<p class="note">広告ブロックを使っているときは、このサイトだけオフにすると読みこめることがあるよ。</p>':''}<p class="note">同じ復習は「おかわり」でもできるよ。</p><p class="note ecode">${esc((c+'：'+String(e&&e.message||'')).slice(0,120))}</p>`,'わかった')}
+const advSeen=()=>{const a=$('#isle');if(!a)return false;const r=a.getBoundingClientRect(),c=getComputedStyle(a);return c.display!=='none'&&c.visibility!=='hidden'&&r.width>50&&r.height>50};
+async function advGo(b,tx){const st=advSt();if(b.disabled)return;if(st==='done')return banner('今日の冒険はクリアしたよ。明日のクエストのあとに、また行こう');
  if(st==='lock'||st==='rush'){const q=$(st==='lock'?'#daily':'#more');q.classList.remove('nudge');void q.offsetWidth;q.classList.add('nudge');q.scrollIntoView({block:'center',behavior:'smooth'});return banner(st==='lock'?'先に「今日のクエスト」！ 終わると、島への道がひらくよ':'「おかわり」をじっくり解くと、道がひらくよ')}
- const t0=tx.textContent;b.disabled=true;tx.textContent='島を読みこみ中…';advLoad().then(()=>advStart()).catch(()=>banner(location.protocol==='file:'?'オモイダス島は、ネット版か、ZIPでまるごとダウンロードした版で遊べるよ':'島のデータを読みこめませんでした。電波のよいところで、もう一度ためしてね')).finally(()=>{b.disabled=false;tx.textContent=t0})}
-{const b=$('#advGo'),g=$('#advGo2');b.querySelector('.adv-pic').innerHTML=AR.island();b.onclick=()=>advGo(b,b.querySelector('.dtx span'));g.onclick=()=>advGo(g,g)}
+ const t0=tx.textContent;b.disabled=true;tx.textContent='島を読みこみ中…';
+ try{try{await advLoad()}catch(e){if(location.protocol==='file:')e.code='file';throw e}
+  // ページと3Dのデータの版がちがうとき（前のページを開いたまま、新しい版が出たとき）は、ページを読み直す
+  if(ADVV[0]!=='@'&&Adv3D.v!==ADVV&&verReload('dopa-isle',Adv3D.v))return;
+  if(Adv3D._.G)Adv3D.close();
+  // iPhoneやiPadでは、アプリを裏に置いたあとなどに、3Dの描画（WebGL）を作れないことがある。少し待って、何回か作り直す
+  let er=null;for(let i=0;i<5;i++){try{advStart();er=null;break}catch(e){er=e;await new Promise(r=>setTimeout(r,300*(i+1)))}}if(er)throw advErr('gl',er);
+  if(!advSeen()){Adv3D.close();throw advErr('hide')}}catch(e){advFail(e)}finally{b.disabled=false;tx.textContent=t0}}
+{const b=$('#isleGo'),g=$('#isleGo2');b.querySelector('.isle-pic').innerHTML=AR.island();b.onclick=()=>advGo(b,b.querySelector('.dtx span'));g.onclick=()=>advGo(g,g)}

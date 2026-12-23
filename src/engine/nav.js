@@ -4,7 +4,7 @@
 // 戻る：いちばん上のもの（モーダル→ショート→パネル→クエスト→画面）を1つ閉じる。進む：直前に戻った画面だけ開き直す。
 const HS={st:['home'],hd:0,skip:0,fwd:[],ok:true,q:false};
 try{HS.hd=(history.state&&history.state.dopa)||0;if(!history.state)history.replaceState({dopa:0},'')}catch(e){HS.ok=false}
-const HOV=['#modal','#shortS','#lesson','#adv'];
+const HOV=['#modal','#shortS','#lesson','#isle'];
 const hOpen=s=>{const el=$(s);return!!el&&!el.hidden};
 const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS')}};
 function hScr(id){const s=HS.st;if(id==='home'){HS.st=['home'];return}
@@ -17,7 +17,7 @@ function hSync(){HS.q=false;if(!HS.ok)return;const d=hWant();
 function hQ(){if(!HS.q){HS.q=true;queueMicrotask(hSync)}}
 function hQuitRun(){clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}}
 function hBack(){
- if(hOpen('#adv')){let y=true;try{y=confirm('冒険をやめる？\n（今日のうちなら、続きから遊べるよ）')}catch(e){}if(y)Adv3D.close();return}
+ if(hOpen('#isle')){let y=true;try{y=confirm('冒険をやめる？\n（今日のうちなら、続きから遊べるよ）')}catch(e){}if(y)Adv3D.close();return}
  if(hOpen('#modal')){$('#mOk').click();return}
  if(hOpen('#shortS')){shClose();return}
  if(hOpen('#lesson')){closeLesson(false);return}

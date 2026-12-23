@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { courses, subjectConfig, subjectScript, buildAdv3D, ROOT } from '../scripts/lib.mjs';
 const src = f => readFileSync(ROOT + '/src/engine/' + f, 'utf8');
-const GAME = src('game.js').replace('//@SHORTS@', () => src('shorts.js')).replace('//@NAV@', () => src('nav.js')).replace('//@ADV@', () => src('adv.js'));
+const GAME = src('game.js').replace('//@SHORTS@', () => src('shorts.js')).replace('//@NAV@', () => src('nav.js')).replace('//@ADV@', () => src('adv.js')).replace('//@VER@', () => src('ver.js'));
 const ART = readFileSync(ROOT + '/src/engine/art.js', 'utf8');
 
 const N = Number(process.env.ROUNDS || 1500);
@@ -109,5 +109,13 @@ for (const c of courses()) {
     try { files = readdirSync(dir); } catch (e) { continue; }
     for (const f of files) { if (noExp.has(`${c.id}/${s}/${f}`)) continue; readFileSync(`${dir}/${f}`, 'utf8').split('\n').forEach((line, i) => { const p = line.split('|'); if (p.length >= 3 && !line.startsWith('#') && !(p[3] || '').trim()) fail(`${c.id}/${s}/banks/${f}:${i + 1}`, `解説がない: ${p[0]}`); }); }
   } }
+// 広告とまちがえられる名前：iPhone の広告ブロックは「adv」「banner」などの名前を見て、部品やファイルを消してしまう（2026-12、島が開けなくなった）
+{ const AD = /^(ads?|adv|advert\w*|banner|sponsor\w*|promo\w*|popup)(?=$|[-_\dA-Z])/, src = d => readdirSync(ROOT + d).filter(f => /\.(js|css|html)$/.test(f)).map(f => d + f);
+  for (const f of [...src('/src/engine/'), ...src('/src/adv3d/'), ...src('/site/')]) {
+    const t = readFileSync(ROOT + f, 'utf8'), names = [...t.matchAll(/\b(?:id|class|className)\s*=\s*(["'`])(.*?)\1/g)].flatMap(m => m[2].split(/[\s'"`+${}()?:]+/)).concat([...t.matchAll(/\$\(\s*["'`][#.]([\w-]+)/g)].map(m => m[1]), f.endsWith('.css') ? [...t.matchAll(/[#.]([A-Za-z][\w-]*)(?=[^{}]*\{)/g)].map(m => m[1]) : []);
+    for (const n of new Set(names)) if (AD.test(n)) fail(f, `広告とまちがえられる名前「${n}」。別の名前にする`);
+  }
+  // adv3d.js は、前の版のページを読み直させるためだけに残してある
+  for (const f of readdirSync(ROOT + '/dist')) if (AD.test(f) && f !== 'adv3d.js') fail('dist/' + f, '広告とまちがえられるファイル名。別の名前にする'); }
 if (failures) { console.error(`\n${failures} 件の問題が見つかりました`); process.exit(1); }
 console.log('\nすべてOK');
