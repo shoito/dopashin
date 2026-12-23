@@ -4,7 +4,7 @@
 .adv-go b{display:block;font-size:17px;white-space:nowrap;font-weight:900;text-shadow:0 1px 3px #0b133055}.adv-go .dtx span{color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #0b133077}
 .adv-pic,.adv-pic svg{width:108px;height:81px;display:block}
 .adv-new{font-size:12px;font-weight:900;background:#ffd23f;color:#1f2f57;border-radius:99px;padding:3px 10px}
-.adv{position:fixed;inset:0;z-index:40;background:#9fb0c6;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#232838;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+.adv{font-synthesis:none;/* 見出しの文字は太さが1つだけ。勝手に太らせると「島」の線のすき間がつぶれる */position:fixed;inset:0;z-index:40;background:#9fb0c6;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#232838;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
  --paper:#eef1f5;--card:#fff;--ink:#232838;--mut:#5b6377;--line:#d8dee8;--soft:#e3e8f0;color-scheme:light}
 .advc,.atz,.avig,.aflash{position:absolute;inset:0;width:100%;height:100%;display:block}.atz{touch-action:none}
 .avig{pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(90% 80% at 50% 55%,transparent 35%,#0b133099 100%)}.adv.ask .avig{opacity:1}

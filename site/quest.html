@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>成績アップ・クエスト</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>成績アップ・クエスト</title>
+{{HEAD}}
 <meta name="claude:search" content="中学生向けの、科学的に効果が確かめられた勉強法をゲーム感覚で体験するインタラクティブページ。勉強法と集中時間で記憶タンクが満ちる計算機、忘却曲線と復習タイミングのシミュレーター、勉強法ごとの絵つきランク当てクイズ、スマホ・タブレット・PCの置き場所と集中のシミュレーション、やる気ループ、テスト本番のワザ（教科別の解く順番ゲーム・ケアレスミス探し・教科ごとのワザ・前日のすごし方）、毎日のミッションとXP・レベル。黄色とコーラルのポップなゲーム画面風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
@@ -373,7 +374,7 @@ const drawTank=()=>{
   <rect x="${x+12}" y="${top}" width="10" height="${h}" fill="#fff" opacity=".45"/></g>
   <path d="M${x+w/2-neck/2},${top} h${neck} v${h*.18} q${w/2-neck/2+4},${h*.08} ${w/2-neck/2+4},${h*.3} v${h*.44} q0,${h*.08} -20,${h*.08} h${-(w-32)} q-20,0 -20,${-h*.08} v${-h*.44} q0,${-h*.22} ${w/2-neck/2+4},${-h*.3}z" fill="none" stroke="#1b1838" stroke-width="4"/>
   <line x1="${x-6}" x2="${x+w+6}" y1="${by}" y2="${by}" stroke="#1b1838" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="${x+w+10}" y="${by+4}" style="stroke:#ffd23f" fill="#1b1838">${W>420?'読むだけ120分':'読むだけ2h'}</text>
+  ${W>420?`<text x="${x+w+10}" y="${by+4}" style="stroke:#ffd23f" fill="#1b1838">読むだけ120分</text>`:`<text x="${x+w-10}" y="${by-8}" text-anchor="end" style="stroke:#fff" fill="#1b1838">読むだけ2時間</text>`}
   <text x="${W/2}" y="${top-14}" text-anchor="middle" style="font:800 ${W>420?22:18}px 'M PLUS Rounded 1c';stroke:#ffd23f" fill="#1b1838">記憶タンク ${pow}</text>`;
   $('tmv').textContent=t;
   [...$('mSeg').children].forEach((b,i)=>b.classList.toggle('on',i===mi));

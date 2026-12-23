@@ -69,11 +69,23 @@ export function subjectScript(course, subject) {
   ].join('\n');
 }
 
+// ページの頭に入れるアイコンと、リンクを送ったときに出るカード（OGP）。up は、そのページから見た dist/ の場所
+const SITE = 'https://shoito.github.io/dopashin/';
+const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const svgUri = s => 'data:image/svg+xml,' + s.trim().replace(/%/g, '%25').replace(/"/g, "'").replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E');
+const headTags = ({ up = '', path, title, desc, icon = 'apple-touch-icon.png', fav = up + 'favicon.svg', app = false }) => [
+  `<link rel="icon" href="${up}favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="${fav}"><link rel="apple-touch-icon" href="${up}${icon}">${app ? `<link rel="manifest" href="${up}manifest.webmanifest">` : ''}`,
+  `<meta name="description" content="${esc(desc)}">`,
+  `<meta property="og:type" content="website"><meta property="og:site_name" content="ドパシン"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}ogp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ドパシン。オモイダス島を走るドッペルさんたち"><meta name="twitter:card" content="summary_large_image">`,
+].join('\n');
+
 export function buildSubject(course, subject) {
   const c = courses().find(x => x.id === course);
   const cfg = subjectConfig(course, subject);
   const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js')).replace('//@ADV@', read('src/engine/adv.js'));
   const vars = {
+    HEAD: headTags({ up: '../', path: `${course}/${subject}.html`, title: `ドパシン ${cfg.name} ${c.short}`, desc: `${c.name}の${cfg.name}。1日15問、忘れる前に思い出すから、ちゃんと残る。ゲーム型の学習ドリル。`,
+      icon: `icons/${course}-${subject}.png`, fav: svgUri(read(`site/icons/fav/${course}-${subject}.svg`)) }),
     SUBJECT: cfg.name, COURSE: c.name, COURSE_SHORT: c.short, TAGLINE: cfg.tagline,
     BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css') + read('src/adv3d/adv3d.css'), SCRIPT: script,
   };
@@ -83,19 +95,20 @@ export function buildSubject(course, subject) {
   });
 }
 
-// 3Dぼうけん：three.js（src/vendor）とゲーム本体を1つのファイルにまとめる。各教室は必要になったときだけ読みこむ
+// オモイダス島（3D）：three.js（src/vendor）とゲーム本体を1つのファイルにまとめる。各教室は必要になったときだけ読みこむ
 export function buildAdv3D() {
   const files = readdirSync(join(ROOT, 'src/adv3d')).filter(f => f.endsWith('.js')).sort();
   return read('src/vendor/three-r188.min.js') + '\n(()=>{\n' + files.map(f => read(`src/adv3d/${f}`)).join('\n') + '\n})();\n';
 }
 
-// 入口ページ：公開中のコース（content/）と準備中のコース（site/plan.json）を並べる
 // 成績アップ・クエスト：絵はアプリと同じ絵のセット（art.js・art-study.js）を読みこんで使う
 export function buildQuest() {
   const art = "const AR=(()=>{const hash=s=>'0';" + ['monsters', 'art', 'art-study'].map(f => read(`src/engine/${f}.js`)).join('\n') + ';return AR})();';
-  return read('site/quest.html').replace('/*{{ART}}*/', () => art);
+  return read('site/quest.html').replace('/*{{ART}}*/', () => art)
+    .replace('{{HEAD}}', () => headTags({ path: 'quest.html', title: '成績アップ・クエスト｜ドパシン', desc: '勉強のしかたを、ゲームで体験する1ページ。忘れにくい覚え方と、本番で点をとるワザ。' }));
 }
 
+// 入口ページ：公開中のコース（content/）と準備中のコース（site/plan.json）を並べる
 export function buildPortal() {
   const live = courses().map(c => ({
     id: c.id, name: c.name, order: c.order ?? 99,
@@ -106,8 +119,9 @@ export function buildPortal() {
   }));
   const planned = json('site/plan.json').filter(p => !live.some(c => c.id === p.id)).map(p => ({ ...p, subjects: [] }));
   const data = { courses: [...live, ...planned].sort((a, b) => a.order - b.order) };
-  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') + read('src/engine/art.js') };
-  return read('site/index.html').replace(/\{\{(DATA|ENGINE)\}\}/g, (_, k) => vars[k]);
+  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') + read('src/engine/art.js'),
+    HEAD: headTags({ path: '', title: 'ドパシン｜ドパガキたちの進学塾', desc: '1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。中学生向けのゲーム型学習ドリル。', app: true }) };
+  return read('site/index.html').replace(/\{\{(DATA|ENGINE|HEAD)\}\}/g, (_, k) => vars[k]);
 }
 
 const RESERVED = new Set(['true', 'false', 'null', 'undefined', 'this', 'new', 'return', 'typeof']);

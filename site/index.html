@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ドパシン｜ドパガキたちの進学塾</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1f2a4f"><meta name="apple-mobile-web-app-title" content="ドパシン"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。中学生向けのゲーム型学習ドリル。">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1f2a4f"><meta name="apple-mobile-web-app-title" content="ドパシン">
+{{HEAD}}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ a{color:inherit}
 .walkers{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:clamp(0px,2vw,18px)}
 .walker{width:clamp(70px,19vw,130px);margin:0 -4px;text-align:center;animation:walk 1.6s ease-in-out infinite}
 .walker:nth-child(2){animation-delay:.2s}.walker:nth-child(3){animation-delay:.4s}.walker:nth-child(4){animation-delay:.6s}.walker:nth-child(5){animation-delay:.8s}
-.walker .mon{width:100%;height:auto;display:block;transform:scale(1.35);transform-origin:50% 90%}
+.walker .mon{width:100%;height:auto;display:block;transform:scale(1.35);transform-origin:50% 90%;filter:drop-shadow(0 0 1.2px #dbe5ff) drop-shadow(0 0 7px #8fa9ec99)}
 .walker span{display:block;font-size:12px;font-weight:900;color:#dfe6f7;margin-top:2px;position:relative}
 @keyframes walk{50%{transform:translateY(-6px) rotate(-2deg)}}
 /* 今日の時間割 */

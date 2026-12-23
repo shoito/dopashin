@@ -1,6 +1,6 @@
 // すべての問題を何千回も作って、壊れた問題がないか確かめる
 import vm from 'node:vm';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { courses, subjectConfig, subjectScript, buildAdv3D, ROOT } from '../scripts/lib.mjs';
 const GAME = readFileSync(ROOT + '/src/engine/game.js', 'utf8');
 const ART = readFileSync(ROOT + '/src/engine/art.js', 'utf8');
@@ -19,6 +19,8 @@ for (const c of courses()) {
   for (const s of c.subjects) {
     const where0 = `${c.id}/${s}`;
     const cfg = subjectConfig(c.id, s);
+    // アイコン（ホーム画面用とタブ用）があるか
+    for (const f of [`${c.id}-${s}.png`, `fav/${c.id}-${s}.svg`]) if (!existsSync(`${ROOT}/site/icons/${f}`)) fail(where0, `アイコンがない: site/icons/${f}（node scripts/icons.mjs で作る）`);
     const ctx = vm.createContext({ console });
     // 画面の部品（game.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
     try { new vm.Script(subjectScript(c.id, s) + '\n' + GAME); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }

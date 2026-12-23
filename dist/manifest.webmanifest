@@ -1,0 +1,16 @@
+{
+  "name": "ドパシン｜ドパガキたちの進学塾",
+  "short_name": "ドパシン",
+  "description": "1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f2a4f",
+  "theme_color": "#1f2a4f",
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

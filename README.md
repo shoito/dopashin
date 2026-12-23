@@ -2,6 +2,8 @@
 
 ドパガキたちの進学塾。コンボ・XP・ボス戦・モンスター集めで楽しく続けながら、記憶に残る学び方（間隔反復・想起練習・インターリーブ）で本気で伸ばすゲーム型ドリルです。
 
+<img src="site/ogp.jpg" width="100%" alt="ドパシンのロゴと、色のもどったオモイダス島を走るドッペルさんたち">
+
 <table>
 <tr>
 <td align="center"><img src="docs/img/home.png" width="190" alt="ホーム画面：相棒になる「きみの影」、今日のクエスト、つまずき診断"></td>
@@ -184,8 +186,10 @@ dopashin/
 │     ├─ lessons.js     スキルごとの30秒レッスン（全スキル必須。テストで確認）
 │     └─ banks/*.txt    問題集（1行1問）
 ├─ site/index.html      入口ページのテンプレート
+├─ site/icons/          教室ごとのアイコン（ホーム画面用のPNGと、タブ用のSVG。相棒＋教科の色＋漢字1文字）
+├─ site/ogp.jpg         リンクを送ったときに出るカードの絵
 ├─ site/quest.html      成績アップ・クエスト（勉強のしかたを体験する1ページ。絵を入れて dist/quest.html に書き出す）
-├─ scripts/             ビルド、学び方カードと絵の書き出し
+├─ scripts/             ビルド、学び方カード（doc-cards.mjs）とアイコン（icons.mjs）の書き出し
 ├─ tests/check.mjs      全問題の自動チェック
 └─ dist/                ビルド結果（GitHub Pages で公開する1ファイルHTML。adv3d.js はオモイダス島に入るときだけ読みこむ）
 ```
@@ -222,6 +226,7 @@ dopashin/
 4. ほかのコースの図解を使うときは `include` に入れる。画面の部品（`src/engine/game.js`）と同じ名前の `const` を作るとページが動かなくなるので、`npm test` が知らせます
 
 5. ワールドごとの「どこで使う？」を `content/<course>/why.json` に書く（ないと `npm test` が知らせます）
+6. 教室のアイコンを作る：`node scripts/icons.mjs <出力フォルダ>` で全教室のSVGを書き出し、`<course>-<教科>.svg` を180×180のPNGにして `site/icons/` へ、`fav/` の中のSVGを `site/icons/fav/` へ置く（ないと `npm test` が知らせます）
 
 ## 手元で動かす
 
