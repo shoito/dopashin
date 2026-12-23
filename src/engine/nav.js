@@ -17,7 +17,7 @@ function hSync(){HS.q=false;if(!HS.ok)return;const d=hWant();
 function hQ(){if(!HS.q){HS.q=true;queueMicrotask(hSync)}}
 function hQuitRun(){clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}}
 function hBack(){
- if(hOpen('#adv')){let y=true;try{y=confirm('冒険をやめる？\n（ここまでの記録は残るよ）')}catch(e){}if(y)Adv3D.close();return}
+ if(hOpen('#adv')){let y=true;try{y=confirm('冒険をやめる？\n（今日のうちなら、続きから遊べるよ）')}catch(e){}if(y)Adv3D.close();return}
  if(hOpen('#modal')){$('#mOk').click();return}
  if(hOpen('#shortS')){shClose();return}
  if(hOpen('#lesson')){closeLesson(false);return}

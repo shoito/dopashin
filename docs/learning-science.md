@@ -93,9 +93,10 @@
 | 「この教科ってどんな教科？」（教科の性格と注意点） | 教科に合った勉強のしかたを知る | 下の「しくみの詳細」を参照 |
 | 学び方のひみつ（忘却曲線・分散学習・想起練習・自己効力感・グロースマインドセット） | 学び方そのものを知る | Murre & Dros（2015）、Bandura（1997）ほか上記 |
 | XP・コンボ・ボス戦・図鑑・相棒・今日のミッション | ゲーミフィケーション | Sailer & Homner（2020） |
-| オモイダス島：今日のクエストの15問を、正解すると色がもどる3Dの島で解く | 学習ゲーム（デジタルゲームを使った学習） | Clark ら（2016）のメタ分析。ゲームを使わない学習とくらべて g = 0.33、1回きりより何回も遊ぶほうが効果が大きい |
+| オモイダス島：今日のクエストを終えたあと、1日1回だけ、まちがえた問題と苦手な問題の10問を3Dの島でもう一度思い出す | 復習を学習ゲームでする。1日1回にして、日を分ける | Rawson & Dunlosky（2022）が紹介する研究では、正解した回数が同じでも、3回の学習に分けたほうが1週間後の成績がよかった（68% 対 26%）。学習ゲームは Clark ら（2016）のメタ分析で、ゲームを使わない学習とくらべて g = 0.33、1回きりより何回も遊ぶほうが効果が大きい |
+| 島の問題は、4つの答えを4秒ふせてから見せる | 選ぶ前に、自分で思い出す | van den Broek ら（2023）：単語の問題で、4つの実験のうち3つで、ふつうの選択式より数日後のテストの点が高かった |
 | 島の「ほこら」：数直線の湖（向きと後ろ歩きで −(−5) を確かめる）、座標の遺跡（(x, y) の場所まで走る） | 学ぶ内容を遊びの動きそのものに組みこむ、体を動かして数直線をつかむ | Habgood & Ainsworth（2011）、Anton & Abrahamson（2025、中1の年齢の15人の予備研究）。反対の結果もある（[限界と注意](#限界と注意)） |
-| 1日15問（5問×3ラウンドに区切る）、25分で休憩のすすめ | やりすぎない・毎日少しずつ | 分散学習の考え方（一度に詰めこむより、日を分けたほうが残る） |
+| 1日15問（5問×3ラウンドに区切る）、島は1日1回、25分で休憩のすすめ | やりすぎない・毎日少しずつ | 分散学習の考え方（一度に詰めこむより、日を分けたほうが残る） |
 
 ## しくみの詳細
 
@@ -121,13 +122,24 @@
 結果画面の点数は「1回目で正解した数 / 問題数」です。解き直しの回数を分母に入れると、解き直しをがんばるほど点数が悪く見えてしまうためです。
 
 ### オモイダス島（3Dの冒険）
-今日のクエストの15問を、3Dアクションの島で解く遊び方です。問題の選び方、記憶カード、XP、ミッション、罠の記録は今日のクエストと同じしくみを使います。
-- **ご褒美と学習を切りはなさない**：アクションのうまさではなく、問題を解くことで先へ進みます。正解したところから島に色がもどり、助けた子が仲間になります。
+今日のクエストを終えた教科で、1日1回だけ行ける3Dアクションの島です。主役は2Dの今日のクエストで、島はそのあとの復習の場所です。XP・ミッション・罠の記録のつけ方は、2Dと同じしくみを使います。
+
+**遊びが学習を追いこさないための決まり**
+- **クエストが先、島は1日1回**：島だけで1日の学習をすませることも、同じ日に何度もくり返すこともできません。同じ日に3回思い出すより、3回の学習に分けて1回ずつ思い出すほうが、1週間後にずっと残っていた（26% 対 68%）という研究があるからです（Rawson & Dunlosky, 2022）。途中でやめた冒険は、その日のうちは続きから遊べます。
+- **早押しではひらかない**：島へ行きたくて、問題を読まずにクエストを終わらせてしまうのを防ぐため、2.5秒以内の不正解が4問に1問をこえたら、島への道はひらきません。「おかわり」の10問をじっくり解くとひらきます。ゆっくり考えてまちがえた問題は、いくつあってもかまいません。
+- **出すのは10問**：①今日まちがえた問題（5問まで） ②復習の日が来ているのに、今日の15問に入らなかった問題 ③前にまちがえたことのある問題、の順に選びます。同じ日のくり返しばかりにならないように、前の日までに習った問題をまぜています。見たことのない問題は出しません（30秒レッスンなどの説明を、島では見せないため）。自分で入力する段階（箱2から）の復習は、なるべく2Dのクエストに残します。
+- **次に出す日を、早まってのばさない**：復習の日より前に島で思い出せた問題は、次に出す日を変えません。日をあけて思い出せたときだけ箱を進めるためです。まちがえたときは、2Dと同じく箱1（翌日）にもどします。
+- **歩く時間に上限**：島の昼は、答えた数でも、歩いた時間でもすぎていきます。歩きまわれるのは昼に3分（はじめての日は5分）まで。日がくれると、のこりの問題はボス戦でまとめて出すので、問題の数はへりません。敵のいる場所も、まわる道のりが短くなる組を毎日選んでいます。
+- **XPは解いた分だけ**：コインやかくし星を集めても、XP（学習の量の目安）は増えません。
+
+**学び方**
+- **まず頭の中で答える**：選択肢を見なくても考えられる問題は、4つの答えを4秒ふせてから見せます。見てから選ぶだけだと「見おぼえがある」で当てられるので、先に思い出す時間を作るためです（van den Broek ら, 2023）。「正しいものはどれ？」のような問題は、すぐに見せます。
 - **まちがえた問題は、数分後に必ずもう一度**：昼間にまちがえた問題は、夜のボスの「紫の盾」になって出直します。2Dの「少しあとでもう一度」を、取り返しに行く物語にしたものです。ボス戦では同じ問題に2回まで挑戦でき、2回ともまちがえたら翌日にまわします。
+- **ごほうびと学習を切りはなさない**：アクションのうまさではなく、問題を解くことで先へ進みます。正解したところから島に色がもどり、助けた子が仲間になります。
 - **忘れることを目で見せる**：前にもどした色は、日がたつほどうすくなります。これは「忘れかけたころに思い出す」を伝えるための演出で、カード1枚ごとの記憶の強さを表すものではありません。
-- **落ち着いて考えられる**：答える時間に制限はなく、問題が出ているあいだは敵も動きません。アクションが苦手でも、問題には必ずたどり着けます。やられて終わりになることもありません。
+- **落ち着いて考えられる**：答える時間に制限はなく、問題が出ているあいだは敵も動きません。やられて終わりになることもありません。
 - **まちがえたときの見せ方は同じ**：正解 → 動く図 → 一言。くわしい説明はタップしたときだけです。
-- **4択だけ**：入力・記述・スピーキング・リスニングと長い文章の問題は、2Dの今日のクエストで出します。自分で入力する段階（箱2から）のカードは、島では早く答えても箱が2つ進みません。4択で当てたことを「思い出せた」と数えすぎないためです。
+- **4択だけ**：入力・記述・スピーキング・リスニングと長い文章の問題は、2Dで出します。自分で入力する段階（箱2から）のカードは、島では早く答えても箱が2つ進みません。4択で当てたことを「思い出せた」と数えすぎないためです。
 - **ほこら**は、正負の数と座標のスキルがある数学のコースで、そこまで習っているときだけ開きます。「見せる → 使う → ひねる」の3問で、記号の計算と体の動きを結びつけます。
 
 ### テンポ（読ませすぎない）
@@ -210,7 +222,10 @@
 - **インターリーブ**：中1数学の大規模な試験では効果が大きく出ていますが、短期的なテストでは伸びても、学年末の総合テストでは差が出なかった研究もあります。
 - **選択式と記述式**：実験室では記述式の練習のほうが強いことが多い一方、教室での研究では差が出ないこともあります。ドパシンは「最初は選択式、慣れたら入力」と段階をつけています。
 - **ゲーミフィケーション**：効果は「小〜中程度」です（認知面 g = .49、意欲面 g = .36、行動面 g = .25）。物語の要素（ゲームフィクション）がある場合に行動面の効果が出やすい、という結果もあります。内発的動機づけへの影響は研究によって結果がまちまちです。
-- **オモイダス島**：学習ゲームの研究は、結果が分かれています。学ぶ内容を遊びに組みこんだ版のほうが、同じ時間で多く学び、長く遊んだという研究（Habgood & Ainsworth, 2011）がある一方、大学生58人の研究では組みこまない版のほうが伸び（5.46点 対 3.90点）、やる気の差は出ませんでした（Nidd & Muldner, 2019）。そのため、体でわかる「ほこら」と、ふつうの式の問題の両方を入れています。移動やジャンプの時間があるので、同じ15問でも2Dより長くかかります。時間のない日やテスト前は、2Dの今日のクエストのほうが向いています。効いているかどうかは、記録画面の「定着率」で確かめてください。
+- **オモイダス島の時間の使い方**：自動プレイで測ると（1問10秒考え、解説を8秒読むとして）、2Dのクエストは時間の約9割、島は約6割が「考える・読む」時間で、のこりは移動と演出です。島だけで学ぶと効率が落ちるので、2Dのクエストを先にしています。時間のない日やテスト前は、島に行かなくてもかまいません。
+- **学習ゲームの研究は、結果が分かれています**：学ぶ内容を遊びに組みこんだ版のほうが、同じ時間で多く学び、長く遊んだという研究（Habgood & Ainsworth, 2011）がある一方、大学生58人の研究では組みこまない版のほうが伸び（5.46点 対 3.90点）、やる気の差は出ませんでした（Nidd & Muldner, 2019）。効いているかどうかは、記録画面の「定着率」で確かめてください。
+- **島をクエストのあとの楽しみに置くこと**：「やったらもらえる」ごほうびは、もともと好きな活動への興味を下げることがあります（Deci ら, 1999 のメタ分析）。一方、もともと興味の低い課題では、やる気を上げるという分析もあります（Cameron ら, 2001）。苦手な教科のドリルは後のほうに近いと考えていますが、島に行きたくてクエストを急ぐ様子があれば気をつけてください（問題を読まない早押しは見分けて、島への道をひらかないようにしています）。
+- **4秒ふせる効果**は、外国語の単語の研究で確かめられたものです。計算や社会の用語でも同じように効くかは、まだわかっていません。
 - **宝箱**は1日1回、今日のクエストをクリアしたときだけです。「もう1回ひくために延々と続ける」形にはしていません。
 - **つまずき診断**は1スキル1問なので、まぐれ当たりや、うっかりミスもありえます。目安として使い、直している土台は練習の結果で自動的に更新します。
 - **ハマりポイント**の多くは「代表的な誤り」として広く知られたもので、項目ごとの全国的な誤答率まではわかっていません。根拠は各項目の src に書いています。誤答例を使う学習は、正しい例と組み合わせ、自分で誤りを説明させたときに効果が出やすいとされています。
@@ -227,9 +242,11 @@
 - Butler, A. C., & Roediger, H. L. (2007). Testing improves long-term retention in a simulated classroom setting. *European Journal of Cognitive Psychology*, 19(4–5), 514–527.
 - Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*, 36(3), 604–616.
 - Butterfield, B., & Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 27(6), 1491–1494.
+- Cameron, J., Banko, K. M., & Pierce, W. D. (2001). Pervasive negative effects of rewards on intrinsic motivation: The myth continues. *The Behavior Analyst*, 24, 1–44. https://doi.org/10.1007/BF03392017
 - Canning, E. A., & Harackiewicz, J. M. (2015). Teach it, don't preach it: The differential effects of directly-communicated and self-generated utility value information. *Motivation Science*, 1(1), 47–71.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380.
 - Clark, D. B., Tanner-Smith, E. E., & Killingsworth, S. S. (2016). Digital games, design, and learning: A systematic review and meta-analysis. *Review of Educational Research*, 86(1), 79–122.
+- Deci, E. L., Koestner, R., & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. *Psychological Bulletin*, 125(6), 627–668. https://doi.org/10.1037/0033-2909.125.6.627
 - Dochy, F., Segers, M., & Buehl, M. M. (1999). The relation between assessment practices and outcomes of studies: The case of research on prior knowledge. *Review of Educational Research*, 69(2), 145–186.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
 - Durkin, K., & Rittle-Johnson, B. (2012). The effectiveness of using incorrect examples to support learning about decimal magnitude. *Learning and Instruction*, 22(3), 206–214.
@@ -252,7 +269,7 @@
 - Nidd, G., & Muldner, K. (2019). Investigating the intrinsic integration hypothesis for the design of game-based learning activities. *Proceedings of the Annual Meeting of the Cognitive Science Society*, 41.
 - Ramirez, G., & Beilock, S. L. (2011). Writing about testing worries boosts exam performance in the classroom. *Science*, 331(6014), 211–213.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *Journal of Experimental Psychology: General*, 140(3), 283–302.
-- Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*. https://doi.org/10.1177/09637214221100484
+- Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*, 31(4), 362–368. https://doi.org/10.1177/09637214221100484
 - Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective. *Educational Psychologist*, 38(1), 15–22.
 - Rohrer, D., Dedrick, R. F., & Burgess, K. (2014). The benefit of interleaved mathematics practice is not limited to superficially similar kinds of problems. *Psychonomic Bulletin & Review*, 21(5), 1323–1330.
 - Rohrer, D., Dedrick, R. F., Hartwig, M. K., & Cheung, C.-N. (2020). A randomized controlled trial of interleaved mathematics practice. *Journal of Educational Psychology*, 112(1), 40–52.
@@ -261,5 +278,6 @@
 - Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. *Psychological Science*, 29(4), 549–571.
 - Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1), 59–89.
 - Szpunar, K. K., Khan, N. Y., & Schacter, D. L. (2013). Interpolated memory tests reduce mind wandering and improve learning of online lectures. *Proceedings of the National Academy of Sciences*, 110(16), 6313–6317.
+- van den Broek, G. S. E., Gerritsen, S. L., Oomen, I. T. J., Velthoven, E., van Boxtel, F. H. J., Kester, L., & van Gog, T. (2023). Optimizing multiple-choice questions for retrieval practice: Delayed display of answer alternatives enhances vocabulary learning. *Journal of Educational Psychology*, 115(8), 1087–1109.
 - Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The Eighty Five Percent Rule for optimal learning. *Nature Communications*, 10, 4646.
 - Yeager, D. S., et al. (2019). A national experiment reveals where a growth mindset improves achievement. *Nature*, 573, 364–369.

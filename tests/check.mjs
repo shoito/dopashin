@@ -2,7 +2,8 @@
 import vm from 'node:vm';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { courses, subjectConfig, subjectScript, buildAdv3D, ROOT } from '../scripts/lib.mjs';
-const GAME = readFileSync(ROOT + '/src/engine/game.js', 'utf8');
+const src = f => readFileSync(ROOT + '/src/engine/' + f, 'utf8');
+const GAME = src('game.js').replace('//@SHORTS@', () => src('shorts.js')).replace('//@NAV@', () => src('nav.js')).replace('//@ADV@', () => src('adv.js'));
 const ART = readFileSync(ROOT + '/src/engine/art.js', 'utf8');
 
 const N = Number(process.env.ROUNDS || 1500);
@@ -22,7 +23,7 @@ for (const c of courses()) {
     // アイコン（ホーム画面用とタブ用）があるか
     for (const f of [`${c.id}-${s}.png`, `fav/${c.id}-${s}.svg`]) if (!existsSync(`${ROOT}/site/icons/${f}`)) fail(where0, `アイコンがない: site/icons/${f}（node scripts/icons.mjs で作る）`);
     const ctx = vm.createContext({ console });
-    // 画面の部品（game.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
+    // 画面の部品（game.js・shorts.js・nav.js・adv.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
     try { new vm.Script(subjectScript(c.id, s) + '\n' + GAME); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }
     vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL,CONFIG};', ctx);
     const { SK, W, ALL, CONFIG } = ctx.__;

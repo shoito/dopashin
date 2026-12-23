@@ -1,19 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1044 400" width="1044" height="400" role="img" aria-labelledby="t d">
 <title id="t">ドパシンの1日の流れ</title>
-<desc id="d">今日のクエスト15問を解く。正解ならXP、まちがいなら罠の名前＋動く図して少しあとで解き直す。同じスキルで2回まちがえたら土台を3問。どの問題も次に出す日が決まり、その日の今日のクエストにまた出る。</desc>
+<desc id="d">今日のクエスト15問を解く。正解ならXP、まちがいなら罠の名前と動く図で解説して、少しあとで解き直す。同じスキルで2回まちがえたら土台を3問。クエストのあと、1日1回だけオモイダス島へ行き、まちがえた問題など10問をもう一度思い出す。どの問題も次に出す日が決まり、その日の今日のクエストにまた出る。</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2f57"/></marker>
 <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2b632"/></marker>
+<linearGradient id="isl"><stop offset="0" stop-color="#8d96a8"/><stop offset=".45" stop-color="#3f97f5"/><stop offset="1" stop-color="#35b984"/></linearGradient>
 <style>
 text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;fill:#1f2f57}
 .h{font-size:19px;font-weight:700}.s{font-size:14px;fill:#4a5878}.n{font-size:15px;font-weight:700;fill:#fff}
 .w{fill:#fff}.tag{font-size:14px;font-weight:700}
 </style>
 </defs>
-<rect width="860" height="400" rx="22" fill="#eef1f6"/>
-<rect x="0" y="0" width="860" height="64" rx="22" fill="#1f2f57"/><rect x="0" y="40" width="860" height="24" fill="#1f2f57"/>
+<rect width="1044" height="400" rx="22" fill="#eef1f6"/>
+<rect x="0" y="0" width="1044" height="64" rx="22" fill="#1f2f57"/><rect x="0" y="40" width="1044" height="24" fill="#1f2f57"/>
 <text x="30" y="41" class="h w" style="fill:#fff;font-size:21px">1日の流れ</text>
-<text x="830" y="40" text-anchor="end" class="s" style="fill:#c9d3ea">1日15問・約10分</text>
+<text x="1014" y="40" text-anchor="end" class="s" style="fill:#c9d3ea">クエスト15問・約10分 ＋ 島10問・5分ほど</text>
 
 <!-- 1 -->
 <g transform="translate(26,96)">
@@ -54,8 +55,21 @@ text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
 
 <!-- 4 -->
 <g transform="translate(686,96)">
-<rect width="150" height="170" rx="18" fill="#fff" stroke="#d8deea"/>
+<rect width="164" height="170" rx="18" fill="#fff" stroke="#d8deea"/>
+<path d="M0 66V18Q0 0 18 0H146Q164 0 164 18V66Z" fill="url(#isl)"/>
 <circle cx="28" cy="28" r="15" fill="#f2b632"/><text x="28" y="33" text-anchor="middle" class="n" style="fill:#1f2f57">4</text>
+<text x="52" y="34" class="n" style="font-size:16px">1日1回・10問</text>
+<path d="M14 66Q40 40 62 58Q88 34 112 56Q132 46 150 66Z" fill="#fff" opacity=".55"/>
+<text x="20" y="94" class="h">オモイダス島</text>
+<text x="20" y="124" class="s">まちがえた問題を</text>
+<text x="20" y="144" class="s">3Dの島でもう一度</text>
+</g>
+<line x1="854" y1="181" x2="882" y2="181" stroke="#1f2f57" stroke-width="3" marker-end="url(#a)"/>
+
+<!-- 5 -->
+<g transform="translate(888,96)">
+<rect width="136" height="170" rx="18" fill="#fff" stroke="#d8deea"/>
+<circle cx="28" cy="28" r="15" fill="#f2b632"/><text x="28" y="33" text-anchor="middle" class="n" style="fill:#1f2f57">5</text>
 <text x="18" y="80" class="h">次の日が</text>
 <text x="18" y="104" class="h">決まる</text>
 <text x="18" y="130" class="s">忘れかけた頃に</text>
@@ -63,8 +77,8 @@ text{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu 
 </g>
 
 <!-- loop back -->
-<path d="M761 270 V318 Q761 336 743 336 H134 Q116 336 116 318 V272" fill="none" stroke="#f2b632" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" marker-end="url(#aw)"/>
-<rect x="290" y="320" width="284" height="34" rx="17" fill="#1f2f57"/>
-<text x="432" y="343" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">その日の「今日のクエスト」にまた出る</text>
-<text x="430" y="384" text-anchor="middle" class="s">思い出すのにちょうどいい日に出し直すので、少ない時間でも記憶に残る（間隔反復）</text>
+<path d="M956 270 V318 Q956 336 938 336 H134 Q116 336 116 318 V272" fill="none" stroke="#f2b632" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" marker-end="url(#aw)"/>
+<rect x="390" y="320" width="284" height="34" rx="17" fill="#1f2f57"/>
+<text x="532" y="343" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">その日の「今日のクエスト」にまた出る</text>
+<text x="522" y="384" text-anchor="middle" class="s">思い出すのにちょうどいい日に出し直すので、少ない時間でも記憶に残る（間隔反復）</text>
 </svg>

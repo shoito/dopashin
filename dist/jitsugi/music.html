@@ -71,7 +71,7 @@ button:disabled{opacity:.45;cursor:default}
 .daily{width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 4px 0 var(--line),0 10px 30px #1f2f5714;margin-top:-34px;position:relative}
 .daily b{display:block;font-size:20px;font-weight:900}.dtx span{font-size:13px;color:var(--mut);font-weight:700}
 .go-pill{background:var(--yama);color:#1f2f57;border-radius:99px;padding:10px 18px;font-weight:900;box-shadow:0 3px 0 var(--yama-d)}
-.daily.done .go-pill{background:var(--take);color:#fff;box-shadow:0 3px 0 var(--take-d)}
+.daily.done .go-pill{background:var(--soft);color:var(--ink);box-shadow:none;font-size:13px;padding:8px 12px}.daily.done b{font-size:17px;white-space:nowrap}
 .ring svg{width:72px;height:72px;display:block}
 .more{width:100%;margin-top:12px;background:var(--soft);box-shadow:none}
 
@@ -198,7 +198,7 @@ sup{font-size:.6em}
 .res .stars{font-size:40px;margin:6px 0;color:var(--kin)}
 .res p{font-weight:700;margin:6px 0}.res .note{color:#b9c5e3}
 .lvup{display:inline-block;background:var(--yama);color:#1f2f57;padding:4px 14px;border-radius:99px;font-weight:900;margin-top:8px;animation:pop .6s 2}
-.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.btns .go{min-height:52px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.btns .go{min-height:52px}.btns button{text-wrap:balance}
 .rv{padding:14px 16px;margin-top:12px;background:var(--card);border-radius:20px}.rv .math{font-size:22px}.rv p{margin:6px 0}
 /* ---------- モーダル ---------- */
 .modal{position:fixed;inset:0;background:#0c1328b3;display:grid;place-items:center;padding:16px;z-index:40}
@@ -499,9 +499,14 @@ body.noscroll{overflow:hidden}
 
 /* ---------- 3Dぼうけん（src/adv3d/） ---------- */
 .adv-go{width:100%;display:grid;grid-template-columns:108px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;margin-top:12px;padding:8px 14px 8px 8px;border-radius:22px;background:linear-gradient(100deg,#8d96a8 0%,#6f93c4 34%,#3f97f5 64%,#35b984 100%);color:#fff;box-shadow:0 4px 0 #1f6f9a;overflow:hidden}
-.adv-go b{display:block;font-size:17px;white-space:nowrap;font-weight:900;text-shadow:0 1px 3px #0b133055}.adv-go .dtx span{color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #0b133077}
+.adv-go b{display:block;font-size:17px;white-space:nowrap;font-weight:900;text-shadow:0 1px 3px #0b133055}.adv-go .dtx{text-wrap:balance}.adv-go .dtx span{color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #0b133077}
 .adv-pic,.adv-pic svg{width:108px;height:81px;display:block}
-.adv-new{font-size:12px;font-weight:900;background:#ffd23f;color:#1f2f57;border-radius:99px;padding:3px 10px}
+.adv-new{font-size:12px;font-weight:900;background:#ffd23f;color:#1f2f57;border-radius:99px;padding:3px 10px;white-space:nowrap}
+/* クエストを終えるまでは、色のない島。クリアしたあとは、色のもどった島をしずかに見せる */
+.adv-go.lock,.adv-go.done{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}.adv-go.lock b,.adv-go.done b,.adv-go.lock .dtx span,.adv-go.done .dtx span{text-shadow:none}.adv-go.lock .dtx span,.adv-go.done .dtx span{color:var(--mut)}
+.adv-go.lock .adv-pic{filter:grayscale(1) contrast(.85);opacity:.8}.adv-go.lock .adv-new{background:var(--soft);font-size:15px;padding:4px 9px}.adv-go.done .adv-new{background:var(--take);color:#fff;font-size:15px;padding:3px 9px}
+.daily.nudge,.more.nudge{animation:nudge .5s 2}@keyframes nudge{30%{transform:scale(1.03)}60%{transform:scale(.99)}}
+.advgo2{margin-top:16px;background:linear-gradient(100deg,#3f97f5,#35b984);color:#fff;box-shadow:0 4px 0 #1f6f9a;text-shadow:0 1px 3px #0b133077}
 .adv{font-synthesis:none;/* 見出しの文字は太さが1つだけ。勝手に太らせると「島」の線のすき間がつぶれる */position:fixed;inset:0;z-index:40;background:#9fb0c6;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#232838;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
  --paper:#eef1f5;--card:#fff;--ink:#232838;--mut:#5b6377;--line:#d8dee8;--soft:#e3e8f0;color-scheme:light}
 .advc,.atz,.avig,.aflash{position:absolute;inset:0;width:100%;height:100%;display:block}.atz{touch-action:none}
@@ -510,7 +515,7 @@ body.noscroll{overflow:hidden}
 .ahud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));pointer-events:none;transition:opacity .2s}
 .adv.ask .ahud{opacity:.0}.adv [data-title] .ahud{opacity:0}
 .aday{display:flex;align-items:center;gap:6px;background:#0f1a36b8;border-radius:99px;padding:5px 10px}.aday svg{width:20px;height:20px;flex:none}
-.apips{display:flex;gap:4px;align-items:center}.apips i,.arp i{width:11px;height:11px;border-radius:50%;background:#ffffff3a;display:block}.apips i.bs{margin-left:7px}.apips i.ok,.arp i.ok{background:#5fe08c}.apips i.ng,.arp i.ng{background:#b987ff}.apips i.gp,.arp i.gp{background:#ffd23f}
+.apips{display:flex;gap:4px;align-items:center}.apips i,.arp i{width:11px;height:11px;border-radius:50%;background:#ffffff3a;display:block}.apips i.bs{margin-left:7px}.apips i.ok,.arp i.ok{background:#5fe08c}.apips i.ng,.arp i.ng,.apips i.xx,.arp i.xx{background:#b987ff}.apips i.gp,.arp i.gp{background:#ffd23f}
 .ahr{display:flex;gap:7px;align-items:center}.achip{display:inline-flex;align-items:center;gap:5px;background:#0f1a36b8;color:#fff;border-radius:99px;padding:4px 11px 4px 6px;font-family:"Dela Gothic One",system-ui;font-size:17px;line-height:1.3}.achip svg{width:22px;height:22px;display:block}.achip b{font-weight:400;min-width:1.3em;text-align:right}
 .ast{padding:4px 8px;gap:1px}.ast i{color:#ffffff40;display:block}.ast i.on{color:#ffd23f}.ast svg{width:19px;height:19px;fill:currentColor}
 .apz{pointer-events:auto;min-height:0;width:42px;height:42px;padding:0;border-radius:50%;background:#0f1a36b8;box-shadow:none;display:flex;gap:5px;align-items:center;justify-content:center}.apz i{width:5px;height:16px;border-radius:2px;background:#fff}
@@ -535,8 +540,12 @@ body.noscroll{overflow:hidden}
 .ach.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(560px,64vw)}.ach.one{display:grid;gap:8px;width:min(560px,60vw)}
 .ab{display:flex;align-items:center;gap:10px;min-height:58px;padding:7px 14px 7px 8px;border-radius:18px;background:#fff;box-shadow:0 5px 0 #0b133040,0 8px 20px #0b133033;font-size:clamp(18px,2.5vmax,25px);font-weight:900;line-height:1.25;text-align:left}.ab span{flex:1;text-align:center}.ach.one .ab{font-size:clamp(15px,1.9vmax,19px);min-height:50px}.ach.one .ab span{text-align:left}
 .ab em,.bk{font-style:normal;flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;font-family:"Dela Gothic One",system-ui;font-size:16px;font-weight:400}.ab0 em{background:#3b7ddd}.ab1 em{background:#2f9e5b}.ab2 em{background:#e0413f}.ab3 em{background:#e9a800}.bk{width:26px;height:26px;font-size:13px;background:#e0413f;margin-left:10px;vertical-align:middle}[data-in=touch] .bk{display:none}
+/* まず思い出す時間：4枚はふせたまま。文字の場所は取っておくので、めくっても大きさは変わらない */
+.ach.hid .ab{background:#24345f;box-shadow:0 5px 0 #0b133066;cursor:default}.ach.hid .ab span,.ach.hid .ab em{visibility:hidden}.ach.hid .ab{position:relative}.ach.hid .ab::after{content:"？";position:absolute;inset:0;display:grid;place-items:center;font-family:"Dela Gothic One",system-ui;font-weight:400;font-size:24px;color:#8fa4dc}.ach.dia.hid .ab1::after,.ach.dia.hid .ab2::after,.ach.one.hid .ab1::after,.ach.one.hid .ab2::after{content:""}.por .ach.grid.hid .ab::after{align-items:start;padding-top:6px}.por .ach.grid.hid .ab2::after,.por .ach.grid.hid .ab3::after{align-items:end;padding:0 0 6px}
+.amem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(250px,86%);background:#fff;border-radius:18px;padding:10px 16px 13px;text-align:center;box-shadow:0 6px 0 #0b133044,0 10px 30px #0b133066;z-index:1}.amem b{display:block;font-size:17px;line-height:1.4;white-space:nowrap}.amem i{display:block;height:9px;margin-top:7px;border-radius:99px;background:linear-gradient(90deg,#ffb02e,#ffd23f);transform:scaleX(0);transform-origin:0 50%}
+.ach.flip .ab{animation:aflip .32s cubic-bezier(.2,1.3,.5,1) both}.ach.flip .ab1{animation-delay:.04s}.ach.flip .ab2{animation-delay:.08s}.ach.flip .ab3{animation-delay:.12s}@keyframes aflip{from{transform:rotateX(88deg)}}
 .ach.done .ab{opacity:.42}.ach .ab.right{background:var(--take);color:#fff;opacity:1;animation:pop .3s}.ach .ab.wrong{background:var(--beni);color:#fff;opacity:1;animation:shake .35s}
-.afb.sheet{position:absolute;max-width:none;z-index:5;width:min(560px,58vw);left:auto;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));top:auto;border-radius:24px;background:#fff5f6;padding:16px 18px;box-shadow:0 16px 50px #0b133077;margin:0}.afb .sheet-in{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}.afb .sf svg{max-height:min(30vh,240px)}.afb .go,.apn .go{background:var(--yama);color:#1f2f57;box-shadow:0 4px 0 var(--yama-d)}.anote{font-size:13px;color:var(--mut);font-weight:700;margin:10px 0 0;line-height:1.6}
+.afb.sheet{position:absolute;max-width:none;z-index:5;width:min(560px,58vw);left:auto;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));top:auto;border-radius:24px;background:#fff5f6;padding:16px 18px;box-shadow:0 16px 50px #0b133077;margin:0}.afb .sheet-in{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}.afb .sf svg{max-height:min(30vh,240px)}.afb .go,.apn .go{background:var(--yama);color:#1f2f57;box-shadow:0 4px 0 var(--yama-d)}.anote{font-size:13px;color:var(--mut);font-weight:700;margin:10px 0 0;line-height:1.6;text-wrap:balance}.awn span,.attl .asub{text-wrap:balance}
 /* 走る・ジャンプ（タッチ） */
 .atouch{position:absolute;inset:0;pointer-events:none;display:none}[data-in=touch] .atouch{display:block}.adv.ask .atouch,.adv.tt .atouch{display:none}
 .ajoy{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:#ffffff2e;border:3px solid #ffffff80;left:104px;top:calc(100% - 116px);opacity:.55}.ajoy.on{opacity:1}.ajoy i{position:absolute;left:31px;top:31px;width:56px;height:56px;border-radius:50%;background:#ffffffd9;box-shadow:0 3px 10px #0004}
@@ -578,7 +587,7 @@ body.noscroll{overflow:hidden}
 </div></div>
 <div class="wrap paper">
 <button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
-<button id="advGo" class="adv-go" hidden><span class="adv-pic" aria-hidden="true"></span><span class="dtx"><b>オモイダス島へ出発</b><span>島の色をとりもどせ！</span></span><span class="adv-new">NEW</span></button>
+<button id="advGo" class="adv-go" hidden><span class="adv-pic" aria-hidden="true"></span><span class="dtx"><b>オモイダス島</b><span></span></span><span class="adv-new"></span></button>
 <div id="misBox"></div>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
 <div id="nextBox"></div>
@@ -616,7 +625,7 @@ body.noscroll{overflow:hidden}
 
 <section id="result" class="scr"><div class="wrap">
 <div class="res" id="resC"></div>
-<div class="btns"><button id="again" class="go">もう一回</button><button id="home2" class="ghost">ホームへ</button></div>
+<button id="advGo2" class="go advgo2" hidden>オモイダス島へ出発</button><div class="btns"><button id="again" class="go">もう一回</button><button id="home2" class="ghost">ホームへ</button></div>
 <div id="rev"></div>
 </div></section>
 
@@ -1280,7 +1289,7 @@ const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
 function show(id){$('#lesson').hidden=true;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0);if(typeof hScr==='function')hScr(id)}
 const FLAME=art('fire','');
 function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくは、きみの影。いっしょに問題を解いたら、起き上がれるかも。';
- if(done)return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。';
+ if(done){const a=advSt();if(a==='open'||a==='on')return'クエスト クリア！ 島への道がひらいたよ。まちがえた問題を、もう一度思い出しに行こう。';if(a==='rush')return'今日は急ぎ足だったね。おかわりをじっくり解いたら、島への道がひらくよ。';return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。'}
  if(due)return`忘れかけの問題が ${due} 問あるよ。今のうちに思い出せば、もっと長く覚えていられる！`+(st>=2?`（${st}日連続中）`:'');
  return'今日は新しい問題に挑戦しよう。15問クリアで宝箱がもらえるよ。'}
 function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
@@ -1290,9 +1299,9 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
  if(CONFIG.nature&&!D.natSeen&&D.total>=10&&!window.__e2e)setTimeout(showNature,600);$('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--take)':'var(--yama-d)');$('#daily').classList.toggle('done',done);
- $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
- $('#dSub').textContent=done?'もう一回やってもOK。宝箱は明日また出るよ':due?`${GOAL}問（復習 ${Math.min(due,GOAL)}問ふくむ）`:`新しい問題 ${GOAL}問`;$('.go-pill').textContent=done?'もう一回':'出発';
- $('#more').hidden=!done;
+ $('#dTitle').textContent=done?'クエスト クリア！':'今日のクエスト';
+ $('#dSub').textContent=done?'宝箱は、また明日':due?`${GOAL}問（復習 ${Math.min(due,GOAL)}問ふくむ）`:`新しい問題 ${GOAL}問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#more').hidden=!done;advBtn();
  const dn=D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
 // 旅の地図：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
@@ -1359,6 +1368,8 @@ function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)
 
 // ---------- セッション ----------
 let run=null,timer=null;
+// 問題を読まずに押した「早押し」：2.5秒以内の不正解。4問に1問をこえたクエストでは、オモイダス島への道はひらかない（島へ行きたくて、あてずっぽうで終わらせるのを防ぐ）
+const RUSH=2500,rushed=()=>(run.rush||0)>run.total/4;
 function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
@@ -1438,6 +1449,7 @@ function answer(i,btn){if(run.lock||run.done||btn.disabled)return;run.pick=run.q
 function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=run.q,c=run.card,t=TODAY(),dt=Date.now()-run.t0,mode=run.mode;
  const st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
  const first=!run.seen[c.k];run.seen[c.k]=1;if(first&&!D.cards[c.k])misAdd('new');const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode?5000:0);
+ if(first&&!ok&&dt<RUSH&&q.type!=='speak'&&q.type!=='write')run.rush=(run.rush||0)+1;
  if(first)srs(c.k,ok,fast);if(first&&run.hint&&ok&&D.cards[c.k]){D.cards[c.k].b=Math.min(D.cards[c.k].b,1);D.cards[c.k].due=t+1}const sc=run.sc[c.sk]||(run.sc[c.sk]=[0,0]);sc[1]++;if(ok)sc[0]++;if(mode==='diag'){if(first)run.dg[c.sk]=ok;if(ok){st.c++;lg.c++;run.c++}else run.miss.push(q);save();progress();return setTimeout(next,300)}if(run.conf&&first){D.cal=D.cal||{hiOk:0,hiNg:0,loOk:0,loNg:0};D.cal[(run.conf==='hi'?'hi':'lo')+(ok?'Ok':'Ng')]++;if(run.conf==='hi'&&!ok&&D.cards[c.k]){D.cards[c.k].hc=1;D.cards[c.k].due=t+1}}if(mode==='mock'){const r=run.mw[c.w]||(run.mw[c.w]=[0,0]);r[1]++;if(ok)r[0]++;mockTime()}
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);if(run.inMode)misAdd('inp');let g=Math.round((10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1)*(run.hint?.5:1));run.xp+=g;D.xp+=g;
@@ -1513,8 +1525,9 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
   if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){modal(monCard(b.seed,{stage:4,boss:true},'BOSS','ボスが仲間になった！','図鑑に登録されたよ'));const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
   head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=gaps.length?`つまずきを ${gaps.length} か所 見つけたよ。ここから直せば、上の問題も解けるようになる`:'土台はばっちり！ この調子で今日のクエストへ';extra=diagRes(res,run.dg)}
- else{const um=new Set(run.miss.map(q=>q.card||q.q)).size,ft=Math.max(0,run.total-um);head=run.total?`${ft}<small style="font-size:.35em"> / ${run.total}</small>`:`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=(m==='daily'?'今日のクエスト クリア！':'特訓おつかれさま！')+(run.total?`<br><small>1回目で正解した数</small>`:'');
-  if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
+ else{const um=new Set(run.miss.map(q=>q.card||q.q)).size,ft=m==='adv'?run.one:Math.max(0,run.total-um);head=run.total?`${ft}<small style="font-size:.35em"> / ${run.total}</small>`:`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=(m==='daily'?'今日のクエスト クリア！':m==='adv'?'オモイダス島 クリア！':'特訓おつかれさま！')+(run.total?`<br><small>1回目で正解した数</small>`:'');
+  if((m==='weak'||m==='daily')&&D.adv.rush===t&&!rushed())delete D.adv.rush;
+  if(m==='daily'&&!D.daily[t]){D.daily[t]=1;if(rushed())D.adv.rush=t;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
    modal(`<h2>宝箱をゲット！</h2>${AR.chest()}<p>今日のノルマ達成。ひらいてみよう！</p>`,'ひらく');
    modal(monCard(seed,{stage:3,rarity:rar},rar,'新しいモンスター！','明日も復習すると、また宝箱が出るよ'))}}
  // スキルの守護者（★3 に届いたスキル）
@@ -1523,8 +1536,8 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  const L2=lvl(D.xp);if(stageOf(L2)>run.st0)modal(`<h2>${['','影が起き上がった！','相棒の形がはっきりした！','相棒が一人前になった！'][stageOf(L2)]}</h2>${monster(PET,{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:22px">${esc(monName(PET))}</p>`,'すごい！');
  if(Date.now()-D.sess.start>25*60000&&!D.sess.brk){D.sess.brk=1;modal('<h2>ひと休みしよう</h2><p>25分以上がんばったね。<br>目を休めて、水を飲んで、少し体を動かそう。<br>今日の分が終わっているなら、続きは明日がいちばん効くよ。</p>','休憩する')}
  save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
- $('#resC').classList.toggle('happy',m!=='diag');$('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='diag'?'つまずき診断 結果':m==='mock'?'実戦模試 結果':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
- $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
+ $('#resC').classList.toggle('happy',m!=='diag');$('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='diag'?'つまずき診断 結果':m==='mock'?'実戦模試 結果':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、${advSt()==='open'?'このあとの島と、明日のクエストでもう一度出るよ。':'明日またクエストに出てくるよ。'}</p>`:''}${advSt()==='rush'?`<p class="note">急いで答えた問題が多かったみたい。おかわりをじっくり解くと、島への道がひらくよ。</p>`:''}`;
+ $('#again').textContent=m==='daily'||m==='adv'?'おかわり（苦手10問）':'もう一回';advBtn();const isl=!$('#advGo2').hidden;$('#again').className=isl||m==='adv'?'ghost':'go';$('#home2').className=m==='adv'?'go':'ghost';
  $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
  show('result')}
 
@@ -1798,10 +1811,10 @@ document.addEventListener('click',e=>{const up=e.target.closest('[data-upto]');i
  case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();uptoUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
- case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
+ case'again':start(run.mode==='daily'||run.mode==='adv'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
- case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
+ case'reset':if(b.dataset.arm){try{localStorage.setItem(SKEY,JSON.stringify({v:2,snd:D.snd}))}catch(e){}location.reload()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
 document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').classList.contains('on')&&run&&!run.lock&&/^[1-4]$/.test(e.key)&&!$('#ch').hidden&&document.activeElement.id!=='ival'){const b=$('#ch').children[+e.key-1];if(b){e.preventDefault();return answer(+e.key-1,b)}}
  if((e.key==='Enter'||e.key===' ')&&!$('#fb').hidden&&$('#modal').hidden&&document.activeElement.id!=='ival'){e.preventDefault();return afterFb()}
  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
@@ -1820,24 +1833,42 @@ globalThis.__dopa={get run(){return run},get D(){return D},get shs(){return shs}
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
 emoWatch(document.body);
 // ---------- 3Dの冒険「オモイダス島」（src/adv3d/）とのつなぎ ----------
-// 今日のクエストの15問を、3Dの島で解く。問題の選び方・記憶カード・XP・ミッション・罠の数え方は今日のクエストと同じ
-D.adv=D.adv||{n:0,star:{},pal:{},paint:{}};
-// きせかえ：3Dの冒険をクリアするたびに、小物が1つふえる [id, 名前, 必要なクリア回数]
+// 主役は今日のクエスト（2D）。島は、そのあとに同じ日にもう一度思い出す場所。遊びが学習を追いこさないように、決まりを4つ置いている
+//  1. 行けるのは、その教室の「今日のクエスト」を終えた日だけ。1日1回（途中でやめたら、その日のうちは続きから）
+//  2. 出すのは10問。今日まちがえた問題（5問まで）→ 復習の日が来ているのに今日出なかった問題 → 前にまちがえたことのある問題。見たことのない問題は出さない
+//  3. XPは、問題とほこらを解いた分だけ。コインや星を集めても増えない
+//  4. 島の昼は、答えた数だけでなく、歩いた時間でもすぎていく（src/adv3d/70-battle.js の DAYLEN）
+D.adv=Object.assign({n:0,star:{},pal:{},paint:{}},D.adv);
+const advRun=()=>{const r=D.adv.run;return r&&r.d===TODAY()&&r.k.every(k=>CARD[k])?r:null},
+// lock：クエストがまだ／rush：クエストを早押しで終えた（おかわりをじっくり解くと open）／open：行ける／on：途中まで進んでいる／done：今日はもうクリアした
+advSt=()=>{const r=advRun();return D.adv.day===TODAY()?'done':r&&r.s.some(x=>x)?'on':!D.daily[TODAY()]?'lock':D.adv.rush===TODAY()?'rush':'open'};
+// きせかえ：島をクリアした日がふえると、小物が1つずつふえる [id, 名前, 必要な日数]
 const ADVW=[['','そのまま',0],['kabuto','ボスのかぶと',1],['kasa','旅の笠',2],['hachimaki','はちまき',3],['glasses','金のめがね',5],['camera','カメラ',7]],
 advWear=()=>ADVW.filter(w=>w[2]<=D.adv.n),advPic=id=>doppel({...monLook(PET,{stage:3}),...(stageOf(lvl(D.xp))?{}:{color:'kage'}),acc:['scarf',...(id&&id!=='kabuto'?[id]:[])],boss:id==='kabuto',hero:1});
-const ADVN=15,advCards=()=>{const ok=c=>{const S=SK[c.sk];return!S.write&&!S.speak&&!S.listen&&!!advQ(c)};let q=buildDaily().filter(ok);if(q.length<ADVN){const more=sh(CARDS.filter(c=>!q.includes(c)&&!isBase(c.sk)&&uptoOk(W.find(w=>w.id===c.w))&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).sort((a,b)=>(D.cards[a.k]?1:0)-(D.cards[b.k]?1:0));for(const c of more){if(q.length>=ADVN)break;if(ok(c))q.push(c)}}
- // 初日など、カードが少ないとき：同じスキルでも数字のちがう問題を出す
- for(let i=0;q.length<ADVN&&i<40;i++){const g=q.filter(c=>c.i<0);if(!g.length)break;q.push(g[i%g.length])}q=interleave(q.slice(0,ADVN));
+const ADVN=10,advCards=()=>{const t=TODAY(),s=c=>D.cards[c.k],now=c=>s(c).last===t,out=[],by=(L,f)=>L.sort((a,b)=>f(a)-f(b)),
+ can=c=>{const S=SK[c.sk];return!S.write&&!S.speak&&!S.listen},add=L=>{for(const c of L){if(out.length>=ADVN)break;if(c&&!out.includes(c)&&advQ(c))out.push(c)}},
+ seen=sh(CARDS.filter(c=>s(c)&&can(c))),old=seen.filter(c=>!now(c)),late=old.filter(c=>s(c).due>t),
+ miss=by(seen.filter(c=>now(c)&&s(c).b===1&&s(c).l),c=>-s(c).l),fresh=seen.filter(c=>now(c)&&s(c).b===1&&!s(c).l),weak=by(late.filter(c=>s(c).l&&s(c).b<4),c=>s(c).b*10-s(c).l),soon=by(late.slice(),c=>s(c).due),
+ typed=c=>s(c).b>=2&&!!advQ(c)?.inp,due=by(old.filter(c=>s(c).due<=t).map(c=>[(inTest(c)?0:1e6)+(typed(c)?1e5:0)+s(c).due+s(c).b*.1,c]),x=>x[0]).map(x=>x[1]);
+ // 同じ日のくり返しより、日をあけて思い出すほうがずっと残る。だから今日まちがえた問題は5問までにして、前の日までに習った問題をまぜる
+ add(miss.slice(0,5));add(due);add(weak);add(miss);for(let i=0;i<Math.max(fresh.length,soon.length);i++)add([fresh[i],soon[i]]);add(seen);
+ // 初日など、出せる問題が少ないとき：計算問題は、同じスキルで数字のちがう問題を足す。それでも5問に足りない教室だけ、習ったところの新しい問題で補う
+ const g=out.filter(c=>c.i<0);for(let i=0;i<g.length*2&&out.length<ADVN;i++)out.push(g[i%g.length]);
+ if(out.length<5)for(const c of sh(CARDS.filter(c=>!s(c)&&can(c)&&!isBase(c.sk)&&uptoOk(W.find(w=>w.id===c.w))))){if(out.length>=5)break;if(advQ(c))out.push(c)}
  // 最初の1体は、いちばん解けそうな問題にする（はじめに成功を感じてもらう）
- const ease=c=>{const s=D.sk[c.sk],w=W.findIndex(x=>x.id===c.w);return(s&&s.n>=3?s.c/s.n:.8-w*.06)-W[w].sk.indexOf(c.sk)*.012+Math.min(box(c.k),4)*.05};const b=q.reduce((m,c,i)=>ease(c)>ease(q[m])?i:m,0);[q[0],q[b]]=[q[b],q[0]];return q};
+ const q=interleave(out),ease=c=>{const s=D.sk[c.sk],w=W.findIndex(x=>x.id===c.w);return(s&&s.n>=3?s.c/s.n:.8-w*.06)-W[w].sk.indexOf(c.sk)*.012+Math.min(box(c.k),4)*.05};const b=q.reduce((m,c,i)=>ease(c)>ease(q[m])?i:m,0);[q[0],q[b]]=[q[b],q[0]];return q};
+// 選択肢を見なくても答えを思いうかべられる問題（rc）は、先に答えをかくして出す。「正しいものはどれ？」のように、選択肢を見ないと始まらない問題はそのまま出す
+const ADVSEE=/どれ|どちら|どっち|正しい|適切|適当|ふさわしい|あてはまる|当てはまる|ないもの|ちがうもの|違うもの|まちがっ|間違っ|誤っ|選べ|選ぼう|選び/;
 // 長い文章を読む問題は、2Dの今日のクエストにまかせる（戦いの途中では読みにくい）
-function advQ(c){for(let k=0;k<12;k++){let q;try{q=genQ(c)}catch(e){continue}if(!q.type&&q.ch&&q.ch.length===4){if(plain(q.q).length>90)return null;q.q=bl(q.q);q.tag=SK[c.sk].name;return q}}return null}
+function advQ(c){for(let k=0;k<12;k++){let q;try{q=genQ(c)}catch(e){continue}if(!q.type&&q.ch&&q.ch.length===4){const t=plain(q.q);if(t.length>90)return null;q.rc=!!q.inp||!ADVSEE.test(t);q.q=bl(q.q);q.tag=SK[c.sk].name;return q}}return null}
 const advAt=(L,c)=>{let n=0;for(const x of L){if(x===c)return n;if(x.sk===c.sk)n++}return n};
 const advLoad=()=>typeof Adv3D!=='undefined'?Promise.resolve():new Promise((ok,ng)=>{const s=document.createElement('script');s.src='../adv3d.js';s.onload=ok;s.onerror=()=>{s.remove();ng()};document.head.appendChild(s)});
 function advStart(manual){
- const L=advCards().map(c=>({...c,src:c})),seed=t=>'adv-'+SKEY+'-'+t.sk+'-'+advAt(L,t);
- run={wr:{},mode:'daily',adv:1,arg:null,queue:[],total:L.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0,det:{},sc:{},dg:{},ex:{},res:[]};
- try{Adv3D.open({cards:L,seed:TODAY()*97+L.length,snd:D.snd,save:D.adv,course:document.title.replace('ドパシン ',''),manual,setSnd:v=>{D.snd=v;save()},
+ // 途中でやめた冒険は、同じ日なら同じ問題の続きから。まだ1問も答えていなければ、問題は選び直す（歩いた時間だけ引きつぐ）
+ const o=advRun(),L0=o&&o.s.some(x=>x)?o.k.map(k=>CARD[k]):advCards(),r=o&&o.s.some(x=>x)?o:{d:TODAY(),k:L0.map(c=>c.k),s:L0.map(()=>''),w:o?o.w:0,c:0,x:0,m:0};D.adv.run=r;save();
+ const L=L0.map(c=>({...c,src:c})),seed=t=>'adv-'+SKEY+'-'+t.sk+'-'+advAt(L,t);
+ run={wr:{},mode:'adv',arg:null,queue:[],total:L.length,i:0,c:0,combo:0,maxc:r.m,xp:r.x,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0,det:{},sc:{},dg:{},ex:{},res:[]};
+ try{Adv3D.open({cards:L,seed:r.d*97+L.length,st:r.s,walk:r.w,coin:r.c,keep:s=>{Object.assign(r,s,{x:run.xp,m:run.maxc});save()},snd:D.snd,save:D.adv,course:document.title.replace('ドパシン ',''),manual,setSnd:v=>{D.snd=v;save()},
   q:c=>advQ(c.src),look:c=>monLook(seed(c),{stage:3,rarity:hash(seed(c)).charCodeAt(0)%4?'N':'R'}),dp:{S:DP_S,TOP:DP_TOP,IN:DP_IN,COL:DP_COL},
   // 主人公は、2Dの画面で育てている相棒。まだ影のうちは影の色で、起き上がったばかりのときは足もとだけ影の色
   petLook:()=>{const l=lvl(D.xp),st=stageOf(l),L=monLook(PET,{stage:st,rarity:l>=15?'SR':l>=10?'R':'N'});return st?{...L,st}:{...L,color:'kage',acc:[]}},bossLook:()=>monLook('boss-adv-'+SKEY,{stage:4,boss:true}),
@@ -1846,25 +1877,29 @@ function advStart(manual){
   wear:{list:advWear,pic:advPic,set:id=>{D.adv.wear=id;save()},next:()=>ADVW.find(w=>w[2]===D.adv.n+1)},
   // 前に色をもどした場所は、日がたつほどうすくなって残っている
   paint:(f,S)=>{const t=TODAY();S.forEach(([x,z],i)=>{const d=D.adv.paint[i];if(d!==undefined)f(x,z,19,Math.max(.12,.62-.1*Math.max(0,t-d)),9)})},
-  pal:c=>{const k=seed(c),nw=!D.adv.pal[k];D.adv.pal[k]=(D.adv.pal[k]||0)+1;save();return nw},star:id=>{D.adv.star[id]=TODAY();D.xp+=30;run.xp+=30;save()},shrine:(n,ok)=>{D.xp+=20;run.xp+=20;D.adv.sh=D.adv.sh||{};D.adv.sh[n]=Math.max(D.adv.sh[n]||0,ok);save()},
-  grade:(c,q,r,o={})=>advGrade(c.src,q,r,o),summary:()=>({maxc:run.maxc,xp:run.xp}),close:(ok,s)=>advClose(ok,s)})}catch(e){console.error(e);run.done=true;banner('この端末では3Dの島を表示できませんでした。今日のクエストで遊んでね')}}
+  pal:c=>{const k=seed(c),nw=!D.adv.pal[k];D.adv.pal[k]=(D.adv.pal[k]||0)+1;save();return nw},star:id=>{D.adv.star[id]=TODAY();save()},shrine:(n,ok)=>{D.xp+=20;run.xp+=20;D.adv.sh=D.adv.sh||{};D.adv.sh[n]=Math.max(D.adv.sh[n]||0,ok);save()},
+  grade:(c,q,r,o={})=>advGrade(c.src,q,r,o),summary:()=>({maxc:run.maxc,xp:run.xp}),close:(ok,s)=>advClose(ok,s)})}catch(e){console.error(e);run.done=true;delete D.adv.run;save();banner('この端末では3Dの島を表示できませんでした。同じ復習は「おかわり」でできるよ')}}
 // 記録のつけ方は judge() と同じ。画面の表示だけ3D側にまかせる
 function advGrade(c,q,r,o){const t=TODAY(),ok=r.ok,st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
  const first=!run.seen[c.k];run.seen[c.k]=1;if(first&&!D.cards[c.k])misAdd('new');const fast=r.dt<Math.min(16000,5000+plain(q.q).length*90);// 自分で入力する段階（箱2から）のカードは、4択で早く当たっただけでは2つ進めない
- if(first)srs(c.k,ok,fast&&!(q.inp&&box(c.k)>=2));const sc=run.sc[c.sk]||(run.sc[c.sk]=[0,0]);sc[1]++;if(ok)sc[0]++;run.res.push(ok);
+ // 復習の日より前に思い出せたときは、次に出す日を変えない（日をあけて思い出せたときだけ箱を進める）。まちがえたら2Dと同じく箱1へ
+ if(first&&!(ok&&D.cards[c.k]&&D.cards[c.k].due>t))srs(c.k,ok,fast&&!(q.inp&&box(c.k)>=2));const sc=run.sc[c.sk]||(run.sc[c.sk]=[0,0]);sc[1]++;if(ok)sc[0]++;run.res.push(ok);
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;const out={ok,fast,xp:0,combo:0,fever:false};
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);let g=10+Math.min(run.combo,10)*2+(fast?5:0);if(o.rv)g*=2;if(run.combo>=5){g=Math.round(g*1.5);out.fever=true;if(run.combo===5)misAdd('fever')}run.xp+=g;D.xp+=g;Object.assign(out,{xp:g,combo:run.combo})}
  else{run.combo=0;run.miss.push(q);if(r.trap)D.traps[r.trap]=(D.traps[r.trap]||0)+1;const hp=pitHit(c.sk,r.trap,r.pick||'',plain(q.q));out.head=hp?'🚧 '+hp.name+'にハマった！':r.trap?trapT(r.trap):'ここで覚えよう！';out.one=hp?`<p class="pitone">✓ ${esc(hp.check)}</p>`:`<p class="gm">${pick(GROW)}</p>`}
  save();return out}
-function advClose(ok,s){const b=document.querySelector('#adv');if(b)b.hidden=true;if(!ok){if(run&&run.adv){run.done=true;save()}home();return}
- D.adv.n++;document.querySelector('.adv-new').hidden=true;D.adv.coin=(D.adv.coin||0)+s.coin;const t=TODAY();for(let i=0;i<15;i++)D.adv.paint[i]=t;save();finish()}
+function advClose(ok,s){const b=$('#adv');if(b)b.hidden=true;if(!ok){if(run&&run.mode==='adv'){run.done=true;save()}home();return}
+ const d=D.adv.run?D.adv.run.d:TODAY();D.adv.n++;D.adv.day=d;D.adv.coin=(D.adv.coin||0)+s.coin;delete D.adv.run;run.one=s.one;for(let i=0;i<15;i++)D.adv.paint[i]=d;save();finish()}
 globalThis.__adv={start:advStart,cards:advCards,q:advQ,gen:genQ,all:CARDS,sk:SK};
 
-// ホームの「オモイダス島へ出発」。絵は、色のない島に半分だけ色がもどったところ
-{const b=$('#advGo');b.hidden=false;b.querySelector('.adv-new').hidden=!!D.adv.n;b.querySelector('.adv-pic').innerHTML=AR.island();
- // 3Dのデータ（dist/adv3d.js、約650KB）は、ボタンをおしたときに初めて読みこむ
- const sub=b.querySelector('.dtx span'),t0=sub.textContent;b.onclick=()=>{if(b.disabled)return;b.disabled=true;sub.textContent='島を読みこみ中…';advLoad().then(()=>advStart()).catch(()=>banner(location.protocol==='file:'?'オモイダス島は、ネット版か、ZIPでまるごとダウンロードした版で遊べるよ':'島のデータを読みこめませんでした。電波のよいところで、もう一度ためしてね')).finally(()=>{b.disabled=false;sub.textContent=t0})}}
-
+// ホームの島のボタン。クエストを終えるまでは、絵も色のない島のまま
+function advBtn(){const st=advSt(),b=$('#advGo'),r=advRun(),[h,sub,tag]={lock:['オモイダス島','今日のクエストを終えると、1回行けるよ','🔒'],rush:['オモイダス島','おかわりをじっくり解くと、道がひらくよ','🔒'],open:['オモイダス島へ出発','今日まちがえた問題で、色をとりもどせ！',D.adv.n?'1日1回':'NEW'],on:['オモイダス島のつづき',r?(n=>n?`のこり ${n} 問。今日中なら続きから`:'もうすぐクリア。今日中なら続きから')(r.s.filter(x=>!x||x==='ng').length):'','途中'],done:['オモイダス島','今日はクリア。また明日！','✓']}[st];
+ b.hidden=false;b.className='adv-go '+(st==='rush'?'lock':st);b.querySelector('b').textContent=h;b.querySelector('.dtx span').textContent=sub;b.querySelector('.adv-new').textContent=tag;const g=$('#advGo2');g.hidden=st!=='open'&&st!=='on';g.textContent=h}
+// 3Dのデータ（dist/adv3d.js、約700KB）は、ボタンをおしたときに初めて読みこむ
+function advGo(b,tx){const st=advSt();if(b.disabled)return;if(st==='done')return banner('今日の冒険はクリアしたよ。明日のクエストのあとに、また行こう');
+ if(st==='lock'||st==='rush'){const q=$(st==='lock'?'#daily':'#more');q.classList.remove('nudge');void q.offsetWidth;q.classList.add('nudge');q.scrollIntoView({block:'center',behavior:'smooth'});return banner(st==='lock'?'先に「今日のクエスト」！ 終わると、島への道がひらくよ':'「おかわり」をじっくり解くと、道がひらくよ')}
+ const t0=tx.textContent;b.disabled=true;tx.textContent='島を読みこみ中…';advLoad().then(()=>advStart()).catch(()=>banner(location.protocol==='file:'?'オモイダス島は、ネット版か、ZIPでまるごとダウンロードした版で遊べるよ':'島のデータを読みこめませんでした。電波のよいところで、もう一度ためしてね')).finally(()=>{b.disabled=false;tx.textContent=t0})}
+{const b=$('#advGo'),g=$('#advGo2');b.querySelector('.adv-pic').innerHTML=AR.island();b.onclick=()=>advGo(b,b.querySelector('.dtx span'));g.onclick=()=>advGo(g,g)}
 
 // ブラウザの戻る／進む対応
 // 画面の積み重ね（HS.st）とオーバーレイ（レッスン・ショート・モーダル）の数から「あるべき履歴の深さ」を出し、
@@ -1885,7 +1920,7 @@ function hSync(){HS.q=false;if(!HS.ok)return;const d=hWant();
 function hQ(){if(!HS.q){HS.q=true;queueMicrotask(hSync)}}
 function hQuitRun(){clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}}
 function hBack(){
- if(hOpen('#adv')){let y=true;try{y=confirm('冒険をやめる？\n（ここまでの記録は残るよ）')}catch(e){}if(y)Adv3D.close();return}
+ if(hOpen('#adv')){let y=true;try{y=confirm('冒険をやめる？\n（今日のうちなら、続きから遊べるよ）')}catch(e){}if(y)Adv3D.close();return}
  if(hOpen('#modal')){$('#mOk').click();return}
  if(hOpen('#shortS')){shClose();return}
  if(hOpen('#lesson')){closeLesson(false);return}
