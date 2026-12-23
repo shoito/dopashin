@@ -62,8 +62,8 @@ section.block{padding:34px 0 0}
 .course.soon{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--mut)}
 .course.on{background:var(--ai);color:#fff}.course.on span{color:#b9c5e3}
 .how{display:grid;gap:12px}
-.how div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px}
-.how svg{width:56px;height:56px}
+.how div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px}
+.how svg{width:68px;height:68px;display:block}
 .how b{display:block;font-size:16px}.how p{margin:0;font-size:14px;color:var(--mut)}
 .parents{background:var(--card);border-radius:20px;padding:16px 18px}
 .parents ul{margin:0;padding-left:1.2em}.parents li{margin:4px 0;font-size:15px}
@@ -86,10 +86,10 @@ footer a{font-weight:700}
 <main class="wrap">
 <section class="block"><h2>コース</h2><div class="courses" id="courses"></div></section>
 <section class="block"><h2>ドパシンのしくみ</h2><div class="how">
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="8" fill="#2c4277"/><rect x="6" y="10" width="44" height="12" rx="6" fill="#f2b632"/><path d="M18 36l6 6 14-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。15問で宝箱、25分で休憩のおすすめ。</p></span></div>
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#2f9e5b"/><path d="M28 14v14l10 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="20" height="20" rx="6" fill="#ffb3a0"/><rect x="30" y="8" width="20" height="20" rx="6" fill="#9fc3ff"/><rect x="6" y="30" width="20" height="20" rx="6" fill="#9be0bf"/><rect x="30" y="30" width="20" height="20" rx="6" fill="#f2b632"/></svg><span><b>単元をまぜて出す</b><p>どの解き方を使うかを自分で見分ける練習になり、テストで強くなります。</p></span></div>
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="8" fill="#d9435a"/><path d="M18 28h20M18 36h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M40 6l8 8-18 18h-8v-8z" fill="#f2b632" stroke="#1f2f57" stroke-width="2"/></svg><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。まちがえた問題は、少しあとでもう一度。</p></span></div>
+<div><i data-art="daily"></i><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。15問で宝箱、25分で休憩のおすすめ。</p></span></div>
+<div><i data-art="again"></i><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
+<div><i data-art="mix"></i><span><b>単元をまぜて出す</b><p>どの解き方を使うかを自分で見分ける練習になり、テストで強くなります。</p></span></div>
+<div><i data-art="self"></i><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。まちがえた問題は、少しあとでもう一度。</p></span></div>
 </div><p style="font-size:13px;color:var(--mut)">根拠の研究：<a href="https://github.com/shoito/dopashin/blob/main/docs/learning-science.md">学習のしくみと科学的根拠</a></p><p style="margin:10px 0 0"><a href="quest.html">▶ 成績アップ・クエスト：点が伸びる勉強のしかたを、遊びながら体験</a></p></section>
 <section class="block"><h2>おうちの人へ</h2><div class="parents"><ul>
 <li>アカウント登録・広告・課金はありません。記録はこの端末のブラウザにだけ保存されます。</li>
@@ -128,7 +128,7 @@ const subs=all;
 // 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
 const days=new Set();let today=0;for(const s of subs)if(s.st){for(const d of Object.keys(s.st.log))days.add(+d);today+=s.st.today}
 let streak=0,d=days.has(t)?t:t-1;while(days.has(d)){streak++;d--}
-const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/></svg>';
+const FL=art('fire','');document.querySelectorAll('[data-art]').forEach(e=>{e.innerHTML=art(e.dataset.art,'')});
 document.getElementById('stats').innerHTML=`<span class="pill">${FL}${streak}日連続</span><span class="pill">今日 ${today} 問</span>`;
 // コース
 document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.length?`<div class="course on" data-c="${c.id}" role="button" tabindex="0"><b>${esc(c.name)}</b><span>${c.subjects.map(s=>esc(s.name)).join('・')}</span></div>`:`<div class="course soon"><b>${esc(c.name)}</b><span>準備中</span></div>`).join('');

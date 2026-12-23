@@ -1,7 +1,7 @@
 // dist/ に1ファイルHTMLを書き出す。dist/<course>/<subject>.html と dist/index.html
 import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, courses, buildSubject, buildPortal } from './lib.mjs';
+import { ROOT, courses, buildSubject, buildPortal, buildQuest, buildAdv3D } from './lib.mjs';
 
 const out = join(ROOT, 'dist');
 for (const c of courses()) {
@@ -14,6 +14,9 @@ for (const c of courses()) {
 writeFileSync(join(out, 'index.html'), buildPortal());
 copyFileSync(join(ROOT, 'site', 'apple-touch-icon.png'), join(out, 'apple-touch-icon.png'));
 for (const f of ['favicon.ico', 'favicon-32.png']) copyFileSync(join(ROOT, 'site', f), join(out, f));
-copyFileSync(join(ROOT, 'site', 'quest.html'), join(out, 'quest.html'));
+writeFileSync(join(out, 'quest.html'), buildQuest());
+// 3Dの冒険「オモイダス島」。どの教科からも同じファイルを、ボタンをおしたときに読みこむ
+writeFileSync(join(out, 'adv3d.js'), buildAdv3D());
+console.log('dist/adv3d.js');
 console.log('dist/index.html');
 console.log('dist/quest.html');

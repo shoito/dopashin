@@ -93,6 +93,8 @@
 | 「この教科ってどんな教科？」（教科の性格と注意点） | 教科に合った勉強のしかたを知る | 下の「しくみの詳細」を参照 |
 | 学び方のひみつ（忘却曲線・分散学習・想起練習・自己効力感・グロースマインドセット） | 学び方そのものを知る | Murre & Dros（2015）、Bandura（1997）ほか上記 |
 | XP・コンボ・ボス戦・図鑑・相棒・今日のミッション | ゲーミフィケーション | Sailer & Homner（2020） |
+| オモイダス島：今日のクエストの15問を、正解すると色がもどる3Dの島で解く | 学習ゲーム（デジタルゲームを使った学習） | Clark ら（2016）のメタ分析。ゲームを使わない学習とくらべて g = 0.33、1回きりより何回も遊ぶほうが効果が大きい |
+| 島の「ほこら」：数直線の湖（向きと後ろ歩きで −(−5) を確かめる）、座標の遺跡（(x, y) の場所まで走る） | 学ぶ内容を遊びの動きそのものに組みこむ、体を動かして数直線をつかむ | Habgood & Ainsworth（2011）、Anton & Abrahamson（2025、中1の年齢の15人の予備研究）。反対の結果もある（[限界と注意](#限界と注意)） |
 | 1日15問（5問×3ラウンドに区切る）、25分で休憩のすすめ | やりすぎない・毎日少しずつ | 分散学習の考え方（一度に詰めこむより、日を分けたほうが残る） |
 
 ## しくみの詳細
@@ -117,6 +119,16 @@
 「学校でどこまで習った？」は、最初の10問を解いたあとにホームで1回だけ聞き、設定からいつでも変えられます。まだ習っていない単元がいきなり出ると、例題も前提もないまま解くことになり、苦手な教科ほど自信をなくしやすいからです（前提を固めてから進む完全習得学習の考え方）。復習のカードは選んだ範囲に関係なく出ます。
 
 結果画面の点数は「1回目で正解した数 / 問題数」です。解き直しの回数を分母に入れると、解き直しをがんばるほど点数が悪く見えてしまうためです。
+
+### オモイダス島（3Dの冒険）
+今日のクエストの15問を、3Dアクションの島で解く遊び方です。問題の選び方、記憶カード、XP、ミッション、罠の記録は今日のクエストと同じしくみを使います。
+- **ご褒美と学習を切りはなさない**：アクションのうまさではなく、問題を解くことで先へ進みます。正解したところから島に色がもどり、助けた子が仲間になります。
+- **まちがえた問題は、数分後に必ずもう一度**：昼間にまちがえた問題は、夜のボスの「紫の盾」になって出直します。2Dの「少しあとでもう一度」を、取り返しに行く物語にしたものです。ボス戦では同じ問題に2回まで挑戦でき、2回ともまちがえたら翌日にまわします。
+- **忘れることを目で見せる**：前にもどした色は、日がたつほどうすくなります。これは「忘れかけたころに思い出す」を伝えるための演出で、カード1枚ごとの記憶の強さを表すものではありません。
+- **落ち着いて考えられる**：答える時間に制限はなく、問題が出ているあいだは敵も動きません。アクションが苦手でも、問題には必ずたどり着けます。やられて終わりになることもありません。
+- **まちがえたときの見せ方は同じ**：正解 → 動く図 → 一言。くわしい説明はタップしたときだけです。
+- **4択だけ**：入力・記述・スピーキング・リスニングと長い文章の問題は、2Dの今日のクエストで出します。自分で入力する段階（箱2から）のカードは、島では早く答えても箱が2つ進みません。4択で当てたことを「思い出せた」と数えすぎないためです。
+- **ほこら**は、正負の数と座標のスキルがある数学のコースで、そこまで習っているときだけ開きます。「見せる → 使う → ひねる」の3問で、記号の計算と体の動きを結びつけます。
 
 ### テンポ（読ませすぎない）
 ドパシンの相手は、短い刺激がほしく、長い文章で手が止まりやすい世代です。そこで、読む量を必要なときだけに絞っています。
@@ -198,6 +210,7 @@
 - **インターリーブ**：中1数学の大規模な試験では効果が大きく出ていますが、短期的なテストでは伸びても、学年末の総合テストでは差が出なかった研究もあります。
 - **選択式と記述式**：実験室では記述式の練習のほうが強いことが多い一方、教室での研究では差が出ないこともあります。ドパシンは「最初は選択式、慣れたら入力」と段階をつけています。
 - **ゲーミフィケーション**：効果は「小〜中程度」です（認知面 g = .49、意欲面 g = .36、行動面 g = .25）。物語の要素（ゲームフィクション）がある場合に行動面の効果が出やすい、という結果もあります。内発的動機づけへの影響は研究によって結果がまちまちです。
+- **オモイダス島**：学習ゲームの研究は、結果が分かれています。学ぶ内容を遊びに組みこんだ版のほうが、同じ時間で多く学び、長く遊んだという研究（Habgood & Ainsworth, 2011）がある一方、大学生58人の研究では組みこまない版のほうが伸び（5.46点 対 3.90点）、やる気の差は出ませんでした（Nidd & Muldner, 2019）。そのため、体でわかる「ほこら」と、ふつうの式の問題の両方を入れています。移動やジャンプの時間があるので、同じ15問でも2Dより長くかかります。時間のない日やテスト前は、2Dの今日のクエストのほうが向いています。効いているかどうかは、記録画面の「定着率」で確かめてください。
 - **宝箱**は1日1回、今日のクエストをクリアしたときだけです。「もう1回ひくために延々と続ける」形にはしていません。
 - **つまずき診断**は1スキル1問なので、まぐれ当たりや、うっかりミスもありえます。目安として使い、直している土台は練習の結果で自動的に更新します。
 - **ハマりポイント**の多くは「代表的な誤り」として広く知られたもので、項目ごとの全国的な誤答率まではわかっていません。根拠は各項目の src に書いています。誤答例を使う学習は、正しい例と組み合わせ、自分で誤りを説明させたときに効果が出やすいとされています。
@@ -206,6 +219,7 @@
 
 ## 参考文献
 - Adams, D. M., McLaren, B. M., Durkin, K., Mayer, R. E., Rittle-Johnson, B., Isotani, S., & van Velsen, M. (2014). Using erroneous examples to improve mathematics learning with a web-based tutoring system. *Computers in Human Behavior*, 36, 401–411.
+- Anton, J., & Abrahamson, D. (2025). Walking the number line: Towards an enactive understanding of integer arithmetic. *Instructional Science*. https://doi.org/10.1007/s11251-025-09707-w
 - Atkinson, R. K., Derry, S. J., Renkl, A., & Wortham, D. (2000). Learning from examples: Instructional principles from the worked examples research. *Review of Educational Research*, 70(2), 181–214.
 - Bandura, A. (1997). *Self-efficacy: The exercise of control*. W. H. Freeman.
 - Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher et al. (Eds.), *Psychology and the real world* (pp. 56–64). Worth.
@@ -215,12 +229,14 @@
 - Butterfield, B., & Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 27(6), 1491–1494.
 - Canning, E. A., & Harackiewicz, J. M. (2015). Teach it, don't preach it: The differential effects of directly-communicated and self-generated utility value information. *Motivation Science*, 1(1), 47–71.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380.
+- Clark, D. B., Tanner-Smith, E. E., & Killingsworth, S. S. (2016). Digital games, design, and learning: A systematic review and meta-analysis. *Review of Educational Research*, 86(1), 79–122.
 - Dochy, F., Segers, M., & Buehl, M. M. (1999). The relation between assessment practices and outcomes of studies: The case of research on prior knowledge. *Review of Educational Research*, 69(2), 145–186.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
 - Durkin, K., & Rittle-Johnson, B. (2012). The effectiveness of using incorrect examples to support learning about decimal magnitude. *Learning and Instruction*, 22(3), 206–214.
 - Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. *Advances in Experimental Social Psychology*, 38, 69–119.
 - Große, C. S., & Renkl, A. (2007). Finding and fixing errors in worked examples: Can this foster learning outcomes? *Learning and Instruction*, 17(6), 612–634.
 - Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement: An empirical study of MOOC videos. *Proceedings of the First ACM Conference on Learning @ Scale*, 41–50.
+- Habgood, M. P. J., & Ainsworth, S. E. (2011). Motivating children to learn effectively: Exploring the value of intrinsic integration in educational games. *Journal of the Learning Sciences*, 20(2), 169–206.
 - Hattie, J. (2009). *Visible learning: A synthesis of over 800 meta-analyses relating to achievement*. Routledge.
 - Hulleman, C. S., & Harackiewicz, J. M. (2009). Promoting interest and performance in high school science classes. *Science*, 326(5958), 1410–1412.
 - Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
@@ -233,6 +249,7 @@
 - Metcalfe, J. (2017). Learning from errors. *Annual Review of Psychology*, 68, 465–489.
 - Murre, J. M. J., & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. *PLOS ONE*, 10(7), e0120644.
 - Newbury, C. R., Crowley, R., Rastle, K., & Tamminen, J. (2021). Sleep deprivation and memory: Meta-analytic reviews of studies on sleep deprivation before and after learning. *Psychological Bulletin*, 147(11), 1215–1240.
+- Nidd, G., & Muldner, K. (2019). Investigating the intrinsic integration hypothesis for the design of game-based learning activities. *Proceedings of the Annual Meeting of the Cognitive Science Society*, 41.
 - Ramirez, G., & Beilock, S. L. (2011). Writing about testing worries boosts exam performance in the classroom. *Science*, 331(6014), 211–213.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *Journal of Experimental Psychology: General*, 140(3), 283–302.
 - Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*. https://doi.org/10.1177/09637214221100484

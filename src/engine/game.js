@@ -97,13 +97,13 @@ const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">�
 // ---------- 画面 ----------
 const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
 function show(id){$('#lesson').hidden=true;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0);if(typeof hScr==='function')hScr(id)}
-const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd27a"/></svg>';
-function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくはまだたまご。いっしょに問題を解いたら、かえるかも。';
+const FLAME=art('fire','');
+function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくは、きみの影。いっしょに問題を解いたら、起き上がれるかも。';
  if(done)return'今日のクエスト、クリア！ 続きは明日やるのが、いちばん記憶に残るよ。';
  if(due)return`忘れかけの問題が ${due} 問あるよ。今のうちに思い出せば、もっと長く覚えていられる！`+(st>=2?`（${st}日連続中）`:'');
  return'今日は新しい問題に挑戦しよう。15問クリアで宝箱がもらえるよ。'}
 function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
- $('#pet').innerHTML=monster(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'});$('#petName').textContent='相棒 '+monName(PET)+(stageOf(L1)===0?'（たまご）':'');
+ $('#pet').innerHTML=monster(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'});$('#pet').classList.toggle('moon',stageOf(L1)>1&&L1<10);$('#petName').textContent='相棒 '+monName(PET)+(stageOf(L1)===0?'（きみの影）':'');
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
@@ -115,18 +115,20 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const dn=D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
 // 旅の地図：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
-function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
+function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step,off=parseInt(hash(SKEY),36)%8,ms=W.map(w=>w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length),cur=W.findIndex((w,i)=>uptoOk(w)&&ms[i]<.6);let path='',nodes='',sc='';
  W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
-  const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
+  // 道の反対がわに景色をかく。次に進む宿場には、相棒が立って待っている
+  sc+=`<g transform="translate(${i%2?70:270} ${y+40}) scale(.88)">${AR.scene(i+off)}</g>`;if(i===cur){const L1=lvl(D.xp),px=i%2?x-116:x+54;sc+=`<g>${monster(PET,{stage:Math.max(1,stageOf(L1)),rarity:'N'}).replace('<svg class="mon"',`<svg class="mon" x="${px}" y="${y-42}" width="62" height="65"`)}<rect x="${px+1}" y="${y-58}" width="60" height="19" rx="9.5" fill="var(--yama)"/><path d="M${px+27} ${y-40}h8l-4 5z" fill="var(--yama)"/><text x="${px+31}" y="${y-44.5}" text-anchor="middle" font-size="11" font-weight="900" fill="#1f2f57">次はここ</text></g>`}
+  const m=ms[i],due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
   nodes+=`<g data-w="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}・習熟度${Math.round(m*100)}%${due?'・復習'+due+'問':''}">
   <circle cx="${x}" cy="${y}" r="50" fill="var(--paper)"/><circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--soft)" stroke-width="7"/>
   ${m>0?`<circle cx="${x}" cy="${y}" r="48" fill="none" stroke="var(--take)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(301.6*m).toFixed(1)} 302" transform="rotate(-90 ${x} ${y})"/>`:''}
-  <circle cx="${x}" cy="${y}" r="38" fill="${w.col}"/><circle cx="${x}" cy="${y}" r="38" fill="none" stroke="#1f2f57" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="${x}" cy="${y+3}" r="38" fill="#1b2746"/><circle cx="${x}" cy="${y}" r="38" fill="${w.col}" stroke="#1b2746" stroke-width="2.4"/><path d="M${x-36.5} ${y+4}A37 37 0 0 0 ${x+36.5} ${y+4}A37 31 0 0 1 ${x-36.5} ${y+4}Z" fill="#1b2746" opacity=".16"/><path d="M${x-28} ${y-7}A29 29 0 0 1 ${x-8} ${y-27.5}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4.5" stroke-linecap="round"/>
   <text x="${x}" y="${y+7}" text-anchor="middle" font-size="21" font-family="Dela Gothic One" fill="#1f2f57">${Math.round(m*100)}<tspan font-size="12">%</tspan></text>
   ${due?`<circle cx="${x+36}" cy="${y-34}" r="14" fill="var(--beni)"/><text x="${x+36}" y="${y-29}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${due>99?'99+':due}</text>`:''}
   ${bs?`<g transform="rotate(-14 ${x-36} ${y-32})"><circle cx="${x-36}" cy="${y-32}" r="16" fill="#fff" fill-opacity=".85" stroke="var(--shu)" stroke-width="2.5"/><text x="${x-36}" y="${y-28}" text-anchor="middle" font-size="11" font-weight="900" fill="var(--shu)">制覇</text></g>`:''}
   <rect x="${x-64}" y="${y+54}" width="128" height="28" rx="14" fill="var(--card)"/><text x="${x}" y="${y+73}" text-anchor="middle" font-size="${lab}" font-weight="900" fill="currentColor">${esc(w.name)}</text></g>`});
- $('#map').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="group" aria-label="旅の地図"><path d="${path}" fill="none" stroke="var(--soft)" stroke-width="26" stroke-linecap="round"/><path d="${path}" fill="none" stroke="var(--card)" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>${nodes}</svg>`}
+ $('#map').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="group" aria-label="旅の地図"><g fill="none" stroke-linecap="round"><path d="${path}" class="rd0" stroke-width="31"/><path d="${path}" class="rd1" stroke-width="25"/><path d="${path}" class="rd2" stroke-width="3" stroke-dasharray="10 12"/></g><g class="sc" aria-hidden="true">${sc}</g>${nodes}</svg>`}
 let curW=null;
 function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[wid]||0;document.documentElement.style.setProperty('--c',w.col);
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
@@ -185,7 +187,7 @@ function start(mode,arg){let q=[];
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
  $('#mini').innerHTML=monster(PET,{stage:Math.max(1,stageOf(lvl(D.xp))),rarity:'N'});$('#mini').className='minipet';run.res=[];$('#dots').innerHTML='';
  show('play');next()}
-function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
+function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">${art('heart','ht')}</span>`).join('')}
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
 const ROUNDM=['daily','weak','test'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
@@ -258,7 +260,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  if(first)srs(c.k,ok,fast);if(first&&run.hint&&ok&&D.cards[c.k]){D.cards[c.k].b=Math.min(D.cards[c.k].b,1);D.cards[c.k].due=t+1}const sc=run.sc[c.sk]||(run.sc[c.sk]=[0,0]);sc[1]++;if(ok)sc[0]++;if(mode==='diag'){if(first)run.dg[c.sk]=ok;if(ok){st.c++;lg.c++;run.c++}else run.miss.push(q);save();progress();return setTimeout(next,300)}if(run.conf&&first){D.cal=D.cal||{hiOk:0,hiNg:0,loOk:0,loNg:0};D.cal[(run.conf==='hi'?'hi':'lo')+(ok?'Ok':'Ng')]++;if(run.conf==='hi'&&!ok&&D.cards[c.k]){D.cards[c.k].hc=1;D.cards[c.k].due=t+1}}if(mode==='mock'){const r=run.mw[c.w]||(run.mw[c.w]=[0,0]);r[1]++;if(ok)r[0]++;mockTime()}
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
  if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);if(run.inMode)misAdd('inp');let g=Math.round((10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1)*(run.hint?.5:1));run.xp+=g;D.xp+=g;
-  run.wr[c.sk]=0;if(run.combo>=5&&mode!=='ta'){if(!$('#play').classList.contains('fever')){$('#play').classList.add('fever');floatT('🔥 FEVER！ XP 1.5倍',$('#qc'),'fev');misAdd('fever')}g=Math.round(g*1.5);run.xp+=g-Math.round(g/1.5);D.xp+=g-Math.round(g/1.5)}react(true);el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
+  run.wr[c.sk]=0;if(run.combo>=5&&mode!=='ta'){if(!$('#play').classList.contains('fever')){$('#play').classList.add('fever');floatT('🔥 FEVER！ XP 1.5倍',$('#qc'),'fev');misAdd('fever')}g=Math.round(g*1.5);run.xp+=g-Math.round(g/1.5);D.xp+=g-Math.round(g/1.5)}react(true);if(mode!=='ta'&&mode!=='mock')cheer();el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
@@ -269,7 +271,8 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- const hp=q.type==='order'||q.type==='write'||q.type==='speak'?null:pitHit(c.sk,trap,run.inMode?($('#ival').value||''):run.pick||'',plain(q.q));$('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':hp?'🚧 '+hp.name+'にハマった！':trap?trap+'にかかった！':'ここで覚えよう！';
+ const hp=q.type==='order'||q.type==='write'||q.type==='speak'?null:pitHit(c.sk,trap,run.inMode?($('#ival').value||''):run.pick||'',plain(q.q));$('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':hp?'🚧 '+hp.name+'にハマった！':trap?trapT(trap):'ここで覚えよう！';
+ {let k=$('#fbP');if(!k){k=document.createElement('span');k.id='fbP';k.className='peek';k.setAttribute('aria-hidden','true');$('#fb').appendChild(k)}k.innerHTML=petPose({eye:hp||trap?'wide':'',up:'r'})}
  const gm=run.conf==='hi'?'<p class="gm">💡 自信があったのにまちがえた問題は、ここで直すといちばん記憶に残るよ。明日もう一度出すね。</p>':`<p class="gm">${pick(GROW)}</p>`;
  // 間違えたとき：見せるのは「正解・図・一言」だけ。くわしい説明・ハマりポイント・レッスンは「くわしく」をタップしたら（苦手教科モードでは開いておく）
  const one=hp?`<p class="pitone">✓ ${esc(hp.check)}</p>`:gm,lessonB=run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'',
@@ -306,6 +309,11 @@ function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.di
 function easyUI(){$('#easySet').innerHTML=`<h2>苦手教科モード${D.easy?'（オン）':''}</h2><p class="note">この教科が苦手なときにオンにする。正答率8割くらいの、やさしめのところから始めるよ。</p><ul class="note easyl"><li>新しい問題は1日4問まで。前の章から順番に</li><li>はじめての問題には「お手本」（にた問題の解き方）</li><li>「ヒント」で、手順をとちゅうまで見られる</li><li>同じところで2回まちがえたら、自動で土台の問題をはさむ</li><li>なれてきたら、お手本とヒントはだんだん出なくなる</li></ul><button class="${D.easy?'ghost':'go'} wide" id="easyTg">${D.easy?'オフにする':'オンにする'}</button>`}
 const PRAISE=['いいね！','その調子！','ナイス！','よく思い出せた！','落ち着いて解けた！','積み重ねが効いてる！','前より速い！'];
 const GROW=['「まだ」できないだけ。解説を読んで直せば、次は取れる。','まちがいは伸びしろ。脳は直すたびに強くなる。','ここで間違えたのはラッキー。本番の前に気づけた。','どこでつまずいたか分かれば、半分できたようなもの。','思い出そうとがんばった分だけ、記憶は強くなる。'];
+// 罠の名前：「符号の罠」はそのまま、「自分自身をかけた」のような言い方はかぎかっこに入れる
+const trapT=t=>/罠$/.test(t)?t+'にかかった！':'罠「'+t+'」にかかった！';
+// 相棒のポーズ：正解すると画面の下からとびあがって喜び、まちがえると説明の上から顔を出す
+const petPose=o=>{const s=stageOf(lvl(D.xp)),L=monLook(PET,{stage:s});return doppel({...L,acc:L.acc.filter(a=>/scarf|camera|kasa|hachimaki|glasses/.test(a)&&a!=='wagasa'),...(s?{}:{color:'kage'}),...o})};
+function cheer(){const c=document.createElement('div');c.className='cheer'+(run.combo>=5?' big':'');c.setAttribute('aria-hidden','true');c.innerHTML=petPose({eye:'smile',up:'rl'});document.body.appendChild(c);setTimeout(()=>c.remove(),740)}
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
  const m=$('#mini');m.className='minipet';void m.offsetWidth;m.className='minipet '+(ok?'yay':'oops');
  try{navigator.vibrate&&navigator.vibrate(ok?12:[30,40,30])}catch(e){}
@@ -326,15 +334,15 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
   head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=gaps.length?`つまずきを ${gaps.length} か所 見つけたよ。ここから直せば、上の問題も解けるようになる`:'土台はばっちり！ この調子で今日のクエストへ';extra=diagRes(res,run.dg)}
  else{const um=new Set(run.miss.map(q=>q.card||q.q)).size,ft=Math.max(0,run.total-um);head=run.total?`${ft}<small style="font-size:.35em"> / ${run.total}</small>`:`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=(m==='daily'?'今日のクエスト クリア！':'特訓おつかれさま！')+(run.total?`<br><small>1回目で正解した数</small>`:'');
   if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
-   modal(`<h2>宝箱をゲット！</h2><svg viewBox="0 0 120 90" width="140" style="margin:6px auto;display:block"><rect x="14" y="36" width="92" height="46" rx="6" fill="#c47a2c" stroke="#1d1a2b" stroke-width="3"/><path d="M14 40Q60 0 106 40Z" fill="#e09a45" stroke="#1d1a2b" stroke-width="3"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/></svg><p>今日のノルマ達成。ひらいてみよう！</p>`,'ひらく');
+   modal(`<h2>宝箱をゲット！</h2>${AR.chest()}<p>今日のノルマ達成。ひらいてみよう！</p>`,'ひらく');
    modal(monCard(seed,{stage:3,rarity:rar},rar,'新しいモンスター！','明日も復習すると、また宝箱が出るよ'))}}
  // スキルの守護者（★3 に届いたスキル）
  for(const sk of ALL)if(!D.guard[sk]&&stars5(sk)>=3){D.guard[sk]=t;modal(monCard('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G','スキルの守護者が仲間に！',`「${esc(SK[sk].name)}」を★3まで覚えた証`))}
  if(m!=='diag')for(const sk of Object.keys(D.gap)){const s=run.sc[sk];if((s&&s[1]>=3&&s[0]/s[1]>=.8)||stars5(sk)>=2){delete D.gap[sk];modal(`<h2>🧱 土台クリア！</h2><p>「${esc(SK[sk].name)}」のつまずきを直せた。<br>土台がしっかりすると、上の学年の問題も解きやすくなるよ。</p>`,'やったね！')}}
- const L2=lvl(D.xp);if(stageOf(L2)>run.st0)modal(`<h2>${run.st0===0?'たまごがかえった！':'相棒が進化した！'}</h2>${monster(PET,{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:22px">${esc(monName(PET))}</p>`,'すごい！');
+ const L2=lvl(D.xp);if(stageOf(L2)>run.st0)modal(`<h2>${['','影が起き上がった！','相棒の形がはっきりした！','相棒が一人前になった！'][stageOf(L2)]}</h2>${monster(PET,{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:22px">${esc(monName(PET))}</p>`,'すごい！');
  if(Date.now()-D.sess.start>25*60000&&!D.sess.brk){D.sess.brk=1;modal('<h2>ひと休みしよう</h2><p>25分以上がんばったね。<br>目を休めて、水を飲んで、少し体を動かそう。<br>今日の分が終わっているなら、続きは明日がいちばん効くよ。</p>','休憩する')}
  save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
- $('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='diag'?'つまずき診断 結果':m==='mock'?'実戦模試 結果':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
+ $('#resC').classList.toggle('happy',m!=='diag');$('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='diag'?'つまずき診断 結果':m==='mock'?'実戦模試 結果':m==='boss'?'ボス戦':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日またクエストに出てくるよ。</p>`:''}`;
  $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
  $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
  show('result')}
@@ -404,8 +412,9 @@ function secretFigs(){const H='var(--c2,#ff3b5c)';
  const f5=vS(320,170,`<rect x="20" y="40" width="130" height="80" rx="12" fill="#9aa3b5" fill-opacity=".25"/><rect x="170" y="40" width="130" height="80" rx="12" fill="${H}" fill-opacity=".2"/>`+ST(85,72,'「自分にはできない」','font-size="11"')+ST(85,96,'→ 挑戦しなくなる','font-size="10"')+ST(235,72,'「まだできない」','font-size="13" fill="'+H+'"')+ST(235,96,'→ 練習すれば伸びる','font-size="10"')+ST(160,148,'脳は、まちがいを直すたびに強くなる','font-size="11"'),'グロースマインドセット');
  return[[f1,'① 忘れかけたころに思い出すと、記憶が強くなる（エビングハウスの忘却曲線）'],[f2,'② 一気にやるより、毎日少しずつ（スペーシング効果）'],[f3,'③ 読むより、思い出す（想起練習）'],[f4,'④ 小さな成功が自信をつくる（自己効力感）'],[f5,'⑤ 「まだ」できないだけ（グロースマインドセット）']]}
 // 16の学び方カード（scripts/doc-cards.mjs から。docs/learning-science.md と同じ）：1枚ずつめくる
-function mcarHtml(){return`<h3 class="mch">16の学び方</h3><div class="mcar"><div class="mcv" aria-live="polite">${MCARDS[0]}</div><div class="mcn"><button class="mcb" data-mc="-1" aria-label="前のカード">◀</button><span class="mcc">1 / ${MCARDS.length}</span><button class="mcb" data-mc="1" aria-label="次のカード">▶</button></div></div>`}
-function mcGo(el,d){const n=MCARDS.length,i=((+(el.dataset.i||0)+d)%n+n)%n;el.dataset.i=i;el.querySelector('.mcv').innerHTML=MCARDS[i];el.querySelector('.mcc').textContent=`${i+1} / ${n}`}
+const mcArt=i=>MCARDS[i].replace(/data-mp="(\w+)">/,(_,k)=>'>'+AR.study[k]());
+function mcarHtml(){return`<h3 class="mch">16の学び方</h3><div class="mcar"><div class="mcv" aria-live="polite">${mcArt(0)}</div><div class="mcn"><button class="mcb" data-mc="-1" aria-label="前のカード">◀</button><span class="mcc">1 / ${MCARDS.length}</span><button class="mcb" data-mc="1" aria-label="次のカード">▶</button></div></div>`}
+function mcGo(el,d){const n=MCARDS.length,i=((+(el.dataset.i||0)+d)%n+n)%n;el.dataset.i=i;el.querySelector('.mcv').innerHTML=mcArt(i);el.querySelector('.mcc').textContent=`${i+1} / ${n}`}
 document.addEventListener('click',e=>{const b=e.target.closest('.mcb');if(!b)return;mcGo(b.closest('.mcar'),+b.dataset.mc);e.stopPropagation()},true);
 document.addEventListener('touchstart',e=>{const v=e.target.closest('.mcv');if(v)v._x=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',e=>{const v=e.target.closest('.mcv');if(!v||v._x==null)return;const dx=e.changedTouches[0].clientX-v._x;v._x=null;if(Math.abs(dx)>40)mcGo(v.closest('.mcar'),dx<0?1:-1)},{passive:true});
@@ -448,32 +457,8 @@ function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#l
 function mockTime(){if(!run||!run.mt||!run.card||!run.t0)return;const w=run.card.w;run.mt[w]=(run.mt[w]||0)+(Date.now()-run.t0);run.t0=0}
 // 実戦模試で今の問題をとばして、最後に回す（同じ問題のまま）
 function laterQ(){if(!run||run.mode!=='mock'||run.lock||run.done)return;mockTime();run.saved[run.card.k]=run.q;run.queue.push(run.card);run.skip++;next()}
-// 本番のワザの絵（64×64）。content/juken/waza.json の3つ目の値で選ぶ
-const WZI=(()=>{const K='var(--ink)',P='var(--card)',Y='var(--yama)',R='var(--beni)',G='var(--take)',B='#5b8def',s=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
- const page=(x,y,w,h,f=P)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" ${s}/>`,ln=(x,y,w)=>`<path d="M${x} ${y}h${w}" ${s} opacity=".45"/>`;
- return{
- look:`${page(6,14,20,30)}${page(22,10,20,30)}${page(38,14,20,30)}<ellipse cx="32" cy="52" rx="15" ry="8" fill="${P}" ${s}/><circle cx="32" cy="52" r="4" fill="${K}"/>`,
- skip:`${page(4,36,18,20,R)}<text x="13" y="51" text-anchor="middle" style="font:800 13px sans-serif;fill:#fff">?</text><path d="M13 32Q30 4 50 30" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/><path d="M44 27l6 6 3-8" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${page(41,36,18,20,G)}<path d="M45 46l3 3 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
- write:`${page(8,8,34,48)}${ln(14,20,22)}${ln(14,30,18)}${ln(14,40,14)}<path d="M40 52l14-26 6 3-14 26-7 2z" fill="${Y}" ${s}/>`,
- check:`${page(12,10,40,46)}<rect x="24" y="6" width="16" height="8" rx="2" fill="${K}"/>${[20,30,40].map(y=>`<path d="M18 ${y+2}l3 3 6-7" fill="none" stroke="${G}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${ln(31,y+2,15)}`).join('')}`,
- sleep:`<path d="M40 8a20 20 0 1 0 16 30 16 16 0 1 1-16-30z" fill="${Y}" ${s}/><text x="10" y="22" style="font:800 13px sans-serif;fill:${B}">Z</text><text x="18" y="12" style="font:800 10px sans-serif;fill:${B}">z</text>`,
- calc:`${page(12,6,40,52)}<rect x="17" y="11" width="30" height="12" rx="2" fill="${G}"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${17+c*11}" y="${28+r*9}" width="8" height="6" rx="1.5" fill="${r===2&&c===2?R:K}" opacity="${r===2&&c===2?1:.5}"/>`).join('')).join('')}`,
- last:`${[0,1,2,3].map(k=>`<rect x="${6+k*13}" y="${46-k*10}" width="13" height="${12+k*10}" fill="${k===3?R:B}" ${s}/>`).join('')}<text x="51" y="30" text-anchor="middle" style="font:800 13px sans-serif;fill:#fff">?</text>`,
- steps:`${page(10,6,44,52)}<text x="16" y="20" style="font:800 10px sans-serif;fill:${K}">3x+2=8</text><path d="M32 23v5" ${s}/><text x="20" y="38" style="font:800 10px sans-serif;fill:${K}">3x=6</text><path d="M32 41v5" ${s}/><text x="22" y="54" style="font:800 10px sans-serif;fill:${R}">x=2</text>`,
- listen:`<path d="M12 40v-10a20 20 0 0 1 40 0v10" fill="none" ${s}/><rect x="8" y="36" width="12" height="18" rx="5" fill="${B}" ${s}/><rect x="44" y="36" width="12" height="18" rx="5" fill="${B}" ${s}/><path d="M26 30q6-6 12 0M23 24q9-10 18 0" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>`,
- clock:`<circle cx="32" cy="34" r="22" fill="${P}" ${s}/><path d="M32 34V20M32 34l10 6" ${s}/><path d="M32 34 L32 12 A22 22 0 0 1 51 45 Z" fill="${Y}" opacity=".5"/><rect x="27" y="6" width="10" height="6" rx="2" fill="${K}"/>`,
- abc:`${page(8,10,48,40)}<text x="32" y="36" text-anchor="middle" style="font:800 16px sans-serif;fill:${B}">I am…</text><path d="M14 56h36" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`,
- kanji:`<rect x="10" y="10" width="44" height="44" rx="6" fill="${P}" ${s}/><path d="M32 10v44M10 32h44" stroke="${K}" stroke-width="1.5" stroke-dasharray="3 3" opacity=".5"/><text x="32" y="43" text-anchor="middle" style="font:800 28px serif;fill:${R}">漢</text>`,
- pen:`${page(8,8,48,48)}${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<rect x="${13+c*8}" y="${13+r*8}" width="6" height="6" fill="none" stroke="${G}" stroke-width="1.2"/>`).join('')).join('')}<path d="M44 58l12-22 5 3-12 22-6 2z" fill="${Y}" ${s}/>`,
- read:`<text x="14" y="26" style="font:800 22px sans-serif;fill:${R}">?</text><path d="M24 18h8" ${s}/><path d="M28 14l5 4-5 4" fill="none" ${s}/><path d="M10 34q11-5 22 0v20q-11-5-22 0z" fill="${P}" ${s}/><path d="M32 34q11-5 22 0v20q-11-5-22 0z" fill="${P}" ${s}/><circle cx="46" cy="18" r="8" fill="none" ${s}/><path d="M52 24l6 6" ${s}/>`,
- reason:`<circle cx="22" cy="26" r="13" fill="${Y}" ${s}/><rect x="16" y="39" width="12" height="7" rx="2" fill="${K}"/><path d="M36 22h20M36 32h16M36 42h18" ${s} opacity=".5"/><text x="46" y="16" text-anchor="middle" style="font:800 10px sans-serif;fill:${R}">なぜ</text>`,
- unit:`<rect x="6" y="24" width="52" height="16" rx="3" fill="${Y}" ${s}/>${[0,1,2,3,4,5,6,7,8].map(k=>`<path d="M${12+k*5.5} 24v${k%2?5:9}" stroke="${K}" stroke-width="2"/>`).join('')}<text x="32" y="56" text-anchor="middle" style="font:800 13px sans-serif;fill:${R}">g・cm³</text>`,
- flask:`<path d="M24 8h16M27 8v16L12 52a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L37 24V8" fill="${P}" ${s}/><path d="M17 44h30l5 8a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="${B}" opacity=".7"/><circle cx="28" cy="38" r="2.5" fill="${B}"/><circle cx="36" cy="32" r="2" fill="${B}"/>`,
- graph:`<rect x="8" y="8" width="48" height="48" rx="4" fill="${P}" ${s}/><path d="M14 16h26" stroke="${R}" stroke-width="4" stroke-linecap="round"/>${[[16,22],[27,14],[38,28]].map(([x,h])=>`<rect x="${x}" y="${50-h}" width="8" height="${h}" fill="${B}" ${s} stroke-width="2"/>`).join('')}<path d="M14 50h36" ${s}/>`,
- quote:`${page(8,8,40,48)}<rect x="13" y="17" width="22" height="7" rx="2" fill="${Y}"/>${ln(14,20,26)}${ln(14,32,28)}<rect x="13" y="39" width="18" height="7" rx="2" fill="${Y}"/>${ln(14,42,24)}<path d="M44 40l14 10-14 10z" fill="${G}" ${s}/>`,
- mark:`${page(8,10,48,44)}<text x="14" y="28" style="font:800 11px sans-serif;fill:${K}">記号で</text><path d="M13 32h34" stroke="${R}" stroke-width="3" stroke-linecap="round"/><text x="14" y="47" style="font:800 11px sans-serif;fill:${K}">漢字で</text><path d="M13 51h34" stroke="${R}" stroke-width="3" stroke-linecap="round"/>`
- }})();
-const wzI=n=>`<svg class="wzi" viewBox="0 0 64 64" aria-hidden="true">${WZI[n]||WZI.check}</svg>`;
+// 本番のワザの絵（64×64、src/engine/art.js）。content/juken/waza.json の3つ目の値で選ぶ
+const wzI=n=>art(n);
 const WZC=['var(--beni)','#5b8def','var(--take)','var(--yama)'];
 function wazaVis(z){const v=z.vis||{};if(v.parts){const tot=v.parts.reduce((a,p)=>a+p[1],0);return`<div class="wzbar">${v.parts.map((p,i)=>`<i style="flex:${p[1]};background:${WZC[i%4]}"><b>${p[1]}${esc(v.by)}</b></i>`).join('')}</div><div class="wzlab">${v.parts.map((p,i)=>`<span style="flex:${p[1]}"><em style="background:${WZC[i%4]}"></em>${esc(p[0])}</span>`).join('')}</div>`}
  if(v.tiles)return`<div class="wztiles" style="grid-template-columns:repeat(${v.tiles.length},minmax(0,1fr))">${v.tiles.map((t,i)=>`<span style="background:${WZC[i%4]}">${esc(t)}</span>`).join('')}</div>`;return''}
@@ -597,6 +582,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 // 自動テスト用の窓口（ゲームの動作には影響しない）
 globalThis.__dopa={get run(){return run},get D(){return D},get shs(){return shs},get SHLIST(){return SHLIST},shScene:i=>shScene(i),get HS(){return HS},get W(){return W},get CONFIG(){return CONFIG},CARDS,start:(m,a)=>start(m,a)};
 try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hidden=false}catch(e){}
+emoWatch(document.body);
+//@ADV@
 //@NAV@
 home();
 

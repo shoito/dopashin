@@ -139,14 +139,14 @@ function zQchips(data){const q=zQ(data),n=q.v.length,h=Math.floor(n/2);const cls
  return vChips(q.v.map((v,i)=>[v,cls(i)]),'')}
 
 // ---- 合同な三角形（合同条件のしるし）----
-function zCong(kind){const T=(o,fl)=>{const A=[o+60,30],B=[o+10,130],C=[o+120,130];return fl?[[o+70,30],[o+120,130],[o+10,130]]:[A,B,C]};const tri=(P,col)=>`<path d="M${P.map(p=>p.join(' ')).join('L')}Z" fill="${col}" fill-opacity=".25" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>`;
+function zCong(kind,ask){const T=(o,fl)=>{const A=[o+60,30],B=[o+10,130],C=[o+120,130];return fl?[[o+70,30],[o+120,130],[o+10,130]]:[A,B,C]};const tri=(P,col)=>`<path d="M${P.map(p=>p.join(' ')).join('L')}Z" fill="${col}" fill-opacity=".25" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>`;
  const tick=(p,q,n,col=ZH)=>{const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],d=zDir(p,q);let s='';for(let i=0;i<n;i++){const o=zp(m,(i-(n-1)/2)*6,d),u=zp(o,7,d+90),v=zp(o,7,d-90);s+=zl(u,v,`stroke="${col}" stroke-width="2.4"`)}return s};
  const L=T(10),R=T(170);let g=tri(L,ZF)+tri(R,ZF);
  for(const P of[L,R]){const[A,B,C]=P;if(kind==='sss')g+=tick(A,B,1)+tick(B,C,2)+tick(C,A,3);
   if(kind==='sas')g+=tick(A,B,1)+tick(B,C,2)+zArc(B,zDir(B,C),zDir(B,A),ZB,20);
   if(kind==='asa')g+=tick(B,C,2)+zArc(B,zDir(B,C),zDir(B,A),ZB,20)+zArc(C,zDir(C,A),zDir(C,B),'#14a37f',20);}
  const cap={sss:'3組の辺がそれぞれ等しい',sas:'2組の辺とその間の角がそれぞれ等しい',asa:'1組の辺とその両端の角がそれぞれ等しい'}[kind];
- return vS(300,170,g+zt(150,160,cap,'text-anchor="middle" font-size="12"'),'合同条件')}
+ return vS(300,170,g+(ask?'':zt(150,160,cap,'text-anchor="middle" font-size="12"')),ask?'2つの三角形':'合同条件')}
 // 特別な四角形の関係
 function zQuads(hl=''){const items=[['平行四辺形','2組の向かい合う辺が平行'],['長方形','4つの角が等しい'],['ひし形','4つの辺が等しい'],['正方形','角も辺も全部等しい']];
  const shp={'平行四辺形':'M20 60L40 20H100L80 60Z','長方形':'M20 20H100V60H20Z','ひし形':'M60 10L100 40L60 70L20 40Z','正方形':'M35 15H85V65H35Z'};

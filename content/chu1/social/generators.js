@@ -24,7 +24,7 @@ deck('japz','日本のすがた（地図）',[...Object.entries(JEND).map(([k,[n
 
 deck('uon','雨温図を読む',[...Object.keys(CLIM).map(city=>['c'+city,()=>{const d=CLIM[city],others=sh(Object.values(CLIM).map(x=>x.c).filter(x=>x!==d.c)).slice(0,3);return V(Q(L('この雨温図の気候は？'),d.c,others,`${(CHINT[d.c]||(typeof JCLIM!=='undefined'&&JCLIM[city])||d.c)}${d.s?'<br>南半球なので6〜8月が冬':''}`),{q:gRain(city,true),e:gRain(city)})}]),
  ...['東京','ロンドン','カイロ','モスクワ'].map(city=>['t'+city,()=>{const others=sh(['東京','ロンドン','カイロ','モスクワ','シンガポール','ローマ'].filter(x=>x!==city)).slice(0,3);return V(Q(L('この雨温図にあてはまる都市は？'),city,others,`${city}：${CLIM[city].c}（${CHINT[CLIM[city].c]||(typeof JCLIM!=='undefined'&&JCLIM[city])||''}）`),{q:gRain(city,true),e:gRain(city)})}]),
- ['south',()=>V(Q(L('この雨温図は北半球と南半球のどちら？'),'南半球',[['北半球','季節の逆に気づかない'],'赤道上','判断できない'],'6〜8月の気温が低い（＝冬）→ 南半球'),{q:gRain('ラパス',true),e:gRain('ラパス',false,'t')})],
+ ['south',()=>V(Q(L('この雨温図は北半球と南半球のどちら？'),'南半球',[['北半球','季節の逆に気づかない'],'赤道上','判断できない'],'6〜8月の気温が低い（＝冬）→ 南半球'),{q:gRain('ラパス',true).replace('（南半球）',''),e:gRain('ラパス',false,'t')})],
  ['dry',()=>V(Q(L('この雨温図の都市で見られるくらしは？'),'日干しれんがの家・オアシスでの農業',['高床の家・焼畑','イグルー・犬ぞり','石づくりの家・オリーブ栽培'],'雨がほとんど降らない → 乾燥帯（砂漠気候）'),{q:gRain('カイロ',true),e:gRain('カイロ',false,'p')})]]);
 
 // 歴史の並べかえ（古い順）

@@ -52,6 +52,8 @@ export function subjectScript(course, subject) {
     read('src/engine/core.js'),
     read('src/engine/viz.js'),
     read('src/engine/monsters.js'),
+    read('src/engine/art.js'),
+    read('src/engine/art-study.js'),
     vis,
     modHelp,
     mods,
@@ -70,10 +72,10 @@ export function subjectScript(course, subject) {
 export function buildSubject(course, subject) {
   const c = courses().find(x => x.id === course);
   const cfg = subjectConfig(course, subject);
-  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js'));
+  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js')).replace('//@ADV@', read('src/engine/adv.js'));
   const vars = {
     SUBJECT: cfg.name, COURSE: c.name, COURSE_SHORT: c.short, TAGLINE: cfg.tagline,
-    BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css'), SCRIPT: script,
+    BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css') + read('src/adv3d/adv3d.css'), SCRIPT: script,
   };
   return read('src/engine/template.html').replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(`template: unknown {{${k}}}`);
@@ -81,7 +83,19 @@ export function buildSubject(course, subject) {
   });
 }
 
+// 3Dぼうけん：three.js（src/vendor）とゲーム本体を1つのファイルにまとめる。各教室は必要になったときだけ読みこむ
+export function buildAdv3D() {
+  const files = readdirSync(join(ROOT, 'src/adv3d')).filter(f => f.endsWith('.js')).sort();
+  return read('src/vendor/three-r188.min.js') + '\n(()=>{\n' + files.map(f => read(`src/adv3d/${f}`)).join('\n') + '\n})();\n';
+}
+
 // 入口ページ：公開中のコース（content/）と準備中のコース（site/plan.json）を並べる
+// 成績アップ・クエスト：絵はアプリと同じ絵のセット（art.js・art-study.js）を読みこんで使う
+export function buildQuest() {
+  const art = "const AR=(()=>{const hash=s=>'0';" + ['monsters', 'art', 'art-study'].map(f => read(`src/engine/${f}.js`)).join('\n') + ';return AR})();';
+  return read('site/quest.html').replace('/*{{ART}}*/', () => art);
+}
+
 export function buildPortal() {
   const live = courses().map(c => ({
     id: c.id, name: c.name, order: c.order ?? 99,
@@ -92,7 +106,7 @@ export function buildPortal() {
   }));
   const planned = json('site/plan.json').filter(p => !live.some(c => c.id === p.id)).map(p => ({ ...p, subjects: [] }));
   const data = { courses: [...live, ...planned].sort((a, b) => a.order - b.order) };
-  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') };
+  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') + read('src/engine/art.js') };
   return read('site/index.html').replace(/\{\{(DATA|ENGINE)\}\}/g, (_, k) => vars[k]);
 }
 

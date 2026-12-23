@@ -1,8 +1,9 @@
 // すべての問題を何千回も作って、壊れた問題がないか確かめる
 import vm from 'node:vm';
 import { readFileSync, readdirSync } from 'node:fs';
-import { courses, subjectConfig, subjectScript, ROOT } from '../scripts/lib.mjs';
+import { courses, subjectConfig, subjectScript, buildAdv3D, ROOT } from '../scripts/lib.mjs';
 const GAME = readFileSync(ROOT + '/src/engine/game.js', 'utf8');
+const ART = readFileSync(ROOT + '/src/engine/art.js', 'utf8');
 
 const N = Number(process.env.ROUNDS || 1500);
 // 図解は SVG 1枚か、動く解説（steps）。動く解説は各コマが空でないこと
@@ -10,6 +11,9 @@ const okViz = v => /^<svg[\s\S]*<\/svg>$/.test(v) || (/^<div class="steps" data-
 let failures = 0;
 const PITSEEN = new Set();
 const fail = (where, msg) => { failures++; if (failures <= 30) console.error(`✗ ${where}: ${msg}`); };
+
+// オモイダス島（3D）のスクリプトが、1つにつないでも読みこめるか
+try { new vm.Script(buildAdv3D()); } catch (e) { fail('src/adv3d', `読みこめない: ${e.message}`); }
 
 for (const c of courses()) {
   for (const s of c.subjects) {
@@ -31,7 +35,7 @@ for (const c of courses()) {
     }
     for (const x of CONFIG.diag || []) if (!inMap.has(x) || SK[x].write || SK[x].speak || SK[x].listen) fail(where0, `診断のスキル ${x} が使えない`);
     // 受験コース：本番のワザ（content/juken/waza.json）が教科ごとにそろっているか
-    if (CONFIG.exam) { const z = CONFIG.waza; if (!z || !z.fmt || !z.src || !Array.isArray(z.tips) || z.tips.length < 3 || !Array.isArray(z.common) || z.common.length < 3 || !z.vis || !z.time || !z.points || [...z.tips, ...z.common].some(t => !Array.isArray(t) || t.length !== 3 || !t[0] || !t[1] || !GAME.includes(` ${t[2]}:`))) fail(where0, '本番のワザがない、または形が不正（content/juken/waza.json）'); }
+    if (CONFIG.exam) { const z = CONFIG.waza; if (!z || !z.fmt || !z.src || !Array.isArray(z.tips) || z.tips.length < 3 || !Array.isArray(z.common) || z.common.length < 3 || !z.vis || !z.time || !z.points || [...z.tips, ...z.common].some(t => !Array.isArray(t) || t.length !== 3 || !t[0] || !t[1] || !ART.includes(` ${t[2]}:`))) fail(where0, '本番のワザがない、または形が不正（content/juken/waza.json）'); }
     // どのワールドにも「どこで使う？」（why.json）があるか
     for (const w of W) if (!w.base && (!w.why || !w.why.t || !w.why.s || !Array.isArray(w.why.u) || w.why.u.length < 3)) fail(where0, `ワールド ${w.id} に「どこで使う？」がない（content/${c.id}/why.json）`);
     // ワールドのスキルがすべて定義されているか
@@ -77,6 +81,8 @@ for (const c of courses()) {
           if (q.inp.kb === 'text' ? (q.inp.term ? !norm(q.ansH).startsWith(norm(q.inp.val)) : norm(q.inp.val) !== norm(q.ansH)) : full !== norm(q.ansH)) fail(`${where0}/${id}`, `入力モードの正解が選択肢の正解と違う: ${q.inp.val} / ${q.ansH}`);
           if (q.inp.kb === 'num' && !/^-?\d+(\.\d+)?$/.test(norm(q.inp.val))) fail(`${where0}/${id}`, `数字キーで入力できない答え: ${q.inp.val}`);
         }
+        // 問題の図に正解の言葉だけが書いてあると、考えなくても図を見れば答えがわかってしまう（数や記号の答えはのぞく）
+        if (q.viz) { const t = x => String(x).replace(/<[^>]+>/g, '').replace(/\s+/g, ''), v = t(q.viz), a = t(q.ansH); if (/[ぁ-んァ-ヶ一-龠]{3}/.test(a) && v.includes(a) && !q.ch.some((x, i) => i !== q.ok && v.includes(t(x).replace(/の層$/, '')))) fail(`${where0}/${id}`, `問題の図に答えが書いてある: ${t(q.q).slice(0, 40)} → ${a}`); }
         // 図解は SVG か
         for (const v of [q.viz, q.evz]) if (v && !okViz(v)) fail(`${where0}/${id}`, '図解の形式エラー: ' + String(v).slice(0, 80));
       }
