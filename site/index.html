@@ -124,6 +124,8 @@ function render(){const subs=all.filter(s=>s.course===cur);
  document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
 const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('dopa-course',id)}catch(e){}render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});
+// Course cards are divs, so let Enter/Space pick them like a button
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.course.on');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
 const subs=all;
 // 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
 const days=new Set();let today=0;for(const s of subs)if(s.st){for(const d of Object.keys(s.st.log))days.add(+d);today+=s.st.today}
