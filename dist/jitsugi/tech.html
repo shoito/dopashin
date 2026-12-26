@@ -1933,7 +1933,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 const verBusy=()=>$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
 // ホーム画面のアプリやずっと開いたままのタブは、新しい版が出ても前のページを持ったままになる。
 // 画面に戻ってきたとき version.json を見て、新しい版があれば読み直す（問題を解いているとちゅうは読み直さない）
-const BUILD='3b123a455a',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
+const BUILD='732d607ca6',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
 // 読み直しても変わらないとき（配信が追いついていないなど）に、くり返さないよう、同じ版で読み直すのは1回だけ
 function verReload(k,v){try{if(sessionStorage.getItem(k)===v)return false;sessionStorage.setItem(k,v)}catch(e){return false}location.reload();return true}
 async function verCheck(){if(!/^https?:$/.test(location.protocol)||BUILD[0]==='@'||Date.now()-verT<6e4)return;verT=Date.now();
@@ -2059,6 +2059,8 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
  const n=(e.state&&e.state.dopa)||0;
  if(n>HS.hd){HS.hd=n;const id=HS.fwd.pop();if(id&&HREN[id]&&!HOV.some(hOpen))HREN[id]();hQ();return}
  HS.hd=n;hBack();hQ()});
+// Esc closes the topmost overlay, the same as the back button (the 3D isle handles Esc itself)
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.isComposing||hOpen('#isle')||!['#modal','#shortS','#lesson'].some(hOpen))return;e.preventDefault();hBack()});
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 
 home();

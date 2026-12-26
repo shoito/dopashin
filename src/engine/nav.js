@@ -28,4 +28,6 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
  const n=(e.state&&e.state.dopa)||0;
  if(n>HS.hd){HS.hd=n;const id=HS.fwd.pop();if(id&&HREN[id]&&!HOV.some(hOpen))HREN[id]();hQ();return}
  HS.hd=n;hBack();hQ()});
+// Esc closes the topmost overlay, the same as the back button (the 3D isle handles Esc itself)
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.isComposing||hOpen('#isle')||!['#modal','#shortS','#lesson'].some(hOpen))return;e.preventDefault();hBack()});
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});

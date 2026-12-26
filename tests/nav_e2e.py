@@ -28,6 +28,7 @@ with sync_playwright() as p:
     pg.click('#tPit');pg.wait_for_timeout(200);s=st(pg);chk('図鑑パネルで深さ1',s['les'] and s['hd']==1,s)
     pg.go_back();pg.wait_for_timeout(200);s=st(pg);chk('戻る→パネルが閉じる',(not s['les']) and s['scr']=='home' and s['hd']==0,s)
     pg.click('#tPit');pg.wait_for_timeout(150);pg.click('#lClose');pg.wait_for_timeout(300);s=st(pg);chk('閉じるボタンでも深さ0',s['hd']==0,s)
+    pg.click('#tPit');pg.wait_for_timeout(150);pg.keyboard.press('Escape');pg.wait_for_timeout(300);s=st(pg);chk('Escでもパネルが閉じて深さ0',(not s['les']) and s['scr']=='home' and s['hd']==0,s)
     pg.click('#mDex');pg.wait_for_timeout(150);pg.click('#mSt');pg.wait_for_timeout(150);s=st(pg);chk('タブ2つで深さ2',s['scr']=='stats' and s['hd']==2,s)
     pg.go_back();pg.wait_for_timeout(200);s=st(pg);chk('戻る→図鑑',s['scr']=='dex' and s['hd']==1,s)
     pg.go_back();pg.wait_for_timeout(200);s=st(pg);chk('戻る→home',s['scr']=='home',s)
