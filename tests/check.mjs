@@ -41,6 +41,8 @@ for (const c of courses()) {
     for (const w of W) if (!w.base && (!w.why || !w.why.t || !w.why.s || !Array.isArray(w.why.u) || w.why.u.length < 3)) fail(where0, `ワールド ${w.id} に「どこで使う？」がない（content/${c.id}/why.json）`);
     // ワールドのスキルがすべて定義されているか
     for (const id of ALL) if (!SK[id]) fail(where0, `スキル ${id} が定義されていない`);
+    // カードで英文を作る問題（fin）：もとになる文法（need）が、カードの数だけあり、地図にあるか
+    for (const id of ALL) if (SK[id] && SK[id].fin && (SK[id].need.length !== SK[id].keys.length || SK[id].need.some(x => !inMap.has(x)))) fail(where0, `スキル ${id} の need が不正`);
     for (const id of ALL) if (SK[id] && !SK[id].lesson) fail(where0, `スキル ${id} にミニレッスンがない`);
     for (const id of ALL) { const l = SK[id] && SK[id].lesson; if (l && (!Array.isArray(l.p) || !l.p.length || !l.q || !l.a || /undefined|NaN/.test(JSON.stringify(l)) || (l.v && !okViz(l.v)))) fail(where0, `ミニレッスン ${id} の形式エラー`); }
     // 記憶カードのIDが重複していないか（同じ問題文が2回あると、同じカードとして扱われてしまう）
@@ -67,6 +69,12 @@ for (const c of courses()) {
         if (q.type === 'order') {
           if (q.words.join(' ') === q.toks.join(' ')) fail(`${where0}/${id}`, '並べかえが最初から正解の順');
           if ([...q.words].sort().join() !== [...q.toks].sort().join()) fail(`${where0}/${id}`, '単語カードと正解が一致しない');
+          // カードで英文を作る問題：まぎらわしいカードが2枚以上あり、正しいカードと重ならず、ほかの並べ方も同じカードでできているか
+          if (q.dec) {
+            const d = q.dec.map(x => x[0]);
+            if (d.length < 2 || q.dec.some(x => !x[1]) || new Set([...d, ...q.toks]).size !== d.length + q.toks.length) fail(`${where0}/${id}`, `まぎらわしいカードが不正: ${q.ansH} ／ ${d.join('・')}`);
+            for (const a of q.alts) if ([...a].sort().join() !== [...q.toks].sort().join()) fail(`${where0}/${id}`, `ほかの並べ方が不正: ${a.join(' ')}`);
+          }
           continue;
         }
         if (q.ch.length !== 4) fail(`${where0}/${id}`, `選択肢が${q.ch.length}個: ${text.slice(0, 160)}`);

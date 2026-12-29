@@ -12,7 +12,7 @@ advSt=()=>{const r=advRun();return D.adv.day===TODAY()?'done':r&&r.s.some(x=>x)?
 const ADVW=[['','そのまま',0],['kabuto','ボスのかぶと',1],['kasa','旅の笠',2],['hachimaki','はちまき',3],['glasses','金のめがね',5],['camera','カメラ',7]],
 advWear=()=>ADVW.filter(w=>w[2]<=D.adv.n),advPic=id=>doppel({...monLook(PET,{stage:3}),...(stageOf(lvl(D.xp))?{}:{color:'kage'}),acc:['scarf',...(id&&id!=='kabuto'?[id]:[])],boss:id==='kabuto',hero:1});
 const ADVN=10,advCards=()=>{const t=TODAY(),s=c=>D.cards[c.k],now=c=>s(c).last===t,out=[],by=(L,f)=>L.sort((a,b)=>f(a)-f(b)),
- can=c=>{const S=SK[c.sk];return!S.write&&!S.speak&&!S.listen},add=L=>{for(const c of L){if(out.length>=ADVN)break;if(c&&!out.includes(c)&&advQ(c))out.push(c)}},
+ can=c=>{const S=SK[c.sk];return!S.write&&!S.fin&&!S.speak&&!S.listen},add=L=>{for(const c of L){if(out.length>=ADVN)break;if(c&&!out.includes(c)&&advQ(c))out.push(c)}},
  seen=sh(CARDS.filter(c=>s(c)&&can(c))),old=seen.filter(c=>!now(c)),late=old.filter(c=>s(c).due>t),
  miss=by(seen.filter(c=>now(c)&&s(c).b===1&&s(c).l),c=>-s(c).l),fresh=seen.filter(c=>now(c)&&s(c).b===1&&!s(c).l),weak=by(late.filter(c=>s(c).l&&s(c).b<4),c=>s(c).b*10-s(c).l),soon=by(late.slice(),c=>s(c).due),
  typed=c=>s(c).b>=2&&!!advQ(c)?.inp,due=by(old.filter(c=>s(c).due<=t).map(c=>[(inTest(c)?0:1e6)+(typed(c)?1e5:0)+s(c).due+s(c).b*.1,c]),x=>x[0]).map(x=>x[1]);

@@ -1,5 +1,5 @@
 // 英語の図解：文のブロック（主語・動詞…を色分け）と、形が変わるようすのコマ送り
-const ROLE={S:['x','主語'],V:['m','動詞'],O:['g','〜を・どこで'],A:['p','助動詞'],B:['n','be動詞'],T:['k','時'],Q:['q','']};
+const ROLE={S:['x','主語'],V:['m','動詞'],O:['g','〜を・どこで'],A:['p','助動詞'],B:['n','be動詞'],T:['k','時'],W:['r','疑問詞'],C:['g','どんな・どこ'],P:['p',''],Q:['q','']};
 const eBl=(parts)=>vChips(parts.map(([t,r,a])=>[`${t}${ROLE[r][1]?`<small>${ROLE[r][1]}</small>`:''}`,ROLE[r][0],a||'']),'lab');
 const eJ=j=>`<p class="jline">${j}</p>`;
 function eForm(s,x,f){const T=t3(s),S=cap(s.en),b=x.v.b,o=[x.o,'O'];return{

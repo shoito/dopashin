@@ -93,6 +93,56 @@ const T3=s=>s.be==='is';
 def('was','be動詞の過去（was / were）',()=>{const s=pick(SUB),a=pick(ADJ.filter(x=>x!=='from Canada')),A=s.be==='are'?'were':'was',ex=`yesterday → 過去<br>主語 ${s.en} → ${s.be} の過去形 → <b>${A}</b><br>am・is → was／are → were`;
  if(s.en==='I'||Math.random()<.6){const q=`${cap(s.en)} ___ ${a} yesterday.`;return Q(L('（　）に入る語は？',q),A,sh(['was','were','is','are','did'].map(w=>[w,'was と were の罠'])),ex,null,q.replace('___',A))}
  const B=cap(A),q=`___ ${s.en} ${a} yesterday?`;return Q(L('（　）に入る語は？',q),B,sh(['Was','Were','Did','Are'].map(w=>[w,'was と were の罠'])),ex+'<br>疑問文は was / were を主語の前へ',null,q.replace('___',B))});
+// ===== 英文を作る：単語カードをえらんで並べ、英文を1つ組み立てる（文字入力はなし）。今日のクエストの最後に1問だけ出る =====
+// mkS(日本語, [[カード, 役割, 動き], …], 文末, まぎらわしいカード, ひとこと, {alts, b})
+//  まぎらわしいカードは [カード, 罠の名前, ハマりポイントの id]。大事な順に書く（はじめは1枚。慣れると3枚まで出る）
+//  alts：ほかにも正しい並べ方（yesterday を文の最初に置くなど）を、カードの番号で書く。b：図の1コマ目に出す、もとの文
+const MADJ={busy:['忙しいです','忙しいですか','忙しくありません','忙しかったです'],hungry:['おなかがすいています','おなかがすいていますか','おなかがすいていません','おなかがすいていました'],tired:['疲れています','疲れていますか','疲れていません','疲れていました'],
+happy:['幸せです','幸せですか','幸せではありません','幸せでした'],'in the gym':['体育館にいます','体育館にいますか','体育館にいません','体育館にいました'],'from Canada':['カナダ出身です','カナダ出身ですか','カナダ出身ではありません']};
+const mkS=(j,ro,end,dec,x,o={})=>{const toks=ro.map(r=>r[0]),e=cap(toks.join(' '))+end,fr=ro.map((r,i)=>[i?r[0]:cap(r[0]),r[1],r[2]||'']);let w;do w=sh(toks);while(w.join(' ')===toks.join(' '));
+ return{type:'order',q:`<p class="lead">カードをえらんで、英文を作ろう</p><p class="ja">${j}</p>`,words:w,toks,dec:dec.filter(d=>!toks.includes(d[0])),alts:(o.alts||[]).map(a=>a.map(i=>toks[i])),ansH:e,say:e,
+  exp:`${x}<br>${end==='?'?'疑問文は「疑問詞 → Do / Does / Did や be動詞 → だれが → する」の順':'英文は「だれが → する → なにを → どこ・いつ」の順'}`,
+  evz:vSteps([...(o.b?[{s:eBl(o.b[0])+eJ(o.b[1]),c:'もとの文（ふつうの文）'}]:[]),{s:eBl(end==='?'?[...fr,['?','Q']]:fr)+eJ(j),c:x}])}};
+const MS=SUB.filter(s=>s.en!=='you'),MBN={am:'am not',is:"isn't",are:"aren't"},MIX=['be動詞と一般動詞の混同','e-bedo'],M3=['三単現の罠','e-3s'],MDO=s=>t3(s)?'does':'do',MDN=s=>t3(s)?"doesn't":"don't",
+ mBase=(s,x)=>[eForm(s,x,'pos'),sent(s,x,'pos')[1]],mYes=(s,x,f)=>sent(s,x,f)[1].replace('昨日','昨日、'),mOb=s=>s.be==='is'?['are','am']:s.be==='are'?['is','am']:['is','are'],mV=no=>{let x;do x=pv();while(no.includes(x.v.b));return x},mA=no=>pick(Object.keys(MADJ).filter(a=>!no||MADJ[a][3]));
+// 決まった文でたずねるもの [日本語, カード, まぎらわしいカード, ひとこと, ほかの並べ方]
+const MWH=[['あなたはどこに住んでいますか。',[['where','W'],['do','A'],['you','S'],['live','V']],[['does',...M3],['are',...MIX],['what','疑問詞の罠']],'場所をたずねる → <b>Where</b>'],
+['彼はどこに住んでいますか。',[['where','W'],['does','A'],['he','S'],['live','V']],[['lives','原形の罠','e-does'],['do',...M3],['is',...MIX]],'場所をたずねる → <b>Where</b>。does のあとの動詞は原形'],
+['あなたの誕生日はいつですか。',[['when','W'],['is','B'],['your birthday','S']],[['where','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'時をたずねる → <b>When</b>'],
+['あの女の子はだれですか。',[['who','W'],['is','B'],['that girl','S']],[['where','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'人をたずねる → <b>Who</b>'],
+['あなたは何時に起きますか。',[['what time','W'],['do','A'],['you','S'],['get up','V']],[['are',...MIX],['how many','疑問詞の罠'],['does',...M3]],'時刻をたずねる → <b>What time</b>'],
+['あなたは犬を何匹飼っていますか。',[['how many dogs','W'],['do','A'],['you','S'],['have','V']],[['how much dogs','疑問詞の罠'],['are',...MIX],['does',...M3]],'数をたずねる → <b>How many ＋ 複数形</b>'],
+['あなたのお兄さんは何歳ですか。',[['how old','W'],['is','B'],['your brother','S']],[['how many','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'年れいをたずねる → <b>How old</b>'],
+['あなたはどうやって学校へ行きますか。',[['how','W'],['do','A'],['you','S'],['go','V'],['to school','O']],[['what','疑問詞の罠'],['are',...MIX],['does',...M3]],'方法をたずねる → <b>How</b>'],
+['これはだれのかばんですか。',[['whose bag','W'],['is','B'],['this','S']],[['who bag','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'持ち主をたずねる → <b>Whose ＋ 名詞</b>']];
+const MIM=[['教室で走ってはいけません。',[["don't",'A'],['run','V'],['in the classroom','O']],[['running','原形の罠'],["doesn't",'命令文の罠'],["isn't",...MIX]],"「〜してはいけない」は <b>Don't ＋ 原形</b>",[[2,0,1]]],
+['ここで電話を使ってはいけません。',[["don't",'A'],['use','V'],['your phone','O'],['here','O']],[['using','原形の罠'],["doesn't",'命令文の罠'],["aren't",...MIX]],"「〜してはいけない」は <b>Don't ＋ 原形</b>",[[3,0,1,2]]],
+['遅れてはいけません。',[["don't",'A'],['be','B','hot'],['late','C']],[['are','原形の罠'],["doesn't",'命令文の罠'],['is','原形の罠']],"Don't のあとは原形。be動詞の原形は <b>be</b>"],
+['図書館では静かにしなさい。',[['be','B','hot'],['quiet','C'],['in the library','O']],[['are','命令文の罠'],['is','命令文の罠'],['being','命令文の罠']],'命令文は主語なし。be動詞なら <b>Be</b> で始める',[[2,0,1]]],
+['友だちに親切にしなさい。',[['be','B','hot'],['kind','C'],['to your friends','O']],[['are','命令文の罠'],['is','命令文の罠'],['being','命令文の罠']],'命令文は主語なし。be動詞なら <b>Be</b> で始める'],
+['放課後、サッカーをしましょう。',[["let's",'P'],['play','V'],['soccer','O'],['after school','T']],[['playing','原形の罠'],["don't",'命令文の罠'],['plays','原形の罠']],"さそうときは <b>Let's ＋ 原形</b>",[[3,0,1,2]]],
+['窓を開けてください。',[['please','P'],['open','V'],['the window','O']],[['opening','原形の罠'],['opens','原形の罠'],['are',...MIX]],'ていねいに頼むときは <b>Please ＋ 原形</b>',[[1,2,0]]],
+['夕食の前に手を洗いなさい。',[['wash','V'],['your hands','O'],['before dinner','T']],[['washing','命令文の罠'],['washes','命令文の罠'],['are',...MIX]],'命令文は主語なし。動詞の <b>原形</b> で始める',[[2,0,1]]]];
+const MTH=[['公園に犬が2匹います。',['are','two dogs','in the park']],['箱の中にりんごが3つあります。',['are','three apples','in the box']],['教室に生徒が5人います。',['are','five students','in the classroom']],['机の上に本が1冊あります。',['is','a book','on the desk']],['私の町に駅が1つあります。',['is','a station','in my town']],['私の家の近くに公園が1つあります。',['is','a park','near my house']]];
+// [カードの id, 問題の作り方, もとになる文法]。もとの文法を日をあけて2回以上正解したら、今日のクエストの最後に出る（game.js の finCard）
+const MK=[
+['be',()=>{const s=pick(MS),a=mA(),[b,c]=mOb(s);return mkS(`${s.ja}は${MADJ[a][0]}。`,[[s.en,'S'],[s.be,'B','a-pop hot'],[a,'C']],'.',[[b,'be動詞の罠'],[MDO(s),...MIX],[c,'be動詞の罠']],`主語が ${s.en} → <b>${s.be}</b>`)},'be'],
+['ben',()=>{const s=pick(MS),a=mA(),n=MBN[s.be],[b]=mOb(s);return mkS(`${s.ja}は${MADJ[a][2]}。`,[[s.en,'S'],[n,'B','a-pop hot'],[a,'C']],'.',[[MDN(s),...MIX],[MBN[b],'be動詞の罠']],`be動詞の否定文は、be動詞のあとに not → <b>${n}</b>`,{b:[[[cap(s.en),'S'],[s.be,'B'],[a,'C']],`${s.ja}は${MADJ[a][0]}。`]})},'be'],
+['beq',()=>{const s=pick(noI),a=mA(),[b,c]=mOb(s);return mkS(`${s.ja}は${MADJ[a][1]}。`,[[s.be,'B','a-pop hot'],[s.en,'S'],[a,'C']],'?',[[MDO(s),...MIX],[b,'be動詞の罠'],[c,'be動詞の罠']],'疑問文は <b>be動詞を主語の前</b> に出す',{b:[[[cap(s.en),'S'],[s.be,'B'],[a,'C']],`${s.ja}は${MADJ[a][0]}。`]})},'be'],
+['neg',()=>{const s=pick(MS),x=pv(),T=t3(s);return mkS(sent(s,x,'neg')[1],[[s.en,'S'],[MDN(s),'A','a-pop'],[x.v.b,'V',T?'hot':''],[x.o,'O']],'.',T?[["don't",...M3],[x.v.s,'原形の罠','e-does'],["isn't",...MIX]]:[["doesn't",...M3],[MBN[s.be],...MIX],[x.v.s,...M3]],ECAP.neg(s,T),{b:mBase(s,x)})},'do'],
+['q',()=>{const s=pick(noI),x=pv(),T=t3(s);return mkS(sent(s,x,'q')[1],[[MDO(s),'A','a-pop'],[s.en,'S'],[x.v.b,'V',T?'hot':''],[x.o,'O']],'?',T?[['do',...M3],[x.v.s,'原形の罠','e-does'],['is',...MIX]]:[['does',...M3],['are',...MIX],[x.v.s,...M3]],ECAP.q(s,T),{b:mBase(s,x)})},'do'],
+['can',()=>{const s=pick(MS),x=pv(),T=t3(s),n=Math.random()<.5;return mkS(n?`${s.ja}は${x.dict}ことができません。`:sent(s,x,'can')[1],[[s.en,'S'],[n?"can't":'can','A','a-pop'],[x.v.b,'V',T?'hot':''],[x.o,'O']],'.',[[T?x.v.s:x.v.ing,'原形の罠'],n?[MDN(s),'can の罠']:['to','原形の罠'],n?['not','can の罠']:[s.be,...MIX]],n?ECAP.cneg():ECAP.can(),{b:mBase(s,x)})},'can'],
+['wh',()=>{const[j,r,d,x]=pick(MWH);return mkS(j,r,'?',d,x)},'wh'],
+['imp',()=>{const[j,r,d,x,alts]=pick(MIM);return mkS(j,r,'.',d,x,{alts})},'imp'],
+['3s',()=>{const s=pick(SUB.filter(t3)),x=pv(),b=x.v.b,z=/e$/.test(b)&&b!=='have'?null:b+'s'===x.v.s?b+'es':b+'s';return mkS(`${s.ja}は毎日、${x.ms}ます。`,[[s.en,'S','hot'],[x.v.s,'V','a-pop'],[x.o,'O'],['every day','T']],'.',[[b,...M3],[x.v.ing,'進行形の罠'],...(z?[[z,'つづりの罠']]:[])],ECAP.pos(s,true),{alts:[[3,0,1,2]]})},'3s'],
+['prog',()=>{const s=pick(MS),x=mV(['go']),[b]=mOb(s);return mkS(`${s.ja}は今、${x.te}います。`,[[s.en,'S'],[s.be,'B','a-pop'],[x.v.ing,'V','a-pop'],[x.o,'O'],['now','T']],'.',[[x.v.b,'進行形の罠','e-prog'],[b,'be動詞の罠'],[MDO(s),'進行形の罠','e-prog']],ECAP.prog(s),{b:mBase(s,x),alts:[[4,0,1,2,3],[0,1,4,2,3]]})},'prog'],
+['want',()=>{const s=pick(MS),x=pv(),T=t3(s);return mkS(`${s.ja}は${x.ms}たい${/^(I|we)$/.test(s.en)?'です':'と思っています'}。`,[[s.en,'S'],[T?'wants':'want','V'],['to','P','a-pop'],[x.v.b,'V','hot'],[x.o,'O']],'.',[[x.v.ing,'to の罠'],[T?'want':'wants',...M3],[x.v.s,'to の罠']],`「〜したい」は <b>want to ＋ 原形</b>${T?`。主語 ${s.en} は3人称単数 → <b>wants</b>`:''}`)},'want1'],
+['past',()=>{const s=pick(MS),x=pv(),b=x.v.b,p=x.v.p,r=/e$/.test(b)?b+'d':b+'ed';return mkS(mYes(s,x,'past'),[[s.en,'S'],[p,'V','a-pop hot'],[x.o,'O'],['yesterday','T']],'.',[[b,'過去形の罠'],...(r===p?[]:[[r,'過去形の罠']]),[s.be==='are'?'were':'was',...MIX],[x.v.s,'過去形の罠']],`昨日のこと → 過去形。${b} → <b>${p}</b>`,{b:mBase(s,x),alts:[[3,0,1,2]]})},'did'],
+['pneg',()=>{const s=pick(MS),x=pv();return mkS(mYes(s,x,'pneg'),[[s.en,'S'],["didn't",'A','a-pop'],[x.v.b,'V','hot'],[x.o,'O'],['yesterday','T']],'.',[[x.v.p,'did の罠','e-did'],[MDN(s),'did の罠'],[s.be==='are'?"weren't":"wasn't",...MIX],[x.v.s,'原形の罠']],ECAP.pneg(),{b:[eForm(s,x,'past'),mYes(s,x,'past')],alts:[[4,0,1,2,3]]})},'did'],
+['pq',()=>{const s=pick(noI),x=pv();return mkS(mYes(s,x,'pq'),[['did','A','a-pop'],[s.en,'S'],[x.v.b,'V','hot'],[x.o,'O'],['yesterday','T']],'?',[[x.v.p,'did の罠','e-did'],[MDO(s),'did の罠'],[s.be==='are'?'were':'was',...MIX],[x.v.s,'原形の罠']],ECAP.pq(),{b:[eForm(s,x,'past'),mYes(s,x,'past')],alts:[[4,0,1,2,3]]})},'did'],
+['was',()=>{const s=pick(MS),a=mA(1),w=s.be==='are'?'were':'was';return mkS(`${s.ja}は昨日、${MADJ[a][3]}。`,[[s.en,'S'],[w,'B','a-pop hot'],[a,'C'],['yesterday','T']],'.',[[w==='was'?'were':'was','was と were の罠','e-was'],['did',...MIX],[s.be,'過去形の罠']],`昨日のこと → ${s.be} の過去形 <b>${w}</b>`,{b:[[[cap(s.en),'S'],[s.be,'B'],[a,'C']],`${s.ja}は${MADJ[a][0]}。`],alts:[[3,0,1,2]]})},'was'],
+['there',()=>{const[j,[b,n,p]]=pick(MTH),z=b==='are';return mkS(j,[['there','P'],[b,'B','a-pop hot'],[n,'S'],[p,'O']],'.',[[z?'is':'are','be動詞の罠'],[z?'have':'has','there の罠'],[z?'they':'it','there の罠']],`うしろの名詞が${z?'複数':'1つ'} → <b>There ${b}</b>`,{alts:[[3,0,1,2]]})},'there1']];
+deck('make','英文を作る',MK);SK.make.fin=1;SK.make.need=MK.map(m=>m[2]);
 // ---- リスニング：英文は見せずに音声だけで答える ----
 def('listen','聞いて意味を選ぶ',()=>{const f=pick(FS),s=pick(noI),x=pv(),all=FS.map(g=>sent(s,x,g)),i=FS.indexOf(f);
  const q=Q(L('音声を聞いて、意味を選ぼう'),all[i][1],sh(all.filter((_,k)=>k!==i).map(a=>[a[1],'聞き取りの罠'])),`${KEY[f]}<br>→ <b>${all[i][1]}</b>`,null,all[i][0]);q.listen=true;return q});

@@ -119,7 +119,7 @@ button:disabled{opacity:.45;cursor:default}
 .qcard{background:var(--card);border-radius:24px;padding:18px 18px 22px;min-height:180px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;justify-content:center}
 .qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .qtag{display:inline-block;background:var(--c);color:#1f2f57;font-weight:900;font-size:12px;padding:3px 10px;border-radius:99px}
-.qbadge{font-size:12px;font-weight:900;color:#fff;background:var(--ai2);border-radius:99px;padding:3px 10px}.qbadge:empty{display:none}
+.qbadge{font-size:12px;font-weight:900;color:#fff;background:var(--ai2);border-radius:99px;padding:3px 10px}.qbadge:empty{display:none}.qbadge.last{background:var(--yama);color:#1f2f57}
 .lead{margin:0;font-weight:700;color:var(--mut)}
 .lead.big{color:var(--ink);font-size:18px;line-height:1.75}
 .math{font-size:var(--math-size);font-weight:900;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}
@@ -186,6 +186,7 @@ sup{font-size:.6em}
 .ph{color:var(--mut);font-weight:700}
 .op{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .chip{min-height:48px;font-weight:900;font-size:19px;padding:6px 14px;border-radius:14px}.chip.used{opacity:.2;box-shadow:none}
+.mine{margin:0 0 4px;font-weight:800}.mine .sNg{text-decoration-thickness:2px}
 /* 英語の読み上げ */
 .kara .w{border-radius:6px;padding:0 2px;transition:background .1s}.kara .w.on{background:var(--yama);color:#1f2f57}
 .sayline{font-size:20px;font-weight:900;line-height:1.7}.reveal{margin-top:12px;font-size:22px;font-weight:900;line-height:1.6;text-align:center}
@@ -1099,7 +1100,7 @@ function emoWatch(root){if(typeof MutationObserver==='undefined'||!root)return;c
  for(const o of[AR.study,AR.wide,AR.big])for(const k in o){const f=o[k];o[k]=()=>AR.norm(f())}}
 
 // 英語の図解：文のブロック（主語・動詞…を色分け）と、形が変わるようすのコマ送り
-const ROLE={S:['x','主語'],V:['m','動詞'],O:['g','〜を・どこで'],A:['p','助動詞'],B:['n','be動詞'],T:['k','時'],Q:['q','']};
+const ROLE={S:['x','主語'],V:['m','動詞'],O:['g','〜を・どこで'],A:['p','助動詞'],B:['n','be動詞'],T:['k','時'],W:['r','疑問詞'],C:['g','どんな・どこ'],P:['p',''],Q:['q','']};
 const eBl=(parts)=>vChips(parts.map(([t,r,a])=>[`${t}${ROLE[r][1]?`<small>${ROLE[r][1]}</small>`:''}`,ROLE[r][0],a||'']),'lab');
 const eJ=j=>`<p class="jline">${j}</p>`;
 function eForm(s,x,f){const T=t3(s),S=cap(s.en),b=x.v.b,o=[x.o,'O'];return{
@@ -1521,6 +1522,56 @@ const T3=s=>s.be==='is';
 def('was','be動詞の過去（was / were）',()=>{const s=pick(SUB),a=pick(ADJ.filter(x=>x!=='from Canada')),A=s.be==='are'?'were':'was',ex=`yesterday → 過去<br>主語 ${s.en} → ${s.be} の過去形 → <b>${A}</b><br>am・is → was／are → were`;
  if(s.en==='I'||Math.random()<.6){const q=`${cap(s.en)} ___ ${a} yesterday.`;return Q(L('（　）に入る語は？',q),A,sh(['was','were','is','are','did'].map(w=>[w,'was と were の罠'])),ex,null,q.replace('___',A))}
  const B=cap(A),q=`___ ${s.en} ${a} yesterday?`;return Q(L('（　）に入る語は？',q),B,sh(['Was','Were','Did','Are'].map(w=>[w,'was と were の罠'])),ex+'<br>疑問文は was / were を主語の前へ',null,q.replace('___',B))});
+// ===== 英文を作る：単語カードをえらんで並べ、英文を1つ組み立てる（文字入力はなし）。今日のクエストの最後に1問だけ出る =====
+// mkS(日本語, [[カード, 役割, 動き], …], 文末, まぎらわしいカード, ひとこと, {alts, b})
+//  まぎらわしいカードは [カード, 罠の名前, ハマりポイントの id]。大事な順に書く（はじめは1枚。慣れると3枚まで出る）
+//  alts：ほかにも正しい並べ方（yesterday を文の最初に置くなど）を、カードの番号で書く。b：図の1コマ目に出す、もとの文
+const MADJ={busy:['忙しいです','忙しいですか','忙しくありません','忙しかったです'],hungry:['おなかがすいています','おなかがすいていますか','おなかがすいていません','おなかがすいていました'],tired:['疲れています','疲れていますか','疲れていません','疲れていました'],
+happy:['幸せです','幸せですか','幸せではありません','幸せでした'],'in the gym':['体育館にいます','体育館にいますか','体育館にいません','体育館にいました'],'from Canada':['カナダ出身です','カナダ出身ですか','カナダ出身ではありません']};
+const mkS=(j,ro,end,dec,x,o={})=>{const toks=ro.map(r=>r[0]),e=cap(toks.join(' '))+end,fr=ro.map((r,i)=>[i?r[0]:cap(r[0]),r[1],r[2]||'']);let w;do w=sh(toks);while(w.join(' ')===toks.join(' '));
+ return{type:'order',q:`<p class="lead">カードをえらんで、英文を作ろう</p><p class="ja">${j}</p>`,words:w,toks,dec:dec.filter(d=>!toks.includes(d[0])),alts:(o.alts||[]).map(a=>a.map(i=>toks[i])),ansH:e,say:e,
+  exp:`${x}<br>${end==='?'?'疑問文は「疑問詞 → Do / Does / Did や be動詞 → だれが → する」の順':'英文は「だれが → する → なにを → どこ・いつ」の順'}`,
+  evz:vSteps([...(o.b?[{s:eBl(o.b[0])+eJ(o.b[1]),c:'もとの文（ふつうの文）'}]:[]),{s:eBl(end==='?'?[...fr,['?','Q']]:fr)+eJ(j),c:x}])}};
+const MS=SUB.filter(s=>s.en!=='you'),MBN={am:'am not',is:"isn't",are:"aren't"},MIX=['be動詞と一般動詞の混同','e-bedo'],M3=['三単現の罠','e-3s'],MDO=s=>t3(s)?'does':'do',MDN=s=>t3(s)?"doesn't":"don't",
+ mBase=(s,x)=>[eForm(s,x,'pos'),sent(s,x,'pos')[1]],mYes=(s,x,f)=>sent(s,x,f)[1].replace('昨日','昨日、'),mOb=s=>s.be==='is'?['are','am']:s.be==='are'?['is','am']:['is','are'],mV=no=>{let x;do x=pv();while(no.includes(x.v.b));return x},mA=no=>pick(Object.keys(MADJ).filter(a=>!no||MADJ[a][3]));
+// 決まった文でたずねるもの [日本語, カード, まぎらわしいカード, ひとこと, ほかの並べ方]
+const MWH=[['あなたはどこに住んでいますか。',[['where','W'],['do','A'],['you','S'],['live','V']],[['does',...M3],['are',...MIX],['what','疑問詞の罠']],'場所をたずねる → <b>Where</b>'],
+['彼はどこに住んでいますか。',[['where','W'],['does','A'],['he','S'],['live','V']],[['lives','原形の罠','e-does'],['do',...M3],['is',...MIX]],'場所をたずねる → <b>Where</b>。does のあとの動詞は原形'],
+['あなたの誕生日はいつですか。',[['when','W'],['is','B'],['your birthday','S']],[['where','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'時をたずねる → <b>When</b>'],
+['あの女の子はだれですか。',[['who','W'],['is','B'],['that girl','S']],[['where','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'人をたずねる → <b>Who</b>'],
+['あなたは何時に起きますか。',[['what time','W'],['do','A'],['you','S'],['get up','V']],[['are',...MIX],['how many','疑問詞の罠'],['does',...M3]],'時刻をたずねる → <b>What time</b>'],
+['あなたは犬を何匹飼っていますか。',[['how many dogs','W'],['do','A'],['you','S'],['have','V']],[['how much dogs','疑問詞の罠'],['are',...MIX],['does',...M3]],'数をたずねる → <b>How many ＋ 複数形</b>'],
+['あなたのお兄さんは何歳ですか。',[['how old','W'],['is','B'],['your brother','S']],[['how many','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'年れいをたずねる → <b>How old</b>'],
+['あなたはどうやって学校へ行きますか。',[['how','W'],['do','A'],['you','S'],['go','V'],['to school','O']],[['what','疑問詞の罠'],['are',...MIX],['does',...M3]],'方法をたずねる → <b>How</b>'],
+['これはだれのかばんですか。',[['whose bag','W'],['is','B'],['this','S']],[['who bag','疑問詞の罠'],['does',...MIX],['are','be動詞の罠']],'持ち主をたずねる → <b>Whose ＋ 名詞</b>']];
+const MIM=[['教室で走ってはいけません。',[["don't",'A'],['run','V'],['in the classroom','O']],[['running','原形の罠'],["doesn't",'命令文の罠'],["isn't",...MIX]],"「〜してはいけない」は <b>Don't ＋ 原形</b>",[[2,0,1]]],
+['ここで電話を使ってはいけません。',[["don't",'A'],['use','V'],['your phone','O'],['here','O']],[['using','原形の罠'],["doesn't",'命令文の罠'],["aren't",...MIX]],"「〜してはいけない」は <b>Don't ＋ 原形</b>",[[3,0,1,2]]],
+['遅れてはいけません。',[["don't",'A'],['be','B','hot'],['late','C']],[['are','原形の罠'],["doesn't",'命令文の罠'],['is','原形の罠']],"Don't のあとは原形。be動詞の原形は <b>be</b>"],
+['図書館では静かにしなさい。',[['be','B','hot'],['quiet','C'],['in the library','O']],[['are','命令文の罠'],['is','命令文の罠'],['being','命令文の罠']],'命令文は主語なし。be動詞なら <b>Be</b> で始める',[[2,0,1]]],
+['友だちに親切にしなさい。',[['be','B','hot'],['kind','C'],['to your friends','O']],[['are','命令文の罠'],['is','命令文の罠'],['being','命令文の罠']],'命令文は主語なし。be動詞なら <b>Be</b> で始める'],
+['放課後、サッカーをしましょう。',[["let's",'P'],['play','V'],['soccer','O'],['after school','T']],[['playing','原形の罠'],["don't",'命令文の罠'],['plays','原形の罠']],"さそうときは <b>Let's ＋ 原形</b>",[[3,0,1,2]]],
+['窓を開けてください。',[['please','P'],['open','V'],['the window','O']],[['opening','原形の罠'],['opens','原形の罠'],['are',...MIX]],'ていねいに頼むときは <b>Please ＋ 原形</b>',[[1,2,0]]],
+['夕食の前に手を洗いなさい。',[['wash','V'],['your hands','O'],['before dinner','T']],[['washing','命令文の罠'],['washes','命令文の罠'],['are',...MIX]],'命令文は主語なし。動詞の <b>原形</b> で始める',[[2,0,1]]]];
+const MTH=[['公園に犬が2匹います。',['are','two dogs','in the park']],['箱の中にりんごが3つあります。',['are','three apples','in the box']],['教室に生徒が5人います。',['are','five students','in the classroom']],['机の上に本が1冊あります。',['is','a book','on the desk']],['私の町に駅が1つあります。',['is','a station','in my town']],['私の家の近くに公園が1つあります。',['is','a park','near my house']]];
+// [カードの id, 問題の作り方, もとになる文法]。もとの文法を日をあけて2回以上正解したら、今日のクエストの最後に出る（game.js の finCard）
+const MK=[
+['be',()=>{const s=pick(MS),a=mA(),[b,c]=mOb(s);return mkS(`${s.ja}は${MADJ[a][0]}。`,[[s.en,'S'],[s.be,'B','a-pop hot'],[a,'C']],'.',[[b,'be動詞の罠'],[MDO(s),...MIX],[c,'be動詞の罠']],`主語が ${s.en} → <b>${s.be}</b>`)},'be'],
+['ben',()=>{const s=pick(MS),a=mA(),n=MBN[s.be],[b]=mOb(s);return mkS(`${s.ja}は${MADJ[a][2]}。`,[[s.en,'S'],[n,'B','a-pop hot'],[a,'C']],'.',[[MDN(s),...MIX],[MBN[b],'be動詞の罠']],`be動詞の否定文は、be動詞のあとに not → <b>${n}</b>`,{b:[[[cap(s.en),'S'],[s.be,'B'],[a,'C']],`${s.ja}は${MADJ[a][0]}。`]})},'be'],
+['beq',()=>{const s=pick(noI),a=mA(),[b,c]=mOb(s);return mkS(`${s.ja}は${MADJ[a][1]}。`,[[s.be,'B','a-pop hot'],[s.en,'S'],[a,'C']],'?',[[MDO(s),...MIX],[b,'be動詞の罠'],[c,'be動詞の罠']],'疑問文は <b>be動詞を主語の前</b> に出す',{b:[[[cap(s.en),'S'],[s.be,'B'],[a,'C']],`${s.ja}は${MADJ[a][0]}。`]})},'be'],
+['neg',()=>{const s=pick(MS),x=pv(),T=t3(s);return mkS(sent(s,x,'neg')[1],[[s.en,'S'],[MDN(s),'A','a-pop'],[x.v.b,'V',T?'hot':''],[x.o,'O']],'.',T?[["don't",...M3],[x.v.s,'原形の罠','e-does'],["isn't",...MIX]]:[["doesn't",...M3],[MBN[s.be],...MIX],[x.v.s,...M3]],ECAP.neg(s,T),{b:mBase(s,x)})},'do'],
+['q',()=>{const s=pick(noI),x=pv(),T=t3(s);return mkS(sent(s,x,'q')[1],[[MDO(s),'A','a-pop'],[s.en,'S'],[x.v.b,'V',T?'hot':''],[x.o,'O']],'?',T?[['do',...M3],[x.v.s,'原形の罠','e-does'],['is',...MIX]]:[['does',...M3],['are',...MIX],[x.v.s,...M3]],ECAP.q(s,T),{b:mBase(s,x)})},'do'],
+['can',()=>{const s=pick(MS),x=pv(),T=t3(s),n=Math.random()<.5;return mkS(n?`${s.ja}は${x.dict}ことができません。`:sent(s,x,'can')[1],[[s.en,'S'],[n?"can't":'can','A','a-pop'],[x.v.b,'V',T?'hot':''],[x.o,'O']],'.',[[T?x.v.s:x.v.ing,'原形の罠'],n?[MDN(s),'can の罠']:['to','原形の罠'],n?['not','can の罠']:[s.be,...MIX]],n?ECAP.cneg():ECAP.can(),{b:mBase(s,x)})},'can'],
+['wh',()=>{const[j,r,d,x]=pick(MWH);return mkS(j,r,'?',d,x)},'wh'],
+['imp',()=>{const[j,r,d,x,alts]=pick(MIM);return mkS(j,r,'.',d,x,{alts})},'imp'],
+['3s',()=>{const s=pick(SUB.filter(t3)),x=pv(),b=x.v.b,z=/e$/.test(b)&&b!=='have'?null:b+'s'===x.v.s?b+'es':b+'s';return mkS(`${s.ja}は毎日、${x.ms}ます。`,[[s.en,'S','hot'],[x.v.s,'V','a-pop'],[x.o,'O'],['every day','T']],'.',[[b,...M3],[x.v.ing,'進行形の罠'],...(z?[[z,'つづりの罠']]:[])],ECAP.pos(s,true),{alts:[[3,0,1,2]]})},'3s'],
+['prog',()=>{const s=pick(MS),x=mV(['go']),[b]=mOb(s);return mkS(`${s.ja}は今、${x.te}います。`,[[s.en,'S'],[s.be,'B','a-pop'],[x.v.ing,'V','a-pop'],[x.o,'O'],['now','T']],'.',[[x.v.b,'進行形の罠','e-prog'],[b,'be動詞の罠'],[MDO(s),'進行形の罠','e-prog']],ECAP.prog(s),{b:mBase(s,x),alts:[[4,0,1,2,3],[0,1,4,2,3]]})},'prog'],
+['want',()=>{const s=pick(MS),x=pv(),T=t3(s);return mkS(`${s.ja}は${x.ms}たい${/^(I|we)$/.test(s.en)?'です':'と思っています'}。`,[[s.en,'S'],[T?'wants':'want','V'],['to','P','a-pop'],[x.v.b,'V','hot'],[x.o,'O']],'.',[[x.v.ing,'to の罠'],[T?'want':'wants',...M3],[x.v.s,'to の罠']],`「〜したい」は <b>want to ＋ 原形</b>${T?`。主語 ${s.en} は3人称単数 → <b>wants</b>`:''}`)},'want1'],
+['past',()=>{const s=pick(MS),x=pv(),b=x.v.b,p=x.v.p,r=/e$/.test(b)?b+'d':b+'ed';return mkS(mYes(s,x,'past'),[[s.en,'S'],[p,'V','a-pop hot'],[x.o,'O'],['yesterday','T']],'.',[[b,'過去形の罠'],...(r===p?[]:[[r,'過去形の罠']]),[s.be==='are'?'were':'was',...MIX],[x.v.s,'過去形の罠']],`昨日のこと → 過去形。${b} → <b>${p}</b>`,{b:mBase(s,x),alts:[[3,0,1,2]]})},'did'],
+['pneg',()=>{const s=pick(MS),x=pv();return mkS(mYes(s,x,'pneg'),[[s.en,'S'],["didn't",'A','a-pop'],[x.v.b,'V','hot'],[x.o,'O'],['yesterday','T']],'.',[[x.v.p,'did の罠','e-did'],[MDN(s),'did の罠'],[s.be==='are'?"weren't":"wasn't",...MIX],[x.v.s,'原形の罠']],ECAP.pneg(),{b:[eForm(s,x,'past'),mYes(s,x,'past')],alts:[[4,0,1,2,3]]})},'did'],
+['pq',()=>{const s=pick(noI),x=pv();return mkS(mYes(s,x,'pq'),[['did','A','a-pop'],[s.en,'S'],[x.v.b,'V','hot'],[x.o,'O'],['yesterday','T']],'?',[[x.v.p,'did の罠','e-did'],[MDO(s),'did の罠'],[s.be==='are'?'were':'was',...MIX],[x.v.s,'原形の罠']],ECAP.pq(),{b:[eForm(s,x,'past'),mYes(s,x,'past')],alts:[[4,0,1,2,3]]})},'did'],
+['was',()=>{const s=pick(MS),a=mA(1),w=s.be==='are'?'were':'was';return mkS(`${s.ja}は昨日、${MADJ[a][3]}。`,[[s.en,'S'],[w,'B','a-pop hot'],[a,'C'],['yesterday','T']],'.',[[w==='was'?'were':'was','was と were の罠','e-was'],['did',...MIX],[s.be,'過去形の罠']],`昨日のこと → ${s.be} の過去形 <b>${w}</b>`,{b:[[[cap(s.en),'S'],[s.be,'B'],[a,'C']],`${s.ja}は${MADJ[a][0]}。`],alts:[[3,0,1,2]]})},'was'],
+['there',()=>{const[j,[b,n,p]]=pick(MTH),z=b==='are';return mkS(j,[['there','P'],[b,'B','a-pop hot'],[n,'S'],[p,'O']],'.',[[z?'is':'are','be動詞の罠'],[z?'have':'has','there の罠'],[z?'they':'it','there の罠']],`うしろの名詞が${z?'複数':'1つ'} → <b>There ${b}</b>`,{alts:[[3,0,1,2]]})},'there1']];
+deck('make','英文を作る',MK);SK.make.fin=1;SK.make.need=MK.map(m=>m[2]);
 // ---- リスニング：英文は見せずに音声だけで答える ----
 def('listen','聞いて意味を選ぶ',()=>{const f=pick(FS),s=pick(noI),x=pv(),all=FS.map(g=>sent(s,x,g)),i=FS.indexOf(f);
  const q=Q(L('音声を聞いて、意味を選ぼう'),all[i][1],sh(all.filter((_,k)=>k!==i).map(a=>[a[1],'聞き取りの罠'])),`${KEY[f]}<br>→ <b>${all[i][1]}</b>`,null,all[i][0]);q.listen=true;return q});
@@ -1567,7 +1618,7 @@ BVIZ.talk1=eBankViz('場面ごとのきまった言い方');
 readDeck('read1','長文を読む',EPSG1);
 speakDeck('speak1','スピーキング（言ってみよう）',['v','n','u5','c','p']);
 
-;__ex({"WCAT":typeof WCAT!=='undefined'?WCAT:void 0,"WORDS":typeof WORDS!=='undefined'?WORDS:void 0,"eBig":typeof eBig!=='undefined'?eBig:void 0,"eFill":typeof eFill!=='undefined'?eFill:void 0,"ePat":typeof ePat!=='undefined'?ePat:void 0,"eBankViz":typeof eBankViz!=='undefined'?eBankViz:void 0,"ePsg":typeof ePsg!=='undefined'?ePsg:void 0,"readDeck":typeof readDeck!=='undefined'?readDeck:void 0,"EPSG1":typeof EPSG1!=='undefined'?EPSG1:void 0,"SUB":typeof SUB!=='undefined'?SUB:void 0,"t3":typeof t3!=='undefined'?t3:void 0,"noI":typeof noI!=='undefined'?noI:void 0,"VB":typeof VB!=='undefined'?VB:void 0,"pv":typeof pv!=='undefined'?pv:void 0,"sent":typeof sent!=='undefined'?sent:void 0,"KEY":typeof KEY!=='undefined'?KEY:void 0,"ADJ":typeof ADJ!=='undefined'?ADJ:void 0,"beX":typeof beX!=='undefined'?beX:void 0,"spell":typeof spell!=='undefined'?spell:void 0,"NN":typeof NN!=='undefined'?NN:void 0,"PR":typeof PR!=='undefined'?PR:void 0,"WH":typeof WH!=='undefined'?WH:void 0,"ING":typeof ING!=='undefined'?ING:void 0,"IMP":typeof IMP!=='undefined'?IMP:void 0,"FS":typeof FS!=='undefined'?FS:void 0,"PAST":typeof PAST!=='undefined'?PAST:void 0,"PV":typeof PV!=='undefined'?PV:void 0,"T3":typeof T3!=='undefined'?T3:void 0,"ELAST":typeof ELAST!=='undefined'?ELAST:void 0,"eViz":typeof eViz!=='undefined'?eViz:void 0});
+;__ex({"WCAT":typeof WCAT!=='undefined'?WCAT:void 0,"WORDS":typeof WORDS!=='undefined'?WORDS:void 0,"eBig":typeof eBig!=='undefined'?eBig:void 0,"eFill":typeof eFill!=='undefined'?eFill:void 0,"ePat":typeof ePat!=='undefined'?ePat:void 0,"eBankViz":typeof eBankViz!=='undefined'?eBankViz:void 0,"ePsg":typeof ePsg!=='undefined'?ePsg:void 0,"readDeck":typeof readDeck!=='undefined'?readDeck:void 0,"EPSG1":typeof EPSG1!=='undefined'?EPSG1:void 0,"SUB":typeof SUB!=='undefined'?SUB:void 0,"t3":typeof t3!=='undefined'?t3:void 0,"noI":typeof noI!=='undefined'?noI:void 0,"VB":typeof VB!=='undefined'?VB:void 0,"pv":typeof pv!=='undefined'?pv:void 0,"sent":typeof sent!=='undefined'?sent:void 0,"KEY":typeof KEY!=='undefined'?KEY:void 0,"ADJ":typeof ADJ!=='undefined'?ADJ:void 0,"beX":typeof beX!=='undefined'?beX:void 0,"spell":typeof spell!=='undefined'?spell:void 0,"NN":typeof NN!=='undefined'?NN:void 0,"PR":typeof PR!=='undefined'?PR:void 0,"WH":typeof WH!=='undefined'?WH:void 0,"ING":typeof ING!=='undefined'?ING:void 0,"IMP":typeof IMP!=='undefined'?IMP:void 0,"FS":typeof FS!=='undefined'?FS:void 0,"PAST":typeof PAST!=='undefined'?PAST:void 0,"PV":typeof PV!=='undefined'?PV:void 0,"T3":typeof T3!=='undefined'?T3:void 0,"MADJ":typeof MADJ!=='undefined'?MADJ:void 0,"mkS":typeof mkS!=='undefined'?mkS:void 0,"MS":typeof MS!=='undefined'?MS:void 0,"MBN":typeof MBN!=='undefined'?MBN:void 0,"MIX":typeof MIX!=='undefined'?MIX:void 0,"M3":typeof M3!=='undefined'?M3:void 0,"MDO":typeof MDO!=='undefined'?MDO:void 0,"MDN":typeof MDN!=='undefined'?MDN:void 0,"mBase":typeof mBase!=='undefined'?mBase:void 0,"MWH":typeof MWH!=='undefined'?MWH:void 0,"MIM":typeof MIM!=='undefined'?MIM:void 0,"MTH":typeof MTH!=='undefined'?MTH:void 0,"MK":typeof MK!=='undefined'?MK:void 0,"ELAST":typeof ELAST!=='undefined'?ELAST:void 0,"eViz":typeof eViz!=='undefined'?eViz:void 0});
 bank("there1","There is / are","（　）a cat under the table.（テーブルの下にネコが1ぴきいます）|There is|There are,It is,This is|1つ（単数）→ There is\n（　）two parks near my house.（家の近くに公園が2つあります）|There are|There is,They are,It are|2つ（複数）→ There are\n（　）any water in the bottle?（ビンの中に水はありますか）|Is there|Are there,Is it,Does there|water は数えない名詞 → 単数あつかいで Is there\n（　）many students in the gym.（体育館に生徒がたくさんいました）|There were|There was,There are,They were|過去・複数 → There were\nThere was a big tree here.（否定文に）|There was not a big tree here.|There not was a big tree here.,There did not a big tree here.,There was a big tree not here.|be動詞のあとに not\nAre there any books on the desk? — Yes, （　）.|there are|they are,it is,there is|答えも there を使う\nHow many cats are there in the room? — （　）three.|There are|They have,It is,There is|数をたずねる How many 〜 are there?\nThere is （　） pen on the desk.|a|an,some,two|There is のあとは単数（a pen）\nThere are （　） apples in the box.|some|a,an,much|複数の「いくつか」→ some\n（　）a festival in our town last week.（先週、町でお祭りがありました）|There was|There is,There were,It was|過去・単数 → There was\n","",{});
 bank("pprog1","過去進行形","I（　）TV when you called me.（電話したときテレビを見ていた）|was watching|am watching,watched,were watching|過去進行形 ＝ was / were ＋ 〜ing\nThey（　）soccer at three yesterday.|were playing|was playing,are playing,played|主語が複数 → were ＋ 〜ing\nWhat were you doing then? — I（　）my homework.|was doing|did,am doing,were doing|「そのとき〜していた」→ was ＋ 〜ing\n（　）she sleeping at ten last night?|Was|Were,Did,Is|疑問文は was / were を主語の前へ\nWe were not（　）at that time.|studying|study,studied,studies|was / were not ＋ 〜ing\nMy mother（　）dinner when I came home.|was cooking|is cooking,cooked,were cooking|帰ってきたとき（過去）に「作っていた」\nWere you running in the park? — No, I（　）.|wasn't|weren't,didn't,am not|I の過去 → was not\nHe（　）a letter at that time.（そのとき手紙を書いていた）|was writing|was writeing,wrote,is writing|write → writing（e をとって ing）\n","",{});
 bank("kantan","感嘆文（How / What）","（　）nice!（なんてすてきなの！）|How|What,Which,Who|How ＋ 形容詞！\n（　）a beautiful flower!（なんて美しい花！）|What|How,Which,That|What ＋ a ＋ 形容詞 ＋ 名詞！\n（　）cute dogs!（なんてかわいい犬たち！）|What|How,What a,How a|名詞が複数 → a はつけない\n（　）an interesting story!|What|How,What a,Which|interesting は母音で始まる → an\nHow（　）！（なんて大きいの！）|big|a big,big dog,bigger|How のあとは形容詞だけ\nWhat（　）day!（なんていい日！）|a nice|nice,an nice,the nice|What a ＋ 形容詞 ＋ 名詞\n「なんて速いの！」に合う英語は？|How fast!|What fast!,How a fast!,What a fast!|名詞がない → How\nThat's great! と同じように、相手の話におどろいて返すときの言い方は？|Really? That's amazing!|I'm sorry.,You're welcome.,Excuse me.|あいづち・感嘆の表現\n","",{});
@@ -1634,6 +1685,7 @@ LV('ldict',vSteps([{s:eBl([['Ken','S'],['is','B'],['playing','V','a-pop'],['socc
 for(const[id,name]of WCAT){const ws=WORDS.filter(w=>w.c===id).slice(0,6);lesson(id,{p:[`テーマ「${name}」の単語 ${WORDS.filter(w=>w.c===id).length} 語`,'最初は日本語 → 英語を選ぶ。覚えてきたら、つづりを自分で入力する','音声を聞いて、声に出してまねすると記憶に残りやすい'],q:`例：${ws.slice(0,3).map(w=>w.j).join('・')} を英語で`,a:ws.slice(0,3).map(w=>`<b>${w.e}</b>`).join('・'),v:vSteps([{s:vChips(ws.map(w=>[`${w.e}<small>${w.j}</small>`,'x']),'lab'),c:'声に出して読んでみよう'}])})}
 lesson('vlisten',{p:['音声を聞いて意味を選ぶ','カタカナ英語とちがう音に注意（water「ウォーター」→「ワラ」に近い）','聞いたあと、声に出してまねする'],q:'「ライブラリ」と聞こえたら？',a:'library ＝ <b>図書館</b>'});
 lesson('wh2',{p:["時刻：What time is it? — It's seven thirty.（時 → 分）","日付は序数：first・second・third・fourth…（May fifth）","Which ＝ どちら、Whose ＝ だれの、How many ＝ いくつ（数）、How much ＝ いくら"],q:'「7時30分です」',a:"<b>It's seven thirty.</b>",v:eClock(7,30,"It's seven thirty.")});
+lesson('make',{p:['英文は「だれが → する → なにを → どこ・いつ」の順','まぎらわしいカードがまざっている。使わないカードもあるよ',"don't / doesn't / didn't・can のあとは、動詞の原形"],q:'「彼は英語を話しません」を作ろう',a:"<b>He doesn't speak English.</b>（don't と speaks は使わない）",v:vSteps([{s:eBl([['He','S'],['speaks','V'],['English','O']]),c:'もとの文（ふつうの文）'},{s:eBl([['He','S'],["doesn't",'A','a-pop'],['speak','V','hot'],['English','O']]),c:"<b>doesn't</b> を動詞の前に。動詞は <b>原形</b> にもどす"}])});
 lesson('there1',{p:['There is ＋ 単数（a cat）','There are ＋ 複数（two cats）','疑問文：Is / Are there 〜? 過去は was / were'],q:'公園が2つある',a:'<b>There are</b> two parks.'});
 lesson('pprog1',{p:['was / were ＋ 〜ing ＝「〜していた」','I・he・she → was、you・we・they → were','疑問文は Was / Were を前へ、否定は not'],q:'そのとき勉強していた',a:'I <b>was studying</b> then.'});
 lesson('kantan',{p:['How ＋ 形容詞！（How nice!）','What ＋ a ＋ 形容詞 ＋ 名詞！','名詞が複数なら a はつけない'],q:'なんて美しい花！',a:'<b>What a beautiful flower!</b>'});
@@ -2061,6 +2113,8 @@ if(!SR)for(const w of W)w.sk=w.sk.filter(sk=>!SK[sk]||!SK[sk].speak);
 const CARDS=[],CARD={};
 for(const w of W)for(const sk of w.sk){const S=SK[sk];(S.keys||[sk]).forEach((k,i)=>{const c={k,sk,w:w.id,i:S.keys?i:-1};CARDS.push(c);CARD[k]=c})}
 const cardsOf=sk=>CARDS.filter(c=>c.sk===sk);
+// 別枠の問題：記述（write）は特訓だけ、カードで英文を作る問題（fin）は今日のクエストの最後の1問と特訓だけに出す
+const side=sk=>SK[sk].write||SK[sk].fin;
 const box=k=>D.cards[k]?D.cards[k].b:0;
 const mastery=sk=>{const cs=cardsOf(sk);return cs.reduce((t,c)=>t+Math.min(box(c.k),5),0)/(cs.length*5)};
 const stars5=sk=>Math.round(mastery(sk)*5);
@@ -2076,8 +2130,8 @@ function preFor(sk){const ps=(PRE[sk]||[]).filter(p=>SK[p]&&cardsOf(p).length);i
 // つまずき診断：やさしい順に1スキル1問。途中で答えを出さず、「わからない」も選べる
 function buildDiag(){return(CONFIG.diag||[]).filter(sk=>SK[sk]&&cardsOf(sk).length).map(sk=>pick(cardsOf(sk)))}
 function detour(sk,p,auto){run.det[sk]=p;D.gap[p]=D.gap[p]||TODAY();run.queue.unshift(...buildSkill(p).slice(0,3));save();if(!auto)banner('🧱 土台「'+SK[p].name+'」を3問はさむよ')}
-const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t&&!SK[c.sk].write)};
-const dueIn=(sk,t)=>cardsOf(sk).filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t).length;
+const dueCards=()=>{const t=TODAY();return CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t&&!side(c.sk))};
+const dueIn=(sk,t)=>SK[sk].fin?0:cardsOf(sk).filter(c=>D.cards[c.k]&&D.cards[c.k].due<=t).length;
 // 正解：箱を1つ（すばやく正解なら2つ）進める。ただし同じ日に何度正解しても進むのは1回だけ（間隔をあけた想起だけが記憶を強くするため）
 // 不正解：箱1に戻して翌日に出す
 function srs(k,ok,fast){const t=TODAY();if(D.cards[k]&&D.cards[k].due<=t&&D.cards[k].last!==t){D.rv=D.rv||{};const r=D.rv[t]||(D.rv[t]={n:0,c:0});r.n++;if(ok)r.c++}const c=D.cards[k]||(D.cards[k]={b:0,due:t,r:0,l:0}),same=c.r>0&&c.last===t;c.r++;
@@ -2089,33 +2143,38 @@ const testOn=()=>D.test&&D.test.w&&D.test.w.length&&D.test.d>=TODAY();
 const inTest=c=>!testOn()||D.test.w.includes(c.w);
 // 実戦模試：ワールド（大問）ごとに数問ずつ、順番どおりに20問。制限時間あり・途中で解説を出さない
 const MOCKN=20,MOCKMIN=15;
-function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===w.id&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
+function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===w.id&&!side(c.sk)&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
  for(const a of ws)out.push(...sh(a).slice(0,per));const rest=sh(ws.flat().filter(c=>!out.includes(c)));out.push(...rest.slice(0,MOCKN-out.length));return out.slice(0,MOCKN).sort((a,b)=>W.findIndex(w=>w.id===a.w)-W.findIndex(w=>w.id===b.w))}
-function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
+function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!side(c.sk)&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
 // 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
 const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
 // 今日のクエストのうち、復習に使う上限（のこりが新しい問題）。n：期限が来ている復習の数（テスト範囲を設定していれば範囲内だけ）、ac：最近7日の正答率、left：テストまでの日数
 // 復習が1日分たまったら、新しい問題を止める。たまったまま足し続けると、復習が予定の日に出てこなくなり、苦手な子ほど、覚えるより忘れるほうが多くなるため
 // 止めないのは、正答率85%以上のとき（自分で追いつける）と、テストの1週間前から（見たことのない問題を範囲に残さない）
 const revMax=(n,ac,easy,left)=>n>=GOAL&&!(ac!==null&&ac>=.85)&&!(left!==null&&left<=7)?GOAL:ac!==null&&ac<(easy?.8:.7)?GOAL-2:ac!==null&&ac>.9?GOAL-6:GOAL-3;
+// 今日のクエストの最後の1問：カードで英文を作る（SK の fin）。もとになる文法（need）を、日をあけて2回以上正解したものだけ出す
+// 順番は、復習の日が来たもの → まだ作ったことのないもの → 次の復習が近いもの。同じ形ばかりにならないように、1日おきにまだの形を先にして、前の日と同じ形はなるべくさける
+// テスト範囲を設定しているときは、範囲の文法だけ
+const FIN=CARDS.filter(c=>SK[c.sk].fin),finNeed=c=>SK[c.sk].need[c.i],finOk=c=>{const cs=cardsOf(finNeed(c));return cs.length>0&&cs.filter(x=>box(x.k)>=2).length>=Math.min(2,cs.length)};
+function finCard(){const t=TODAY(),s=c=>{const d=D.cards[c.k];return!d?(t%2?-1e3:.5):d.due>t?1+d.due-t:d.last===t-1?.7:d.due-t};return FIN.filter(c=>finOk(c)&&(!testOn()||cardsOf(finNeed(c)).some(inTest))).sort((a,b)=>s(a)-s(b))[0]||null}
 // 苦手教科モード（D.easy）：正答率8割くらいを保つ。新しい問題は1日4問まで、前の章から順番に
-function buildDaily(){const t=TODAY(),easy=!!D.easy,due=dueCards().sort((a,b)=>(inTest(a)?0:1)-(inTest(b)?0:1)||D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
- const ac=accRecent(),nDue=Math.min(due.length,revMax(due.filter(inTest).length,ac,easy,testOn()?D.test.d-t:null)),list=[],add=c=>{if(c&&!list.includes(c)&&list.length<GOAL)list.push(c)};
+function buildDaily(){const t=TODAY(),easy=!!D.easy,fin=finCard(),N=GOAL-(fin?1:0),due=dueCards().sort((a,b)=>(inTest(a)?0:1)-(inTest(b)?0:1)||D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
+ const ac=accRecent(),nDue=Math.min(due.length,revMax(due.filter(inTest).length,ac,easy,testOn()?D.test.d-t:null)-GOAL+N),list=[],add=c=>{if(c&&!list.includes(c)&&list.length<N)list.push(c)};
  // 土台のつまずき（診断・さかのぼりで見つかったもの）を先に
  for(const sk of sh(Object.keys(D.gap)).slice(0,3))cardsOf(sk).slice().sort((a,b)=>box(a.k)-box(b.k)).slice(0,easy?2:1).forEach(add);
  for(const c of due){if(list.length>=nDue)break;add(c)}
- const pools=W.filter(w=>testOn()?D.test.w.includes(w.id):uptoOk(w)).flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
+ const pools=W.filter(w=>testOn()?D.test.w.includes(w.id):uptoOk(w)).flatMap(w=>w.sk).filter(sk=>!side(sk)&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
  if(easy){let n=0;for(const p of pools){for(const c of p.slice(0,2))if(n<4){add(c);n++}if(n>=4)break}}
- else{let i=0;while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)add(p.shift());i++}}
- if(list.length<GOAL)sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!SK[c.sk].write&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k)).forEach(add);
+ else{let i=0;while(list.length<N&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)add(p.shift());i++}}
+ if(list.length<N)sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!side(c.sk)&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k)).forEach(add);
  // まだ足りないとき（はじめたばかり）：新しい問題を単元ごとに順番に。苦手教科モードは前の章から
- for(const ps of[easy?pools.slice(0,6):pools,pools]){let i=0;const q=ps.map(p=>p.filter(c=>!list.includes(c)));while(list.length<GOAL&&q.some(p=>p.length)){const p=q[i%q.length];if(p.length)add(p.shift());i++}}
- return interleave(sh(list))}
-function buildWeak(n=10){const CS=CARDS.filter(c=>!SK[c.sk].write),seen=CS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CS;
+ for(const ps of[easy?pools.slice(0,6):pools,pools]){let i=0;const q=ps.map(p=>p.filter(c=>!list.includes(c)));while(list.length<N&&q.some(p=>p.length)){const p=q[i%q.length];if(p.length)add(p.shift());i++}}
+ return[...interleave(sh(list)),...(fin?[fin]:[])]}
+function buildWeak(n=10){const CS=CARDS.filter(c=>!side(c.sk)),seen=CS.filter(c=>D.cards[c.k]);const src=seen.length>=n?seen:CS;
  return interleave(sh(src).sort((a,b)=>((D.cards[b.k]?.l||0)-box(b.k))-((D.cards[a.k]?.l||0)-box(a.k))).slice(0,n))}
-function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fill(cs[0]);if(SK[sk].write){const t=TODAY();const sc=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,3)}const t=TODAY();
- const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
-function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
+function buildSkill(sk){const all=cardsOf(sk),fin=SK[sk].fin,cs=fin&&all.some(finOk)?all.filter(finOk):all;if(cs.length===1)return Array(fin?5:8).fill(cs[0]);if(SK[sk].write){const t=TODAY();const sc=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,3)}const t=TODAY();
+ const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,fin?5:10)}
+function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!side(c.sk));let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
 // ---------- レベル・相棒 ----------
 const TT=CONFIG.titles;
@@ -2229,15 +2288,17 @@ const ROUNDM=['daily','weak','test'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
 function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
- if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!SK[x.sk].write&&!isBase(x.sk)));else{if(!run.queue.length)return finish();c=run.queue.shift()}
+ if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!side(x.sk)&&!isBase(x.sk)));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  if(ROUNDM.includes(run.mode)&&run.answered>0&&run.answered%RN===0&&run.lastR!==run.answered&&run.answered+run.queue.length+1>=10){run.lastR=run.answered;const tot=run.answered+run.queue.length+1;roundPop(run.answered/RN,Math.ceil((tot-run.answered)/RN))}
  run.card=c;run.q=run.saved&&run.saved[c.k]||genQ(c);if(run.saved)delete run.saved[c.k];run.t0=Date.now();run.lock=false;run.hint=0;$('#qex').innerHTML='';$('#qaux').innerHTML='';const q=run.q,w=W.find(x=>x.id===c.w);
  document.documentElement.style.setProperty('--c',w.col);$('#qt').textContent=SK[c.sk].name;$('#qq').innerHTML=bl(q.q);$('#qv').innerHTML=q.viz||'';
  $('#confRow')?.remove();$('#ch').classList.remove('locked');
  const isS=q.type==='speak';$('#spk').hidden=!isS;if(isS){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#wr').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent='スピーキング';speakUI(q);progress();hud();return}
  const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
+ // カードで英文を作る：まぎらわしいカード（q.dec）を、はじめは1枚、慣れるほど多くまぜる。解き直しと苦手教科モードでは少なくする
+ if(q.dec){const n=Math.min(q.dec.length,run.rq[c.k]?1:3,box(c.k)+(D.easy?0:1)),T=q.toks;q.used=q.dec.slice(0,n);let w;do w=sh([...T,...q.used.map(d=>d[0])]);while(T.every((x,i)=>w[i]===x));q.words=w;q.ph=n?'使わないカードもあるよ':''}
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&run.mode!=='diag'&&box(c.k)>=((accRecent()||0)>.9?1:D.easy?3:2);
- $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
+ $('#qbadge').classList.toggle('last',!!q.dec&&run.mode==='daily');$('#qbadge').textContent=run.mode==='diag'?'診断':q.dec?(run.mode==='daily'?'ラスト1文 XP×2':'XP×2'):run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
  run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
@@ -2245,8 +2306,9 @@ function next(){if(run.done)return;let c;
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
  if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(run.mode==='mock')$('#qaux').innerHTML=`<button id="later" class="ghost dunno">あとで解く（とばす）${run.skip?` ・ とばした ${run.skip}`:''}</button>`;else if(D.easy&&['daily','weak','skill','test'].includes(run.mode))easyHelp(c,q);
+ if(q.dec&&q.used.length)$('#qaux').innerHTML='<button class="ghost qhint" data-hint="1">💡 ヒント：使わないカードを消す</button>';
  if(['daily','weak','skill','test'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
- if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
+ if((run.mode==='daily'||run.mode==='weak')&&((run.lc||0)<2||SK[c.sk].fin)&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
 const wcount=(q,s)=>q.en?(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length:s.replace(/\s/g,'').length;
@@ -2288,33 +2350,34 @@ function inHelp(k){const q=run.q;if(run.lock||!run.inMode)return;if(k==='hint'){
 const norm=s=>String(s).replace(/[−ー－‐]/g,'-').replace(/[　\s]+/g,'').toLowerCase();
 function hud(){const c=$('#combo');c.textContent=run.combo>=2?run.combo+' COMBO!':'';c.classList.remove('pop');void c.offsetWidth;if(run.combo>=2)c.classList.add('pop');$('#xpNow').textContent='+'+run.xp+' XP'}
 function ord(){const q=run.q;$('#oa').innerHTML=run.sel.length?run.sel.map((w,k)=>`<button class="chip" data-o="${k}">${q.words[w]}</button>`).join(''):`<span class="ph">${q.ph||'下の単語を順番にタップ'}</span>`;
- $('#op').innerHTML=q.words.map((w,k)=>run.sel.includes(k)?`<button class="chip used" disabled>${w}</button>`:`<button class="chip" data-p="${k}">${w}</button>`).join('');$('#oc').disabled=run.sel.length!==q.words.length}
+ $('#op').innerHTML=q.words.map((w,k)=>run.sel.includes(k)?`<button class="chip used" disabled>${w}</button>`:`<button class="chip" data-p="${k}">${w}</button>`).join('');$('#oc').disabled=q.dec?run.sel.length<2:run.sel.length!==q.words.length}
 function answer(i,btn){if(run.lock||run.done||btn.disabled)return;run.pick=run.q.ch?plain(run.q.ch[i]):'';if(run.askConf&&!run.conf){banner('先に「自信」をえらんでね');return}if(run.mode==='mock'||run.mode==='diag'){btn.classList.add('pick');return judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}[...$('#ch').children][run.q.ok].classList.add('right');judge(i===run.q.ok,btn,run.q.traps?run.q.traps[i]:null)}
 function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=run.q,c=run.card,t=TODAY(),dt=Date.now()-run.t0,mode=run.mode;
  const st=D.sk[c.sk]||(D.sk[c.sk]={c:0,n:0});st.n++;D.total++;run.answered++;const lg=D.log[t]||(D.log[t]={n:0,c:0});lg.n++;
- const first=!run.seen[c.k];run.seen[c.k]=1;if(first&&!D.cards[c.k])misAdd('new');const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode?5000:0);
+ const first=!run.seen[c.k];run.seen[c.k]=1;if(first&&!D.cards[c.k])misAdd('new');const fast=dt<Math.min(16000,5000+plain(q.q).length*90)+(run.inMode||q.dec?5000:0);
  if(first&&!ok&&dt<RUSH&&q.type!=='speak'&&q.type!=='write')run.rush=(run.rush||0)+1;
  if(first)srs(c.k,ok,fast);if(first&&run.hint&&ok&&D.cards[c.k]){D.cards[c.k].b=Math.min(D.cards[c.k].b,1);D.cards[c.k].due=t+1}const sc=run.sc[c.sk]||(run.sc[c.sk]=[0,0]);sc[1]++;if(ok)sc[0]++;if(mode==='diag'){if(first)run.dg[c.sk]=ok;if(ok){st.c++;lg.c++;run.c++}else run.miss.push(q);save();progress();return setTimeout(next,300)}if(run.conf&&first){D.cal=D.cal||{hiOk:0,hiNg:0,loOk:0,loNg:0};D.cal[(run.conf==='hi'?'hi':'lo')+(ok?'Ok':'Ng')]++;if(run.conf==='hi'&&!ok&&D.cards[c.k]){D.cards[c.k].hc=1;D.cards[c.k].due=t+1}}if(mode==='mock'){const r=run.mw[c.w]||(run.mw[c.w]=[0,0]);r[1]++;if(ok)r[0]++;mockTime()}
  const now=Date.now();if(now-D.sess.last>5*60000){D.sess.start=now;D.sess.brk=0}D.sess.last=now;
- if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);if(run.inMode)misAdd('inp');let g=Math.round((10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode?2:1)*(run.hint?.5:1));run.xp+=g;D.xp+=g;
+ if(ok){st.c++;lg.c++;run.c++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);misAdd('right');misAdd('combo',run.combo,true);if(run.inMode)misAdd('inp');let g=Math.round((10+Math.min(run.combo,10)*2+(fast&&mode!=='ta'?5:0))*(run.inMode||q.dec?2:1)*(run.hint?.5:1));run.xp+=g;D.xp+=g;
   run.wr[c.sk]=0;if(run.combo>=5&&mode!=='ta'){if(!$('#play').classList.contains('fever')){$('#play').classList.add('fever');floatT('🔥 FEVER！ XP 1.5倍',$('#qc'),'fev');misAdd('fever')}g=Math.round(g*1.5);run.xp+=g-Math.round(g/1.5);D.xp+=g-Math.round(g/1.5)}react(true);if(mode!=='ta'&&mode!=='mock')cheer();el.classList.add('right');floatT('+'+g+(run.inMode?' 入力！':fast&&mode!=='ta'?' はやい！':''),el);burst(el);tone(523+run.combo*30,.12);tone(784+run.combo*30,.16,'triangle',.12,.08);
   if(mode==='boss'){const b=run.boss,dmg=run.combo>=3?2:1;b.hp=Math.max(0,b.hp-dmg);const bp=$('#bpic');bp.classList.remove('hit');void bp.offsetWidth;bp.classList.add('hit');floatT((dmg>1?'会心！ ':'')+'-'+dmg,bp,'dmg');bossHud();if(b.hp<=0){save();return setTimeout(finish,600)}}
   save();progress();hud();
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'||mode==='mock'?300:750);return}
  run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;$('#play').classList.remove('fever');run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
- if(mode==='daily'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='daily'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;const k=run.queue.length;run.queue.splice(Math.min(3,k&&SK[run.queue[k-1].sk].fin?k-1:k),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
  const ans=q.type==='order'?q.ansH:run.inMode?q.inp.pre+' '+q.inp.val+q.inp.suf:q.ansH;
- const hp=q.type==='order'||q.type==='write'||q.type==='speak'?null:pitHit(c.sk,trap,run.inMode?($('#ival').value||''):run.pick||'',plain(q.q));$('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':hp?'🚧 '+hp.name+'にハマった！':trap?trapT(trap):'ここで覚えよう！';
+ const hp=q.dec?pitOf(q,trap):q.type==='order'||q.type==='write'||q.type==='speak'?null:pitHit(c.sk,trap,run.inMode?($('#ival').value||''):run.pick||'',plain(q.q));$('#fbH').textContent=q.type==='speak'?'お手本をまねしよう':q.type==='write'?'もう一度書いてみよう':q.dec&&!trap?'おしい！ カードがぬけているよ':hp?'🚧 '+hp.name+'にハマった！':trap?trapT(trap):'ここで覚えよう！';
  {let k=$('#fbP');if(!k){k=document.createElement('span');k.id='fbP';k.className='peek';k.setAttribute('aria-hidden','true');$('#fb').appendChild(k)}k.innerHTML=petPose({eye:hp||trap?'wide':'',up:'r'})}
  const gm=run.conf==='hi'?'<p class="gm">💡 自信があったのにまちがえた問題は、ここで直すといちばん記憶に残るよ。明日もう一度出すね。</p>':`<p class="gm">${pick(GROW)}</p>`;
  // 間違えたとき：見せるのは「正解・図・一言」だけ。くわしい説明・ハマりポイント・レッスンは「くわしく」をタップしたら（苦手教科モードでは開いておく）
  const one=hp?`<p class="pitone">✓ ${esc(hp.check)}</p>`:gm,lessonB=run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'',
   more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は少しあとでもう一度出るよ。</p>':'')+lessonB;
- $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
+ const mine=q.dec?`<p class="mine">きみの文：${mineHtml(q,run.mine)}</p>`:'';
+ $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読もう。少しあとでもう一度出るよ。</p>`:`${mine}<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
  const bp=['daily','weak','skill','test'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(bp?D.easy?`<p class="note back">🧱 2回つまずいたので、土台「${esc(SK[bp].name)}」を3問はさむよ</p>`:`<button class="sayb back" data-det="${bp}">🧱 土台にもどる：${esc(SK[bp].name)}（3問）</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'わかった！次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
@@ -2327,11 +2390,13 @@ function exampleOf(c,q){const S=SK[c.sk];
  if(c.i<0)for(let k=0;k<8;k++){let e;try{e=S.g()}catch(x){continue}if(plain(e.q)!==plain(q.q)&&e.ansH!==q.ansH)return`<div class="wexq">${bl(e.q)}${e.viz||''}</div><p class="wexa">答え：<b>${e.ansH}</b></p>${e.evz||''}<p class="fbx">${e.exp}</p>`}
  const L=S.lesson;if(L)return`<p class="lexq"><b>例題</b>${L.q}</p><div class="lexa">${L.a}</div>`;
  if(c.i>=0&&S.keys&&S.keys.length>1){const j=(c.i+1+Math.floor(Math.random()*(S.keys.length-1)))%S.keys.length,e=S.gi(j);return`<div class="wexq">${bl(e.q)}</div><p class="wexa">答え：<b>${e.ansH}</b></p>${e.evz||''}<p class="fbx">${e.exp}</p>`}return''}
-function easyHelp(c,q){const b=box(c.k);if(q.type==='write'||q.type==='speak')return;
+function easyHelp(c,q){const b=box(c.k);if(q.type==='write'||q.type==='speak'||q.dec)return;
  if(b<=1&&!run.ex[c.sk]){run.ex[c.sk]=1;const ex=exampleOf(c,q);if(ex)$('#qex').innerHTML=`<details class="wex"${b===0?' open':''}><summary>📘 お手本：にた問題の解き方</summary><div class="wexb">${ex}</div></details>`}
  const n=hasSteps(q.evz),two=!run.inMode&&q.type!=='order'&&q.ch&&q.ch.length>2;
  if(b<=2&&(n||two))$('#qaux').innerHTML=`<button class="ghost qhint" data-hint="1">💡 ヒント：${n?'とちゅうまでの手順を見る':'選択肢を2つにへらす'}</button>`}
-function useHint(){const q=run.q;if(!run||run.lock||run.hint)return;run.hint=1;const n=hasSteps(q.evz);
+function useHint(){const q=run.q;if(!run||run.lock||run.hint)return;run.hint=1;
+ if(q.dec){q.words=q.words.filter(w=>q.toks.includes(w));q.used=[];q.ph='';run.sel=[];ord();$('#qaux').innerHTML='<p class="note">使わないカードを消したよ。あとは並べるだけ！（ヒントを使った問題は、明日もう一度出るよ）</p>';return}
+ const n=hasSteps(q.evz);
  if(n){const k=Math.max(1,n-(box(run.card.k)>=1?2:1));$('#qaux').innerHTML=`<div class="qhintb"><p class="note">とちゅうまでの手順。続きは自分で！（ヒントを使った問題は、明日もう一度出るよ）</p>${fadeSteps(q.evz,k)}</div>`}
  else{const keep=[q.ok,sh([...q.ch.keys()].filter(i=>i!==q.ok))[0]];[...$('#ch').children].forEach((b,i)=>{if(!keep.includes(i)){b.disabled=true;b.classList.add('gone')}});$('#qaux').innerHTML='<p class="note">2つにしぼったよ。どっちかな？（ヒントを使った問題は、明日もう一度出るよ）</p>'}}
 // ---------- つまずき診断の画面 ----------
@@ -2466,6 +2531,10 @@ const pitSt=id=>D.pit[id]||(D.pit[id]={});
 // 罠の名前で見分ける。罠の名前が大まかなスキルは、選んだ誤答（pick）や問題文（qpick）の形でも見分ける（細かいものを先に）
 function pitHit(sk,trap,chosen,qt){const re=(r,t)=>new RegExp(r).test(t||''),fit=p=>p.skills.includes(sk)&&(p.pick||p.qpick?(!p.pick||re(p.pick,chosen))&&(!p.qpick||re(p.qpick,qt))&&(!p.traps.length||p.traps.includes(trap)):!!trap&&p.traps.includes(trap));
  const p=PITS.filter(p=>p.pick||p.qpick).find(fit)||PITS.find(fit);if(!p)return null;const s=pitSt(p.id);s.h=(s.h||0)+1;save();return p}
+// カードで英文を作る問題：使ってしまったカードに、ハマりポイントの id が書いてある
+function pitOf(q,trap){const d=q.used.find(d=>(run.mine||[]).includes(d[0])),p=d&&d[1]===trap&&d[2]&&PITS.find(p=>p.id===d[2]);if(!p)return null;const s=pitSt(p.id);s.h=(s.h||0)+1;save();return p}
+// 自分の文と正しい文をくらべて、ちがうカードに印をつける（最長共通部分列）
+function mineHtml(q,a){const lcs=t=>{const n=a.length,m=t.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===t[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);const ok=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===t[j]){ok[i]=1;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return{n:L[0][0],ok,t}},b=[q.toks,...q.alts].map(lcs).sort((x,y)=>y.n-x.n)[0],no=b.n===a.length?b.t.filter(w=>!a.includes(w)):[];return a.map((w,i)=>`<span class="${b.ok[i]?'':'sNg'}">${esc(i?w:cap(w))}</span>`).join(' ')+(no.length?`<small>（ぬけたカード：${no.map(esc).join('・')}）</small>`:'')}
 function pitWarn(sk){const p=PITS.find(p=>p.skills.includes(sk)&&!pitSt(p.id).w);if(!p)return'';pitSt(p.id).w=TODAY();save();return pitCard(p,'warn')}
 function pitCard(p,kind){if(kind==='warn')return`<details class="pit warn one"><summary>⚠️ ハマり注意：<s>${esc(p.bad)}</s></summary><p class="pitok">✓ ${esc(p.check)}</p></details>`;return`<div class="pit ${kind}"><p class="pith">${kind==='hit'?'🚧 よくあるハマりポイント':'⚠️ ハマり注意'}：<b>${esc(p.name)}</b></p><p class="pitbad"><span>よくある間違い</span>${esc(p.bad)}</p>${kind==='hit'?`<p class="pitwhy">${esc(p.why)}</p>`:''}<p class="pitok">✓ ${esc(p.check)}</p>${kind==='hit'?`<button class="sayb" data-pit="${p.id}">${pitSt(p.id).f?'図鑑で見る':'🔍 見破りチャレンジ'}</button>`:''}</div>`}
 function pitDex(){const n=PITS.length,f=PITS.filter(p=>pitSt(p.id).f).length;
@@ -2653,7 +2722,7 @@ document.addEventListener('click',e=>{const up=e.target.closest('[data-upto]');i
  case'bOut':D.bak=TODAY();save();$('#bCode').value=bakCode();$('#bCode').select();break;case'bCopy':D.bak=TODAY();save();copyText($('#bCode').value||bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
  case'bFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='dopashin-'+SKEY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
  case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();uptoUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
- case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
+ case'oc':{const q=run.q;if(run.lock||b.disabled)break;const sa=run.sel.map(k=>q.words[k]),same=t=>t.join('\u0001')===sa.join('\u0001'),ok=same(q.toks)||(q.alts||[]).some(same);run.mine=sa;$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(ok,$('#oa'),ok||!q.dec?null:(q.used.find(d=>sa.includes(d[0]))||[0,sa.length<q.toks.length?null:'語順の罠'])[1]);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':start(run.mode==='daily'||run.mode==='adv'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
@@ -2676,7 +2745,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 const verBusy=()=>!!(PCMUI&&PCMUI.busy())||$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
 // ホーム画面のアプリやずっと開いたままのタブは、新しい版が出ても前のページを持ったままになる。
 // 画面に戻ってきたとき version.json を見て、新しい版があれば読み直す（問題を解いているとちゅうは読み直さない）
-const BUILD='d8db9c2704',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
+const BUILD='60d66e6ba8',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
 // 読み直しても変わらないとき（配信が追いついていないなど）に、くり返さないよう、同じ版で読み直すのは1回だけ
 function verReload(k,v){try{if(sessionStorage.getItem(k)===v)return false;sessionStorage.setItem(k,v)}catch(e){return false}location.reload();return true}
 async function verCheck(){if(!/^https?:$/.test(location.protocol)||BUILD[0]==='@'||Date.now()-verT<6e4)return;verT=Date.now();
@@ -2701,7 +2770,7 @@ advSt=()=>{const r=advRun();return D.adv.day===TODAY()?'done':r&&r.s.some(x=>x)?
 const ADVW=[['','そのまま',0],['kabuto','ボスのかぶと',1],['kasa','旅の笠',2],['hachimaki','はちまき',3],['glasses','金のめがね',5],['camera','カメラ',7]],
 advWear=()=>ADVW.filter(w=>w[2]<=D.adv.n),advPic=id=>doppel({...monLook(PET,{stage:3}),...(stageOf(lvl(D.xp))?{}:{color:'kage'}),acc:['scarf',...(id&&id!=='kabuto'?[id]:[])],boss:id==='kabuto',hero:1});
 const ADVN=10,advCards=()=>{const t=TODAY(),s=c=>D.cards[c.k],now=c=>s(c).last===t,out=[],by=(L,f)=>L.sort((a,b)=>f(a)-f(b)),
- can=c=>{const S=SK[c.sk];return!S.write&&!S.speak&&!S.listen},add=L=>{for(const c of L){if(out.length>=ADVN)break;if(c&&!out.includes(c)&&advQ(c))out.push(c)}},
+ can=c=>{const S=SK[c.sk];return!S.write&&!S.fin&&!S.speak&&!S.listen},add=L=>{for(const c of L){if(out.length>=ADVN)break;if(c&&!out.includes(c)&&advQ(c))out.push(c)}},
  seen=sh(CARDS.filter(c=>s(c)&&can(c))),old=seen.filter(c=>!now(c)),late=old.filter(c=>s(c).due>t),
  miss=by(seen.filter(c=>now(c)&&s(c).b===1&&s(c).l),c=>-s(c).l),fresh=seen.filter(c=>now(c)&&s(c).b===1&&!s(c).l),weak=by(late.filter(c=>s(c).l&&s(c).b<4),c=>s(c).b*10-s(c).l),soon=by(late.slice(),c=>s(c).due),
  typed=c=>s(c).b>=2&&!!advQ(c)?.inp,due=by(old.filter(c=>s(c).due<=t).map(c=>[(inTest(c)?0:1e6)+(typed(c)?1e5:0)+s(c).due+s(c).b*.1,c]),x=>x[0]).map(x=>x[1]);

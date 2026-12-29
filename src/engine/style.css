@@ -108,7 +108,7 @@ button:disabled{opacity:.45;cursor:default}
 .qcard{background:var(--card);border-radius:24px;padding:18px 18px 22px;min-height:180px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;justify-content:center}
 .qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .qtag{display:inline-block;background:var(--c);color:#1f2f57;font-weight:900;font-size:12px;padding:3px 10px;border-radius:99px}
-.qbadge{font-size:12px;font-weight:900;color:#fff;background:var(--ai2);border-radius:99px;padding:3px 10px}.qbadge:empty{display:none}
+.qbadge{font-size:12px;font-weight:900;color:#fff;background:var(--ai2);border-radius:99px;padding:3px 10px}.qbadge:empty{display:none}.qbadge.last{background:var(--yama);color:#1f2f57}
 .lead{margin:0;font-weight:700;color:var(--mut)}
 .lead.big{color:var(--ink);font-size:18px;line-height:1.75}
 .math{font-size:var(--math-size);font-weight:900;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}
@@ -175,6 +175,7 @@ sup{font-size:.6em}
 .ph{color:var(--mut);font-weight:700}
 .op{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .chip{min-height:48px;font-weight:900;font-size:19px;padding:6px 14px;border-radius:14px}.chip.used{opacity:.2;box-shadow:none}
+.mine{margin:0 0 4px;font-weight:800}.mine .sNg{text-decoration-thickness:2px}
 /* 英語の読み上げ */
 .kara .w{border-radius:6px;padding:0 2px;transition:background .1s}.kara .w.on{background:var(--yama);color:#1f2f57}
 .sayline{font-size:20px;font-weight:900;line-height:1.7}.reveal{margin-top:12px;font-size:22px;font-weight:900;line-height:1.6;text-align:center}
