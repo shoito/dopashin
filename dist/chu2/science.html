@@ -1937,7 +1937,9 @@ function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$(
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
 const ROUNDM=['daily','weak','test'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
-function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
+// 進みぐあいの合計は「答えた数＋残り＋いま出ている1問」。答え合わせがすむと（lock）、いまの1問は答えた数に入っている
+const totOf=r=>r.answered+r.queue.length+(r.lock?0:1);
+function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=totOf(run);$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
  if(run.mode==='ta')c=pick(CARDS.filter(x=>!SK[x.sk].listen&&!side(x.sk)&&!isBase(x.sk)));else{if(!run.queue.length)return finish();c=run.queue.shift()}
  if(ROUNDM.includes(run.mode)&&run.answered>0&&run.answered%RN===0&&run.lastR!==run.answered&&run.answered+run.queue.length+1>=10){run.lastR=run.answered;const tot=run.answered+run.queue.length+1;roundPop(run.answered/RN,Math.ceil((tot-run.answered)/RN))}
@@ -2396,7 +2398,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 const verBusy=()=>!!(PCMUI&&PCMUI.busy())||$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
 // ホーム画面のアプリやずっと開いたままのタブは、新しい版が出ても前のページを持ったままになる。
 // 画面に戻ってきたとき version.json を見て、新しい版があれば読み直す（問題を解いているとちゅうは読み直さない）
-const BUILD='60d66e6ba8',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
+const BUILD='365fe47908',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
 // 読み直しても変わらないとき（配信が追いついていないなど）に、くり返さないよう、同じ版で読み直すのは1回だけ
 function verReload(k,v){try{if(sessionStorage.getItem(k)===v)return false;sessionStorage.setItem(k,v)}catch(e){return false}location.reload();return true}
 async function verCheck(){if(!/^https?:$/.test(location.protocol)||BUILD[0]==='@'||Date.now()-verT<6e4)return;verT=Date.now();

@@ -124,6 +124,14 @@ for (const c of courses()) {
     ['たまったが、正答率85%以上', [40, .85, false, null], 12], ['たまったが、正答率9割超', [40, .95, false, null], 9],
     ['たまって、テストの8日前', [40, .6, false, 8], 15], ['たまったが、テストの1週間前', [40, .6, false, 7], 13],
   ]) if (r(...args) !== want) fail('game.js', `revMax「${why}」が ${r(...args)}（正しくは ${want}）`); }
+// 進みぐあいの合計（game.js の totOf）：答える前と答えたあとで変わらない。前は答える前だけ1つ少なく、15問のクエストが「0/14」で始まっていた
+{ const m = /^const totOf=.*$/m.exec(readFileSync(ROOT + '/src/engine/game.js', 'utf8')), f = m && vm.runInNewContext(`${m[0]};totOf`);
+  if (!f) fail('game.js', 'totOf（進みぐあいの合計）がない');
+  else for (const [why, answered, left, lock, want] of [
+    ['1問目に答える前', 0, 14, false, 15], ['1問目に答えたあと', 1, 14, true, 15], ['2問目に答える前', 1, 13, false, 15],
+    ['まちがえて、解き直しが1問ふえた', 1, 15, true, 16], ['そのあと、2問目に答える前', 1, 14, false, 16],
+    ['最後の1問に答える前', 14, 0, false, 15], ['全部答えたあと', 15, 0, true, 15],
+  ]) { const n = f({ answered, queue: Array(left), lock }); if (n !== want) fail('game.js', `進みぐあいの合計「${why}」が ${n}（正しくは ${want}）`); } }
 // 広告とまちがえられる名前：iPhone の広告ブロックは「adv」「banner」などの名前を見て、部品やファイルを消してしまう（2026-12、島が開けなくなった）
 { const AD = /^(ads?|adv|advert\w*|banner|sponsor\w*|promo\w*|popup)(?=$|[-_\dA-Z])/, src = d => readdirSync(ROOT + d).filter(f => /\.(js|css|html)$/.test(f)).map(f => d + f);
   for (const f of [...src('/src/engine/'), ...src('/src/adv3d/'), ...src('/site/')]) {
