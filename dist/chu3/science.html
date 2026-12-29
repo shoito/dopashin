@@ -1898,9 +1898,13 @@ function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===
 function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
 // 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
 const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
+// 今日のクエストのうち、復習に使う上限（のこりが新しい問題）。n：期限が来ている復習の数（テスト範囲を設定していれば範囲内だけ）、ac：最近7日の正答率、left：テストまでの日数
+// 復習が1日分たまったら、新しい問題を止める。たまったまま足し続けると、復習が予定の日に出てこなくなり、苦手な子ほど、覚えるより忘れるほうが多くなるため
+// 止めないのは、正答率85%以上のとき（自分で追いつける）と、テストの1週間前から（見たことのない問題を範囲に残さない）
+const revMax=(n,ac,easy,left)=>n>=GOAL&&!(ac!==null&&ac>=.85)&&!(left!==null&&left<=7)?GOAL:ac!==null&&ac<(easy?.8:.7)?GOAL-2:ac!==null&&ac>.9?GOAL-6:GOAL-3;
 // 苦手教科モード（D.easy）：正答率8割くらいを保つ。新しい問題は1日4問まで、前の章から順番に
 function buildDaily(){const t=TODAY(),easy=!!D.easy,due=dueCards().sort((a,b)=>(inTest(a)?0:1)-(inTest(b)?0:1)||D.cards[a.k].due-D.cards[b.k].due||box(a.k)-box(b.k));
- const ac=accRecent(),nDue=Math.min(due.length,ac!==null&&ac<(easy?.8:.7)?GOAL-2:ac!==null&&ac>.9?GOAL-6:GOAL-3),list=[],add=c=>{if(c&&!list.includes(c)&&list.length<GOAL)list.push(c)};
+ const ac=accRecent(),nDue=Math.min(due.length,revMax(due.filter(inTest).length,ac,easy,testOn()?D.test.d-t:null)),list=[],add=c=>{if(c&&!list.includes(c)&&list.length<GOAL)list.push(c)};
  // 土台のつまずき（診断・さかのぼりで見つかったもの）を先に
  for(const sk of sh(Object.keys(D.gap)).slice(0,3))cardsOf(sk).slice().sort((a,b)=>box(a.k)-box(b.k)).slice(0,easy?2:1).forEach(add);
  for(const c of due){if(list.length>=nDue)break;add(c)}
@@ -2474,7 +2478,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 const verBusy=()=>$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
 // ホーム画面のアプリやずっと開いたままのタブは、新しい版が出ても前のページを持ったままになる。
 // 画面に戻ってきたとき version.json を見て、新しい版があれば読み直す（問題を解いているとちゅうは読み直さない）
-const BUILD='732d607ca6',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
+const BUILD='f5ec41a3bf',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
 // 読み直しても変わらないとき（配信が追いついていないなど）に、くり返さないよう、同じ版で読み直すのは1回だけ
 function verReload(k,v){try{if(sessionStorage.getItem(k)===v)return false;sessionStorage.setItem(k,v)}catch(e){return false}location.reload();return true}
 async function verCheck(){if(!/^https?:$/.test(location.protocol)||BUILD[0]==='@'||Date.now()-verT<6e4)return;verT=Date.now();

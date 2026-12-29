@@ -109,6 +109,15 @@ for (const c of courses()) {
     try { files = readdirSync(dir); } catch (e) { continue; }
     for (const f of files) { if (noExp.has(`${c.id}/${s}/${f}`)) continue; readFileSync(`${dir}/${f}`, 'utf8').split('\n').forEach((line, i) => { const p = line.split('|'); if (p.length >= 3 && !line.startsWith('#') && !(p[3] || '').trim()) fail(`${c.id}/${s}/banks/${f}:${i + 1}`, `解説がない: ${p[0]}`); }); }
   } }
+// 今日のクエストの、復習と新しい問題の割合（game.js の revMax）：復習が1日分たまったら新しい問題を止める。止めないと、毎日やっている子でも、期限切れの復習が2か月で100問をこえる
+{ const m = /^const revMax=.*$/m.exec(GAME), r = m && vm.runInNewContext(`const GOAL=15;${m[0]};revMax`);
+  if (!r) fail('game.js', 'revMax（今日のクエストで復習に使う上限）がない');
+  else for (const [why, args, want] of [
+    ['復習が1日分たまっていない', [14, .8, false, null], 12], ['正答率7割未満', [14, .6, false, null], 13], ['苦手教科モードで8割未満', [14, .75, true, null], 13],
+    ['復習が1日分たまった', [15, .8, false, null], 15], ['たまったが、正答率がまだ出ない', [15, null, false, null], 15], ['たまったが、苦手教科モード', [40, .6, true, null], 15],
+    ['たまったが、正答率85%以上', [40, .85, false, null], 12], ['たまったが、正答率9割超', [40, .95, false, null], 9],
+    ['たまって、テストの8日前', [40, .6, false, 8], 15], ['たまったが、テストの1週間前', [40, .6, false, 7], 13],
+  ]) if (r(...args) !== want) fail('game.js', `revMax「${why}」が ${r(...args)}（正しくは ${want}）`); }
 // 広告とまちがえられる名前：iPhone の広告ブロックは「adv」「banner」などの名前を見て、部品やファイルを消してしまう（2026-12、島が開けなくなった）
 { const AD = /^(ads?|adv|advert\w*|banner|sponsor\w*|promo\w*|popup)(?=$|[-_\dA-Z])/, src = d => readdirSync(ROOT + d).filter(f => /\.(js|css|html)$/.test(f)).map(f => d + f);
   for (const f of [...src('/src/engine/'), ...src('/src/adv3d/'), ...src('/site/')]) {
