@@ -19,7 +19,7 @@ vm.runInContext(['core', 'monsters', 'art', 'art-study'].map(f => readFileSync(n
 const ART = ctx.AR_.study;
 
 const CARDS = [
-  { id: 'recall', cat: 'mem', title: '想起練習', sub: 'テスト効果', big: true, what: ['見直すより、自分で', '思い出すほうが残る'], dopa: ['すべてを「問題に答える」', '形で練習する'], src: 'Dunlosky ら 2013' },
+  { id: 'recall', cat: 'mem', title: '想起練習', sub: 'テスト効果', big: true, what: ['見直すより、自分で', '思い出すほうが残る'], dopa: ['どの教科も「問題に答える」', '形で練習する'], src: 'Dunlosky ら 2013' },
   { id: 'spaced', cat: 'mem', title: '間隔反復', sub: '分散学習', big: true, what: ['忘れかけた頃に', 'もう一度思い出す'], dopa: ['今日のクエストが', 'ちょうどいい日に出し直す'], src: 'Cepeda ら 2006・Dunlosky ら 2013' },
   { id: 'relearn', cat: 'mem', title: '成功するまで再学習', sub: '', what: ['正解できるまで解き直し、', '日を変えてくり返す'], dopa: ['まちがえた問題は少しあとで', 'もう一度、翌日以降も'], src: 'Rawson & Dunlosky 2011, 2022' },
   { id: 'interleave', cat: 'mem', title: 'インターリーブ', sub: '交互練習', what: ['単元をまぜて解くと、', '解き方を選ぶ力がつく'], dopa: ['今日のクエストは', 'いろいろな単元をまぜて出す'], src: 'Rohrer ら 2020（中1数学）' },
@@ -30,6 +30,7 @@ const CARDS = [
   { id: 'dual', cat: 'und', title: 'ことばと図', sub: '二重符号化', what: ['説明と図をいっしょに', '見るとわかりやすい'], dopa: ['図解、コマ送りの解説、', 'ショート'], src: 'Mayer 2009' },
   { id: 'fading', cat: 'und', title: 'お手本から自力へ', sub: '例題効果', what: ['はじめはお手本、慣れたら', '手助けを少しずつ減らす'], dopa: ['30秒レッスン、苦手教科', 'モードのヒント'], src: 'Sweller & Cooper 1985・Renkl & Atkinson 2003' },
   { id: 'mastery', cat: 'und', title: '土台から固める', sub: '完全習得学習', what: ['前の内容がわかってから', '次へ進む'], dopa: ['つまずき診断と', '自動さかのぼり'], src: 'Bloom 1968・Kulik ら 1990' },
+  { id: 'doing', cat: 'und', title: '実際にやってみる', sub: '', what: ['読む・見るだけより、', '自分でやるほうが身につく'], dopa: ['「パソコンのきほん」で、', '本物のPCを動かすミッション'], src: 'Koedinger ら 2015' },
   { id: 'difficulty', cat: 'mot', title: 'ちょうどいい難しさ', sub: '望ましい困難', what: ['少し手ごたえがあるほうが', '記憶に残る'], dopa: ['正答率が8割前後になるよう', '問題を自動で調整'], src: 'Bjork & Bjork 2011・Wilson ら 2019' },
   { id: 'utility', cat: 'mot', title: '何に使えるか', sub: '有用性の気づき', what: ['生活とのつながりに', '気づくとやる気が続く'], dopa: ['「どこで使う？」と', '「きみなら何に使えそう？」'], src: 'Hulleman & Harackiewicz 2009' },
   { id: 'plan', cat: 'mot', title: 'いつやるか決める', sub: '実行意図', what: ['「いつ・どこで」を先に', '決めると実行しやすい'], dopa: ['「いつやる？」の約束'], src: 'Gollwitzer & Sheeran 2006' },

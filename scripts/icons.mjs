@@ -1,6 +1,6 @@
 // アプリのアイコンをまとめて作る。使い方：node scripts/icons.mjs <出力フォルダ>
 // - app.svg / app-maskable.svg … 入口のアイコン。全教科の6色の光の前に、赤いマフラーのドッペルさん
-// - <コース>-<教科>.svg … 教室ごとのアイコン。その教室の相棒＋教科の色＋漢字1文字（相棒は monsters.js の M_PET、教室は content/ から自動）
+// - <コース>-<教科>.svg … 教室ごとのアイコン。その教室の相棒＋教科の色＋漢字1文字（パソコンは「PC」。相棒は monsters.js の M_PET、教室は content/ から自動）
 // - favicon.svg / fav/<コース>-<教科>.svg … タブ用。16pxでもわかるように、輪かくと目だけの絵
 // SVG はブラウザで PNG・ICO に変換して site/ に置く：app 180（apple-touch-icon.png）・192・512、app-maskable 512、教室 180、favicon.ico は 16・32・48
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -13,10 +13,10 @@ vm.runInContext(['core', 'monsters'].map(f => readFileSync(new URL(`../src/engin
 const { doppel, monLook, P_, DP_S, DP_TOP, DP_LOW, DP_IN, DP_COL } = ctx.x;
 
 // 教科の色：[まん中, ふつう, はし, 影]。アプリの中の教科の色（config.json の background）と同じ色あい
-const TONE = { math: ['#fff3ad', '#ffcf33', '#ff9a1f', '#a34a00'], english: ['#d9f6ff', '#5ec8ff', '#1f86e8', '#0d4a94'], science: ['#e6ffd9', '#74dd7e', '#1ea766', '#0a5a35'], social: ['#ffe9bd', '#ffa650', '#ef6426', '#93340a'], japanese: ['#ffe6f0', '#ff93bd', '#e0528f', '#8a2050'], music: ['#f4e4ff', '#bd90ff', '#7c4bd9', '#3f1d82'], art: ['#ffe9d6', '#ff8f7a', '#e0484f', '#861a25'], pe: ['#e0fff4', '#4fd9bb', '#0f9f90', '#04544c'], tech: ['#e5eaff', '#8fa2ff', '#4c5fdc', '#212d88'] };
+const TONE = { math: ['#fff3ad', '#ffcf33', '#ff9a1f', '#a34a00'], english: ['#d9f6ff', '#5ec8ff', '#1f86e8', '#0d4a94'], science: ['#e6ffd9', '#74dd7e', '#1ea766', '#0a5a35'], social: ['#ffe9bd', '#ffa650', '#ef6426', '#93340a'], japanese: ['#ffe6f0', '#ff93bd', '#e0528f', '#8a2050'], music: ['#f4e4ff', '#bd90ff', '#7c4bd9', '#3f1d82'], art: ['#ffe9d6', '#ff8f7a', '#e0484f', '#861a25'], pe: ['#e0fff4', '#4fd9bb', '#0f9f90', '#04544c'], tech: ['#e5eaff', '#8fa2ff', '#4c5fdc', '#212d88'], basic: ['#f6ffd0', '#c9e84a', '#86b81c', '#47690a'] };
 const ALL6 = ['#ffcf33', '#ff9a3d', '#ff6f9f', '#a57bff', '#3fb4ff', '#36cf8f'];
-const LETTER = { math: '数', english: '英', science: '理', social: '社', japanese: '国', music: '音', art: '美', pe: '体', tech: '技' };
-// 漢字の形（Dela Gothic One のアウトライン、SIL Open Font License 1.1）。中心 0,0・大きさ 100
+const LETTER = { math: '数', english: '英', science: '理', social: '社', japanese: '国', music: '音', art: '美', pe: '体', tech: '技', basic: 'PC' };
+// 文字の形（Dela Gothic One のアウトライン、SIL Open Font License 1.1）。中心 0,0・大きさ 100
 const KANJI = JSON.parse(readFileSync(new URL('./icons-kanji.json', import.meta.url), 'utf8'));
 
 let n = 0; const uid = () => 'i' + (n++);

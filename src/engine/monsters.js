@@ -80,7 +80,7 @@ function dpShadow(color,shape,stage,label){const id='m'+(mUid++),C=DP_COL[color]
 const M_SHAPE=['a','a','t','b','c','c','d','d'],M_N=['navy','pink','sumi','kuri','nezu'],M_R=['matcha','fuji','sora','yama'],M_COMMON=['scarf','camera','furoshiki','kasa','wagasa','glasses','book'],M_SPECIAL=['kasa','wagasa','hachimaki','pencil','chochin'];
 // 相棒は、原画の12体から選ぶ（同じコースの教科どうしは、ちがう子になる）。育つと持ち物がふえる
 const M_ORIG=['a navy camera','c navy kasa','a pink scarf','b nezu wagasa','a sumi furoshiki','a kuri camera','c pink kasa','d nezu scarf','t navy furoshiki','c kuri wagasa','d pink camera','c sumi kasa'],
-M_PET={m1:0,e1:2,s1:3,o1:1,j1:7,m2:5,e2:6,s2:4,so2:9,j2:8,m3:1,e3:10,s3:11,so3:3,j3:2,mj:8,ej:5,sj:7,oj:0,jj:6,s6math:4,s6eng:2,s6sci:9,s6soc:1,s6jpn:10,muj:6,arj:5,pej:4,tgj:7};
+M_PET={m1:0,e1:2,s1:3,o1:1,j1:7,m2:5,e2:6,s2:4,so2:9,j2:8,m3:1,e3:10,s3:11,so3:3,j3:2,mj:8,ej:5,sj:7,oj:0,jj:6,s6math:4,s6eng:2,s6sci:9,s6soc:1,s6jpn:10,muj:6,arj:5,pej:4,tgj:7,pc:11};
 function monLook(seed,{stage=3,rarity='N',boss=false}={}){const pt=/^(\w+?)(?:quest)?-v1-pet$/.exec(seed),o=pt&&M_ORIG[M_PET[pt[1]]];if(o){const[shape,color,a]=o.split(' '),two=a==='camera'||a==='scarf'?'hachimaki':'scarf';return{shape,color,acc:stage<3?[]:rarity==='N'?[a]:[a,two],boss:false,name:monName(seed)}}
  const r=mRng(seed),q=[r(),r(),r(),r(),r()],pk=(a,v)=>a[Math.floor(v*a.length)],name=monName(seed);
  if(boss)return{shape:'c',color:pk(['bossN','bossK','bossA'],q[0]),acc:[],boss:true,name};

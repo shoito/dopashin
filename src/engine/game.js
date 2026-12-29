@@ -100,6 +100,8 @@ const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">�
 
 // ---------- 画面 ----------
 const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
+// PCミッション（pcm.js）がある教室だけ、ホーム・ワールド・記録に入口を足す。pcm.js が中身を入れる
+let PCMUI=null;
 function show(id){$('#lesson').hidden=true;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0);if(typeof hScr==='function')hScr(id)}
 const FLAME=art('fire','');
 function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして！ ぼくは、きみの影。いっしょに問題を解いたら、起き上がれるかも。';
@@ -138,7 +140,7 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
  $('#bossName').textContent='ボス '+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`撃破ずみ ${starH(bs)}<br>ハートを残して倒すほど★が増える`:'このワールドの問題がまざって出る。ハート3つで挑戦！';
  whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk],bp=st&&st.n>=5&&st.c/st.n<.6?preFor(sk):null;
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ 守護者ゲット':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('')+(PCMUI?PCMUI.world(w):'');show('world')}
 
 // ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
 // 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
@@ -371,7 +373,7 @@ let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
  $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'わかった！ 解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
- $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus({preventScroll:true}),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- 図鑑・記録 ----------
 function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
@@ -381,8 +383,8 @@ function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock
  h+=`<h2 class="sec">宝箱のモンスター（${D.mons.length}）</h2><p class="note">今日のクエストをクリアすると1日1体</p><div class="dexg">${D.mons.length?[...D.mons].reverse().map(m=>box(m.seed,{stage:3,rarity:m.rar},m.rar,1,'',RAR[m.rar]+'・'+dayStr(m.day))).join(''):'<p class="note">まだいないよ</p>'}</div>`;
  $('#dexB').innerHTML=h;show('dex')}
 function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date(t*864e5).getUTCDay()+6)%7)+6;let g='';const max=Math.max(GOAL,...Object.values(D.log).map(l=>l.n||0));
- for(let i=0;i<weeks*7;i++){const d=t-(weeks*7-1)+i,n=D.log[d]?.n||0,col=Math.floor(i/7),row=i%7,a=n?.25+.75*Math.min(1,n/max):0;
-  g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--ok)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
+ for(let i=0;i<weeks*7;i++){const d=t-(weeks*7-1)+i,n=D.log[d]?.n||0,p=D.log[d]?.p||0,col=Math.floor(i/7),row=i%7,a=n||p?.25+.75*Math.min(1,(n+p)/max):0;
+  g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${a?'var(--ok)':'currentColor'}" fill-opacity="${a?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問${p?`・PCミッション ${p}`:''}</title></rect>`}
  return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
 
 // ---------- 合格プラン（高校受験コース・全教科共通）：内申点と学力検査の目標 ----------
@@ -419,9 +421,9 @@ function secretFigs(){const H='var(--c2,#ff3b5c)';
  const f4=vS(320,180,[0,1,2,3].map(i=>`<rect x="${30+i*65}" y="${130-i*28}" width="60" height="${30+i*28}" rx="6" fill="${['#ffd23f','#7aa2ff','#3fd4b4',H][i]}" fill-opacity=".6"/>`+ST(60+i*65,124-i*28,['1問','1日','1週間','ボス'][i],'font-size="11"')).join('')+ST(160,24,'小さな「できた」を積み重ねると')+ST(160,42,'「自分ならできる」が育つ',`fill="${H}"`),'自己効力感');
  const f5=vS(320,170,`<rect x="20" y="40" width="130" height="80" rx="12" fill="#9aa3b5" fill-opacity=".25"/><rect x="170" y="40" width="130" height="80" rx="12" fill="${H}" fill-opacity=".2"/>`+ST(85,72,'「自分にはできない」','font-size="11"')+ST(85,96,'→ 挑戦しなくなる','font-size="10"')+ST(235,72,'「まだできない」','font-size="13" fill="'+H+'"')+ST(235,96,'→ 練習すれば伸びる','font-size="10"')+ST(160,148,'脳は、まちがいを直すたびに強くなる','font-size="11"'),'グロースマインドセット');
  return[[f1,'① 忘れかけたころに思い出すと、記憶が強くなる（エビングハウスの忘却曲線）'],[f2,'② 一気にやるより、毎日少しずつ（スペーシング効果）'],[f3,'③ 読むより、思い出す（想起練習）'],[f4,'④ 小さな成功が自信をつくる（自己効力感）'],[f5,'⑤ 「まだ」できないだけ（グロースマインドセット）']]}
-// 16の学び方カード（scripts/doc-cards.mjs から。docs/learning-science.md と同じ）：1枚ずつめくる
+// 学び方カード（scripts/doc-cards.mjs から。docs/learning-science.md と同じ）：1枚ずつめくる
 const mcArt=i=>MCARDS[i].replace(/data-mp="(\w+)">/,(_,k)=>'>'+AR.study[k]());
-function mcarHtml(){return`<h3 class="mch">16の学び方</h3><div class="mcar"><div class="mcv" aria-live="polite">${mcArt(0)}</div><div class="mcn"><button class="mcb" data-mc="-1" aria-label="前のカード">◀</button><span class="mcc">1 / ${MCARDS.length}</span><button class="mcb" data-mc="1" aria-label="次のカード">▶</button></div></div>`}
+function mcarHtml(){return`<h3 class="mch">${MCARDS.length}の学び方</h3><div class="mcar"><div class="mcv" aria-live="polite">${mcArt(0)}</div><div class="mcn"><button class="mcb" data-mc="-1" aria-label="前のカード">◀</button><span class="mcc">1 / ${MCARDS.length}</span><button class="mcb" data-mc="1" aria-label="次のカード">▶</button></div></div>`}
 function mcGo(el,d){const n=MCARDS.length,i=((+(el.dataset.i||0)+d)%n+n)%n;el.dataset.i=i;el.querySelector('.mcv').innerHTML=mcArt(i);el.querySelector('.mcc').textContent=`${i+1} / ${n}`}
 document.addEventListener('click',e=>{const b=e.target.closest('.mcb');if(!b)return;mcGo(b.closest('.mcar'),+b.dataset.mc);e.stopPropagation()},true);
 document.addEventListener('touchstart',e=>{const v=e.target.closest('.mcv');if(v)v._x=e.touches[0].clientX},{passive:true});
@@ -447,14 +449,14 @@ function pitAnswer(id,i,b){const p=PITS.find(x=>x.id===id),ok=i===0,s=pitSt(id);
  $('#pitR').innerHTML=`<p class="pitres ${ok?'good':'ng'}">${ok?'見破った！':'おしい！ まちがいは「'+esc(p.quiz.ch[0])+'」'}</p><p class="pitfix">正しくは：<b>${esc(p.quiz.fix)}</b></p><p class="pitwhy"><b>なぜハマる？</b> ${esc(p.why)}</p><p class="pitok">✓ ${esc(p.check)}</p><p class="note">根拠：${esc(p.src)}</p>${ok?'':`<button class="sayb" data-pit="${id}">もう一度チャレンジ</button>`}`}
 //@SHORTS@
 // ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの遊び方」のタイルにしまう ----------
-// 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
-function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
+// 優先順：記録が消える危険 → 1週間以内の定期テスト → PCミッション（1日1つ）→ まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
+function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();const m=PCMUI&&PCMUI.next();if(m)return m;
  if((CONFIG.diag||[]).length&&!D.diagR)return diagHome();if(!D.when&&D.total>=15)return whenHtml();if(D.upto===undefined&&D.total>=10&&uptoWorthy())return uptoHtml();return''}
 function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||[]).slice(-1)[0],T=(id,cls,h,sub)=>`<button id="${id}" class="tile ${cls}"><b>${h}</b><span>${sub}</span></button>`;
- return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問とける？'),
+ return[PCMUI?T('tPcm','pcm','🖥 PCミッション',PCMUI.sum()):'',T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問とける？'),
   CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
-  T('tTest','',`📅 定期テスト`,testOn()?(D.test.d-t===0?'今日！':`あと ${D.test.d-t} 日`):'範囲と日にちを設定'),
+  CONFIG.noTest?'':T('tTest','',`📅 定期テスト`,testOn()?(D.test.d-t===0?'今日！':`あと ${D.test.d-t} 日`):'範囲と日にちを設定'),
   CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
@@ -510,24 +512,24 @@ function uptoUI(){const el=$('#uptoSet');if(el)el.innerHTML=uptoWorthy()?uptoHtm
 const uptoWorthy=()=>/^c[123]$/.test(CONFIG.grade||'')&&uptoW().length>2;
 function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function testUI(){const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
+function testUI(){if(CONFIG.noTest){$('#testSet').hidden=true;return}const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
  $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
 function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">学校のPCと家のスマホなど、別の端末に記録を移せます（この教科の記録だけ）。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読みこむ<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読みこむ」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読みこむ</button></div>`}
 const bakCode=()=>'DOPA1:'+SKEY+':'+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
 function bakLoad(txt){try{txt=String(txt).trim();let obj;if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');if(key!==SKEY&&!confirm('ちがう教科の記録のようです。それでも読みこみますか？'))return;obj=JSON.parse(decodeURIComponent(escape(atob(b64))))}else obj=JSON.parse(txt);
  if(!obj||typeof obj!=='object'||!obj.cards)throw 0;if(!confirm('いまの記録を、読みこんだ記録で置きかえます。よろしいですか？'))return;D=obj;for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};save();banner('記録を読みこみました');home()}catch(e){alert('読みこめませんでした。コードが最後までコピーされているか確かめてください。')}}
-function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
+function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&(l.n||l.p)).length;
  const rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  const sks=ALL.filter(sk=>D.sk[sk]&&D.sk[sk].n>=4),weak=sks.map(sk=>[sk,D.sk[sk].c/D.sk[sk].n]).sort((a,b)=>a[1]-b[1]).slice(0,3).filter(x=>x[1]<.8),good=ALL.map(sk=>[sk,mastery(sk)]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,3);const d=new Date();
- return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・苦手教科モード：オン':''}${testOn()?`\n・定期テスト：あと${D.test.d-t}日（範囲 ${W.filter(w=>D.test.w.includes(w.id)).map(w=>w.name).join('・')}）`:''}`}
+ return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${PCMUI?'\n・PCミッション：'+PCMUI.sum():''}${D.easy?'\n・苦手教科モード：オン':''}${testOn()?`\n・定期テスト：あと${D.test.d-t}日（範囲 ${W.filter(w=>D.test.w.includes(w.id)).map(w=>w.name).join('・')}）`:''}`}
 function repUI(){const t=TODAY(),rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  $('#repBox').innerHTML=`<h2>おうちの人・先生へのレポート</h2><div class="kv"><div><b class="good">${rv[1]?Math.round(rv[0]/rv[1]*100)+'%':'—'}</b><span>定着率（復習で覚えていた割合・14日）</span></div></div><p class="rep" id="repT">${esc(report())}</p><div class="btns"><button class="go" id="repCopy">レポートをコピー</button></div><p class="note">LINE やメールに貼りつけて送れます。名前などの個人情報はふくまれません。</p>`}
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);banner('コピーしました')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');banner('コピーしました')}catch(_){}ta.remove()}}
 function stats(){const t=TODAY(),due=dueCards().length,tom=CARDS.filter(c=>D.cards[c.k]&&D.cards[c.k].due===t+1).length,seen=CARDS.filter(c=>D.cards[c.k]).length;
  const longT=CARDS.filter(c=>box(c.k)>=4).length,recent=Object.entries(D.log).filter(([d])=>d>t-14).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,6),tmax=traps[0]?traps[0][1]:1;
- let h=`<div class="st"><h2>まとめ</h2><div class="kv"><div><b>${streak()}</b><span>連続日数</span></div><div><b>${D.total}</b><span>解いた問題（合計）</span></div><div><b>${seen}/${CARDS.length}</b><span>一度は解いたカード</span></div><div><b>${longT}</b><span>1週間以上覚えているカード</span></div><div><b>${due}</b><span>今日の復習</span></div><div><b>${recent[1]?Math.round(recent[0]/recent[1]*100)+'%':'—'}</b><span>最近2週間の正答率</span></div></div><p class="note" style="margin:0">明日の復習予定：${tom}問</p></div>`;
+ let h=`<div class="st"><h2>まとめ</h2><div class="kv"><div><b>${streak()}</b><span>連続日数</span></div><div><b>${D.total}</b><span>解いた問題（合計）</span></div><div><b>${seen}/${CARDS.length}</b><span>一度は解いたカード</span></div><div><b>${longT}</b><span>1週間以上覚えているカード</span></div><div><b>${due}</b><span>今日の復習</span></div><div><b>${recent[1]?Math.round(recent[0]/recent[1]*100)+'%':'—'}</b><span>最近2週間の正答率</span></div></div><p class="note" style="margin:0">明日の復習予定：${tom}問</p></div>`+(PCMUI?PCMUI.stats():'');
  h+=`<div class="st heat"><h2>学習カレンダー</h2>${heat()}<p class="note" style="margin:4px 0 0">毎日少しずつ（色がとぎれない）が一番記憶に残ります。</p></div>`;
  if(traps.length)h+=`<div class="st"><h2>よくかかる罠</h2>${traps.map(([k,v])=>`<div class="trap"><span>${esc(k)}</span><div class="bar"><i style="width:${v/tmax*100}%"></i></div><b>${v}回</b></div>`).join('')}<p class="note" style="margin:6px 0 0">誤答の中身から、どんなミスが多いかを数えています。</p></div>`;
  h+=W.map(w=>`<div class="st"><h2>${esc(w.name)}</h2>`+w.sk.map(sk=>{const s=D.sk[sk],a=s&&s.n?s.c/s.n:null,m=mastery(sk);return`<div class="row"><span>${esc(SK[sk].name)}</span><div class="bar"><i style="width:${m*100}%;background:${w.col}"></i></div><b>${a===null?'未挑戦':Math.round(a*100)+'%（'+s.n+'）'}</b></div>`}).join('')+'</div>').join('');
@@ -587,8 +589,8 @@ function stepInit(root){(root.querySelectorAll?root.querySelectorAll('.steps:not
  el._t=setInterval(()=>{if(!document.body.contains(el)||el._m||el._i>=+el.dataset.n-1)return clearInterval(el._t);if(el.offsetParent)stepGo(el,el._i+1)},2400)})}
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.classList&&n.classList.contains('steps'))stepInit(n.parentNode);else stepInit(n)}}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.sre');if(!b)return;const el=b.closest('.steps');el._m=1;clearInterval(el._t);stepGo(el,b.classList.contains('sre')?0:el._i+(b.classList.contains('snext')?1:-1));e.stopPropagation()},true);
-// 新しい版の読み直しを待つとき：問題を解いている・島にいる・お知らせやレッスンを開いている
-const verBusy=()=>$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
+// 新しい版の読み直しを待つとき：問題を解いている・PCミッションのとちゅう・島にいる・お知らせやレッスンを開いている
+const verBusy=()=>!!(PCMUI&&PCMUI.busy())||$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
 //@VER@
 // 自動テスト用の窓口（ゲームの動作には影響しない）
 globalThis.__dopa={get run(){return run},get D(){return D},get shs(){return shs},get SHLIST(){return SHLIST},shScene:i=>shScene(i),get HS(){return HS},get W(){return W},get CONFIG(){return CONFIG},CARDS,start:(m,a)=>start(m,a)};
@@ -596,6 +598,7 @@ try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))$('#portal').hid
 emoWatch(document.body);
 //@ADV@
 //@NAV@
+//@PCM@
 home();
 
 

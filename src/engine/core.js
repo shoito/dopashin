@@ -23,7 +23,8 @@ function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
 const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
 // 図解をつける。q: 問題に出す図、e: 解説に出す図
 const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
-const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
+// BVIZ[問題集ID]：解説に出す図、QVIZ[問題集ID]：問題に出す図（どちらも (問題,正解,解説,誤答)=>図。図がいらない問題は '' を返す）
+const SK={},BVIZ={},QVIZ={};const def=(id,name,g)=>SK[id]={name,g};
 // 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
 // 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
 // 問題集の答えが短い用語なら、覚えてきたら自分で書いて答える（思い出す練習）
@@ -38,7 +39,7 @@ function termInp(q,a){if(/<|\d{3,}/.test(a)||/[（(]/.test(a.replace(/（[^）]*
  return{val:main,alts,kb:'text',pre:'',suf:'',term:1}}
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(!o.inp){const t=termInp(q,a);if(t)o.inp=t}const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
+  o.card=id+'#'+hash(q);if(!o.inp){const t=termInp(q,a);if(t)o.inp=t}const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);if(QVIZ[id]){const v=QVIZ[id](q,a,e,w.split(/,(?! )/));if(v)o.viz=v}return o};
  def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
  SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
 // 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]

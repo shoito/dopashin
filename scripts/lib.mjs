@@ -45,6 +45,7 @@ export function subjectScript(course, subject) {
   const modsAfter = (cfg.modules || []).filter(m => m.after).map(modJs).join('\n');
   const modHelp = cfg.modules ? "const __px=p=>new Proxy(SK,{get:(t,k)=>t[p+'-'+k]??t[k],set:(t,k,v)=>{t[k]=v;return true}});const __ex=o=>{for(const k in o)if(o[k]!==undefined&&!(k in globalThis))globalThis[k]=o[k]};" + "let __S0;const __snap=()=>{__S0=new Map(Object.entries(SK))};const __pre=p=>{for(const k of Object.keys(SK))if(!__S0.has(k)||__S0.get(k)!==SK[k]){const s=SK[k],n=p+'-'+k;if(__S0.has(k))SK[k]=__S0.get(k);else delete SK[k];if(s.keys)s.keys=s.keys.map(x=>n+x.slice(k.length));SK[n]=s}};" : '';
   const les = existsSync(join(ROOT, base, 'lessons.js')) ? read(`${base}/lessons.js`) : '';
+  const mis = hasMissions(course, subject) ? read(`${base}/missions.js`) : '';
   const banks = (cfg.banks || []).map(b => {
     const opt = b.era ? { era: b.era } : {};
     return `bank(${JSON.stringify(b.id)},${JSON.stringify(b.name)},${JSON.stringify(read(`${base}/banks/${b.id}.txt`))},${JSON.stringify(b.lead || '')},${JSON.stringify(opt)});`;
@@ -61,13 +62,23 @@ export function subjectScript(course, subject) {
     gen,
     banks,
     les,
+    mis,
     modsAfter,
     existsSync(join(ROOT, `content/shorts/${subject}.js`)) ? read(`content/shorts/${subject}.js`) : '',
-    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name, course), waza: cfg.exam ? wazaOf(course, subject) : null })};`,
+    `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, noTest: cfg.test === false, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name, course), waza: cfg.exam ? wazaOf(course, subject) : null })};`,
     `const MCARDS=${JSON.stringify(MCARDS.map(k => mcard(k, { tall: true })))};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');
+}
+
+// PCミッション（missions.js）がある教室か
+export const hasMissions = (course, subject) => existsSync(join(ROOT, `content/${course}/${subject}/missions.js`));
+
+// 画面の部品（game.js と、その中に差しこむ部品）。pcm.js は PCミッションがある教室だけに入れる
+export function gameScript(course, subject) {
+  const part = f => read(`src/engine/${f}.js`);
+  return part('game').replace('//@SHORTS@', () => part('shorts')).replace('//@NAV@', () => part('nav')).replace('//@ADV@', () => part('adv')).replace('//@VER@', () => part('ver')).replace('//@PCM@', () => hasMissions(course, subject) ? part('pcm') : '').replaceAll('@@ISLE@@', isleV());
 }
 
 // ページの頭に入れるアイコンと、リンクを送ったときに出るカード（OGP）。up は、そのページから見た dist/ の場所
@@ -83,12 +94,12 @@ const headTags = ({ up = '', path, title, desc, icon = 'apple-touch-icon.png', f
 export function buildSubject(course, subject) {
   const c = courses().find(x => x.id === course);
   const cfg = subjectConfig(course, subject);
-  const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js')).replace('//@ADV@', read('src/engine/adv.js')).replace('//@VER@', read('src/engine/ver.js')).replaceAll('@@ISLE@@', isleV());
+  const script = subjectScript(course, subject) + '\n//--UI--\n' + gameScript(course, subject);
   const vars = {
-    HEAD: headTags({ up: '../', path: `${course}/${subject}.html`, title: `ドパシン ${cfg.name} ${c.short}`, desc: `${c.name}の${cfg.name}。1日15問、忘れる前に思い出すから、ちゃんと残る。ゲーム型の学習ドリル。`,
+    HEAD: headTags({ up: '../', path: `${course}/${subject}.html`, title: `ドパシン ${cfg.name} ${c.short}`, desc: cfg.desc || `${c.name}の${cfg.name}。1日15問、忘れる前に思い出すから、ちゃんと残る。ゲーム型の学習ドリル。`,
       icon: `icons/${course}-${subject}.png`, fav: svgUri(read(`site/icons/fav/${course}-${subject}.svg`)) }),
     SUBJECT: cfg.name, COURSE: c.name, COURSE_SHORT: c.short, TAGLINE: cfg.tagline,
-    BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css') + read('src/adv3d/adv3d.css'), SCRIPT: script,
+    BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css') + read('src/adv3d/adv3d.css') + (hasMissions(course, subject) ? read('src/engine/pcm.css') : ''), SCRIPT: script,
   };
   return read('src/engine/template.html').replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(`template: unknown {{${k}}}`);
@@ -113,7 +124,7 @@ export function buildQuest() {
 // 入口ページ：公開中のコース（content/）と準備中のコース（site/plan.json）を並べる
 export function buildPortal() {
   const live = courses().map(c => ({
-    id: c.id, name: c.name, order: c.order ?? 99,
+    id: c.id, name: c.name, tab: c.tab, order: c.order ?? 99,
     subjects: c.subjects.map(s => {
       const cfg = subjectConfig(c.id, s);
       return { id: s, name: cfg.name, tagline: cfg.tagline, bg: cfg.background, key: cfg.storageKey };

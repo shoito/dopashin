@@ -65,6 +65,39 @@
 
 入力・記述・スピーキング・リスニングと、長い文章を読む問題は、島には出ません。2Dの今日のクエストと「おかわり」で練習します。
 
+### PCミッション（パソコンのきほん）
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/img/pc-mission.png" alt="PCミッション「宝箱をあけろ」：宝箱.zip をダウンロードして、すべて展開する"></td>
+<td align="center" width="33%"><img src="docs/img/pc-check.png" alt="フォルダをドラッグして確かめるところ：ZIPのまま入れると「まだZIP」と教えてくれる"></td>
+<td align="center" width="33%"><img src="docs/img/pc-fake.png" alt="にせものを見ぬけ：拡張子を表示すると、お年玉プレゼント.pdf.exe が見つかる"></td>
+</tr>
+<tr>
+<td align="center"><sub>材料をダウンロードして、本物のPCでやる</sub></td>
+<td align="center"><sub>できたものをドラッグすると、その場で判定</sub></td>
+<td align="center"><sub>あぶない場面は、ページの中の模型で体験</sub></td>
+</tr>
+</table>
+
+「パソコンのきほん」（ファイル・拡張子・ZIP・キーボード・クラウド・安全の6スキル、Windows 11）には、問題のほかに、実際に手を動かすミッションが8つあります。
+
+| ミッション | やること | 使うもの |
+|---|---|---|
+| ひみつ基地をつくれ | フォルダを作って、ファイルを移して、名前を変える | PC |
+| なぞのファイルの正体 | 拡張子を表示して、正しい種類に直す | PC |
+| 宝箱をあけろ | ZIPをダウンロードして、すべて展開する | PC |
+| つめて送れ | メモを足して、フォルダをZIPに圧縮する | PC |
+| 分身の術 | コピー・貼り付け・元に戻すを、キーだけで（タイムつき） | PC |
+| 画面を切りとれ | Windows＋Shift＋S で、カードだけを写す | PC |
+| 共有の範囲をえらべ | 「だれに」と「できること」を、場面で決める | PC・スマホ |
+| にせものを見ぬけ | ファイルのふりをした、あやしいアプリをさがす | PC・スマホ |
+
+- **その場で判定**：フォルダやZIPをドラッグすると、「名前がちがう」「拡張子まで消えている」など、直すところを1つずつ教える。見るのは名前と大きさ（貼り付けた画像は、写っている色）だけで、どこにも送らない
+- **お題は毎回かわる**：合言葉やフォルダの名前がかわるので、前に作ったものの使い回しではクリアできない
+- **日をあけると★がふえる**：1回目 → 2日後 → 7日後で★3。2回目からは手順をたたんで、見ないでやってみる
+- ホームのおすすめに出るのは、1日1つだけ
+
 ### 記憶カード
 
 1問1問は「記憶カード」になり、9つの箱を行き来します。正解すると次の箱へ進み（すばやく正解したら2つ進む）、次に出るまでの日数がのびます。まちがえると箱1（翌日）にもどります。
@@ -126,6 +159,7 @@
 | 中学3年 | [数学](https://github.com/shoito/dopashin/blob/main/dist/chu3/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/chu3/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/chu3/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/chu3/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/chu3/japanese.html) |
 | 高校受験 | [数学](https://github.com/shoito/dopashin/blob/main/dist/juken/math.html) | [英語](https://github.com/shoito/dopashin/blob/main/dist/juken/english.html) | [理科](https://github.com/shoito/dopashin/blob/main/dist/juken/science.html) | [社会](https://github.com/shoito/dopashin/blob/main/dist/juken/social.html) | [国語](https://github.com/shoito/dopashin/blob/main/dist/juken/japanese.html) |
 | 実技4教科 | [音楽](https://github.com/shoito/dopashin/blob/main/dist/jitsugi/music.html) | [美術](https://github.com/shoito/dopashin/blob/main/dist/jitsugi/art.html) | [保健体育](https://github.com/shoito/dopashin/blob/main/dist/jitsugi/pe.html) | [技術・家庭](https://github.com/shoito/dopashin/blob/main/dist/jitsugi/tech.html) | |
+| パソコンのきほん | [パソコン](https://github.com/shoito/dopashin/blob/main/dist/pc/basic.html) | | | | |
 
 まとめてほしいときは、リポジトリのページの「Code」→「Download ZIP」でダウンロードし、展開した `dist` フォルダの中のファイルを開きます（`dist/<コース>/<教科>.html`）。
 
@@ -137,6 +171,7 @@
 - **iPhone・iPadで島がひらけないとき**は、理由と直し方が画面に出ます。広告ブロック（コンテンツブロッカー）を使っている場合は、このサイトだけオフにすると直ることがあります
 - **問題が増えたら、ファイルをダウンロードし直してください。** 同じPC・同じブラウザなら、記録はそのまま引きつがれます
 - インターネットにつながっていないときや、学校のネットワークで外部の文字（Webフォント）が読めないときは、ふつうの文字で表示されます。英語の読み上げはPCに入っている声を使います
+- **PCミッションは、ダウンロードしたファイルでもできます。** 材料はページの中で作るので、インターネットはいりません
 - 学校のPCでファイルのダウンロードや実行が制限されている場合は、先生や学校の情報担当の方に確認してください
 
 ## コース
@@ -149,18 +184,22 @@
 | `content/chu3/` | 中学3年（1年間の全範囲） | ✅ 5教科 |
 | `content/juken/` | 高校受験（中1〜中3を分野別に総復習＋入試実戦） | ✅ 5教科 |
 | `content/jitsugi/` | 実技4教科（音楽・美術・保健体育・技術家庭） | ✅ 4教科 |
+| `content/pc/` | パソコンのきほん（Windows 11。学校のテスト科目ではなく、毎日使う道具の使い方） | ✅ 6スキル・PCミッション8つ |
 
 ```mermaid
 flowchart LR
   s6["小6の復習"] --> c1["中学1年"] --> c2["中学2年"] --> c3["中学3年"] --> jk["高校受験<br/>分野別の総復習＋入試実戦"]
   jt["実技4教科<br/>音楽・美術・保健体育・技術家庭"]
+  pc["パソコンのきほん<br/>ファイル・ZIP・安全など"]
 ```
 
 矢印は学ぶ順番です。数学と英語では、下の学年がそのまま上の学年の「土台」になります（つまずき診断・自動さかのぼりで使う）。
 
-`course.json` があるフォルダが自動でコースとして入口ページに並びます（`order` の小さい順）。
+`course.json` があるフォルダが自動でコースとして入口ページに並びます（`order` の小さい順。長い名前は `tab` に短い名前を書くと、入口の切りかえボタンだけ短くなる）。
 
 中1〜中3は、つくば市（第7採択地区）が令和7年度から使っている教科書の章立て・単元の順に合わせています：数学＝東京書籍『新編 新しい数学』、英語＝東京書籍『NEW HORIZON English Course』、国語＝東京書籍『新編 新しい国語』、理科＝啓林館『未来へひろがるサイエンス』、社会＝帝国書院『中学生の地理・歴史・公民』。範囲は平成29年告示の学習指導要領で照合し、教科書の本文は使わずにオリジナルの問題を作っています。
+
+「パソコンのきほん」は、文部科学省の情報活用能力の体系表例（保存・フォルダ・圧縮・バックアップ・クラウドと共有の権限）を範囲の目安にし、操作の名前は Microsoft の公式ヘルプ、安全の内容は IPA（情報処理推進機構）と警察庁の案内で確かめています。
 
 どのワールドにも「どこで使う？」カードがあります（`content/<course>/why.json`）。その単元が実社会のどこで使われているかを短く見せ、ボスを初めて倒したときに「きみなら何に使えそう？」と本人に選んでもらいます（自分で考えた価値のほうが学習意欲を高めやすい、という研究結果にもとづく）。高校受験コースは `npm run juken` で中1〜中3の設定から作り直せます。
 
@@ -180,6 +219,7 @@ dopashin/
 │  ├─ art-study.js      学び方カード・本番のワザ・クエストのさし絵
 │  ├─ game.js           間隔反復・今日のクエスト・ボス戦・図鑑・記録など
 │  ├─ adv.js            オモイダス島とのつなぎ（いつ行けるか・どの問題を出すか・記録）
+│  ├─ pcm.js・pcm.css   PCミッションの画面と判定、ZIP・画像を作る／読む道具（missions.js がある教室だけに入る）
 │  └─ ver.js            新しい版が出たら読み直す（ホーム画面のアプリは前のページを持ったままになるため）
 ├─ src/adv3d/           オモイダス島（3D）。世界・キャラクター・音・操作・戦い・ほこら・ボス
 ├─ src/vendor/          three.js（3D表示。使う部分だけにまとめたもの。MITライセンス）
@@ -188,14 +228,18 @@ dopashin/
 │  └─ <subject>/
 │     ├─ config.json    教科名・色・称号・ワールド構成
 │     ├─ generators.js  数字が毎回変わる問題（なければ省略可）
+│     ├─ visuals.js     その教科だけで使う図（なければ省略可）
 │     ├─ lessons.js     スキルごとの30秒レッスン（全スキル必須。テストで確認）
+│     ├─ missions.js    PCミッション（いまは content/pc/basic/ だけ）
 │     └─ banks/*.txt    問題集（1行1問）
 ├─ site/index.html      入口ページのテンプレート
-├─ site/icons/          教室ごとのアイコン（ホーム画面用のPNGと、タブ用のSVG。相棒＋教科の色＋漢字1文字）
+├─ site/icons/          教室ごとのアイコン（ホーム画面用のPNGと、タブ用のSVG。相棒＋教科の色＋漢字1文字、パソコンは「PC」）
 ├─ site/ogp.jpg         リンクを送ったときに出るカードの絵
 ├─ site/quest.html      成績アップ・クエスト（勉強のしかたを体験する1ページ。絵を入れて dist/quest.html に書き出す）
 ├─ scripts/             ビルド、学び方カード（doc-cards.mjs）とアイコン（icons.mjs）の書き出し
 ├─ tests/check.mjs      全問題の自動チェック
+├─ tests/pcm.mjs        PCミッションの道具（ZIP・画像）と中身のチェック
+├─ tests/*_e2e.py       ブラウザーで動かす確認（手元用。戻る・進む、PCミッションを最後まで）
 └─ dist/                ビルド結果（GitHub Pages で公開する1ファイルHTML。island.js はオモイダス島に入るときだけ読みこむ。version.json は、開いたままの古いページが新しい版に気づくための印。adv3d.js は前の版のページを読み直させるためだけのもの）
 ```
 
@@ -219,6 +263,7 @@ dopashin/
 - `V(Q(…), {q: 図, e: 図})`：問題（q）や解説（e）に図解をつける。`vSteps([{s:図, c:ひとこと}, …])` でコマ送りの解説
 - `deck(id, 名前, [[キー, ()=>Q(…)], …])`：1問ずつを関数で作るカード集（図の問題など）
 - `BVIZ[問題集ID] = (問題, 正解, 解説, 誤答) => 図`：問題集（banks/*.txt）のカードに、ことばで図を選んでつける
+- `QVIZ[問題集ID] = (問題, 正解, 解説, 誤答) => 図`：同じように、問題のほうに図をつける（「図の〜」と聞く問題だけ。ほかは `''` を返す）
 - `config.json` の `include`：ほかのコースの図解ファイルを共有する（例 `"chu1/math/visuals.js"`）
 - 以前からの図解部品（`vLine` `vCoord` `vBalance` `vSector` `vSolid` `vBeaker` `vMeridian` `vEra` `vWave` `vDots`）
 - `I(Q(…), 'played', {kb: 'text'})`：英単語などをキーボードで入力させる
@@ -231,7 +276,8 @@ dopashin/
 4. ほかのコースの図解を使うときは `include` に入れる。画面の部品（`src/engine/game.js`）と同じ名前の `const` を作るとページが動かなくなるので、`npm test` が知らせます
 
 5. ワールドごとの「どこで使う？」を `content/<course>/why.json` に書く（ないと `npm test` が知らせます）
-6. 教室のアイコンを作る：`node scripts/icons.mjs <出力フォルダ>` で全教室のSVGを書き出し、`<course>-<教科>.svg` を180×180のPNGにして `site/icons/` へ、`fav/` の中のSVGを `site/icons/fav/` へ置く（ないと `npm test` が知らせます）
+6. 学校のテストがない教科は、`config.json` に `"test": false` と書くと、定期テストの設定が出なくなる
+7. 教室のアイコンを作る：`node scripts/icons.mjs <出力フォルダ>` で全教室のSVGを書き出し、`<course>-<教科>.svg` を180×180のPNGにして `site/icons/` へ、`fav/` の中のSVGを `site/icons/fav/` へ置く（ないと `npm test` が知らせます）
 
 ## 手元で動かす
 
@@ -248,7 +294,7 @@ flowchart LR
 ```
 
 ```sh
-npm test        # 全問題を数千回つくって壊れた問題がないか確認
+npm test        # 全問題を数千回つくって壊れた問題がないか確認（PCミッションのZIPなども）
 npm run build   # dist/ に1ファイルHTMLを書き出す
 npx serve dist  # ブラウザで確認（任意の静的サーバーでOK）
 node scripts/proto3d.mjs 出力.html chu1/math  # オモイダス島入りの教室を1ファイルに書き出す（試すとき用）

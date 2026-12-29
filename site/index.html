@@ -32,7 +32,7 @@ a{color:inherit}
 .walker span{display:block;font-size:12px;font-weight:900;color:#dfe6f7;margin-top:2px;position:relative}
 @keyframes walk{50%{transform:translateY(-6px) rotate(-2deg)}}
 /* 今日の時間割 */
-.ctabs{display:flex;gap:6px;margin:4px 0 12px;background:var(--soft,#e6ebf2);padding:4px;border-radius:14px}.ctabs button{flex:1;border:0;border-radius:11px;padding:9px 6px;font:inherit;font-weight:900;font-size:14px;background:none;color:inherit;cursor:pointer}.ctabs button[aria-selected=true]{background:#1f2f57;color:#fff;box-shadow:0 2px 0 #f2b632}
+.ctabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px;background:var(--soft,#e6ebf2);padding:4px;border-radius:14px}.ctabs button{border:0;border-radius:11px;padding:9px 0;font:inherit;font-weight:900;font-size:clamp(12px,3.5vw,14px);white-space:nowrap;background:none;color:inherit;cursor:pointer}.ctabs button[aria-selected=true]{background:#1f2f57;color:#fff;box-shadow:0 2px 0 #f2b632}
 .course.on{cursor:pointer}.course.sel{outline:3px solid #f2b632}
 .today{position:relative;margin-top:-6px;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 18px 8px}
 .today-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
@@ -113,7 +113,7 @@ const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.fl
 const last=c=>Math.max(0,...all.filter(s=>s.course===c&&s.st).flatMap(s=>Object.keys(s.st.log).map(Number)));
 let cur=(()=>{let id=null;try{id=localStorage.getItem('dopa-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:(live.find(x=>x.id==='chu1')||live[0])})();
 function render(){const subs=all.filter(s=>s.course===cur);
- document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
+ document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.tab||c.name)}</button>`).join('');
  // 夜道を歩く相棒（遊んだ教科は今の姿、まだの教科はおとなの姿で）
  document.getElementById('walkers').innerHTML=subs.slice(0,5).map(s=>{const L=s.st?s.st.lv:5;return`<div class="walker">${monster(s.key+'-pet',{stage:s.st?Math.max(1,stageOf(L)):3,rarity:L>=15?'SR':L>=10?'R':'N'})}<span>${esc(s.name)}</span></div>`}).join('');
  // 今日の時間割

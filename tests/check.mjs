@@ -1,9 +1,7 @@
 // すべての問題を何千回も作って、壊れた問題がないか確かめる
 import vm from 'node:vm';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { courses, subjectConfig, subjectScript, buildAdv3D, ROOT } from '../scripts/lib.mjs';
-const src = f => readFileSync(ROOT + '/src/engine/' + f, 'utf8');
-const GAME = src('game.js').replace('//@SHORTS@', () => src('shorts.js')).replace('//@NAV@', () => src('nav.js')).replace('//@ADV@', () => src('adv.js')).replace('//@VER@', () => src('ver.js'));
+import { courses, subjectConfig, subjectScript, gameScript, buildAdv3D, ROOT } from '../scripts/lib.mjs';
 const ART = readFileSync(ROOT + '/src/engine/art.js', 'utf8');
 
 const N = Number(process.env.ROUNDS || 1500);
@@ -23,8 +21,8 @@ for (const c of courses()) {
     // アイコン（ホーム画面用とタブ用）があるか
     for (const f of [`${c.id}-${s}.png`, `fav/${c.id}-${s}.svg`]) if (!existsSync(`${ROOT}/site/icons/${f}`)) fail(where0, `アイコンがない: site/icons/${f}（node scripts/icons.mjs で作る）`);
     const ctx = vm.createContext({ console });
-    // 画面の部品（game.js・shorts.js・nav.js・adv.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
-    try { new vm.Script(subjectScript(c.id, s) + '\n' + GAME); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }
+    // 画面の部品（game.js・shorts.js・nav.js・adv.js・pcm.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
+    try { new vm.Script(subjectScript(c.id, s) + '\n' + gameScript(c.id, s)); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }
     vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL,CONFIG};', ctx);
     const { SK, W, ALL, CONFIG } = ctx.__;
     // つまずき診断・さかのぼり：参照するスキルが地図にあること
@@ -110,7 +108,7 @@ for (const c of courses()) {
     for (const f of files) { if (noExp.has(`${c.id}/${s}/${f}`)) continue; readFileSync(`${dir}/${f}`, 'utf8').split('\n').forEach((line, i) => { const p = line.split('|'); if (p.length >= 3 && !line.startsWith('#') && !(p[3] || '').trim()) fail(`${c.id}/${s}/banks/${f}:${i + 1}`, `解説がない: ${p[0]}`); }); }
   } }
 // 今日のクエストの、復習と新しい問題の割合（game.js の revMax）：復習が1日分たまったら新しい問題を止める。止めないと、毎日やっている子でも、期限切れの復習が2か月で100問をこえる
-{ const m = /^const revMax=.*$/m.exec(GAME), r = m && vm.runInNewContext(`const GOAL=15;${m[0]};revMax`);
+{ const m = /^const revMax=.*$/m.exec(readFileSync(ROOT + '/src/engine/game.js', 'utf8')), r = m && vm.runInNewContext(`const GOAL=15;${m[0]};revMax`);
   if (!r) fail('game.js', 'revMax（今日のクエストで復習に使う上限）がない');
   else for (const [why, args, want] of [
     ['復習が1日分たまっていない', [14, .8, false, null], 12], ['正答率7割未満', [14, .6, false, null], 13], ['苦手教科モードで8割未満', [14, .75, true, null], 13],

@@ -1,0 +1,8 @@
+{
+  "name": "パソコンのきほん",
+  "tab": "パソコン",
+  "order": 70,
+  "short": "Windows",
+  "description": "ファイル・拡張子・ZIP・ショートカット・クラウド・安全（Windows 11）",
+  "subjects": ["basic"]
+}

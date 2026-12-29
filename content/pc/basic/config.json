@@ -1,0 +1,36 @@
+{
+  "name": "パソコン",
+  "tagline": "ファイル・拡張子・ZIP・キーボード・クラウド・安全（Windows 11）",
+  "desc": "ファイル・拡張子・ZIP・ショートカット・クラウド・安全。Windows 11 のPCで実際に手を動かす、パソコンのきほん。",
+  "background": "#eef7cf",
+  "mathSize": "clamp(20px,5.8vw,28px)",
+  "storageKey": "pcquest-v1",
+  "test": false,
+  "titles": [
+    "PCルーキー",
+    "フォルダ見習い",
+    "拡張子ハンター",
+    "ZIPの運び屋",
+    "ショートカット忍者",
+    "クラウドの旅人",
+    "見ぬきの目利き",
+    "PCの達人",
+    "PCマスター"
+  ],
+  "banks": [
+    { "id": "file", "name": "ファイルとフォルダ" },
+    { "id": "ext", "name": "拡張子とアプリ" },
+    { "id": "zip", "name": "容量と圧縮" },
+    { "id": "key", "name": "キーボード" },
+    { "id": "cloud", "name": "クラウドと共有" },
+    { "id": "safe", "name": "安全な使い方" }
+  ],
+  "worlds": [
+    { "id": "fl", "name": "ファイルとフォルダ", "sub": "どこに、何という名前で置く？", "col": "#ffd23f", "sk": ["file"] },
+    { "id": "ex", "name": "拡張子", "sub": "ファイルの種類がわかる名札", "col": "#ff8a5c", "sk": ["ext"] },
+    { "id": "zp", "name": "圧縮とZIP", "sub": "まとめて、小さくして、送る", "col": "#3fd4b4", "sk": ["zip"] },
+    { "id": "ky", "name": "キーボード", "sub": "ショートカットで、手が止まらない", "col": "#7aa2ff", "sk": ["key"] },
+    { "id": "cl", "name": "クラウドと共有", "sub": "どこからでも、みんなで", "col": "#c58bff", "sk": ["cloud"] },
+    { "id": "sf", "name": "安全", "sub": "にせものを見ぬいて、身を守る", "col": "#ff6fa8", "sk": ["safe"] }
+  ]
+}
