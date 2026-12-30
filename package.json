@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node tests/check.mjs && node tests/pcm.mjs",
+    "test": "node tests/check.mjs && node tests/pcm.mjs && node tests/isle.mjs",
     "check": "npm test && node scripts/build.mjs",
     "juken": "for s in math science english social japanese; do node scripts/juken-modules.mjs $s && node scripts/juken-worlds.mjs $s; done && node scripts/base.mjs"
   }

@@ -76,9 +76,10 @@ async function sunset(){const h=hero,L=G.foes.filter(e=>!e.free&&!e.gone);if(!L.
 async function carry(){const h=hero;G.st='cut';h.lock=h.script=true;h.glide=false;h.vx=h.vz=0;toast('🌀 風が、ボスのところまで運んでくれた！',2.2);SND.play('whoosh');await hopTo(ARENA.x,ARENA.h,ARENA.z+ARENA.r-3.4,2,13);h.lock=h.script=false;h.jumps=0;G.st='play'}
 // 夜になる：道の提灯が順番にともり、ボスが目をさます
 async function nightFall(){G.st='cut';hero.lock=true;await wait(.7);SND.song(null);G.dayT=1;toast('🌙 夜になった……',2.4);await wait(1.5);const B=G.boss;const L=world.lan.map((l,i)=>({l,i})).sort((a,b)=>a.l.ord-b.l.ord);L.forEach(({l,i},k)=>wait(k*.15).then(()=>lampOn(i,k)));
- camTo(V3(6,15,22),V3(0,7,-30),2);cam.gk=1.6;await wait(2.3);B.awake=true;SND.play('roar');cam.shake=.6;camTo(V3(B.x+3,B.y+7,B.z+21),V3(B.x,B.y+4.4,B.z),2.6);cam.gk=2.2;await wait(1.7);G.night=true;world.lift.value=0;tween(1,t=>{world.lift.value=t});camFree(2);hero.lock=false;G.st='play';SND.song('eve');toast('提灯の道をたどって、風の柱へ！',2.8)}
+ {const x=LIFT.x+6,z=LIFT.z+43;camTo(V3(x,max(15,H(x,z)+7),z),V3(ARENA.x,7,ARENA.z+16),2)}cam.gk=1.6;await wait(2.3);B.awake=true;SND.play('roar');cam.shake=.6;camTo(V3(B.x+3,B.y+7,B.z+21),V3(B.x,B.y+4.4,B.z),2.6);cam.gk=2.2;await wait(1.7);G.night=true;world.lift.value=0;tween(1,t=>{world.lift.value=t});camFree(2);hero.lock=false;G.st='play';SND.song('eve');toast('提灯の道をたどって、風の柱へ！',2.8)}
 function lampOn(i,k=0){const l=world.lan[i];if(l.on)return;l.on=1;world.lamp.setColorAt(i,_c.set('#ffb648'));world.lamp.instanceColor.needsUpdate=true;litPaint(l.x,l.z,i<world.lan.length-8?7.5:9,i<world.lan.length-8?.85:.5);SND.play('lamp',k);fx.burst(l.x,l.y,l.z,{n:7,c:GOLD,sp:2,k:2,s:.4,add:1,l:.6,g:1})}
-// ---- コインとかくし星 ----
+// ---- コインとかくし星（星は島ごとに3つ。見つけた記録も島ごと） ----
+const starN=()=>world.stars.filter(s=>G.star[s.id]).length;
 function coinBurst(x,y,z,n){for(let i=0;i<n;i++){const j=world.coinN+((world.cb=(world.cb||0)+1)%60),c=world.coins[j];Object.assign(c,{on:true,x,y,z,fly:.35+i*.03,vx:rnd(-6,6),vy:rnd(6,11),vz:rnd(-6,6),j})}}
 let cs=0,csT=0;const _cm=new Matrix4();
 function coinsUp(dt){const h=hero,W=world,R=G.fever?5.2:2.1;let up=false;csT-=dt;if(csT<=0)cs=0;const hy=h.y+.8;for(let i=0;i<W.coins.length;i++){const c=W.coins[i];if(!c.on)continue;let dx=h.x-c.x,dy=hy-c.y,dz=h.z-c.z;const d2=dx*dx+dy*dy+dz*dz;
@@ -87,4 +88,4 @@ function coinsUp(dt){const h=hero,W=world,R=G.fever?5.2:2.1;let up=false;csT-=dt
    c.x+=dx/d*c.sp*dt;c.y+=dy/d*c.sp*dt;c.z+=dz/d*c.sp*dt;_cm.makeTranslation(c.x,c.y,c.z);W.coinM.setMatrixAt(i,_cm);up=true}}
  if(up)W.coinM.instanceMatrix.needsUpdate=true;
  for(const s of W.stars){const got=G.star[s.id];s.m.rotation.y+=dt*2.2;s.m.position.y=s.y+sin(U.uT.value*2.2+s.x)*.14;s.m.material.u.uGray.value=got?.75:0;if(rnd()<dt*4)fx.p({x:s.x+rnd(-.9,.9),y:s.y+rnd(-.7,.9),z:s.z+rnd(-.9,.9),l:.8,s:.5,k:2,c:'#ffe08a',add:1,vy:.5});
-  if(!s.hit&&hypot(h.x-s.x,h.y+.8-s.y,h.z-s.z)<1.6){s.hit=1;s.m.visible=false;SND.play('star');fx.burst(s.x,s.y,s.z,{n:36,c:GOLD,sp:9,k:2,s:.9,add:1,l:1,g:3});fx.ring(s.x,s.y,s.z,{r0:.4,r1:6,d:.6,c:'#ffd23f',rx:PI/2});if(!got){G.star[s.id]=1;G.api.star(s.id);toast('⭐ かくし星を見つけた！ '+Object.keys(G.star).length+' / 3',2.4,'gd')}else toast('⭐ もう見つけた星',1.2);G.coin+=10;hud();maskPaint(s.x,s.z,9,1)}}}
+  if(!s.hit&&hypot(h.x-s.x,h.y+.8-s.y,h.z-s.z)<1.6){s.hit=1;s.m.visible=false;SND.play('star');fx.burst(s.x,s.y,s.z,{n:36,c:GOLD,sp:9,k:2,s:.9,add:1,l:1,g:3});fx.ring(s.x,s.y,s.z,{r0:.4,r1:6,d:.6,c:'#ffd23f',rx:PI/2});if(!got){G.star[s.id]=1;G.api.star(s.id);toast('⭐ かくし星を見つけた！ '+starN()+' / 3',2.4,'gd')}else toast('⭐ もう見つけた星',1.2);G.coin+=10;hud();maskPaint(s.x,s.z,9,1)}}}

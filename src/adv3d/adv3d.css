@@ -78,3 +78,6 @@
 .por .attl h1{font-size:min(13.2vw,84px);margin:2px 0 0}
 /* 低い画面（スマホ横）で図のある問題：左に問題、右に答え */
 .side .aqz{justify-content:flex-start}.side .aq{width:calc(50% - 8px)}.side .aqb.hv{grid-template-columns:1fr;gap:4px}.side .aqv svg{max-height:min(56vh,250px)}.side .aq.f1 .aqv svg{max-height:47vh}.side .aq.f2 .aqv svg{max-height:40vh}.side .aq.f3 .aqv svg{max-height:33vh}.side .ach.dia,.side .ach.grid,.side .ach.one{width:calc(50% - 22px)}
+.astg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-8px 0 18px;font-weight:900}.astg b{font-size:clamp(17px,2.2vmax,22px);text-shadow:0 2px 6px #0b1330}.astg span{display:flex;gap:7px}.astg i{width:13px;height:13px;border-radius:50%;background:#ffffff38;border:2px solid #ffffff8c}.astg i.ok{background:#7be495;border-color:#fff}.astg i.on{background:#ffd23f;border-color:#fff;box-shadow:0 0 0 4px #ffd23f55}.por .astg{justify-content:center}
+.anx{margin:10px 0 0;padding:8px 14px;border-radius:14px;background:#eaf6ff;color:#1f2f57;font-weight:900}.anx small{display:block;font-size:12px;opacity:.75}.anx b{font-size:16px}
+@media(max-height:480px){.ares .anote{display:none}.anx{margin-top:7px;padding:5px 12px}.anx small{display:inline;margin-right:8px}}

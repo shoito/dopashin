@@ -6,7 +6,7 @@ function heroUp(dt){const h=hero;h.dcd-=dt;h.coy-=dt;h.buf-=dt;h.inv-=dt;
  if(h.stun>0)h.stun-=dt;const on=!h.lock&&h.stun<=0,ya=cam.yaw,fx0=-sin(ya),fz0=-cos(ya),rx=cos(ya),rz=-sin(ya),mx=on?inp.mx:0,my=on?inp.my:0,dx=fx0*my+rx*mx,dz=fz0*my+rz*mx,ml=min(1,hypot(dx,dz)),fv=G.fever?1.2:1;
  if(on&&inp.jp)h.buf=.14;if(on&&inp.dp&&h.dcd<=0){h.dash=.3;h.dcd=.55;h.glide=false;if(ml>.2)h.yaw=atan2(dx,dz);if(!h.ground)h.vy=max(h.vy,2.5);SND.play('dash');h.sqv=-5;fx.ring(h.x,h.y+.6,h.z,{r0:.4,r1:2.2,d:.35,c:'#fff',a:.5,rx:PI/2,ry:0})}
  if(!h.script){if(h.dash>0){h.dash-=dt;const v=16.5*fv;if(ml>.3)h.yaw+=angD(h.yaw,atan2(dx,dz))*(1-exp(-5*dt));h.vx=sin(h.yaw)*v;h.vz=cos(h.yaw)*v;fx.p({x:h.x+rnd(-.3,.3),y:h.y+rnd(.2,1),z:h.z+rnd(-.3,.3),l:.35,s:.32,c:G.fever?'hsl('+(U.uT.value*400%360|0)+',100%,65%)':'#ffe9a8',add:1})}
-  else{const k=h.ground?11:h.glide?3:4.4,sp=(h.glide?10.4:8.9)*fv;h.vx=damp(h.vx,dx*sp,k,dt);h.vz=damp(h.vz,dz*sp,k,dt);if(ml>.12)h.yaw+=angD(h.yaw,atan2(dx,dz))*(1-exp(-13*dt))}
+  else{const ic=h.ground&&!h.plat&&iceAt(h.x,h.z),k=ic?1.5:h.ground?11:h.glide?3:4.4,sp=(ic?12:h.glide?10.4:8.9)*fv;if(ic&&ml<.2&&hypot(h.vx,h.vz)>3&&rnd()<dt*20)fx.p({x:h.x,y:h.y+.1,z:h.z,l:.4,s:.25,c:'#fff',k:1});h.vx=damp(h.vx,dx*sp,k,dt);h.vz=damp(h.vz,dz*sp,k,dt);if(ml>.12)h.yaw+=angD(h.yaw,atan2(dx,dz))*(1-exp(-13*dt))}
   // 急な坂は壁として扱い、坂にそってすべる
   const v=hypot(h.vx,h.vz);if(v>.1){const ux=h.vx/v,uz=h.vz/v,a=H(h.x+ux*.8,h.z+uz*.8);if(a>h.y+.3&&(a-H(h.x,h.z))/.8>1.12){const gx=H(h.x+.6,h.z)-H(h.x-.6,h.z),gz=H(h.x,h.z+.6)-H(h.x,h.z-.6),gl=hypot(gx,gz)||1,d=(h.vx*gx+h.vz*gz)/gl;if(d>0){h.vx-=gx/gl*d*1.05;h.vz-=gz/gl*d*1.05}}}
   let nx=h.x+h.vx*dt,nz=h.z+h.vz*dt;const T=world.trunk,push=(x,z,r)=>{const a=nx-x,b=nz-z,d=hypot(a,b);if(d<r&&d>.001){nx=x+a/d*r;nz=z+b/d*r}};if(h.y<H(T.x,T.z)+8)push(T.x,T.z,T.r+.5);for(const t of world.trees)if(abs(t.x-nx)<2&&abs(t.z-nz)<2&&h.y<H(t.x,t.z)+1.7*t.s)push(t.x,t.z,.24*t.s+.4);
@@ -18,13 +18,13 @@ function heroUp(dt){const h=hero;h.dcd-=dt;h.coy-=dt;h.buf-=dt;h.inv-=dt;
   if(h.glide&&!held)h.glide=false;if(!h.ground&&held&&!h.glide&&h.vy<2&&h.held>.15){h.glide=true;SND.play('glide')}
   let up=0;for(const u of world.upd)if(u.on()&&hypot(h.x-u.x,h.z-u.z)<u.r&&h.y<u.top)up=u.v;
   if(up){h.vy=damp(h.vy,up,4,dt);h.ground=false;h.glide=true;h.jumps=1}
-  const y0=h.y;if(!h.ground||up){if(!up){if(h.glide)h.vy=damp(h.vy,-1.9,h.vy>0?3:9,dt);else h.vy=max(-36,h.vy-(h.vy>0?(held||h.boost?29:62):41)*dt)}if(h.vy<0)h.boost=false;h.y+=h.vy*dt}
+  const y0=h.y;if(!h.ground||up){if(!up){if(h.glide)h.vy=damp(h.vy,-1.9,h.vy>0?3:9,dt);else h.vy=max(-36,h.vy-(h.vy>0?(held||h.boost?29:62):41)*(LAY.light?.55:1)*dt)}if(h.vy<0)h.boost=false;h.y+=h.vy*dt}
   const g=groundAt(h.x,h.z,y0);
   if(h.ground){if(y0-g.y>.5&&!(g.p&&g.p.mv)){h.ground=false;h.coy=.12;h.jumps=1;h.vy=0}else{h.y=g.y;h.vy=0}}
   else if(h.y<=g.y&&h.vy<=0&&!up){const im=-h.vy;h.y=g.y;h.ground=true;h.jumps=0;h.glide=false;if(im>5){h.sqv=-min(9,im*.42);SND.play('land',clamp(im/18,.3,1.3));if(im>10)fx.burst(h.x,h.y+.1,h.z,{n:10,c:'#fff3d6',sp:im*.22,flat:1,g:0,s:.4,l:.4,k:1})}h.vy=0}
   h.plat=h.ground?g.p:null;if(h.plat&&h.plat.dx){h.x+=h.plat.dx}
   // 太鼓のジャンプ台
-  for(const p of world.pads)if(hypot(h.x-p.x,h.z-p.z)<p.r&&h.y<p.y+.12&&h.y>p.y-1.4){h.y=p.y+.05;h.vy=p.p;h.ground=false;h.jumps=1;h.glide=false;h.boost=true;h.held=0;h.dash=0;p.t=0;h.sqv=9;SND.play('taiko');cam.shake=max(cam.shake,.18);fx.ring(p.x,p.y,p.z,{r0:.8,r1:4,d:.45,c:'#ffd23f'});fx.burst(p.x,p.y,p.z,{n:14,c:['#ffd23f','#ff8a5c'],sp:6,k:2,s:.5,add:1,l:.5})}
+  for(const p of world.pads)if(hypot(h.x-p.x,h.z-p.z)<p.r&&h.y<p.y+.12&&h.y>p.y-1.4){h.y=p.y+.05;h.vy=p.p;h.ground=false;h.jumps=1;h.glide=false;h.boost=true;h.held=0;h.dash=0;p.t=0;h.sqv=9;SND.play(p.lava?'whoosh':'taiko');cam.shake=max(cam.shake,.18);fx.ring(p.x,p.y,p.z,{r0:.8,r1:4,d:.45,c:'#ffd23f'});fx.burst(p.x,p.y,p.z,{n:14,c:['#ffd23f','#ff8a5c'],sp:6,k:2,s:.5,add:1,l:.5})}
   if(h.ground&&!h.plat&&h.y>.75&&slope(h.x,h.z)<.6)h.safe=[h.x,h.z];
   if(h.y<-.35&&H(h.x,h.z)<0){h.wet=.75;h.glide=false;h.ground=false;SND.play('splash');fx.burst(h.x,.1,h.z,{n:22,c:['#ffffff','#bdeaff','#8ad4ff'],sp:6,up:3,g:14,s:.34,l:.7,k:1});fx.ring(h.x,.12,h.z,{r0:.4,r1:3.6,d:.7,c:'#d6f3ff'})}}
  heroPose(dt)}

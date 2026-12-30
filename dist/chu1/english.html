@@ -578,6 +578,9 @@ body.noscroll{overflow:hidden}
 .por .attl h1{font-size:min(13.2vw,84px);margin:2px 0 0}
 /* 低い画面（スマホ横）で図のある問題：左に問題、右に答え */
 .side .aqz{justify-content:flex-start}.side .aq{width:calc(50% - 8px)}.side .aqb.hv{grid-template-columns:1fr;gap:4px}.side .aqv svg{max-height:min(56vh,250px)}.side .aq.f1 .aqv svg{max-height:47vh}.side .aq.f2 .aqv svg{max-height:40vh}.side .aq.f3 .aqv svg{max-height:33vh}.side .ach.dia,.side .ach.grid,.side .ach.one{width:calc(50% - 22px)}
+.astg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-8px 0 18px;font-weight:900}.astg b{font-size:clamp(17px,2.2vmax,22px);text-shadow:0 2px 6px #0b1330}.astg span{display:flex;gap:7px}.astg i{width:13px;height:13px;border-radius:50%;background:#ffffff38;border:2px solid #ffffff8c}.astg i.ok{background:#7be495;border-color:#fff}.astg i.on{background:#ffd23f;border-color:#fff;box-shadow:0 0 0 4px #ffd23f55}.por .astg{justify-content:center}
+.anx{margin:10px 0 0;padding:8px 14px;border-radius:14px;background:#eaf6ff;color:#1f2f57;font-weight:900}.anx small{display:block;font-size:12px;opacity:.75}.anx b{font-size:16px}
+@media(max-height:480px){.ares .anote{display:none}.anx{margin-top:7px;padding:5px 12px}.anx small{display:inline;margin-right:8px}}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -2281,7 +2284,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 const verBusy=()=>!!(PCMUI&&PCMUI.busy())||$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
 // ホーム画面のアプリやずっと開いたままのタブは、新しい版が出ても前のページを持ったままになる。
 // 画面に戻ってきたとき version.json を見て、新しい版があれば読み直す（問題を解いているとちゅうは読み直さない）
-const BUILD='365fe47908',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
+const BUILD='0f7637bc46',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
 // 読み直しても変わらないとき（配信が追いついていないなど）に、くり返さないよう、同じ版で読み直すのは1回だけ
 function verReload(k,v){try{if(sessionStorage.getItem(k)===v)return false;sessionStorage.setItem(k,v)}catch(e){return false}location.reload();return true}
 async function verCheck(){if(!/^https?:$/.test(location.protocol)||BUILD[0]==='@'||Date.now()-verT<6e4)return;verT=Date.now();
@@ -2299,6 +2302,17 @@ emoWatch(document.body);
 //  3. XPは、問題とほこらを解いた分だけ。コインや星を集めても増えない
 //  4. 島の昼は、答えた数だけでなく、歩いた時間でもすぎていく（src/adv3d/70-battle.js の DAYLEN）
 D.adv=Object.assign({n:0,star:{},pal:{},paint:{}},D.adv);
+// 島は6つ。クリアするたびに次のステージへ進み、毎回ちがう地図になる（地形と景色は src/adv3d/05-stages.js と 15-looks.js）
+// ステージ1は、どの教室も「はじまりの島」。2からの順番は教科ごとにずらす（同じ日に何教科か遊んでも、同じ島にならないように）
+// 6つともクリアしたら「まぼろしの島」：地形・景色・左右の向き・敵の場所を日がわりで組み合わせる
+const ADVG=['はじまりの島','三日月のビーチ','もみじの谷','こおりの島','火の山の島','星空の群島'],ADVT=['','入り江をぐるっとまわろう。海の上の足場も通れるよ','川には橋が2本。風の柱に入ると、高くとべる','まんなかの湖は、こおっていてツルツルすべる！','火口にとびこむと、ふき上げられる！ 蒸気にも乗れるよ','ここでは体が軽い。いつもより高く、長くとべる！'],
+// D.adv.lv＝クリアしたステージの数。この数がない記録は、島が1つだけだったころのもの（1回でもクリアしていれば、ステージ2から）
+advLv=()=>D.adv.lv??(D.adv.n?1:0),advRot=()=>{const i=['math','english','science','social','japanese'].indexOf(CONFIG.subj);return i<0?0:i},advIsle=lv=>lv?1+(lv-1+advRot())%5:0,
+advPick=()=>{const lv=advLv();if(lv<6)return{i:advIsle(lv),m:0,k:advIsle(lv),lv};
+ // まぼろしの島：前の2回とちがう地形をえらぶ。日付から決めるので、同じ日に開き直しても同じ島になる
+ let h=parseInt(hash(SKEY+'-isle-'+TODAY()),36)>>>0;const r=n=>{h=(Math.imul(h^h>>>15,0x2c1b3c6d)+0x9e3779b9)>>>0;return((h^h>>>13)>>>0)%n},L=[0,1,2,3,4,5].filter(i=>!(D.adv.was||[]).includes(i)),i=L[r(L.length)];return{i,m:r(2),k:r(6),sd:1+r(1e6),lv}},
+advName=g=>g.lv<6?`ステージ${g.lv+1}　${ADVG[g.i]}`:'まぼろしの島',advNow=()=>{const r=advRun();return r&&r.s.some(x=>x)?r.g||{i:0,m:0,k:0,lv:0}:advPick()},
+advPaint=i=>i?((D.adv.pt||(D.adv.pt={}))[i]||(D.adv.pt[i]={})):D.adv.paint;
 const advRun=()=>{const r=D.adv.run;return r&&r.d===TODAY()&&r.k.every(k=>CARD[k])?r:null},
 // lock：クエストがまだ／rush：クエストを早押しで終えた（おかわりをじっくり解くと open）／open：行ける／on：途中まで進んでいる／done：今日はもうクリアした
 advSt=()=>{const r=advRun();return D.adv.day===TODAY()?'done':r&&r.s.some(x=>x)?'on':!D.daily[TODAY()]?'lock':D.adv.rush===TODAY()?'rush':'open'};
@@ -2322,16 +2336,16 @@ const ADVSEE=/どれ|どちら|どっち|正しい|適切|適当|ふさわしい
 // 長い文章を読む問題は、2Dの今日のクエストにまかせる（戦いの途中では読みにくい）
 function advQ(c){for(let k=0;k<12;k++){let q;try{q=genQ(c)}catch(e){continue}if(!q.type&&q.ch&&q.ch.length===4){const t=plain(q.q);if(t.length>90)return null;q.rc=!!q.inp||!ADVSEE.test(t);q.q=bl(q.q);q.tag=SK[c.sk].name;return q}}return null}
 const advAt=(L,c)=>{let n=0;for(const x of L){if(x===c)return n;if(x.sk===c.sk)n++}return n};
-// 3Dのデータ（dist/island.js、約700KB）は、ボタンをおしたときに初めて読みこむ。28d79c9ee3 は中身から作った印で、前の版がブラウザに残っていても取りちがえない
-const ADVV='28d79c9ee3',ADVU='../island.js?v='+ADVV,advErr=(code,e)=>Object.assign(new Error(e&&e.message||code),{code}),advTag=()=>new Promise((ok,ng)=>{const s=document.createElement('script'),T=setTimeout(()=>ng(advErr('slow')),25000);s.src=ADVU;s.onload=()=>{clearTimeout(T);typeof Adv3D!=='undefined'?ok():ng(advErr('js'))};s.onerror=()=>{clearTimeout(T);s.remove();ng(advErr('net'))};document.head.appendChild(s)});
+// 3Dのデータ（dist/island.js、約700KB）は、ボタンをおしたときに初めて読みこむ。236ab92b95 は中身から作った印で、前の版がブラウザに残っていても取りちがえない
+const ADVV='236ab92b95',ADVU='../island.js?v='+ADVV,advErr=(code,e)=>Object.assign(new Error(e&&e.message||code),{code}),advTag=()=>new Promise((ok,ng)=>{const s=document.createElement('script'),T=setTimeout(()=>ng(advErr('slow')),25000);s.src=ADVU;s.onload=()=>{clearTimeout(T);typeof Adv3D!=='undefined'?ok():ng(advErr('js'))};s.onerror=()=>{clearTimeout(T);s.remove();ng(advErr('net'))};document.head.appendChild(s)});
 // 広告ブロックには、スクリプトの読みこみだけを止めるものがある。電波はあるのに読みこめなかったときは、中身を文字として受け取って動かす
 async function advLoad(){if(typeof Adv3D!=='undefined')return;try{await advTag()}catch(e){if(e.code!=='net'||location.protocol==='file:')throw e;let t='';try{const r=await fetch(ADVU);if(r.ok)t=await r.text()}catch(x){}if(!t)throw e;const s=document.createElement('script');s.textContent=t;document.head.appendChild(s);if(typeof Adv3D==='undefined')throw advErr('js')}}
 function advStart(manual){
  // 途中でやめた冒険は、同じ日なら同じ問題の続きから。まだ1問も答えていなければ、問題は選び直す（歩いた時間だけ引きつぐ）
- const o=advRun(),L0=o&&o.s.some(x=>x)?o.k.map(k=>CARD[k]):advCards(),r=o&&o.s.some(x=>x)?o:{d:TODAY(),k:L0.map(c=>c.k),s:L0.map(()=>''),w:o?o.w:0,c:0,x:0,m:0};D.adv.run=r;save();
+ const o=advRun(),L0=o&&o.s.some(x=>x)?o.k.map(k=>CARD[k]):advCards(),g=advNow(),r=o&&o.s.some(x=>x)?o:{d:TODAY(),g,k:L0.map(c=>c.k),s:L0.map(()=>''),w:o?o.w:0,c:0,x:0,m:0};D.adv.run=r;save();
  const L=L0.map(c=>({...c,src:c})),seed=t=>'adv-'+SKEY+'-'+t.sk+'-'+advAt(L,t);
  run={wr:{},mode:'adv',arg:null,queue:[],total:L.length,i:0,c:0,combo:0,maxc:r.m,xp:r.x,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0,det:{},sc:{},dg:{},ex:{},res:[]};
- try{Adv3D.open({cards:L,seed:r.d*97+L.length,st:r.s,walk:r.w,coin:r.c,keep:s=>{Object.assign(r,s,{x:run.xp,m:run.maxc});save()},snd:D.snd,save:D.adv,course:document.title.replace('ドパシン ',''),manual,setSnd:v=>{D.snd=v;save()},
+ try{Adv3D.open({cards:L,seed:r.d*97+L.length,stage:{...g,name:advName(g),tip:g.lv<6?ADVT[g.i]:'地図も景色も、毎回かわる島だよ',dots:Math.min(g.lv,6),next:g.lv<5?advName({lv:g.lv+1,i:advIsle(g.lv+1)}):'まぼろしの島（毎回ちがう地図）'},st:r.s,walk:r.w,coin:r.c,keep:s=>{Object.assign(r,s,{x:run.xp,m:run.maxc});save()},snd:D.snd,save:D.adv,course:document.title.replace('ドパシン ',''),manual,setSnd:v=>{D.snd=v;save()},
   q:c=>advQ(c.src),look:c=>monLook(seed(c),{stage:3,rarity:hash(seed(c)).charCodeAt(0)%4?'N':'R'}),dp:{S:DP_S,TOP:DP_TOP,IN:DP_IN,COL:DP_COL},
   // 主人公は、2Dの画面で育てている相棒。まだ影のうちは影の色で、起き上がったばかりのときは足もとだけ影の色
   petLook:()=>{const l=lvl(D.xp),st=stageOf(l),L=monLook(PET,{stage:st,rarity:l>=15?'SR':l>=10?'R':'N'});return st?{...L,st}:{...L,color:'kage',acc:[]}},bossLook:()=>monLook('boss-adv-'+SKEY,{stage:4,boss:true}),
@@ -2339,7 +2353,7 @@ function advStart(manual){
   shr:(ok=>({lake:ok(/(^|-)pn-add$/),field:ok(/(^|-)pr-(quad|graph)$/)}))(re=>CONFIG.subj==='math'&&CARDS.some(c=>re.test(c.sk)&&(isBase(c.sk)||uptoOk(W.find(w=>w.id===c.w))))),
   wear:{list:advWear,pic:advPic,set:id=>{D.adv.wear=id;save()},next:()=>ADVW.find(w=>w[2]===D.adv.n+1)},
   // 前に色をもどした場所は、日がたつほどうすくなって残っている
-  paint:(f,S)=>{const t=TODAY();S.forEach(([x,z],i)=>{const d=D.adv.paint[i];if(d!==undefined)f(x,z,19,Math.max(.12,.62-.1*Math.max(0,t-d)),9)})},
+  paint:(f,S)=>{const t=TODAY(),P=advPaint(g.i);S.forEach(([x,z],i)=>{const d=P[i];if(d!==undefined)f(x,z,19,Math.max(.12,.62-.1*Math.max(0,t-d)),9)})},
   pal:c=>{const k=seed(c),nw=!D.adv.pal[k];D.adv.pal[k]=(D.adv.pal[k]||0)+1;save();return nw},star:id=>{D.adv.star[id]=TODAY();save()},shrine:(n,ok)=>{D.xp+=20;run.xp+=20;D.adv.sh=D.adv.sh||{};D.adv.sh[n]=Math.max(D.adv.sh[n]||0,ok);save()},
   // 3Dの画面が止まったとき（アプリを裏に置いたあとなど）。ここまでの記録は残っているので、いったんホームにもどす
   lost:()=>modal('<h2>3Dの画面が止まった</h2><p>いったんホームにもどったよ。<br>「オモイダス島のつづき」から続きができる。</p><p class="note">また止まるときは、アプリを上にはじいて完全に終わらせてから、開き直してね。</p>','わかった'),
@@ -2354,11 +2368,11 @@ function advGrade(c,q,r,o){const t=TODAY(),ok=r.ok,st=D.sk[c.sk]||(D.sk[c.sk]={c
  else{run.combo=0;run.miss.push(q);if(r.trap)D.traps[r.trap]=(D.traps[r.trap]||0)+1;const hp=pitHit(c.sk,r.trap,r.pick||'',plain(q.q));out.head=hp?'🚧 '+hp.name+'にハマった！':r.trap?trapT(r.trap):'ここで覚えよう！';out.one=hp?`<p class="pitone">✓ ${esc(hp.check)}</p>`:`<p class="gm">${pick(GROW)}</p>`}
  save();return out}
 function advClose(ok,s){const b=$('#isle');if(b)b.hidden=true;if(!ok){if(run&&run.mode==='adv'){run.done=true;save()}home();return}
- const d=D.adv.run?D.adv.run.d:TODAY();D.adv.n++;D.adv.day=d;D.adv.coin=(D.adv.coin||0)+s.coin;delete D.adv.run;run.one=s.one;for(let i=0;i<15;i++)D.adv.paint[i]=d;save();finish()}
+ const d=D.adv.run?D.adv.run.d:TODAY();D.adv.n++;D.adv.day=d;D.adv.coin=(D.adv.coin||0)+s.coin;const g=D.adv.run&&D.adv.run.g||{i:0,lv:0};D.adv.lv=Math.max(advLv(),g.lv+1);D.adv.was=[...(D.adv.was||[]),g.i].slice(-2);delete D.adv.run;run.one=s.one;const P=advPaint(g.i);for(let i=0;i<15;i++)P[i]=d;save();finish()}
 globalThis.__adv={start:advStart,cards:advCards,q:advQ,gen:genQ,all:CARDS,sk:SK};
 
 // ホームの島のボタン。クエストを終えるまでは、絵も色のない島のまま
-function advBtn(){const st=advSt(),b=$('#isleGo'),r=advRun(),[h,sub,tag]={lock:['オモイダス島','クエストを終えると、1回行けるよ','🔒'],rush:['オモイダス島','おかわり10問を、じっくり解くとひらくよ','🔒'],open:['オモイダス島へ出発','今日まちがえた問題で、色をとりもどせ！',D.adv.n?'1日1回':'NEW'],on:['オモイダス島のつづき',r?(n=>n?`のこり ${n} 問。今日中なら続きから`:'もうすぐクリア。今日中なら続きから')(r.s.filter(x=>!x||x==='ng').length):'','途中'],done:['オモイダス島','今日はクリア。また明日！','✓']}[st];
+function advBtn(){const st=advSt(),b=$('#isleGo'),r=advRun(),[h,sub,tag]={lock:['オモイダス島','クエストを終えると、1回行けるよ','🔒'],rush:['オモイダス島','おかわり10問を、じっくり解くとひらくよ','🔒'],open:['オモイダス島へ出発',st==='open'?advName(advPick()):'',D.adv.n?'1日1回':'NEW'],on:['オモイダス島のつづき',r?(n=>n?`のこり ${n} 問。今日中なら続きから`:'もうすぐクリア。今日中なら続きから')(r.s.filter(x=>!x||x==='ng').length):'','途中'],done:['オモイダス島','今日はクリア。また明日！','✓']}[st];
  b.hidden=false;b.className='isle-go '+(st==='rush'?'lock':st);b.querySelector('b').textContent=h;b.querySelector('.dtx span').textContent=sub;b.querySelector('.isle-new').textContent=tag;const g=$('#isleGo2');g.hidden=st!=='open'&&st!=='on';g.textContent=h}
 // 開けなかったときは、見のがさないように大きく、理由と直し方を出す（code は、相談するときの手がかり）
 function advFail(e){const c=e&&e.code||'gl',T={net:'島のデータを読みこめなかった。<br>電波のよいところで、もう一度ためしてね。',slow:'島のデータの読みこみに時間がかかりすぎている。<br>電波のよいところで、もう一度ためしてね。',js:'このブラウザでは、島を動かせないみたい。<br>ブラウザや端末を新しくすると、動くことがあるよ。',
