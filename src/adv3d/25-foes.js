@@ -7,7 +7,7 @@ const FOES=[
  {t:'忘却天狗',n:'ドワスレ',shape:'c',color:'tengu',gear:'tengu',atk:'twist',how:'たつまきの間をすりぬけろ！',mv:'float',hz:'#ff9a6a'},
  {t:'忘却女帝',n:'マッシロン',shape:'b',color:'koori',gear:'crown',atk:'spike',how:'光った線から、はなれろ！',mv:'slide',hz:'#a8dcff'},
  {t:'忘却大鬼',n:'カッカドン',shape:'a',color:'oni',gear:'horn',atk:'bar',how:'まわる炎を、ジャンプでとびこえろ！',mv:'stomp',hz:'#ff7a4a'},
- {t:'忘却魔女',n:'ポカーナ',shape:'c',color:'majo',gear:'witch',atk:'meteor',how:'流れ星がくる。走りつづけろ！',mv:'blink',hz:'#c79cff'}];
+ {t:'忘却魔女',n:'ポカーナ',shape:'c',color:'majo',gear:'witch',atk:'meteor',how:'流れ星がくる。丸い印から出ろ！',mv:'blink',hz:'#c79cff'}];
 const FCOL={umi:['#1f7f95','#135a72','#7fe0e6','#08283a'],tengu:['#b83a34','#872832','#ff9f7a','#3a0d18'],koori:['#8dbce6','#5f8fc6','#f4fbff','#1f4278'],oni:['#4d2f3a','#301b27','#ff8a4a','#170a12'],majo:['#4a349c','#30216f','#d3a8ff','#140c38']};
 const foe=()=>FOES[STG.k]||FOES[0],foeCol=()=>{DP={...DP,COL:{...DP.COL,...FCOL}}};
 // ---------- かざり ----------
