@@ -2061,7 +2061,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sprev,.snext,.s
 const verBusy=()=>!!(PCMUI&&PCMUI.busy())||$('#play').classList.contains('on')||$('#result').classList.contains('on')||['#isle','#modal','#lesson','#shortS'].some(s=>{const e=$(s);return e&&!e.hidden});
 // ホーム画面のアプリやずっと開いたままのタブは、新しい版が出ても前のページを持ったままになる。
 // 画面に戻ってきたとき version.json を見て、新しい版があれば読み直す（問題を解いているとちゅうは読み直さない）
-const BUILD='0f7637bc46',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
+const BUILD='48f02fc8a1',verBase=typeof CONFIG==='undefined'?'':'../';let verT=0;
 // 読み直しても変わらないとき（配信が追いついていないなど）に、くり返さないよう、同じ版で読み直すのは1回だけ
 function verReload(k,v){try{if(sessionStorage.getItem(k)===v)return false;sessionStorage.setItem(k,v)}catch(e){return false}location.reload();return true}
 async function verCheck(){if(!/^https?:$/.test(location.protocol)||BUILD[0]==='@'||Date.now()-verT<6e4)return;verT=Date.now();
@@ -2113,8 +2113,8 @@ const ADVSEE=/どれ|どちら|どっち|正しい|適切|適当|ふさわしい
 // 長い文章を読む問題は、2Dの今日のクエストにまかせる（戦いの途中では読みにくい）
 function advQ(c){for(let k=0;k<12;k++){let q;try{q=genQ(c)}catch(e){continue}if(!q.type&&q.ch&&q.ch.length===4){const t=plain(q.q);if(t.length>90)return null;q.rc=!!q.inp||!ADVSEE.test(t);q.q=bl(q.q);q.tag=SK[c.sk].name;return q}}return null}
 const advAt=(L,c)=>{let n=0;for(const x of L){if(x===c)return n;if(x.sk===c.sk)n++}return n};
-// 3Dのデータ（dist/island.js、約700KB）は、ボタンをおしたときに初めて読みこむ。236ab92b95 は中身から作った印で、前の版がブラウザに残っていても取りちがえない
-const ADVV='236ab92b95',ADVU='../island.js?v='+ADVV,advErr=(code,e)=>Object.assign(new Error(e&&e.message||code),{code}),advTag=()=>new Promise((ok,ng)=>{const s=document.createElement('script'),T=setTimeout(()=>ng(advErr('slow')),25000);s.src=ADVU;s.onload=()=>{clearTimeout(T);typeof Adv3D!=='undefined'?ok():ng(advErr('js'))};s.onerror=()=>{clearTimeout(T);s.remove();ng(advErr('net'))};document.head.appendChild(s)});
+// 3Dのデータ（dist/island.js、約700KB）は、ボタンをおしたときに初めて読みこむ。f7ef155c40 は中身から作った印で、前の版がブラウザに残っていても取りちがえない
+const ADVV='f7ef155c40',ADVU='../island.js?v='+ADVV,advErr=(code,e)=>Object.assign(new Error(e&&e.message||code),{code}),advTag=()=>new Promise((ok,ng)=>{const s=document.createElement('script'),T=setTimeout(()=>ng(advErr('slow')),25000);s.src=ADVU;s.onload=()=>{clearTimeout(T);typeof Adv3D!=='undefined'?ok():ng(advErr('js'))};s.onerror=()=>{clearTimeout(T);s.remove();ng(advErr('net'))};document.head.appendChild(s)});
 // 広告ブロックには、スクリプトの読みこみだけを止めるものがある。電波はあるのに読みこめなかったときは、中身を文字として受け取って動かす
 async function advLoad(){if(typeof Adv3D!=='undefined')return;try{await advTag()}catch(e){if(e.code!=='net'||location.protocol==='file:')throw e;let t='';try{const r=await fetch(ADVU);if(r.ok)t=await r.text()}catch(x){}if(!t)throw e;const s=document.createElement('script');s.textContent=t;document.head.appendChild(s);if(typeof Adv3D==='undefined')throw advErr('js')}}
 function advStart(manual){

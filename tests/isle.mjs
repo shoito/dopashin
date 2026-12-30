@@ -14,4 +14,8 @@ const c = vm.createContext({ check: null }); vm.runInContext('var check;' + src,
 let ng = 0; const run = (n, s) => { for (const e of c.check(s)) { ng++; console.error(`✗ ${n}  ${e}`); } };
 for (let i = 0; i < 6; i++) run(`島${i}`, { i, m: 0, k: i });
 const N = +process.argv[2] || 48; for (let k = 0; k < N; k++) run(`まぼろしの島 ${k}`, { i: k % 6, m: (k + (k / 6 | 0)) % 2, k: 0, sd: k * 20011 + 7 });
+// ボスの表：6つの景色ごとに、名前・攻撃・よけ方がそろい、かざりと攻撃の名前が本当にある
+{ const f = read('25-foes.js'), v = read('88-moves.js'), F = vm.runInNewContext(f.match(/const FOES=(\[[\s\S]*?\}\]);/)[1]), bad = m => { ng++; console.error('✗ ボス  ' + m) };
+  if (F.length !== 6) bad('6体ではない'); if (new Set(F.map(b => b.atk)).size !== 6) bad('同じ攻撃のボスがいる');
+  F.forEach((b, i) => { if (!b.t || !b.n || !b.how) bad(`${i} の名前かヒントがない`); if (!v.includes(` async ${b.atk}(`)) bad(`攻撃 ${b.atk} がない`); if (i && (!f.includes(`\n ${b.gear}(B,big)`) || !f.includes(`mv==='${b.mv}'`) || !f.includes(`${b.color}:[`))) bad(`${b.n} のかざり・動き・色がない`) }) }
 if (ng) process.exit(1); console.log(`✓ オモイダス島  6つの島と、まぼろしの島${N}通りを確認`);

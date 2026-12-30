@@ -59,7 +59,7 @@ function camGo(dt){if(cam.to&&cam.goP){const k=1-exp(-(cam.gk||4.5)*dt);cam.sp.l
 function camFree(k=4){cam.to=0;cam.k=k;cam.oxT=cam.oyT=0}
 // ---------- なかまの行列：主人公の通ったあとをついてくる ----------
 const hist=[];let histT=0;
-function palAdd(e){e.mode='follow';G.pals.push(e);e.beam&&(e.beam.visible=false)}
+function palAdd(e){unmask(e);kidStill(e);e.mode='follow';G.pals.push(e);e.beam&&(e.beam.visible=false)}
 function palsUp(dt){const h=hero,L=hist[hist.length-1];if(!L||hypot(h.x-L[0],h.y-L[1],h.z-L[2])>.24){hist.push([h.x,h.y,h.z]);histT=0;if(hist.length>420)hist.shift()}else histT+=dt;const rest=h.ground&&histT>.12;// 主人公が止まったら、なかまも地面におりる
  G.pals.forEach((e,i)=>{let tx,ty,tz,face=null;if(e.mode==='follow'){const r=floor(i/2),k=max(1,hist.length-1-(5+r*4)),p=hist[k]||[h.x,h.y,h.z],o=hist[k-1]||p,vx=p[0]-o[0],vz=p[2]-o[2],l=hypot(vx,vz),s=(i%2?-1:1)*(1.25+r*.34);// 主人公が見えるよう、V字にひらいてついてくる
    if(l>.05){e.sx=-vz/l*s;e.sz=vx/l*s}[tx,ty,tz]=p;tx+=e.sx||0;tz+=e.sz||0}else{tx=e.tx;tz=e.tz;ty=e.ty??groundAt(tx,tz,e.y+2).y;face=e.tf}
